@@ -12,6 +12,12 @@ func localized(_ key: String) -> String {
     return bundle.localizedString(forKey: key, value: key, table: nil)
 }
 
+/// Like `localized`, for texts that name the device: every language keeps the brand "iPhone", so on an iPad it says "iPad".
+func onDevice(_ key: String) -> String {
+    let text = localized(key)
+    return UIDevice.current.userInterfaceIdiom == .pad ? text.replacingOccurrences(of: "iPhone", with: "iPad") : text
+}
+
 /// Hold-to-send SOS, our own position, and alarms heard from others.
 struct SosView: View {
     @State private var servicesOff = false   // Location Services switched off for the whole phone
@@ -98,8 +104,8 @@ struct SosView: View {
                     if !store.hasLocationPermission && (servicesOff || store.locationStatus == .restricted) {
                         // Location Services off for the whole phone (or blocked by Screen Time): the app's own row in
                         // Settings is greyed out, so say where to switch it on.
-                        Text(servicesOff ? "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services."
-                                         : "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services.")
+                        Text(verbatim: onDevice(servicesOff ? "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services."
+                                         : "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services."))
                             .font(.footnote).foregroundStyle(sosRed)
                         if servicesOff {
                             Button("Turn on Location Services") { locationAsk = .locationServicesOff }.font(.footnote.weight(.semibold))

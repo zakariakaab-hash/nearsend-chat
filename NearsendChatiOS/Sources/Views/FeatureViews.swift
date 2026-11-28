@@ -276,7 +276,7 @@ enum PermissionAsk: String, Identifiable {
         }
     }
 
-    var title: LocalizedStringKey {
+    var title: String {
         switch self {
         case .bluetooth: "Nearsend Chat uses Bluetooth"
         case .bluetoothOff: "Bluetooth is off"
@@ -292,7 +292,7 @@ enum PermissionAsk: String, Identifiable {
         case .restricted: "Blocked on this iPhone"
         }
     }
-    var message: LocalizedStringKey {
+    var message: String {
         switch self {
         case .bluetooth: "It finds phones nearby and sends them your messages, with no internet. Your iPhone asks next: tap Allow."
         case .bluetoothOff: "Nearsend Chat needs Bluetooth to find people nearby. Tap Turn on Bluetooth, then Settings, and switch Bluetooth on. If you see Allow New Connections, tap it."
@@ -370,8 +370,8 @@ struct PermissionSheet: View {
                         .offset(x: 8, y: 7)
                 }
                 .padding(.top, 4).accessibilityHidden(true)
-                Text(ask.title).font(.title3.weight(.bold)).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
-                Text(ask.message).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(verbatim: onDevice(ask.title)).font(.title3.weight(.bold)).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
+                Text(verbatim: onDevice(ask.message)).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 illustration.frame(height: 150).clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     .overlay(alignment: .topLeading) {
                         Label { Text(ask.chip) } icon: { Image(systemName: ask.isBluetooth ? "wifi.slash" : "hand.tap.fill") }

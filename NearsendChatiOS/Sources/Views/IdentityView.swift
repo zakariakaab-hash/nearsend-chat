@@ -206,7 +206,7 @@ struct PrivacySettingsView: View {
             }
         }
         .alert("Set a passcode first", isPresented: $lockError) { Button("OK", role: .cancel) {} } message: {
-            Text("App lock uses Face ID, Touch ID or your iPhone passcode. Turn on a passcode in Settings › Face ID & Passcode.")
+            Text(verbatim: onDevice("App lock uses Face ID, Touch ID or your iPhone passcode. Turn on a passcode in Settings › Face ID & Passcode."))
         }
     }
 
@@ -270,7 +270,7 @@ struct AccountSettingsView: View {
                 Button { transfer = true } label: { Label("Move to another phone", systemImage: "iphone.and.arrow.forward") }
                     .foregroundStyle(Theme.ink)
             } footer: {
-                settingFoot("Moves your identity, chats and contacts to a new iPhone with a password-protected file.")
+                Text(verbatim: onDevice("Moves your identity, chats and contacts to a new iPhone with a password-protected file.")).foregroundStyle(.white.opacity(0.9))
             }
             Section {
                 Button(role: .destructive) { confirmWipe = true } label: { Label("Erase everything", systemImage: "trash") }
@@ -384,7 +384,7 @@ struct ConnectionView: View {
                     Label { Text(LocalizedStringKey(saving)) } icon: { Image(systemName: "battery.25") }
                         .font(.footnote).foregroundStyle(Color(hex: 0xB45309))
                 }
-                Label("In the background iPhone slows Bluetooth down, and nothing works after you swipe the app away. Leave it open in the background.",
+                Label(onDevice("In the background iPhone slows Bluetooth down, and nothing works after you swipe the app away. Leave it open in the background."),
                       systemImage: "info.circle").font(.footnote).foregroundStyle(Theme.inkSecondary)
             }
         }
