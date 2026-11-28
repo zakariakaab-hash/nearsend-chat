@@ -398,7 +398,6 @@
     <string name="xfer_err_pw">Mot de passe incorrect, ou fichier endommagé.</string>
     <string name="xfer_err_file">Ce n\'est pas un fichier de transfert Nearsend.</string>
     <string name="xfer_err_id">Ce téléphone n\'a pas encore d\'identité à transférer.</string>
-    <string name="xfer_err_demo">Désactivez d\'abord le mode démo.</string>
     <string name="lock_title">Nearsend Chat est verrouillé</string>
     <string name="lock_reason">Déverrouiller Nearsend Chat</string>
     <string name="req_body">%1$s n\'est pas encore dans vos discussions. Cette personne ne sait pas que vous l\'avez vu.</string>
@@ -427,13 +426,10 @@
     <string name="help_center">Centre d\'aide</string>
     <string name="help_feedback">Envoyer un avis</string>
     <string name="help_terms">Conditions et politique de confidentialité</string>
-    <string name="help_licences">Licences</string>
     <string name="help_version">Version de l\'app</string>
     <string name="help_privacy">Politique de confidentialité</string>
     <string name="help_terms_use">Conditions d\'utilisation</string>
     <string name="help_terms_foot">Nearsend Chat n\'a pas de comptes et ne collecte aucune donnée. Les conditions d\'utilisation sont le contrat de licence standard d\'Apple pour les apps de l\'App Store.</string>
-    <string name="lic_app">GNU General Public License v3.0. Un fork de Bitchat. Le code source est public.</string>
-    <string name="lic_font">Vernon Adams. SIL Open Font License 1.1.</string>
     <string name="lic_foot">Tout le reste provient des frameworks système d\'Apple (SwiftUI, Core Bluetooth, CryptoKit).</string>
     <string name="bt_off_cc">Le Bluetooth est désactivé. Activez-le dans le Centre de contrôle pour trouver des personnes à proximité.</string>
     <string name="perm_bt_title">Nearsend Chat utilise le Bluetooth</string>
@@ -475,6 +471,4 @@
     <string name="copy_address">Copier l\'adresse</string>
     <string name="no_mail_app">Aucune app de messagerie. Écrivez-nous à :</string>
     <string name="report_hint">Pour signaler quelqu\'un, appuyez longuement sur son message ou ouvrez ses infos de contact et touchez Signaler.</string>
-    <string name="demo_mode">Mode démo</string>
-    <string name="demo_mode_body">Affiche des personnes et des discussions d\'exemple pour essayer l\'app sans autre téléphone. Le Bluetooth est coupé pendant ce mode ; vos discussions reviennent quand vous le désactivez.</string>
 </resources>

@@ -398,7 +398,6 @@
     <string name="xfer_err_pw">Yanlış parola veya dosya bozuk.</string>
     <string name="xfer_err_file">Bu bir Nearsend aktarım dosyası değil.</string>
     <string name="xfer_err_id">Bu telefonda henüz taşınacak bir kimlik yok.</string>
-    <string name="xfer_err_demo">Önce demo modunu kapat.</string>
     <string name="lock_title">Nearsend Chat kilitli</string>
     <string name="lock_reason">Nearsend Chat kilidini aç</string>
     <string name="req_body">%1$s henüz sohbetlerinde değil. Bunu gördüğünü bilmiyor.</string>
@@ -427,13 +426,10 @@
     <string name="help_center">Yardım merkezi</string>
     <string name="help_feedback">Geri bildirim gönder</string>
     <string name="help_terms">Koşullar ve Gizlilik Politikası</string>
-    <string name="help_licences">Lisanslar</string>
     <string name="help_version">Uygulama sürümü</string>
     <string name="help_privacy">Gizlilik politikası</string>
     <string name="help_terms_use">Kullanım koşulları</string>
     <string name="help_terms_foot">Nearsend Chat\'te hesap yoktur ve veri toplanmaz. Kullanım koşulları, Apple\'ın App Store uygulamaları için standart lisans sözleşmesidir.</string>
-    <string name="lic_app">GNU Genel Kamu Lisansı v3.0. Bitchat\'in bir çatalı. Kaynak kodu herkese açık.</string>
-    <string name="lic_font">Vernon Adams. SIL Open Font License 1.1.</string>
     <string name="lic_foot">Geri kalan her şey Apple\'ın kendi sistem çerçeveleridir (SwiftUI, Core Bluetooth, CryptoKit).</string>
     <string name="bt_off_cc">Bluetooth kapalı. Yakındaki kişileri bulmak için Denetim Merkezi\'nden aç.</string>
     <string name="perm_bt_title">Nearsend Chat Bluetooth kullanır</string>
@@ -475,6 +471,4 @@
     <string name="copy_address">Adresi kopyala</string>
     <string name="no_mail_app">E-posta uygulaması yok. Bize şu adresten yazın:</string>
     <string name="report_hint">Birini bildirmek için mesajına uzun basın veya kişi bilgilerini açıp Bildir\'e dokunun.</string>
-    <string name="demo_mode">Demo modu</string>
-    <string name="demo_mode_body">Uygulamayı başka bir telefon olmadan denemen için örnek kişiler ve sohbetler gösterir. Açıkken Bluetooth kapalıdır; kapattığında kendi sohbetlerin geri gelir.</string>
 </resources>

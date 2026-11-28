@@ -398,7 +398,6 @@
     <string name="xfer_err_pw">Fel lösenord, eller så är filen skadad.</string>
     <string name="xfer_err_file">Det här är ingen överföringsfil från Nearsend.</string>
     <string name="xfer_err_id">Den här telefonen har ingen identitet att flytta än.</string>
-    <string name="xfer_err_demo">Stäng av demoläget först.</string>
     <string name="lock_title">Nearsend Chat är låst</string>
     <string name="lock_reason">Lås upp Nearsend Chat</string>
     <string name="req_body">%1$s finns inte bland dina chattar än. Hen vet inte att du har sett detta.</string>
@@ -427,13 +426,10 @@
     <string name="help_center">Hjälpcenter</string>
     <string name="help_feedback">Skicka feedback</string>
     <string name="help_terms">Villkor och integritetspolicy</string>
-    <string name="help_licences">Licenser</string>
     <string name="help_version">Appversion</string>
     <string name="help_privacy">Integritetspolicy</string>
     <string name="help_terms_use">Användarvillkor</string>
     <string name="help_terms_foot">Nearsend Chat har inga konton och samlar inte in några data. Användarvillkoren är Apples standardlicensavtal för appar i App Store.</string>
-    <string name="lic_app">GNU General Public License v3.0. En fork av Bitchat. Källkoden är offentlig.</string>
-    <string name="lic_font">Vernon Adams. SIL Open Font License 1.1.</string>
     <string name="lic_foot">Allt annat är Apples egna systemramverk (SwiftUI, Core Bluetooth, CryptoKit).</string>
     <string name="bt_off_cc">Bluetooth är av. Slå på det i Kontrollcenter för att hitta personer i närheten.</string>
     <string name="perm_bt_title">Nearsend Chat använder Bluetooth</string>
@@ -475,6 +471,4 @@
     <string name="copy_address">Kopiera adress</string>
     <string name="no_mail_app">Ingen e-postapp. Skriv till oss på:</string>
     <string name="report_hint">Rapportera någon genom att trycka länge på deras meddelande eller öppna deras kontaktinfo och trycka på Rapportera.</string>
-    <string name="demo_mode">Demoläge</string>
-    <string name="demo_mode_body">Visar exempelpersoner och chattar, så att du kan prova appen utan en annan telefon. Bluetooth är av medan det är på; dina egna chattar kommer tillbaka när du stänger av det.</string>
 </resources>

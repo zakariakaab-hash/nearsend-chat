@@ -398,7 +398,6 @@
     <string name="xfer_err_pw">Password errata o file danneggiato.</string>
     <string name="xfer_err_file">Questo non è un file di trasferimento Nearsend.</string>
     <string name="xfer_err_id">Questo telefono non ha ancora un\'identità da trasferire.</string>
-    <string name="xfer_err_demo">Disattiva prima la modalità demo.</string>
     <string name="lock_title">Nearsend Chat è bloccato</string>
     <string name="lock_reason">Sblocca Nearsend Chat</string>
     <string name="req_body">%1$s non è ancora nelle tue chat. Non sa che l\'hai visto.</string>
@@ -427,13 +426,10 @@
     <string name="help_center">Centro assistenza</string>
     <string name="help_feedback">Invia feedback</string>
     <string name="help_terms">Termini e informativa sulla privacy</string>
-    <string name="help_licences">Licenze</string>
     <string name="help_version">Versione dell\'app</string>
     <string name="help_privacy">Informativa sulla privacy</string>
     <string name="help_terms_use">Termini d\'uso</string>
     <string name="help_terms_foot">Nearsend Chat non ha account e non raccoglie dati. I termini d\'uso sono il contratto di licenza standard di Apple per le app dell\'App Store.</string>
-    <string name="lic_app">GNU General Public License v3.0. Un fork di Bitchat. Il codice sorgente è pubblico.</string>
-    <string name="lic_font">Vernon Adams. SIL Open Font License 1.1.</string>
     <string name="lic_foot">Tutto il resto sono framework di sistema di Apple (SwiftUI, Core Bluetooth, CryptoKit).</string>
     <string name="bt_off_cc">Il Bluetooth è spento. Attivalo dal Centro di Controllo per trovare persone vicine.</string>
     <string name="perm_bt_title">Nearsend Chat usa il Bluetooth</string>
@@ -475,6 +471,4 @@
     <string name="copy_address">Copia indirizzo</string>
     <string name="no_mail_app">Nessuna app email. Scrivici a:</string>
     <string name="report_hint">Per segnalare qualcuno, tieni premuto il suo messaggio o apri le sue info di contatto e tocca Segnala.</string>
-    <string name="demo_mode">Modalità demo</string>
-    <string name="demo_mode_body">Mostra persone e chat di esempio, così puoi provare l\'app senza un altro telefono. Il Bluetooth è spento mentre è attiva; le tue chat tornano quando la disattivi.</string>
 </resources>

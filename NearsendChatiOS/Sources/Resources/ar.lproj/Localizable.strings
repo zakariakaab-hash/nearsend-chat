@@ -396,7 +396,6 @@
 "Wrong password, or the file is damaged." = "كلمة مرور خاطئة أو الملف تالف.";
 "This is not a Nearsend transfer file." = "هذا ليس ملف نقل من Nearsend.";
 "This phone has no identity to move yet." = "لا توجد هوية على هذا الهاتف لنقلها بعد.";
-"Turn off Demo mode first." = "أوقف وضع العرض التجريبي أولًا.";
 "Nearsend Chat is locked" = "Nearsend Chat مقفل";
 "Unlock Nearsend Chat" = "فتح قفل Nearsend Chat";
 "%@ isn't in your chats yet. They don't know you've seen this." = "%@ ليس في محادثاتك بعد. ولا يعرف أنك رأيت هذا.";
@@ -425,13 +424,10 @@
 "Help center" = "مركز المساعدة";
 "Send feedback" = "إرسال ملاحظات";
 "Terms and Privacy Policy" = "الشروط وسياسة الخصوصية";
-"Licences" = "التراخيص";
 "App version" = "إصدار التطبيق";
 "Privacy policy" = "سياسة الخصوصية";
 "Terms of use" = "شروط الاستخدام";
 "Nearsend Chat has no accounts and collects no data. The terms of use are Apple's standard licence agreement for App Store apps." = "لا يحتوي Nearsend Chat على حسابات ولا يجمع أي بيانات. شروط الاستخدام هي اتفاقية الترخيص القياسية من Apple لتطبيقات App Store.";
-"GNU General Public License v3.0. A fork of Bitchat. The source code is public." = "رخصة GNU العامة الإصدار 3.0. نسخة مشتقة من Bitchat. الشيفرة المصدرية علنية.";
-"Vernon Adams. SIL Open Font License 1.1." = "Vernon Adams. رخصة SIL Open Font License 1.1.";
 "Everything else is Apple's own system frameworks (SwiftUI, Core Bluetooth, CryptoKit)." = "كل ما عدا ذلك أطر نظام من Apple (SwiftUI وCore Bluetooth وCryptoKit).";
 "Bluetooth is off. Turn it on in Control Center to find people nearby." = "البلوتوث متوقف. شغّله من مركز التحكم للعثور على أشخاص قريبين.";
 "Nearsend Chat uses Bluetooth" = "يستخدم Nearsend Chat البلوتوث";
@@ -473,5 +469,3 @@
 "Copy address" = "نسخ العنوان";
 "No email app. Write to us at:" = "لا يوجد تطبيق بريد. راسلنا على:";
 "To report someone, long-press their message or open their contact info and tap Report." = "للإبلاغ عن شخص، اضغط مطولاً على رسالته أو افتح معلومات الاتصال الخاصة به واضغط إبلاغ.";
-"Demo mode" = "وضع العرض التجريبي";
-"Shows sample people and chats, so you can try the app without another phone. Bluetooth is off while it is on; your own chats come back when you turn it off." = "يعرض أشخاصًا ومحادثات تجريبية لتجربة التطبيق دون هاتف آخر. يكون البلوتوث متوقفًا أثناء تشغيله، وتعود محادثاتك عند إيقافه.";

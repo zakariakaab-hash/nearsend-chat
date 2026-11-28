@@ -396,7 +396,6 @@
 "Wrong password, or the file is damaged." = "パスワードが違うか、ファイルが壊れています。";
 "This is not a Nearsend transfer file." = "これは Nearsend の移行ファイルではありません。";
 "This phone has no identity to move yet." = "このスマホにはまだ移行できる ID がありません。";
-"Turn off Demo mode first." = "先にデモモードをオフにしてください。";
 "Nearsend Chat is locked" = "Nearsend Chat はロックされています";
 "Unlock Nearsend Chat" = "Nearsend Chat のロックを解除";
 "%@ isn't in your chats yet. They don't know you've seen this." = "%@ はまだチャットにいません。あなたが見たことは相手に伝わりません。";
@@ -425,13 +424,10 @@
 "Help center" = "ヘルプセンター";
 "Send feedback" = "フィードバックを送る";
 "Terms and Privacy Policy" = "規約とプライバシーポリシー";
-"Licences" = "ライセンス";
 "App version" = "アプリのバージョン";
 "Privacy policy" = "プライバシーポリシー";
 "Terms of use" = "利用規約";
 "Nearsend Chat has no accounts and collects no data. The terms of use are Apple's standard licence agreement for App Store apps." = "Nearsend Chat にはアカウントがなく、データを収集しません。利用規約は App Store アプリ向けの Apple 標準ライセンス契約です。";
-"GNU General Public License v3.0. A fork of Bitchat. The source code is public." = "GNU General Public License v3.0。Bitchat のフォークです。ソースコードは公開されています。";
-"Vernon Adams. SIL Open Font License 1.1." = "Vernon Adams。SIL Open Font License 1.1。";
 "Everything else is Apple's own system frameworks (SwiftUI, Core Bluetooth, CryptoKit)." = "それ以外はすべて Apple のシステムフレームワーク（SwiftUI、Core Bluetooth、CryptoKit）です。";
 "Bluetooth is off. Turn it on in Control Center to find people nearby." = "Bluetooth がオフです。近くの人を見つけるには、コントロールセンターでオンにしてください。";
 "Nearsend Chat uses Bluetooth" = "Nearsend Chat は Bluetooth を使います";
@@ -473,5 +469,3 @@
 "Copy address" = "アドレスをコピー";
 "No email app. Write to us at:" = "メールアプリがありません。こちらにご連絡ください：";
 "To report someone, long-press their message or open their contact info and tap Report." = "報告するには、メッセージを長押しするか、連絡先情報を開いて「報告」をタップします。";
-"Demo mode" = "デモモード";
-"Shows sample people and chats, so you can try the app without another phone. Bluetooth is off while it is on; your own chats come back when you turn it off." = "サンプルの人とチャットを表示し、別のスマートフォンなしでアプリを試せます。オンの間は Bluetooth がオフになり、オフにすると自分のチャットが戻ります。";

@@ -499,7 +499,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func setPeers(_ list: [Peer]) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         let known = Set(peers.map { $0.id })
         var mapped = list.filter { !blocked.contains($0.id) }.map { p -> Peer in
             var q = p; q.verified = verified.contains(q.fingerprint)
@@ -518,7 +518,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func receiveText(from: String, name: String, text: String, hops: Int, id: String) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), let request = strangerGate(from) else { return }
         let peer = peers.first { $0.id == from } ?? Peer(id: from, name: name, hops: hops, rssi: -80)
         ensureConversation(peer)
@@ -533,7 +533,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func receivePublic(from: String, name: String, text: String, id: String) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), let i = index(publicChannelID), !conversations[i].messages.contains(where: { $0.id == id }) else { return }
         conversations[i].messages.append(Message(id: id, text: text, date: .now, mine: false, sender: name, senderID: from))
         if activeConversation != publicChannelID { conversations[i].unread += 1 }
@@ -542,7 +542,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func markDelivered(_ id: String) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         if id.hasPrefix("r:") {   // read receipt for one of our private messages
             let mid = String(id.dropFirst(2))
             for c in conversations where !c.isGroup && c.messages.contains(where: { $0.id == mid }) { update(mid, in: c.id, .read) }
@@ -600,7 +600,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func receivePost(from: String, name sent: String, post: String, text: String, exp: Int64, hops: Int) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), !posts.contains(where: { $0.id == post }) else { return }
         let name = peers.first { $0.id == from }?.name ?? sent
         posts.insert(Post(id: post, from: from, name: name, text: text, exp: Date(timeIntervalSince1970: Double(exp) / 1000), mine: false, hops: hops), at: 0)
@@ -707,7 +707,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func receivePhoto(from: String, name sent: String, photo: String, bytes: Data) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), let request = strangerGate(from) else { return }
         let peer = peers.first { $0.id == from } ?? Peer(id: from, name: sent, hops: 1, rssi: -80)
         ensureConversation(peer)
@@ -849,7 +849,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func receiveGroup(from: String, name sent: String, group gid: String, groupName: String, members: [Member], text: String, hops: Int, id: String) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), !leftGroups.contains(gid), members.contains(where: { $0.id == deviceID }) else { return }
         let name = peers.first { $0.id == from }?.name ?? sent
         if index(gid) == nil {
@@ -914,7 +914,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func receiveSos(from: String, name sent: String, alarm: String, note: String?, loc: String?, hops: Int) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from) else { return }
         let parts = loc?.split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
         let p = parts?.count == 3 ? parts : nil
@@ -932,7 +932,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func endSos(from: String, alarm: String) {
-        guard !simulated else { return }   // demo mode: Bluetooth input is ignored
+        guard !simulated else { return }   // simulator demo data: no Bluetooth input
         for i in alerts.indices where alerts[i].from == from && alerts[i].alarm == alarm { alerts[i].active = false }
     }
 
@@ -1077,7 +1077,7 @@ extension ChatStore {
     /// Writes the transfer file to a temporary folder and returns it, to be shared (AirDrop, Files…).
     func makeTransferFile(password: String, includePhotos: Bool) throws -> URL {
         saveNow()
-        if KeyStore.exportKey() == nil { _ = KeyStore.loadOrCreate() }   // the simulator's demo mode never made one
+        if KeyStore.exportKey() == nil { _ = KeyStore.loadOrCreate() }   // the simulator (demo data) never made one
         guard let key = KeyStore.exportKey() else { throw TransferError.noIdentity }
         var photos: [String: Data] = [:]
         if includePhotos, let files = try? FileManager.default.contentsOfDirectory(at: Self.photosDir, includingPropertiesForKeys: nil) {

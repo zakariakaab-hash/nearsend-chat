@@ -398,7 +398,6 @@
     <string name="xfer_err_pw">Неверный пароль или файл повреждён.</string>
     <string name="xfer_err_file">Это не файл переноса Nearsend.</string>
     <string name="xfer_err_id">На этом телефоне ещё нет личности для переноса.</string>
-    <string name="xfer_err_demo">Сначала выключите демо-режим.</string>
     <string name="lock_title">Nearsend Chat заблокирован</string>
     <string name="lock_reason">Разблокировать Nearsend Chat</string>
     <string name="req_body">%1$s ещё нет в ваших чатах. Он не знает, что вы это видели.</string>
@@ -427,13 +426,10 @@
     <string name="help_center">Справочный центр</string>
     <string name="help_feedback">Отправить отзыв</string>
     <string name="help_terms">Условия и политика конфиденциальности</string>
-    <string name="help_licences">Лицензии</string>
     <string name="help_version">Версия приложения</string>
     <string name="help_privacy">Политика конфиденциальности</string>
     <string name="help_terms_use">Условия использования</string>
     <string name="help_terms_foot">В Nearsend Chat нет аккаунтов, и он не собирает данные. Условия использования — стандартное лицензионное соглашение Apple для приложений App Store.</string>
-    <string name="lic_app">GNU General Public License v3.0. Форк Bitchat. Исходный код открыт.</string>
-    <string name="lic_font">Vernon Adams. SIL Open Font License 1.1.</string>
     <string name="lic_foot">Всё остальное — системные фреймворки Apple (SwiftUI, Core Bluetooth, CryptoKit).</string>
     <string name="bt_off_cc">Bluetooth выключен. Включите его в Пункте управления, чтобы найти людей рядом.</string>
     <string name="perm_bt_title">Nearsend Chat использует Bluetooth</string>
@@ -475,6 +471,4 @@
     <string name="copy_address">Скопировать адрес</string>
     <string name="no_mail_app">Нет почтового приложения. Напишите нам:</string>
     <string name="report_hint">Чтобы пожаловаться, нажмите и удерживайте сообщение или откройте контакт и нажмите «Пожаловаться».</string>
-    <string name="demo_mode">Демо-режим</string>
-    <string name="demo_mode_body">Показывает примерных людей и чаты, чтобы можно было попробовать приложение без второго телефона. Пока он включён, Bluetooth выключен; ваши чаты вернутся, когда вы его выключите.</string>
 </resources>

@@ -399,7 +399,6 @@
     <string name="xfer_err_pw">Wrong password, or the file is damaged.</string>
     <string name="xfer_err_file">This is not a Nearsend transfer file.</string>
     <string name="xfer_err_id">This phone has no identity to move yet.</string>
-    <string name="xfer_err_demo">Turn off Demo mode first.</string>
     <string name="lock_title">Nearsend Chat is locked</string>
     <string name="lock_reason">Unlock Nearsend Chat</string>
     <string name="req_body">%1$s isn\'t in your chats yet. They don\'t know you\'ve seen this.</string>
@@ -428,13 +427,10 @@
     <string name="help_center">Help center</string>
     <string name="help_feedback">Send feedback</string>
     <string name="help_terms">Terms and Privacy Policy</string>
-    <string name="help_licences">Licences</string>
     <string name="help_version">App version</string>
     <string name="help_privacy">Privacy policy</string>
     <string name="help_terms_use">Terms of use</string>
     <string name="help_terms_foot">Nearsend Chat has no accounts and collects no data. The terms of use are Apple\'s standard licence agreement for App Store apps.</string>
-    <string name="lic_app">GNU General Public License v3.0. A fork of Bitchat. The source code is public.</string>
-    <string name="lic_font">Vernon Adams. SIL Open Font License 1.1.</string>
     <string name="lic_foot">Everything else is Apple\'s own system frameworks (SwiftUI, Core Bluetooth, CryptoKit).</string>
     <string name="bt_off_cc">Bluetooth is off. Turn it on in Control Center to find people nearby.</string>
     <string name="perm_bt_title">Nearsend Chat uses Bluetooth</string>
@@ -476,6 +472,4 @@
     <string name="copy_address">Copy address</string>
     <string name="no_mail_app">No email app. Write to us at:</string>
     <string name="report_hint">To report someone, long-press their message or open their contact info and tap Report.</string>
-    <string name="demo_mode">Demo mode</string>
-    <string name="demo_mode_body">Shows sample people and chats, so you can try the app without another phone. Bluetooth is off while it is on; your own chats come back when you turn it off.</string>
 </resources>

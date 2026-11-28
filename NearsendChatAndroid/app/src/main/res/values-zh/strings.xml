@@ -398,7 +398,6 @@
     <string name="xfer_err_pw">密码错误或文件已损坏。</string>
     <string name="xfer_err_file">这不是 Nearsend 迁移文件。</string>
     <string name="xfer_err_id">此手机还没有可迁移的身份。</string>
-    <string name="xfer_err_demo">请先关闭演示模式。</string>
     <string name="lock_title">Nearsend Chat 已锁定</string>
     <string name="lock_reason">解锁 Nearsend Chat</string>
     <string name="req_body">%1$s 还不在你的聊天中。对方不知道你已看到。</string>
@@ -427,13 +426,10 @@
     <string name="help_center">帮助中心</string>
     <string name="help_feedback">发送反馈</string>
     <string name="help_terms">条款和隐私政策</string>
-    <string name="help_licences">许可</string>
     <string name="help_version">应用版本</string>
     <string name="help_privacy">隐私政策</string>
     <string name="help_terms_use">使用条款</string>
     <string name="help_terms_foot">Nearsend Chat 没有账户，也不收集任何数据。使用条款为 Apple 针对 App Store 应用的标准许可协议。</string>
-    <string name="lic_app">GNU 通用公共许可证 v3.0。Bitchat 的分支。源代码公开。</string>
-    <string name="lic_font">Vernon Adams。SIL Open Font License 1.1。</string>
     <string name="lic_foot">其余均为 Apple 自带的系统框架（SwiftUI、Core Bluetooth、CryptoKit）。</string>
     <string name="bt_off_cc">蓝牙已关闭。请在控制中心打开它以查找附近的人。</string>
     <string name="perm_bt_title">Nearsend Chat 使用蓝牙</string>
@@ -475,6 +471,4 @@
     <string name="copy_address">复制地址</string>
     <string name="no_mail_app">没有邮件应用。请写信至：</string>
     <string name="report_hint">要举报某人，请长按其消息，或打开其联系人信息并点按“举报”。</string>
-    <string name="demo_mode">演示模式</string>
-    <string name="demo_mode_body">显示示例联系人和聊天，无需另一部手机即可试用应用。开启期间蓝牙关闭；关闭后你自己的聊天会恢复。</string>
 </resources>

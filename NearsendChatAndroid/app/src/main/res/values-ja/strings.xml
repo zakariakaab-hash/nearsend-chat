@@ -398,7 +398,6 @@
     <string name="xfer_err_pw">パスワードが違うか、ファイルが壊れています。</string>
     <string name="xfer_err_file">これは Nearsend の移行ファイルではありません。</string>
     <string name="xfer_err_id">このスマホにはまだ移行できる ID がありません。</string>
-    <string name="xfer_err_demo">先にデモモードをオフにしてください。</string>
     <string name="lock_title">Nearsend Chat はロックされています</string>
     <string name="lock_reason">Nearsend Chat のロックを解除</string>
     <string name="req_body">%1$s はまだチャットにいません。あなたが見たことは相手に伝わりません。</string>
@@ -427,13 +426,10 @@
     <string name="help_center">ヘルプセンター</string>
     <string name="help_feedback">フィードバックを送る</string>
     <string name="help_terms">規約とプライバシーポリシー</string>
-    <string name="help_licences">ライセンス</string>
     <string name="help_version">アプリのバージョン</string>
     <string name="help_privacy">プライバシーポリシー</string>
     <string name="help_terms_use">利用規約</string>
     <string name="help_terms_foot">Nearsend Chat にはアカウントがなく、データを収集しません。利用規約は App Store アプリ向けの Apple 標準ライセンス契約です。</string>
-    <string name="lic_app">GNU General Public License v3.0。Bitchat のフォークです。ソースコードは公開されています。</string>
-    <string name="lic_font">Vernon Adams。SIL Open Font License 1.1。</string>
     <string name="lic_foot">それ以外はすべて Apple のシステムフレームワーク（SwiftUI、Core Bluetooth、CryptoKit）です。</string>
     <string name="bt_off_cc">Bluetooth がオフです。近くの人を見つけるには、コントロールセンターでオンにしてください。</string>
     <string name="perm_bt_title">Nearsend Chat は Bluetooth を使います</string>
@@ -475,6 +471,4 @@
     <string name="copy_address">アドレスをコピー</string>
     <string name="no_mail_app">メールアプリがありません。こちらにご連絡ください：</string>
     <string name="report_hint">報告するには、メッセージを長押しするか、連絡先情報を開いて「報告」をタップします。</string>
-    <string name="demo_mode">デモモード</string>
-    <string name="demo_mode_body">サンプルの人とチャットを表示し、別のスマートフォンなしでアプリを試せます。オンの間は Bluetooth がオフになり、オフにすると自分のチャットが戻ります。</string>
 </resources>

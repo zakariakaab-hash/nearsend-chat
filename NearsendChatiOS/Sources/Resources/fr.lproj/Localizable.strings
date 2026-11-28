@@ -396,7 +396,6 @@
 "Wrong password, or the file is damaged." = "Mot de passe incorrect, ou fichier endommagé.";
 "This is not a Nearsend transfer file." = "Ce n'est pas un fichier de transfert Nearsend.";
 "This phone has no identity to move yet." = "Ce téléphone n'a pas encore d'identité à transférer.";
-"Turn off Demo mode first." = "Désactivez d'abord le mode démo.";
 "Nearsend Chat is locked" = "Nearsend Chat est verrouillé";
 "Unlock Nearsend Chat" = "Déverrouiller Nearsend Chat";
 "%@ isn't in your chats yet. They don't know you've seen this." = "%@ n'est pas encore dans vos discussions. Cette personne ne sait pas que vous l'avez vu.";
@@ -425,13 +424,10 @@
 "Help center" = "Centre d'aide";
 "Send feedback" = "Envoyer un avis";
 "Terms and Privacy Policy" = "Conditions et politique de confidentialité";
-"Licences" = "Licences";
 "App version" = "Version de l'app";
 "Privacy policy" = "Politique de confidentialité";
 "Terms of use" = "Conditions d'utilisation";
 "Nearsend Chat has no accounts and collects no data. The terms of use are Apple's standard licence agreement for App Store apps." = "Nearsend Chat n'a pas de comptes et ne collecte aucune donnée. Les conditions d'utilisation sont le contrat de licence standard d'Apple pour les apps de l'App Store.";
-"GNU General Public License v3.0. A fork of Bitchat. The source code is public." = "GNU General Public License v3.0. Un fork de Bitchat. Le code source est public.";
-"Vernon Adams. SIL Open Font License 1.1." = "Vernon Adams. SIL Open Font License 1.1.";
 "Everything else is Apple's own system frameworks (SwiftUI, Core Bluetooth, CryptoKit)." = "Tout le reste provient des frameworks système d'Apple (SwiftUI, Core Bluetooth, CryptoKit).";
 "Bluetooth is off. Turn it on in Control Center to find people nearby." = "Le Bluetooth est désactivé. Activez-le dans le Centre de contrôle pour trouver des personnes à proximité.";
 "Nearsend Chat uses Bluetooth" = "Nearsend Chat utilise le Bluetooth";
@@ -473,5 +469,3 @@
 "Copy address" = "Copier l'adresse";
 "No email app. Write to us at:" = "Aucune app de messagerie. Écrivez-nous à :";
 "To report someone, long-press their message or open their contact info and tap Report." = "Pour signaler quelqu'un, appuyez longuement sur son message ou ouvrez ses infos de contact et touchez Signaler.";
-"Demo mode" = "Mode démo";
-"Shows sample people and chats, so you can try the app without another phone. Bluetooth is off while it is on; your own chats come back when you turn it off." = "Affiche des personnes et des discussions d'exemple pour essayer l'app sans autre téléphone. Le Bluetooth est coupé pendant ce mode ; vos discussions reviennent quand vous le désactivez.";

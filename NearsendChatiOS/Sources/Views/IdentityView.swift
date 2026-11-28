@@ -284,7 +284,7 @@ struct AccountSettingsView: View {
     }
 }
 
-/// Like WhatsApp's Help page: help center, feedback, terms and privacy, licences, app version.
+/// Like WhatsApp's Help page: help center, feedback, terms and privacy, app version.
 struct HelpSettingsView: View {
     @AppStorage("onboarded") private var onboarded = true
     @Environment(\.openURL) private var openURL

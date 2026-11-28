@@ -398,7 +398,6 @@
     <string name="xfer_err_pw">كلمة مرور خاطئة أو الملف تالف.</string>
     <string name="xfer_err_file">هذا ليس ملف نقل من Nearsend.</string>
     <string name="xfer_err_id">لا توجد هوية على هذا الهاتف لنقلها بعد.</string>
-    <string name="xfer_err_demo">أوقف وضع العرض التجريبي أولًا.</string>
     <string name="lock_title">Nearsend Chat مقفل</string>
     <string name="lock_reason">فتح قفل Nearsend Chat</string>
     <string name="req_body">%1$s ليس في محادثاتك بعد. ولا يعرف أنك رأيت هذا.</string>
@@ -427,13 +426,10 @@
     <string name="help_center">مركز المساعدة</string>
     <string name="help_feedback">إرسال ملاحظات</string>
     <string name="help_terms">الشروط وسياسة الخصوصية</string>
-    <string name="help_licences">التراخيص</string>
     <string name="help_version">إصدار التطبيق</string>
     <string name="help_privacy">سياسة الخصوصية</string>
     <string name="help_terms_use">شروط الاستخدام</string>
     <string name="help_terms_foot">لا يحتوي Nearsend Chat على حسابات ولا يجمع أي بيانات. شروط الاستخدام هي اتفاقية الترخيص القياسية من Apple لتطبيقات App Store.</string>
-    <string name="lic_app">رخصة GNU العامة الإصدار 3.0. نسخة مشتقة من Bitchat. الشيفرة المصدرية علنية.</string>
-    <string name="lic_font">Vernon Adams. رخصة SIL Open Font License 1.1.</string>
     <string name="lic_foot">كل ما عدا ذلك أطر نظام من Apple (SwiftUI وCore Bluetooth وCryptoKit).</string>
     <string name="bt_off_cc">البلوتوث متوقف. شغّله من مركز التحكم للعثور على أشخاص قريبين.</string>
     <string name="perm_bt_title">يستخدم Nearsend Chat البلوتوث</string>
@@ -475,6 +471,4 @@
     <string name="copy_address">نسخ العنوان</string>
     <string name="no_mail_app">لا يوجد تطبيق بريد. راسلنا على:</string>
     <string name="report_hint">للإبلاغ عن شخص، اضغط مطولاً على رسالته أو افتح معلومات الاتصال الخاصة به واضغط إبلاغ.</string>
-    <string name="demo_mode">وضع العرض التجريبي</string>
-    <string name="demo_mode_body">يعرض أشخاصًا ومحادثات تجريبية لتجربة التطبيق دون هاتف آخر. يكون البلوتوث متوقفًا أثناء تشغيله، وتعود محادثاتك عند إيقافه.</string>
 </resources>

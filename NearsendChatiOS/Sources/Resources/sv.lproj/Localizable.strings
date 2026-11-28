@@ -396,7 +396,6 @@
 "Wrong password, or the file is damaged." = "Fel lösenord, eller så är filen skadad.";
 "This is not a Nearsend transfer file." = "Det här är ingen överföringsfil från Nearsend.";
 "This phone has no identity to move yet." = "Den här telefonen har ingen identitet att flytta än.";
-"Turn off Demo mode first." = "Stäng av demoläget först.";
 "Nearsend Chat is locked" = "Nearsend Chat är låst";
 "Unlock Nearsend Chat" = "Lås upp Nearsend Chat";
 "%@ isn't in your chats yet. They don't know you've seen this." = "%@ finns inte bland dina chattar än. Hen vet inte att du har sett detta.";
@@ -425,13 +424,10 @@
 "Help center" = "Hjälpcenter";
 "Send feedback" = "Skicka feedback";
 "Terms and Privacy Policy" = "Villkor och integritetspolicy";
-"Licences" = "Licenser";
 "App version" = "Appversion";
 "Privacy policy" = "Integritetspolicy";
 "Terms of use" = "Användarvillkor";
 "Nearsend Chat has no accounts and collects no data. The terms of use are Apple's standard licence agreement for App Store apps." = "Nearsend Chat har inga konton och samlar inte in några data. Användarvillkoren är Apples standardlicensavtal för appar i App Store.";
-"GNU General Public License v3.0. A fork of Bitchat. The source code is public." = "GNU General Public License v3.0. En fork av Bitchat. Källkoden är offentlig.";
-"Vernon Adams. SIL Open Font License 1.1." = "Vernon Adams. SIL Open Font License 1.1.";
 "Everything else is Apple's own system frameworks (SwiftUI, Core Bluetooth, CryptoKit)." = "Allt annat är Apples egna systemramverk (SwiftUI, Core Bluetooth, CryptoKit).";
 "Bluetooth is off. Turn it on in Control Center to find people nearby." = "Bluetooth är av. Slå på det i Kontrollcenter för att hitta personer i närheten.";
 "Nearsend Chat uses Bluetooth" = "Nearsend Chat använder Bluetooth";
@@ -473,5 +469,3 @@
 "Copy address" = "Kopiera adress";
 "No email app. Write to us at:" = "Ingen e-postapp. Skriv till oss på:";
 "To report someone, long-press their message or open their contact info and tap Report." = "Rapportera någon genom att trycka länge på deras meddelande eller öppna deras kontaktinfo och trycka på Rapportera.";
-"Demo mode" = "Demoläge";
-"Shows sample people and chats, so you can try the app without another phone. Bluetooth is off while it is on; your own chats come back when you turn it off." = "Visar exempelpersoner och chattar, så att du kan prova appen utan en annan telefon. Bluetooth är av medan det är på; dina egna chattar kommer tillbaka när du stänger av det.";

@@ -396,7 +396,6 @@
 "Wrong password, or the file is damaged." = "Yanlış parola veya dosya bozuk.";
 "This is not a Nearsend transfer file." = "Bu bir Nearsend aktarım dosyası değil.";
 "This phone has no identity to move yet." = "Bu telefonda henüz taşınacak bir kimlik yok.";
-"Turn off Demo mode first." = "Önce demo modunu kapat.";
 "Nearsend Chat is locked" = "Nearsend Chat kilitli";
 "Unlock Nearsend Chat" = "Nearsend Chat kilidini aç";
 "%@ isn't in your chats yet. They don't know you've seen this." = "%@ henüz sohbetlerinde değil. Bunu gördüğünü bilmiyor.";
@@ -425,13 +424,10 @@
 "Help center" = "Yardım merkezi";
 "Send feedback" = "Geri bildirim gönder";
 "Terms and Privacy Policy" = "Koşullar ve Gizlilik Politikası";
-"Licences" = "Lisanslar";
 "App version" = "Uygulama sürümü";
 "Privacy policy" = "Gizlilik politikası";
 "Terms of use" = "Kullanım koşulları";
 "Nearsend Chat has no accounts and collects no data. The terms of use are Apple's standard licence agreement for App Store apps." = "Nearsend Chat'te hesap yoktur ve veri toplanmaz. Kullanım koşulları, Apple'ın App Store uygulamaları için standart lisans sözleşmesidir.";
-"GNU General Public License v3.0. A fork of Bitchat. The source code is public." = "GNU Genel Kamu Lisansı v3.0. Bitchat'in bir çatalı. Kaynak kodu herkese açık.";
-"Vernon Adams. SIL Open Font License 1.1." = "Vernon Adams. SIL Open Font License 1.1.";
 "Everything else is Apple's own system frameworks (SwiftUI, Core Bluetooth, CryptoKit)." = "Geri kalan her şey Apple'ın kendi sistem çerçeveleridir (SwiftUI, Core Bluetooth, CryptoKit).";
 "Bluetooth is off. Turn it on in Control Center to find people nearby." = "Bluetooth kapalı. Yakındaki kişileri bulmak için Denetim Merkezi'nden aç.";
 "Nearsend Chat uses Bluetooth" = "Nearsend Chat Bluetooth kullanır";
@@ -473,5 +469,3 @@
 "Copy address" = "Adresi kopyala";
 "No email app. Write to us at:" = "E-posta uygulaması yok. Bize şu adresten yazın:";
 "To report someone, long-press their message or open their contact info and tap Report." = "Birini bildirmek için mesajına uzun basın veya kişi bilgilerini açıp Bildir'e dokunun.";
-"Demo mode" = "Demo modu";
-"Shows sample people and chats, so you can try the app without another phone. Bluetooth is off while it is on; your own chats come back when you turn it off." = "Uygulamayı başka bir telefon olmadan denemen için örnek kişiler ve sohbetler gösterir. Açıkken Bluetooth kapalıdır; kapattığında kendi sohbetlerin geri gelir.";

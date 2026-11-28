@@ -396,7 +396,6 @@
 "Wrong password, or the file is damaged." = "密码错误或文件已损坏。";
 "This is not a Nearsend transfer file." = "这不是 Nearsend 迁移文件。";
 "This phone has no identity to move yet." = "此手机还没有可迁移的身份。";
-"Turn off Demo mode first." = "请先关闭演示模式。";
 "Nearsend Chat is locked" = "Nearsend Chat 已锁定";
 "Unlock Nearsend Chat" = "解锁 Nearsend Chat";
 "%@ isn't in your chats yet. They don't know you've seen this." = "%@ 还不在你的聊天中。对方不知道你已看到。";
@@ -425,13 +424,10 @@
 "Help center" = "帮助中心";
 "Send feedback" = "发送反馈";
 "Terms and Privacy Policy" = "条款和隐私政策";
-"Licences" = "许可";
 "App version" = "应用版本";
 "Privacy policy" = "隐私政策";
 "Terms of use" = "使用条款";
 "Nearsend Chat has no accounts and collects no data. The terms of use are Apple's standard licence agreement for App Store apps." = "Nearsend Chat 没有账户，也不收集任何数据。使用条款为 Apple 针对 App Store 应用的标准许可协议。";
-"GNU General Public License v3.0. A fork of Bitchat. The source code is public." = "GNU 通用公共许可证 v3.0。Bitchat 的分支。源代码公开。";
-"Vernon Adams. SIL Open Font License 1.1." = "Vernon Adams。SIL Open Font License 1.1。";
 "Everything else is Apple's own system frameworks (SwiftUI, Core Bluetooth, CryptoKit)." = "其余均为 Apple 自带的系统框架（SwiftUI、Core Bluetooth、CryptoKit）。";
 "Bluetooth is off. Turn it on in Control Center to find people nearby." = "蓝牙已关闭。请在控制中心打开它以查找附近的人。";
 "Nearsend Chat uses Bluetooth" = "Nearsend Chat 使用蓝牙";
@@ -473,5 +469,3 @@
 "Copy address" = "复制地址";
 "No email app. Write to us at:" = "没有邮件应用。请写信至：";
 "To report someone, long-press their message or open their contact info and tap Report." = "要举报某人，请长按其消息，或打开其联系人信息并点按“举报”。";
-"Demo mode" = "演示模式";
-"Shows sample people and chats, so you can try the app without another phone. Bluetooth is off while it is on; your own chats come back when you turn it off." = "显示示例联系人和聊天，无需另一部手机即可试用应用。开启期间蓝牙关闭；关闭后你自己的聊天会恢复。";
