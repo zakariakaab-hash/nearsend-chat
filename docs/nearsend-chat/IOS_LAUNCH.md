@@ -28,7 +28,7 @@ Apple account, a decision or real phones).
 | App lock, Move to another phone, Invite a friend | DONE (build 10) | Checked in the simulator; Face ID and the transfer file need a real phone |
 | Demo mode | REMOVED (27 Nov) | One-phone review relies on the demo video (APP_REVIEW_NOTES.md §2) |
 | SOS wording | DONE | States it does not call emergency services; local emergency number |
-| Privacy policy and support pages | DONE | https://chat.nearsend.app/privacy/ and /support/, built from `PRIVACY.md` / `SUPPORT.md` (`python3 scripts/build_chat_web_pages.py`), uploaded by hand to Cloudflare Pages. **TODO-YOU: re-upload `website/chat/` after the 26 Nov policy changes** |
+| Privacy policy and support pages | DONE | https://chat.nearsend.app/privacy/ and /support/, built from `PRIVACY.md` / `SUPPORT.md` (`python3 scripts/build_chat_web_pages.py`), deployed to the Cloudflare Pages project "nearsend-chat" (`npx wrangler pages deploy website/chat --project-name nearsend-chat --branch main`). Re-uploaded 28 Nov 2026 |
 | Privacy label | DONE | Data not collected; `PrivacyInfo.xcprivacy` |
 | Export compliance | DONE | `ITSAppUsesNonExemptEncryption = false` (CryptoKit only), answered 25 Nov 2026 |
 | Real-phone test | **TODO-YOU** | `REAL_PHONE_TEST_PLAN.md`, with build 10 from TestFlight |
