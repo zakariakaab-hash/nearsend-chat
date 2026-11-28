@@ -1,0 +1,8 @@
+01_nearby	Chat with people nearby	No internet, no signal, no account. Phones talk over Bluetooth.
+02_chat	Private chats	End-to-end encrypted, phone to phone. Nothing goes through a server.
+03_chats	Messages hop phone to phone	Out of range? Phones nearby pass your message on, up to 5 hops.
+04_sos	Alert everyone nearby	SOS reaches Nearsend phones around you. It doesn't call emergency services.
+05_photo	Send photos offline	Share a photo with a friend in range, made small to travel over Bluetooth.
+06_announcements	Announcements nearby	Post a notice everyone around you can see for a few hours.
+07_privacy	You stay in control	Choose who can message you, lock the app, delete messages automatically.
+08_languages	In 12 languages	English, Svenska, Español, Français, Deutsch, Português, Japanese, Arabic and more.

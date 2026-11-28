@@ -144,10 +144,19 @@ final class ChatStore: ObservableObject {
         }
     }
 
+    /// Debug builds launched with `-storeScreenshots YES`: the simulator's demo data shows the labels a real phone would,
+    /// for App Store screenshots. Always false in Release.
+    static var storeScreenshots: Bool {
+        #if DEBUG
+        UserDefaults.standard.bool(forKey: "storeScreenshots")
+        #else
+        false
+        #endif
+    }
     var relayedCount: Int { peers.filter { $0.hops > 1 }.count }
     /// Bluetooth's state in a word or two, for Settings.
     var bluetoothLabel: String {
-        if simulated { return "Demo data" }
+        if simulated { return ChatStore.storeScreenshots ? "On" : "Demo data" }
         switch bluetoothState {
         case "ready": return meshActive ? "On" : "Paused"
         case "off": return "Off"

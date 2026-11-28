@@ -110,7 +110,11 @@ struct ThreadView: View {
             }
         }
         // Attach: a bottom sheet with what can go over Bluetooth, each with a line on how it travels.
-        .sheet(isPresented: $showAttach, onDismiss: { afterAttach?(); afterAttach = nil }) {
+        .sheet(isPresented: $showAttach, onDismiss: {
+            // iPad drops a presentation started while the sheet is still closing: start the next one a moment later.
+            let next = afterAttach; afterAttach = nil
+            if let next { DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { next() } }
+        }) {
             AttachSheet(name: isPublic ? localized("Nearby channel") : livePeer.name, oneToOne: members == nil,
                         hasCamera: UIImagePickerController.isSourceTypeAvailable(.camera)) { choice in
                 switch choice {
