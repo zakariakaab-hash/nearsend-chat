@@ -41,7 +41,6 @@ struct SosView: View {
             .onChange(of: store.shareLocation) { _, on in if on { ensureLocation() } }
             .permissionDialog(item: $locationAsk, onPrimary: { a in
                 switch a {
-                case .location: store.requestLocation()
                 case .restricted: store.shareLocation = false
                 case .locationServicesOff: DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { LocationServicesAlert.show() }
                 default: SystemSettings.open()
@@ -53,7 +52,8 @@ struct SosView: View {
     /// Services off and Screen Time blocks are explained under the switch.
     private func ensureLocation() {
         if servicesOff && !store.hasLocationPermission { locationAsk = .locationServicesOff; return }
-        locationAsk = Permissions.locationAsk(store.locationStatus)
+        if store.locationStatus == .notDetermined { store.requestLocation(); return }   // iOS asks itself the first time
+        locationAsk = Permissions.locationCard(store.locationStatus)
     }
 
     private var sosContent: some View {
@@ -114,9 +114,7 @@ struct SosView: View {
                         HStack {
                             Text("Location permission needed.").font(.footnote).foregroundStyle(sosRed)
                             Spacer()
-                            Button("Allow") {
-                                locationAsk = Permissions.locationAsk(store.locationStatus)
-                            }.font(.footnote.weight(.semibold))
+                            Button("Allow") { ensureLocation() }.font(.footnote.weight(.semibold))
                         }
                     } else if let l = store.myLocation {
                         Label("Location allowed · position found ±\(Int(l.horizontalAccuracy.rounded())) m", systemImage: "checkmark.circle.fill")

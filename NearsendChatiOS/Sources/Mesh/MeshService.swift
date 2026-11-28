@@ -254,7 +254,7 @@ final class ChatStore: ObservableObject {
         changeAvatar(Avatars.random(avoiding: []))   // a fresh picture for the fresh identity, as on first launch
         d.removeObject(forKey: "avatarChosen")
         ensurePublicChannel()
-        // Bluetooth starts again only from the onboarding's last page ("Allow Bluetooth & start"), as on a first launch,
+        // Bluetooth starts again only from the onboarding's last page (Continue on the name page), as on a first launch,
         // so iOS does not ask about Bluetooth while page 1 is showing.
         if simulated { seed() }
     }

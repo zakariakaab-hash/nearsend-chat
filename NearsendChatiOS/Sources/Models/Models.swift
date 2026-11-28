@@ -211,14 +211,14 @@ enum PermissionStatus: Equatable { case notAsked, allowed, denied, restricted }
 /// What to do before using a feature that needs a permission.
 enum PermissionStep: Equatable {
     case proceed          // allowed: use it
-    case explainThenAsk   // never asked: our explanation first, then iOS's own prompt
+    case askSystem        // never asked: iOS's own prompt straight away
     case openSettings     // refused: say so and offer the app's page in Settings
     case blocked          // restricted (Screen Time or a device profile): say so; the app's Settings page cannot change it
 
     static func step(_ s: PermissionStatus) -> PermissionStep {
         switch s {
         case .allowed: .proceed
-        case .notAsked: .explainThenAsk
+        case .notAsked: .askSystem
         case .denied: .openSettings
         case .restricted: .blocked
         }

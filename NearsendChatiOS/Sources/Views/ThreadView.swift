@@ -119,9 +119,10 @@ struct ThreadView: View {
                         hasCamera: UIImagePickerController.isSourceTypeAvailable(.camera)) { choice in
                 switch choice {
                 case .photo: afterAttach = { showPhotoPicker = true }
-                case .camera: afterAttach = { if let a = Permissions.cameraAsk() { locationAsk = a } else { showCamera = true } }
+                case .camera: afterAttach = { if let a = Permissions.camera(then: { showCamera = true }) { locationAsk = a } }
                 case .location:
-                    if let a = Permissions.locationAsk(store.locationStatus) { afterAttach = { locationAsk = a } }
+                    if store.locationStatus == .notDetermined { afterAttach = { store.requestLocation() } }   // iOS asks; attach again after
+                    else if let a = Permissions.locationCard(store.locationStatus) { afterAttach = { locationAsk = a } }
                     else { store.sendLocation(in: conversationID) { ok in if !ok { noPosition = true } } }
                 }
                 showAttach = false
@@ -152,16 +153,8 @@ struct ThreadView: View {
         .opensMail($report)
         .alert("Couldn't use this picture", isPresented: $store.photoError) { Button("Close", role: .cancel) {} }
         .alert("No position yet. Try again outdoors.", isPresented: $noPosition) { Button("Close", role: .cancel) {} }
-        // One dialog slot for this chat: location, camera and notifications, each explained before iOS asks.
-        .permissionDialog(item: $locationAsk, onPrimary: { a in
-            switch a {
-            case .location: store.requestLocation()
-            case .camera: Permissions.requestCamera { if $0 { showCamera = true } }
-            case .notifications: Notifier.requestPermission()
-            case .restricted: break
-            default: SystemSettings.open()
-            }
-        })
+        // One dialog slot for this chat: location or camera turned off (or blocked), with the way to Settings.
+        .permissionDialog(item: $locationAsk, onPrimary: { a in if a != .restricted { SystemSettings.open() } })
         // Notifications are offered after the person's first sent message, not on first launch.
         .onChange(of: messages.last?.id) { _, _ in
             guard messages.last?.mine == true else { return }
@@ -171,7 +164,7 @@ struct ThreadView: View {
                 else { return }
                 Self.offeredNotifications = true
                 try? await Task.sleep(for: .milliseconds(800))
-                if locationAsk == nil { locationAsk = .notifications }
+                Notifier.requestPermission()
             }
         }
         .fullScreenCover(isPresented: Binding(get: { bigPhoto != nil }, set: { if !$0 { bigPhoto = nil } })) {
@@ -842,12 +835,13 @@ struct VoiceRecordButton: View {
     @State private var micAsk: PermissionAsk?
     @State private var checkedThisPress = false
 
-    /// Records only when the microphone is allowed; otherwise explains first (or says it is off) instead of starting.
+    /// Records only when the microphone is allowed. The first time iOS asks (then hold the button again); if it is
+    /// off or blocked, a sheet says so instead of starting.
     private func startIfAllowed() {
-        if let a = Permissions.microphoneAsk() {
-            if !checkedThisPress { checkedThisPress = true; micAsk = a }
-        } else {
-            recorder.start(onFinish: send)
+        switch PermissionStep.step(Permissions.microphone) {
+        case .proceed: recorder.start(onFinish: send)
+        case .askSystem: if !checkedThisPress { checkedThisPress = true; Permissions.requestMicrophone { _ in } }
+        default: if !checkedThisPress { checkedThisPress = true; micAsk = Permissions.microphoneCard() }
         }
     }
     var body: some View {
@@ -874,8 +868,7 @@ struct VoiceRecordButton: View {
             // VoiceOver cannot hold: activating starts recording, activating again sends it.
             .accessibilityAction { if recorder.isRecording { recorder.stop() } else { checkedThisPress = false; startIfAllowed() } }
             .permissionDialog(item: $micAsk, onPrimary: { a in
-                if a == .microphone { Permissions.requestMicrophone { _ in } }
-                else if a == .microphoneDenied { SystemSettings.open() }
+                if a == .microphoneDenied { SystemSettings.open() }
             })
             .permissionDialog(isPresented: $recorder.denied, ask: .microphoneDenied, onPrimary: { SystemSettings.open() })
     }

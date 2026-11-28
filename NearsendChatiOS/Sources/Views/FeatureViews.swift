@@ -257,20 +257,19 @@ struct ConfirmSheet: View {
 
 // MARK: - Permission sheets
 
-/// What a permission sheet explains. iOS draws its own alerts and apps cannot style them, so before iOS asks (and when
-/// something is off or was refused) the app shows this sheet in the same spirit as iOS's location prompt: icon, title,
-/// one honest paragraph, a small picture of what it is for, and large buttons.
+/// What a permission sheet explains. The first time, iOS asks with its own alert and no sheet of ours. This sheet is
+/// for later: when something is off or was refused, it says so and leads to the switch (icon, title, one honest
+/// paragraph, a small picture of what it is for, large buttons).
 enum PermissionAsk: String, Identifiable {
-    case bluetooth, bluetoothOff, bluetoothDenied, location, locationDenied, locationServicesOff
-    case camera, cameraDenied, microphone, microphoneDenied, notifications, restricted
+    case bluetoothOff, bluetoothDenied, locationDenied, locationServicesOff
+    case cameraDenied, microphoneDenied, restricted
     var id: String { rawValue }
-    var isBluetooth: Bool { [.bluetooth, .bluetoothOff, .bluetoothDenied].contains(self) }
-    var isLocation: Bool { [.location, .locationDenied, .locationServicesOff].contains(self) }
+    var isBluetooth: Bool { [.bluetoothOff, .bluetoothDenied].contains(self) }
+    var isLocation: Bool { [.locationDenied, .locationServicesOff].contains(self) }
     var symbol: String {
         switch self {
-        case .camera, .cameraDenied: "camera.fill"
-        case .microphone, .microphoneDenied: "mic.fill"
-        case .notifications: "bell.badge.fill"
+        case .cameraDenied: "camera.fill"
+        case .microphoneDenied: "mic.fill"
         case .restricted: "lock.fill"
         default: isBluetooth ? "antenna.radiowaves.left.and.right" : "location.fill"
         }
@@ -278,55 +277,42 @@ enum PermissionAsk: String, Identifiable {
 
     var title: String {
         switch self {
-        case .bluetooth: "Nearsend Chat uses Bluetooth"
         case .bluetoothOff: "Bluetooth is off"
         case .bluetoothDenied: "Bluetooth is not allowed"
-        case .location: "Share your location?"
         case .locationDenied: "Location is off for Nearsend Chat"
         case .locationServicesOff: "Location Services is off"
-        case .camera: "Use the camera?"
         case .cameraDenied: "Camera is off for Nearsend Chat"
-        case .microphone: "Use the microphone?"
         case .microphoneDenied: "Microphone is off for Nearsend Chat"
-        case .notifications: "Know when they reply?"
         case .restricted: "Blocked on this iPhone"
         }
     }
     var message: String {
         switch self {
-        case .bluetooth: "It finds phones nearby and sends them your messages, with no internet. Your iPhone asks next: tap Allow."
-        case .bluetoothOff: "Nearsend Chat needs Bluetooth to find people nearby. Tap Turn on Bluetooth, then Settings, and switch Bluetooth on. If you see Allow New Connections, tap it."
+        case .bluetoothOff: "Swipe down from the top-right corner to open Control Center, and tap Bluetooth so it turns blue. Apps can't turn it on for you."
         case .bluetoothDenied: "Nearsend Chat needs Bluetooth to find people nearby. Turn it on in Settings › Nearsend Chat › Bluetooth."
-        case .location: "Only when you share it in a chat or attach it to an SOS. It goes over Bluetooth to the people you choose, never to us. Your iPhone asks next."
         case .locationDenied: "To share your position, allow location in Settings › Nearsend Chat › Location."
         case .locationServicesOff: "Attaching your position needs Location Services. Tap Turn on Location Services, then Settings, and switch it on."
-        case .camera: "To take a photo for a chat or scan a friend's QR code. Nothing is recorded or uploaded. Your iPhone asks next."
         case .cameraDenied: "To take photos and scan QR codes, allow the camera in Settings › Nearsend Chat › Camera."
-        case .microphone: "Only while you hold the microphone button to record a voice note. Your iPhone asks next; then hold the button again."
         case .microphoneDenied: "To record voice notes, allow the microphone in Settings › Nearsend Chat › Microphone."
-        case .notifications: "Nearsend Chat can tell you when a message arrives while the app is in the background. You can hide the text or turn this off any time. Your iPhone asks next."
         case .restricted: "This is turned off by Screen Time or a profile on this iPhone, so Nearsend Chat's own settings can't change it. Ask whoever manages the phone, or check Settings › Screen Time › Content & Privacy Restrictions."
         }
     }
     var chip: LocalizedStringKey {
         switch self {
-        case .bluetooth, .bluetoothOff, .bluetoothDenied: "No internet needed"
-        case .location, .locationDenied, .locationServicesOff: "Only when you share"
-        case .camera, .cameraDenied, .microphone, .microphoneDenied: "Only while you use it"
-        case .notifications: "Hide the text any time"
+        case .bluetoothOff, .bluetoothDenied: "No internet needed"
+        case .locationDenied, .locationServicesOff: "Only when you share"
+        case .cameraDenied, .microphoneDenied: "Only while you use it"
         case .restricted: "Managed by Screen Time"
         }
     }
     var primary: LocalizedStringKey {
         switch self {
-        case .bluetooth, .location, .camera, .microphone, .notifications: "Continue"
-        case .restricted: "OK"
-        case .bluetoothOff: "Turn on Bluetooth"
+        case .restricted, .bluetoothOff: "OK"
         case .bluetoothDenied, .locationDenied, .cameraDenied, .microphoneDenied: "Open Settings"
         case .locationServicesOff: "Turn on Location Services"
         }
     }
-    var hasSecondary: Bool { self != .restricted }
+    var hasSecondary: Bool { self != .restricted && self != .bluetoothOff }
 }
 
 /// A dialog like iOS's own permission prompts: a solid card in the middle of a dimmed screen, fading in and out.
@@ -509,15 +495,22 @@ enum Permissions {
         }
     }
 
-    /// The dialog to show before using the camera, or nil when it may be used now.
-    static func cameraAsk() -> PermissionAsk? { ask(PermissionStep.step(camera), explain: .camera, denied: .cameraDenied) }
-    static func microphoneAsk() -> PermissionAsk? { ask(PermissionStep.step(microphone), explain: .microphone, denied: .microphoneDenied) }
-    static func locationAsk(_ s: CLAuthorizationStatus) -> PermissionAsk? { ask(PermissionStep.step(location(s)), explain: .location, denied: .locationDenied) }
+    /// Uses the camera now, or after iOS's own prompt the first time. Returns the sheet to show when it is off or blocked.
+    static func camera(then use: @escaping () -> Void) -> PermissionAsk? {
+        switch PermissionStep.step(camera) {
+        case .proceed: use(); return nil
+        case .askSystem: requestCamera { if $0 { use() } }; return nil
+        case .openSettings: return .cameraDenied
+        case .blocked: return .restricted
+        }
+    }
+    /// The sheet for a refused or blocked permission; nil when allowed or not asked yet (then iOS asks itself).
+    static func microphoneCard() -> PermissionAsk? { card(PermissionStep.step(microphone), denied: .microphoneDenied) }
+    static func locationCard(_ s: CLAuthorizationStatus) -> PermissionAsk? { card(PermissionStep.step(location(s)), denied: .locationDenied) }
 
-    private static func ask(_ step: PermissionStep, explain: PermissionAsk, denied: PermissionAsk) -> PermissionAsk? {
+    private static func card(_ step: PermissionStep, denied: PermissionAsk) -> PermissionAsk? {
         switch step {
-        case .proceed: nil
-        case .explainThenAsk: explain
+        case .proceed, .askSystem: nil
         case .openSettings: denied
         case .blocked: .restricted
         }

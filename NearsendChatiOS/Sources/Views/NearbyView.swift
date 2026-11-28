@@ -32,19 +32,21 @@ struct NearbyView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $chat) { p in ThreadView(conversationID: p.id, peer: p) }
             .sheet(isPresented: $newPost) { NewPostSheet().environmentObject(store) }
-            .permissionDialog(item: $ask, onPrimary: { a in
-                if a == .bluetoothDenied { SystemSettings.open() }
-                else { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { BluetoothPowerAlert.show() } }
-            })
+            // Off: our sheet says how to switch it on in Control Center (iOS's own alert was confusing, and apps cannot
+            // switch Bluetooth on). Not allowed: our page in Settings has the switch.
+            .permissionDialog(item: $ask, onPrimary: { a in if a == .bluetoothDenied { SystemSettings.open() } })
             #if DEBUG
-            // Simulator check of the dialogs: launch with -permissionDemo bluetooth|bluetoothOff|location|…
+            // Simulator check of the dialogs: launch with -permissionDemo bluetoothOff|bluetoothDenied|locationDenied|…
             .onAppear { if let d = UserDefaults.standard.string(forKey: "permissionDemo"), let a = PermissionAsk(rawValue: d) { ask = a } }
             #endif
             // Bluetooth off or not allowed: say so once per launch, in a sheet like iOS's own prompts.
             .onChange(of: store.bluetoothState, initial: true) { _, s in
-                guard !store.simulated, ["off", "unauthorized"].contains(s), !Self.toldThisLaunch.contains(s) else { return }
+                guard !store.simulated, ["off", "unauthorized"].contains(s), !Self.toldThisLaunch.contains(s) else {
+                    if s == "on" { ask = nil }   // switched on while the sheet is up: it has done its job
+                    return
+                }
                 Self.toldThisLaunch.insert(s)
-                // Wait for onboarding's own sheet and screen change to finish, or iOS refuses to show this one.
+                // Wait for onboarding's screen change to finish, or iOS refuses to show this one.
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
                     if store.bluetoothState == s { ask = s == "off" ? .bluetoothOff : .bluetoothDenied }
                 }

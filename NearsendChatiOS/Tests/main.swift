@@ -288,7 +288,7 @@ do {
 print("\n# 7. Permission state logic")
 do {
     check(PermissionStep.step(.allowed) == .proceed, "allowed: the feature is used straight away")
-    check(PermissionStep.step(.notAsked) == .explainThenAsk, "never asked: explanation first, then iOS's prompt")
+    check(PermissionStep.step(.notAsked) == .askSystem, "never asked: iOS's own prompt straight away")
     check(PermissionStep.step(.denied) == .openSettings, "denied: a message with Open Settings, never a dead end")
     check(PermissionStep.step(.restricted) == .blocked, "restricted: told it is blocked, not sent to a Settings page that cannot help")
     check(!NotificationOffer.shouldOffer(status: .notAsked, hasSentMessage: false, offeredThisLaunch: false),

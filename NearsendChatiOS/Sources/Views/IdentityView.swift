@@ -40,7 +40,7 @@ struct IdentityView: View {
                                 .foregroundStyle(.white).background(Theme.actionBlue, in: Capsule())
                         }
                         if CodeScanner.supported {
-                            Button { if let a = Permissions.cameraAsk() { cameraAsk = a } else { showScanner = true } } label: {
+                            Button { cameraAsk = Permissions.camera { showScanner = true } } label: {
                                 Label("Scan", systemImage: "qrcode.viewfinder").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
                                     .foregroundStyle(Theme.link).background(Theme.actionBlue.opacity(0.12), in: Capsule())
                             }
@@ -94,8 +94,7 @@ struct IdentityView: View {
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $pickAvatar) { AvatarPickerSheet().environmentObject(store) }
             .permissionDialog(item: $cameraAsk, onPrimary: { a in
-                if a == .camera { Permissions.requestCamera { if $0 { showScanner = true } } }
-                else if a == .cameraDenied { SystemSettings.open() }
+                if a == .cameraDenied { SystemSettings.open() }
             })
             .sheet(isPresented: $showMyCode) { MyCodeSheet(payload: store.myCodePayload, fingerprint: store.myFingerprint, contactCode: store.myContactCode) }
             .fullScreenCover(isPresented: $showScanner) {
@@ -351,6 +350,7 @@ struct ConnectionView: View {
     @EnvironmentObject var store: ChatStore
     @ObservedObject private var power = PowerMode.shared
     @State private var batteryLow = false
+    @State private var bluetoothOff = false
 
     private var direct: Int { max(0, store.peers.count - store.relayedCount) }
 
@@ -367,7 +367,7 @@ struct ConnectionView: View {
             if !store.simulated && ["off", "unauthorized"].contains(store.bluetoothState) {
                 Section {
                     if store.bluetoothState == "off" {
-                        Button { BluetoothPowerAlert.show() } label: { Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right") }
+                        Button { bluetoothOff = true } label: { Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right") }
                     } else {
                         Button { SystemSettings.open() } label: { Label("Open Settings", systemImage: "gear") }
                     }
@@ -389,6 +389,8 @@ struct ConnectionView: View {
             }
         }
         .onAppear { batteryLow = PowerMode.batteryLow }
+        .permissionDialog(isPresented: $bluetoothOff, ask: .bluetoothOff, onPrimary: {})
+        .onChange(of: store.bluetoothState) { _, s in if s == "on" { bluetoothOff = false } }
     }
 
     /// Why Bluetooth looks for phones less often right now, if it does.
