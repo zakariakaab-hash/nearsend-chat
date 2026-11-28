@@ -73,19 +73,26 @@ struct RootView: View {
         return UIGraphicsImageRenderer(size: symbol.size, format: f).image { _ in symbol.draw(at: .zero) }
             .withRenderingMode(.alwaysTemplate)
     }
+    /// iPad shows a text-only tab bar at the top when the width is regular. Rendering the TabView as compact gives
+    /// iPad the iPhone's bottom bar with icons; each screen gets the real size class back, so its layout stays iPad's.
+    @Environment(\.horizontalSizeClass) private var sizeClass
     var body: some View {
         TabView(selection: $tab) {
-            NearbyView().tabItem { tabLabel("Nearby", "dot.radiowaves.left.and.right", 0) }.tag(0)
-            ChatsView().tabItem { tabLabel("Chats", "bubble.left.and.bubble.right", 1) }
+            NearbyView().environment(\.horizontalSizeClass, sizeClass)
+                .tabItem { tabLabel("Nearby", "dot.radiowaves.left.and.right", 0) }.tag(0)
+            ChatsView().environment(\.horizontalSizeClass, sizeClass)
+                .tabItem { tabLabel("Chats", "bubble.left.and.bubble.right", 1) }
                 .badge(store.unreadTotal).tag(1)
-            SosView().tabItem { tabLabel("SOS", "exclamationmark.triangle", 3) }
+            SosView().environment(\.horizontalSizeClass, sizeClass)
+                .tabItem { tabLabel("SOS", "exclamationmark.triangle", 3) }
                 .badge(store.activeAlerts).tag(3)
-            IdentityView().tabItem {
+            IdentityView().environment(\.horizontalSizeClass, sizeClass).tabItem {
                 // Your own picture as the tab icon (falls back to the person symbol until one exists).
                 if let img = youIcon { Label { Text("You") } icon: { Image(uiImage: img).renderingMode(.original) } }
                 else { tabLabel("You", "person.crop.circle", 2) }
             }.tag(2)
         }
+        .environment(\.horizontalSizeClass, .compact)
     }
 }
 
