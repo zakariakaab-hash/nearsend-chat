@@ -1,6 +1,6 @@
 # Permissions: what the app asks, and how to test it on a real iPhone
 
-Updated 29 Nov 2026 for 1.0.1 build 19. Nearsend Chat uses **Bluetooth only** to reach phones nearby. It does **not** use Local Network,
+Updated 29 Nov 2026 for 1.0.1 build 20. Nearsend Chat uses **Bluetooth only** to reach phones nearby. It does **not** use Local Network,
 Bonjour or MultipeerConnectivity, and it never saves to the photo library, so `NSLocalNetworkUsageDescription`,
 `NSBonjourServices` and `NSPhotoLibraryUsageDescription` are deliberately absent (adding them would show a needless prompt
 or fail review). Photos are picked with the system photo picker, which needs no permission.

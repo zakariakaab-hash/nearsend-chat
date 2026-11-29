@@ -490,4 +490,7 @@
     <string name="chars_left">%1$d characters left</string>
     <string name="conv_tones">Conversation tones</string>
     <string name="conv_tones_body">Soft sounds for messages you send and receive in the open chat.</string>
+    <string name="bat_row_sub">Black screen, dimmer, fewer animations</string>
+    <string name="bat_low_title">Battery low</string>
+    <string name="bat_low_body">Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations.</string>
 </resources>

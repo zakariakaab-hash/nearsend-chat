@@ -1,4 +1,4 @@
-# What's New in version 1.0.1 (build 19)
+# What's New in version 1.0.1 (build 20)
 
 Paste each block into App Store Connect › 1.0.1 › the language › "What's New in This Version".
 Names in the app (You › Privacy, Move to another phone) match the app's own translations.

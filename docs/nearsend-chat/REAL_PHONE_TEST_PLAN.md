@@ -1,10 +1,10 @@
 # Real-phone test plan
 
 Goal: find out what really works over Bluetooth. Fill in the **Result** column as you go and keep the numbers. Until a row
-says PASS on real devices, it is not verified. Updated 29 Nov 2026 for **iOS 1.0.1 build 19**.
+says PASS on real devices, it is not verified. Updated 29 Nov 2026 for **iOS 1.0.1 build 20**.
 
 ## Devices
-- A and B: two iPhones with build 19 from TestFlight (different names on the You tab).
+- A and B: two iPhones with build 20 from TestFlight (different names on the You tab).
 - Optional C: a third iPhone for the relay tests (A and C out of each other's range, B in the middle).
 - Optional D: the Android tablet (SM-T500) with a debug build, for the iPhone↔Android rows. Note: Android does not reassemble
   write fragments yet (`PROTOCOL.md` section 2), so photos and voice notes **from** an iPhone **to** Android are expected to fail. Android also does not

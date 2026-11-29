@@ -487,3 +487,6 @@
 "%lld characters left" = "残り %lld 文字";
 "Conversation tones" = "会話の音";
 "Soft sounds for messages you send and receive in the open chat." = "開いているチャットでメッセージを送受信したときの控えめな音。";
+"Black screen, dimmer, fewer animations" = "黒い画面、暗め、アニメーション少なめ";
+"Battery low" = "バッテリー残量わずか";
+"Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "バッテリー節約で Nearsend がより長く動きます：黒い画面、暗め、アニメーション少なめ。";

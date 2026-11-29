@@ -6,7 +6,7 @@ Offline, nearby chat for iPhone and Android over Bluetooth LE. No internet, no a
 Belongs to the [nearsend.app](https://nearsend.app) family and shares its "Open Sky" design.
 
 > **Status (29 Nov 2026):** the iPhone app's version 1.0 (build 12) is **Waiting for Review** in App Store Connect, set to
-> release automatically when approved. Version 1.0.1 (build 19) is uploaded to TestFlight (`docs/nearsend-chat/IOS_LAUNCH.md`).
+> release automatically when approved. Version 1.0.1 (build 20) is uploaded to TestFlight (`docs/nearsend-chat/IOS_LAUNCH.md`).
 > Texts have worked between two real iPhones on TestFlight; photos, voice notes, documents, group media and everything after
 > build 10 still need a real-phone test (`REAL_PHONE_TEST_PLAN.md`). Tests pass (iOS 106 checks, Android 29 tests, including
 > a message encrypted by Python that both apps decrypt). Not security audited (`PROTOCOL.md` section 7). Not compatible with
@@ -23,7 +23,7 @@ Belongs to the [nearsend.app](https://nearsend.app) family and shares its "Open 
 - **12 languages** that follow the phone's language, plus an in-app language picker (You tab): English, Svenska, Español, Français, Deutsch, Português, Italiano, العربية (right-to-left), Türkçe, Русский, 简体中文, 日本語.
 - Light/dark "Open Sky" design from nearsend.app, app icons, Reduce Motion and screen-reader labels.
 
-### iPhone only (1.0.1, build 19)
+### iPhone only (1.0.1, build 20)
 
 - **Photos, voice notes and documents** in private chats and **groups** (photos about 14 KB, voice up to 12 s, documents up
   to 60 KB opened with the system preview); in a group each member gets their own encrypted copy when they are in range.
@@ -117,7 +117,7 @@ Taken from the Nearsend web app's `DESIGN.md`:
 
 ## Next steps
 
-1. Run `REAL_PHONE_TEST_PLAN.md` with build 19, fix what breaks, then submit version 1.0.1 (1.0 is in review).
+1. Run `REAL_PHONE_TEST_PLAN.md` with build 20, fix what breaks, then submit version 1.0.1 (1.0 is in review).
 2. Privacy 1.1: a Bluetooth ID that changes over time and identities shown only inside an encrypted handshake
    (`PRIVACY_PLAN_1.1.md`), on both apps; signed SOS and public messages.
 3. Bring Android level with iOS: write-fragment reassembly first, then voice notes, documents, group media, the content

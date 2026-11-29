@@ -6,6 +6,7 @@ import VisionKit
 
 struct IdentityView: View {
     @EnvironmentObject var store: ChatStore
+    @ObservedObject private var power = PowerMode.shared
     @State private var confirmWipe = false
     @State private var pickAvatar = false
 
@@ -72,6 +73,18 @@ struct IdentityView: View {
                                 SettingsRow(icon: "antenna.radiowaves.left.and.right", title: "Bluetooth",
                                             value: LocalizedStringKey(store.bluetoothLabel))
                             }
+                            rowDivider
+                            // Battery saver is about the phone, not Bluetooth: a switch right on the You page.
+                            Toggle(isOn: $power.saver) {
+                                HStack(spacing: 14) {
+                                    SettingsIcon(icon: power.saver ? "battery.25" : "battery.75")
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("Battery saver").foregroundStyle(Theme.ink)
+                                        Text("Black screen, dimmer, fewer animations").font(.caption).foregroundStyle(Theme.inkSecondary)
+                                    }
+                                }
+                            }
+                            .tint(Theme.actionBlue).padding(.horizontal, 16).frame(minHeight: 56)
                             rowDivider
                             HStack(spacing: 14) {
                                 SettingsIcon(icon: "globe")
@@ -382,8 +395,6 @@ struct ConnectionView: View {
                 }
             }
             Section {
-                settingToggle("Battery saver", "Black screen, no animations, dimmer screen, and Bluetooth looks for phones less often while you are connected.",
-                              icon: "battery.25", $power.saver)
                 settingToggle("Pass on messages for others", "Helps messages travel further and reach people who are away. Uses some battery.",
                               icon: "arrow.triangle.branch", $store.relayOthers)
             }

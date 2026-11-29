@@ -489,4 +489,7 @@
     <string name="chars_left">剩余 %1$d 个字符</string>
     <string name="conv_tones">对话提示音</string>
     <string name="conv_tones_body">在打开的聊天中收发消息时播放轻柔的提示音。</string>
+    <string name="bat_row_sub">黑色屏幕、更暗、更少动画</string>
+    <string name="bat_low_title">电量不足</string>
+    <string name="bat_low_body">省电模式让 Nearsend 运行更久：黑色屏幕、更暗、更少动画。</string>
 </resources>

@@ -489,4 +489,7 @@
     <string name="chars_left">Restam %1$d caracteres</string>
     <string name="conv_tones">Sons das conversas</string>
     <string name="conv_tones_body">Sons suaves para as mensagens que envia e recebe na conversa aberta.</string>
+    <string name="bat_row_sub">Ecrã preto, menos brilho, menos animações</string>
+    <string name="bat_low_title">Bateria fraca</string>
+    <string name="bat_low_body">A economia de bateria mantém o Nearsend a funcionar mais tempo: ecrã preto, menos brilho, menos animações.</string>
 </resources>

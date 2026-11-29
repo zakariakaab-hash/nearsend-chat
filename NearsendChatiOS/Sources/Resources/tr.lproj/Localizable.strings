@@ -487,3 +487,6 @@
 "%lld characters left" = "%lld karakter kaldı";
 "Conversation tones" = "Sohbet sesleri";
 "Soft sounds for messages you send and receive in the open chat." = "Açık sohbette gönderdiğiniz ve aldığınız mesajlar için yumuşak sesler.";
+"Black screen, dimmer, fewer animations" = "Siyah ekran, daha loş, daha az animasyon";
+"Battery low" = "Pil zayıf";
+"Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "Pil tasarrufu Nearsend'in daha uzun çalışmasını sağlar: siyah ekran, daha loş, daha az animasyon.";

@@ -1,11 +1,11 @@
 # Nearsend Chat — App Store Connect answers and App Review notes
 
-Written 21 Nov 2026 for the first iOS submission, updated 29 Nov 2026 for version 1.0.1 build 19 (bundle id `app.nearsend.chat`).
+Written 21 Nov 2026 for the first iOS submission, updated 29 Nov 2026 for version 1.0.1 build 20 (bundle id `app.nearsend.chat`).
 Everything here is a draft for you to check; questions marked **YOU DECIDE** are yours to answer.
 
 ## 1. App Review notes (paste into "Notes" under App Review Information)
 
-Updated 29 Nov 2026 for 1.0.1 build 19 (about 2,900 characters; the field allows 4,000). Version 1.0 was submitted with
+Updated 29 Nov 2026 for 1.0.1 build 20 (about 2,900 characters; the field allows 4,000). Version 1.0 was submitted with
 the 26 Nov text (build 12).
 
 ```
@@ -121,5 +121,5 @@ Chat with strangers usually leads to a teen rating rather than 4+.
 
 - **One-device testing** (guideline 2.1): if the reviewer cannot test with two devices they may reject or ask
   questions. The notes and video above are the answer; reply in App Store Connect if asked.
-- **Build 19 is not tested on real phones yet.** Texts worked between two iPhones on earlier builds; run `REAL_PHONE_TEST_PLAN.md` with build 19 before submitting.
+- **Build 20 is not tested on real phones yet.** Texts worked between two iPhones on earlier builds; run `REAL_PHONE_TEST_PLAN.md` with build 20 before submitting.
 - **Bitchat fork:** the app is a GPL-3.0 fork. Keep the source public (it is) and do not use the Bitchat name or icon.

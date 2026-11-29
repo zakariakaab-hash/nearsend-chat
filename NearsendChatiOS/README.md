@@ -1,7 +1,7 @@
 # Nearsend Chat for iPhone
 
 SwiftUI app, iOS 17+, CoreBluetooth and CryptoKit, no third-party dependencies. Version 1.0 (build 12) is in App Review;
-version 1.0.1 (build 19) is uploaded to TestFlight.
+version 1.0.1 (build 20) is uploaded to TestFlight.
 Overview, features and limits: [`../NEARSEND_CHAT.md`](../NEARSEND_CHAT.md).
 
 - `Sources/Mesh/` Bluetooth link (`BLETransport`), relay and store-and-forward (`MeshRouter`), encryption (`MeshCrypto`),

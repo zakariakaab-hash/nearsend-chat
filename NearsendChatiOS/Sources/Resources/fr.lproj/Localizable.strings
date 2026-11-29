@@ -487,3 +487,6 @@
 "%lld characters left" = "%lld caractères restants";
 "Conversation tones" = "Sons des discussions";
 "Soft sounds for messages you send and receive in the open chat." = "Sons discrets pour les messages envoyés et reçus dans la discussion ouverte.";
+"Black screen, dimmer, fewer animations" = "Écran noir, moins lumineux, moins d'animations";
+"Battery low" = "Batterie faible";
+"Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "L'économie de batterie fait durer Nearsend plus longtemps : écran noir, moins lumineux, moins d'animations.";

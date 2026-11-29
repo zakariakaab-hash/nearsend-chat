@@ -489,4 +489,7 @@
     <string name="chars_left">残り %1$d 文字</string>
     <string name="conv_tones">会話の音</string>
     <string name="conv_tones_body">開いているチャットでメッセージを送受信したときの控えめな音。</string>
+    <string name="bat_row_sub">黒い画面、暗め、アニメーション少なめ</string>
+    <string name="bat_low_title">バッテリー残量わずか</string>
+    <string name="bat_low_body">バッテリー節約で Nearsend がより長く動きます：黒い画面、暗め、アニメーション少なめ。</string>
 </resources>

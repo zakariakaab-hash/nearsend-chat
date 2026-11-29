@@ -489,4 +489,7 @@
     <string name="chars_left">Noch %1$d Zeichen</string>
     <string name="conv_tones">Chat-Töne</string>
     <string name="conv_tones_body">Leise Töne für Nachrichten, die du im geöffneten Chat sendest und empfängst.</string>
+    <string name="bat_row_sub">Schwarzer Bildschirm, dunkler, weniger Animationen</string>
+    <string name="bat_low_title">Akku schwach</string>
+    <string name="bat_low_body">Der Energiesparmodus hält Nearsend länger am Laufen: schwarzer Bildschirm, dunkler, weniger Animationen.</string>
 </resources>

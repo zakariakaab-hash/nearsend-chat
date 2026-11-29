@@ -487,3 +487,6 @@
 "%lld characters left" = "%lld tecken kvar";
 "Conversation tones" = "Konversationsljud";
 "Soft sounds for messages you send and receive in the open chat." = "Mjuka ljud för meddelanden som du skickar och tar emot i den öppna chatten.";
+"Black screen, dimmer, fewer animations" = "Svart skärm, dämpad, färre animationer";
+"Battery low" = "Lågt batteri";
+"Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "Batterisparläget håller Nearsend igång längre: svart skärm, dämpad, färre animationer.";

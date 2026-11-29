@@ -5,7 +5,10 @@ struct NearbyView: View {
     @State private var chat: Peer?
     @State private var newPost = false
     @State private var ask: PermissionAsk?
+    @ObservedObject private var power = PowerMode.shared
+    @State private var batteryPercent: Int?   // set when the battery is low and Battery saver is off
     private static var toldThisLaunch = Set<String>()
+    private static var batteryHintDismissed = false
 
     var body: some View {
         NavigationStack {
@@ -15,6 +18,7 @@ struct NearbyView: View {
                     VStack(spacing: 16) {
                         PageTitle(text: "Nearby").padding(.top, 8)
                         header
+                        if let p = batteryPercent, !power.saver, !Self.batteryHintDismissed { batteryHint(p) }
                         if showEmpty { emptyCard }
                         Card(padding: 12) {
                             VStack(spacing: 8) {
@@ -31,6 +35,10 @@ struct NearbyView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $chat) { p in ThreadView(conversationID: p.id, peer: p) }
+            .onAppear { batteryPercent = PowerMode.batteryLow || UserDefaults.standard.bool(forKey: "batteryHintDemo") ? max(1, PowerMode.batteryPercent) : nil }
+            .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
+                batteryPercent = PowerMode.batteryLow ? PowerMode.batteryPercent : nil
+            }
             .sheet(isPresented: $newPost) { NewPostSheet().environmentObject(store) }
             // Off: our sheet says how to switch it on in Control Center (iOS's own alert was confusing, and apps cannot
             // switch Bluetooth on). Not allowed: our page in Settings has the switch.
@@ -124,6 +132,30 @@ struct NearbyView: View {
 
     /// Nobody in range on a working phone: say what is happening and what helps. Bluetooth off is handled by the header.
     private var showEmpty: Bool { store.peers.isEmpty && !store.simulated && store.meshActive && store.bluetoothState == "ready" }
+    /// Battery at 20 % or less and not charging: offer Battery saver once per launch (it lives on the You page).
+    private func batteryHint(_ percent: Int) -> some View {
+        Card {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "battery.25").font(.title3).foregroundStyle(Color(hex: 0xB45309)).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 8) {
+                    (Text("Battery low") + Text(verbatim: " · \(percent) %")).font(.headline)
+                    Text("Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations.")
+                        .font(.subheadline).foregroundStyle(Theme.inkSecondary)
+                    HStack(spacing: 10) {
+                        Button { withAnimation { power.saver = true } } label: {
+                            Text("Turn on").font(.subheadline.weight(.semibold)).padding(.horizontal, 16).frame(minHeight: 40)
+                                .foregroundStyle(.white).background(Theme.actionBlue, in: Capsule())
+                        }
+                        Button { withAnimation { Self.batteryHintDismissed = true; batteryPercent = nil } } label: {
+                            Text("Not now").font(.subheadline.weight(.semibold)).padding(.horizontal, 12).frame(minHeight: 40).foregroundStyle(Theme.link)
+                        }
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+        }
+    }
+
     private var emptyCard: some View {
         Card {
             VStack(alignment: .leading, spacing: 10) {

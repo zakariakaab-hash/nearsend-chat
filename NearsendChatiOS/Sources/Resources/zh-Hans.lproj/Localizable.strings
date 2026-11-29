@@ -487,3 +487,6 @@
 "%lld characters left" = "剩余 %lld 个字符";
 "Conversation tones" = "对话提示音";
 "Soft sounds for messages you send and receive in the open chat." = "在打开的聊天中收发消息时播放轻柔的提示音。";
+"Black screen, dimmer, fewer animations" = "黑色屏幕、更暗、更少动画";
+"Battery low" = "电量不足";
+"Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "省电模式让 Nearsend 运行更久：黑色屏幕、更暗、更少动画。";

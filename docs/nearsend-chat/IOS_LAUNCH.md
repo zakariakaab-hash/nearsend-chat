@@ -8,11 +8,11 @@ Apple account, a decision or real phones).
 - App Store Connect: app **Nearsend Chat** (Apple ID 6839386595, bundle id `app.nearsend.chat`).
 - **Version 1.0, build 12: Waiting for Review** (submitted 28 Nov 2026, resubmitted after changing the copyright to
   "2026 Nearsend"). Review notes and demo video attached. Release: **Automatically release this version**.
-- **Version 1.0.1, build 19: uploaded to TestFlight**, not yet a version in App Store Connect. It adds photos, voice
+- **Version 1.0.1, build 20: uploaded to TestFlight**, not yet a version in App Store Connect. It adds photos, voice
   messages and documents in groups, Camera and Document in the + sheet, the offensive-word filter, the community-rules
   line in onboarding, Report and Block on profiles, iOS-style permission alerts and iOS's own Bluetooth-off alert.
   "What's New" in 12 languages: `WHATS_NEW_1.0.1.md`. New screenshots: `screenshots/final/` (8 iPhone, 8 iPad).
-- **Not yet done:** a test of build 19 on two real iPhones (`REAL_PHONE_TEST_PLAN.md`).
+- **Not yet done:** a test of build 20 on two real iPhones (`REAL_PHONE_TEST_PLAN.md`).
 
 ## A. Accounts and tooling
 | Item | Status | Notes |
@@ -34,13 +34,13 @@ Apple account, a decision or real phones).
 | Privacy policy and support pages | DONE | https://chat.nearsend.app/privacy/ and /support/, built from `PRIVACY.md` / `SUPPORT.md` (`python3 scripts/build_chat_web_pages.py`), deployed to the Cloudflare Pages project "nearsend-chat" (`npx wrangler pages deploy website/chat --project-name nearsend-chat --branch main`). Re-uploaded 28 Nov 2026 |
 | Privacy label | DONE | Data not collected; `PrivacyInfo.xcprivacy` |
 | Export compliance | DONE | `ITSAppUsesNonExemptEncryption = false` (CryptoKit only), answered 25 Nov 2026 |
-| Real-phone test | **TODO-YOU** | `REAL_PHONE_TEST_PLAN.md`, with build 19 from TestFlight |
+| Real-phone test | **TODO-YOU** | `REAL_PHONE_TEST_PLAN.md`, with build 20 from TestFlight |
 | Demo video for the review notes | DONE | Attached to 1.0 in App Store Connect; script in `APP_REVIEW_NOTES.md` section 2 |
 | Support inbox | DONE | nearsend.app forwards mail (Spaceship email forwarding) |
 
 ## C. Order of work from here
 1. Wait for Apple's review of 1.0 (build 12). If it is rejected, answer in App Store Connect and fix what is asked.
-2. TODO-YOU: install build 19 from TestFlight on two iPhones and run `REAL_PHONE_TEST_PLAN.md`.
+2. TODO-YOU: install build 20 from TestFlight on two iPhones and run `REAL_PHONE_TEST_PLAN.md`.
 3. TODO-ME: fix whatever fails and upload a new build.
 4. TODO-YOU: create version 1.0.1, pick the tested build, upload the screenshots from `screenshots/final/`, paste
    "What's New" (`WHATS_NEW_1.0.1.md`) and the review notes (`APP_REVIEW_NOTES.md`), keep the demo video, Add for Review.

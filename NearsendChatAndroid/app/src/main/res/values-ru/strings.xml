@@ -489,4 +489,7 @@
     <string name="chars_left">Осталось символов: %1$d</string>
     <string name="conv_tones">Звуки в чате</string>
     <string name="conv_tones_body">Тихие звуки для сообщений, которые вы отправляете и получаете в открытом чате.</string>
+    <string name="bat_row_sub">Чёрный экран, тусклее, меньше анимаций</string>
+    <string name="bat_low_title">Низкий заряд</string>
+    <string name="bat_low_body">Экономия заряда продлевает работу Nearsend: чёрный экран, тусклее, меньше анимаций.</string>
 </resources>
