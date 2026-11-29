@@ -395,21 +395,19 @@ struct StackedAlert: View {
     var body: some View {
         ZStack {
             Color.black.opacity(shown ? 0.3 : 0).ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 18) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(verbatim: onDevice(ask.title)).font(.title3.weight(.semibold)).foregroundStyle(.primary)
-                    Text(verbatim: onDevice(ask.message)).font(.body).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(verbatim: onDevice(ask.title)).font(.headline).foregroundStyle(.primary)
+                    Text(verbatim: onDevice(ask.message)).font(.subheadline).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }.padding(.horizontal, 10)
-                VStack(spacing: 10) {
+                VStack(spacing: 8) {
                     button(ask.primary) { onPrimary() }
                     if ask.hasSecondary && allowsLater { button("Not now") { onLater() } }
                 }
             }
-            .padding(.top, 26).padding([.horizontal, .bottom], 18)
-            .frame(maxWidth: 340)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 34, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 34, style: .continuous).stroke(.white.opacity(0.18), lineWidth: 1))
-            .shadow(color: .black.opacity(0.25), radius: 30, y: 10)
+            .padding(.top, 22).padding([.horizontal, .bottom], 14)
+            .frame(maxWidth: 320)
+            .modifier(AlertGlass())
             .scaleEffect(shown ? 1 : 1.08).opacity(shown ? 1 : 0)
             .padding(.horizontal, 36)
         }
@@ -420,8 +418,25 @@ struct StackedAlert: View {
     private func button(_ title: LocalizedStringKey, _ action: @escaping () -> Void) -> some View {
         Button { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { action() } } label: {
             Text(title).font(.body.weight(.medium)).foregroundStyle(.primary)
-                .frame(maxWidth: .infinity, minHeight: 52).background(Color.primary.opacity(0.09), in: Capsule())
+                .frame(maxWidth: .infinity, minHeight: 48).background(Color.primary.opacity(0.1), in: Capsule())
         }.buttonStyle(.plain)
+    }
+}
+
+/// The alert card's background: Liquid Glass on iOS 26 (the colours behind show through, as in iOS's own prompts),
+/// a frosted card before that.
+private struct AlertGlass: ViewModifier {
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 34, style: .continuous)
+        #if compiler(>=6.2)
+        if #available(iOS 26, *) {
+            content.glassEffect(.regular, in: shape)
+        } else {
+            content.background(.regularMaterial, in: shape).shadow(color: .black.opacity(0.25), radius: 30, y: 10)
+        }
+        #else
+        content.background(.regularMaterial, in: shape).shadow(color: .black.opacity(0.25), radius: 30, y: 10)
+        #endif
     }
 }
 
