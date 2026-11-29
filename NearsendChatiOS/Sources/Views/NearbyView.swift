@@ -263,8 +263,8 @@ extension Peer {
 /// which the caption under the radar says, so nobody walks off in a direction the app made up.
 struct RadarView: View {
     let peers: [Peer]
-    @State private var sweep = 0.0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
     @ObservedObject private var power = PowerMode.shared
     private let tail = 0.16 // fraction of a turn the fading tail covers
     private static let rings: [CGFloat] = [0.34, 0.58, 0.80, 1.0]
@@ -280,7 +280,9 @@ struct RadarView: View {
                 }
 
                 // Thin sweep: shows the app is looking for phones. It says nothing about where they are.
-                ZStack {
+                // Driven by the clock, so it keeps turning after tab switches and coming back from the background
+                // (a one-time repeating animation stopped there and never restarted).
+                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !sweeping)) { tl in
                     AngularGradient(stops: [
                         .init(color: .clear, location: 0),
                         .init(color: .clear, location: 1 - tail),
@@ -288,9 +290,9 @@ struct RadarView: View {
                         .init(color: .clear, location: 1),
                     ], center: .center)
                     .mask(Circle())
+                    .rotationEffect(.degrees(sweeping ? tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 4) / 4 * 360 : 0))
                 }
                 .frame(width: size, height: size)
-                .rotationEffect(.degrees(sweep))
 
                 // No labels on the rings: each person's distance is said in words in the list below.
                 Circle().fill(Theme.actionBlue).frame(width: 14, height: 14)
@@ -314,8 +316,6 @@ struct RadarView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Radar")
         .accessibilityValue(peers.count == 1 ? "1 person nearby" : "\(peers.count) people nearby")
-        .onAppear { updateSweep() }
-        .onChange(of: power.lowPower) { _, _ in updateSweep() }
     }
 
     /// Everyone on a ring gets an equal share of it, leaving the top free for the ring's name. Sorted by id so
@@ -333,9 +333,6 @@ struct RadarView: View {
         return out
     }
 
-    /// The sweep turns only when motion is allowed and the phone is not in Low Power Mode.
-    private func updateSweep() {
-        if reduceMotion || power.lowPower { withAnimation(.linear(duration: 0.01)) { sweep = 0 } }
-        else { withAnimation(.linear(duration: 4).repeatForever(autoreverses: false)) { sweep = 360 } }
-    }
+    /// The sweep turns while the app is in front, motion is allowed, and neither Low Power Mode nor Battery saver is on.
+    private var sweeping: Bool { scenePhase == .active && !reduceMotion && !power.lowPower }
 }
