@@ -382,28 +382,65 @@ enum Permissions {
     }
 }
 
+/// An alert drawn like iOS's own permission prompts (iOS 26): a rounded card in the middle of a dimmed screen with the
+/// title, one paragraph and full-width buttons stacked one under the other, all the same style. Used when a permission
+/// is off or blocked; standard alerts put two buttons side by side and cannot be laid out this way.
+struct StackedAlert: View {
+    let ask: PermissionAsk
+    var allowsLater = true
+    let onPrimary: () -> Void
+    var onLater: () -> Void = {}
+    @Environment(\.dismiss) private var dismiss
+    @State private var shown = false
+    var body: some View {
+        ZStack {
+            Color.black.opacity(shown ? 0.3 : 0).ignoresSafeArea()
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(verbatim: onDevice(ask.title)).font(.title3.weight(.semibold)).foregroundStyle(.primary)
+                    Text(verbatim: onDevice(ask.message)).font(.body).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }.padding(.horizontal, 10)
+                VStack(spacing: 10) {
+                    button(ask.primary) { onPrimary() }
+                    if ask.hasSecondary && allowsLater { button("Not now") { onLater() } }
+                }
+            }
+            .padding(.top, 26).padding([.horizontal, .bottom], 18)
+            .frame(maxWidth: 340)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 34, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 34, style: .continuous).stroke(.white.opacity(0.18), lineWidth: 1))
+            .shadow(color: .black.opacity(0.25), radius: 30, y: 10)
+            .scaleEffect(shown ? 1 : 1.08).opacity(shown ? 1 : 0)
+            .padding(.horizontal, 36)
+        }
+        .presentationBackground(.clear)
+        .onAppear { withAnimation(.easeOut(duration: 0.22)) { shown = true } }
+        .accessibilityAddTraits(.isModal)
+    }
+    private func button(_ title: LocalizedStringKey, _ action: @escaping () -> Void) -> some View {
+        Button { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { action() } } label: {
+            Text(title).font(.body.weight(.medium)).foregroundStyle(.primary)
+                .frame(maxWidth: .infinity, minHeight: 52).background(Color.primary.opacity(0.09), in: Capsule())
+        }.buttonStyle(.plain)
+    }
+}
+
 extension View {
-    /// A permission that is off or blocked: a plain iOS alert with one line on how to fix it, the main button
-    /// (Open Settings, Turn on Location Services or OK) and Not now.
+    /// A permission that is off or blocked: an alert in the style of iOS's own prompts (`StackedAlert`), with one
+    /// paragraph on how to fix it and the main button (Open Settings, Turn on Location Services or OK) above Not now.
     func permissionDialog(item: Binding<PermissionAsk?>, allowsLater: Bool = true,
                           onPrimary: @escaping (PermissionAsk) -> Void, onLater: @escaping (PermissionAsk) -> Void = { _ in }) -> some View {
-        alert(Text(verbatim: item.wrappedValue.map { onDevice($0.title) } ?? ""),
-              isPresented: Binding(get: { item.wrappedValue != nil }, set: { if !$0 { item.wrappedValue = nil } }),
-              presenting: item.wrappedValue) { a in
-            Button(a.primary) { onPrimary(a) }
-            if a.hasSecondary && allowsLater { Button("Not now", role: .cancel) { onLater(a) } }
-        } message: { a in
-            Text(verbatim: onDevice(a.message))
+        fullScreenCover(item: item) { a in
+            StackedAlert(ask: a, allowsLater: allowsLater, onPrimary: { onPrimary(a) }, onLater: { onLater(a) })
         }
+        .transaction(value: item.wrappedValue) { $0.disablesAnimations = true }
     }
 
     func permissionDialog(isPresented: Binding<Bool>, ask: PermissionAsk, allowsLater: Bool = true,
                           onPrimary: @escaping () -> Void, onLater: @escaping () -> Void = {}) -> some View {
-        alert(Text(verbatim: onDevice(ask.title)), isPresented: isPresented) {
-            Button(ask.primary) { onPrimary() }
-            if ask.hasSecondary && allowsLater { Button("Not now", role: .cancel) { onLater() } }
-        } message: {
-            Text(verbatim: onDevice(ask.message))
+        fullScreenCover(isPresented: isPresented) {
+            StackedAlert(ask: ask, allowsLater: allowsLater, onPrimary: onPrimary, onLater: onLater)
         }
+        .transaction(value: isPresented.wrappedValue) { $0.disablesAnimations = true }
     }
 }
