@@ -4,6 +4,13 @@ Written 18 November 2026 in answer to the "Master development prompt". Step one 
 changing anything. Nothing was changed. **"Verified" below means tests or CI prove it. Nothing in Nearsend Chat has been tested on
 two real phones yet, so no Bluetooth item can be called verified in the field.**
 
+## Update 29 Nov 2026 (iOS)
+
+Version 1.0 (build 12) is in App Review; 1.0.1 (build 19) is on TestFlight. New on iPhone since build 10: photos, voice
+notes and documents in groups (B and E improved: one sealed copy per member, documents up to 60 KB), an on-device
+offensive-word filter, community rules in onboarding, Report and Block on every profile, chats kept out of backups.
+Android has not changed. Next privacy step: `PRIVACY_PLAN_1.1.md`.
+
 ## Update 27 Nov 2026 (iOS)
 
 The table below is the 18 Nov snapshot. Since then the **iPhone app** gained: photos and voice notes over Bluetooth with

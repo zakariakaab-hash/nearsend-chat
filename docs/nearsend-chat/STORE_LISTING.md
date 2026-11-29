@@ -44,7 +44,7 @@ Questions or feedback: support@nearsend.app
 
 ## App Store (iPhone)
 
-Rewritten 21 Nov 2026 against the iOS code, updated 26 Nov 2026 for build 10. The iPhone app has **no** Internet switch
+Rewritten 21 Nov 2026 against the iOS code, updated 29 Nov 2026 for 1.0.1 (build 19). The iPhone app has **no** Internet switch
 or network view, so they are left out. Character counts checked.
 
 | Field | Text |
@@ -71,13 +71,14 @@ WHAT YOU CAN DO
 • Private chats, end-to-end encrypted. Phones that pass a message along cannot read it.
 • Out of range? Your message waits and is carried by phones nearby for up to 24 hours, then handed over when the person shows up.
 • A public Nearby channel for everyone in range (clearly labelled: not encrypted).
-• Group chats, announcements that stay visible for a few hours, and small photos and voice notes to a contact in range.
+• Group chats and announcements that stay visible for a few hours.
+• Small photos, voice messages and documents (up to 60 KB, like a ticket) in private chats and groups.
 • SOS: alert every phone nearby, with your position if you choose. It does NOT call emergency services.
 • Emoji and colour profile pictures, and a radar that shows who is near by signal strength.
 • Add a contact by scanning their QR code, and verify them by comparing fingerprints in person.
 • Message requests: strangers can't start a chat until you accept. Or hide your name from strangers.
 • App lock with Face ID, and Move to another phone with a password-protected file.
-• Block and report: long-press a message to report it or block the sender.
+• Block and report on every profile; offensive words in others' messages stay hidden until you tap them.
 • Privacy switches: stop passing on others' messages, turn off delivery receipts, hide message text in notifications, delete messages automatically.
 • Battery saver, and "Erase everything" wipes the phone in one tap.
 • 12 languages: English, Svenska, Español, Français, Deutsch, Português, Italiano, العربية, Türkçe, Русский, 简体中文, 日本語.
@@ -94,13 +95,15 @@ GOOD TO KNOW
 Questions or feedback: support@nearsend.app
 ```
 
-Before submitting, check each line on a real iPhone with build 10 (`REAL_PHONE_TEST_PLAN.md`), and confirm `support@nearsend.app` receives mail. The description in App Store Connect still has the 21 Nov text: paste this version in when you submit.
+Before submitting 1.0.1, check each line on a real iPhone with build 19 (`REAL_PHONE_TEST_PLAN.md`). Paste this version into
+the 1.0.1 description in App Store Connect (1.0 was submitted with the earlier text). `support@nearsend.app` receives mail.
 
 ## Images
 
 - **Icon:** 512×512 PNG (Play) and the 1024×1024 App Store icon. The radar icon has no text; check it at small size.
 - **Feature graphic (Play):** 1024×500. Not made yet.
-- **Phone screenshots:** 2 to 8 on Play, up to 10 on the App Store. Retake on a **real phone without the "Demo data" label**.
+- **Phone screenshots:** 2 to 8 on Play, up to 10 on the App Store. iOS 1.0.1: `screenshots/final/` (8 iPhone, 8 iPad, captions
+  from `screenshots/captions.tsv`). Android still needs its own set.
   Add a one-line benefit caption to each. Order:
   1. Nearby radar: "See who is near, with no signal"
   2. Encrypted chat: "Private, end-to-end encrypted"
@@ -120,6 +123,6 @@ Before submitting, check each line on a real iPhone with build 10 (`REAL_PHONE_T
 - Foreground service type "connected device": explain it is for Bluetooth messaging while the app is closed.
 - Screenshots must show the real app.
 
-## What's new (per test release)
+## What's new (per release)
 
-Write two or three lines for each upload. Example for 0.2.0: "Photos in chats, emoji pictures, announcements, optional Internet switch, privacy settings and a battery saver."
+iOS 1.0.1: `WHATS_NEW_1.0.1.md` (12 languages). For later releases, write two or three lines for each upload. Example for 0.2.0: "Photos in chats, emoji pictures, announcements, optional Internet switch, privacy settings and a battery saver."

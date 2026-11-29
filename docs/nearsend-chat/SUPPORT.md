@@ -17,9 +17,19 @@ Check that Bluetooth is on, that the other person has the app open or running in
 about 10 to 50 metres. Walls and crowds shorten the range. On iPhone, You → Bluetooth shows how many people are in range
 and through other phones.
 
-**Nearby says "Bluetooth is off".**
-Open Control Center (swipe down from the top-right corner) and tap the Bluetooth button so it turns blue. If Settings →
-Bluetooth shows **Allow New Connections**, tap it. Apps cannot turn Bluetooth on themselves.
+**Bluetooth is off.**
+iPhone shows its own alert: tap **Settings** and switch Bluetooth on (or tap **Allow New Connections**). You can also open
+Control Center (swipe down from the top-right corner) and tap the Bluetooth button so it turns blue. Apps cannot turn
+Bluetooth on themselves.
+
+**What can I send?**
+Text, photos (made small, about 20 KB), voice messages up to 12 seconds, documents up to 60 KB (a ticket or a short PDF)
+and your location. Photos, voice messages and documents go to private chats and groups; each group member gets them when
+they are close to you. The Nearby channel is text only.
+
+**Some messages say "Hidden: may be offensive".**
+On iPhone, messages from other people with offensive words stay hidden until you tap them. The check runs on your phone
+only. You can turn it off in You → Privacy → Hide offensive words.
 
 **Someone I don't know sent me a message.**
 On iPhone it arrives as a **message request**: open it and tap Accept to chat, or Block. You can choose to allow or block
@@ -68,8 +78,12 @@ You → Account → "Erase everything". It deletes all messages, keys and settin
 
 ## Report a person or content
 
-Long-press the message (or open the person's contact info) and tap **Report**. This opens an email to
-support@nearsend.app with the details. You can also **Block** the person: their messages are then hidden and ignored.
+Open the person's profile and tap **Report**: in a private chat tap (i) at the top; in a group, the Nearby channel or an
+announcement, tap their name or picture. Report opens an email to support@nearsend.app with the details. On the same
+profile you can **Block** the person: their messages are then hidden and ignored.
+
+Everyone agrees to the community rules when they start the app: no harassment, hate, threats, sexual content or anything
+illegal.
 
 ## Privacy
 

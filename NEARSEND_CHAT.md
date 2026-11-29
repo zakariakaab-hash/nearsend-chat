@@ -5,12 +5,13 @@ Repository: https://github.com/zakariakaab-hash/nearsend-chat (formerly `bitchat
 Offline, nearby chat for iPhone and Android over Bluetooth LE. No internet, no account, no phone number.
 Belongs to the [nearsend.app](https://nearsend.app) family and shares its "Open Sky" design.
 
-> **Status (27 Nov 2026):** the iPhone app is in App Store Connect as version 1.0, **build 10**, not yet submitted for review
-> (`docs/nearsend-chat/IOS_LAUNCH.md`). Texts have worked between two real iPhones on TestFlight; photos, voice notes and the
-> build 10 Bluetooth fixes still need a real-phone test (`REAL_PHONE_TEST_PLAN.md`). The protocol tests pass (iOS 77 checks,
-> Android 9 tests, including a message encrypted by Python that both apps decrypt). Not security audited
-> (`PROTOCOL.md` section 7). Not compatible with the Bitchat protocol. This repository is a fork of Bitchat (GPL-3.0), so this
-> work is GPL-3.0 too. The Android app is behind the iPhone app (see "Known limitations").
+> **Status (29 Nov 2026):** the iPhone app's version 1.0 (build 12) is **Waiting for Review** in App Store Connect, set to
+> release automatically when approved. Version 1.0.1 (build 19) is uploaded to TestFlight (`docs/nearsend-chat/IOS_LAUNCH.md`).
+> Texts have worked between two real iPhones on TestFlight; photos, voice notes, documents, group media and everything after
+> build 10 still need a real-phone test (`REAL_PHONE_TEST_PLAN.md`). Tests pass (iOS 106 checks, Android 29 tests, including
+> a message encrypted by Python that both apps decrypt). Not security audited (`PROTOCOL.md` section 7). Not compatible with
+> the Bitchat protocol. This repository is a fork of Bitchat (GPL-3.0), so this work is GPL-3.0 too. The Android app is behind
+> the iPhone app (see "Known limitations").
 
 ## Features (both apps)
 
@@ -22,19 +23,27 @@ Belongs to the [nearsend.app](https://nearsend.app) family and shares its "Open 
 - **12 languages** that follow the phone's language, plus an in-app language picker (You tab): English, Svenska, Español, Français, Deutsch, Português, Italiano, العربية (right-to-left), Türkçe, Русский, 简体中文, 日本語.
 - Light/dark "Open Sky" design from nearsend.app, app icons, Reduce Motion and screen-reader labels.
 
-### iPhone only (build 10)
+### iPhone only (1.0.1, build 19)
 
-- **Photos and voice notes** to a contact in range (photos about 14 KB, voice 12 kbit/s, up to 12 s), with retries until delivered.
+- **Photos, voice notes and documents** in private chats and **groups** (photos about 14 KB, voice up to 12 s, documents up
+  to 60 KB opened with the system preview); in a group each member gets their own encrypted copy when they are in range.
 - **Add contacts by QR or a pasted code**; **message requests** from strangers (Ask me / Allow / Block) and **Hide me from strangers**.
-- **SOS** with optional position and the local emergency number; active alarms shown first. **Announcements**, **groups**.
+- **Safety:** community rules agreed in onboarding; **Hide offensive words** (on-device filter, on by default); **Report and
+  Block on every profile** (tap a sender's name or picture in groups and the Nearby channel).
+- **SOS** with optional position and the local emergency number (Call hidden on iPad); active alarms shown first.
+  **Announcements**, **groups**.
 - **App lock** (Face ID / passcode), **Move to another phone** (password-encrypted transfer file), **Invite a friend** (App Store QR).
+  Chats, photos and keys are kept out of iCloud and computer backups.
 - **Notify me when a friend is nearby**; **Battery saver** and automatic battery saving at 20 %.
-- Honest **radar** (rings by signal strength, never direction), plain proximity labels, an animated guide for turning Bluetooth on.
+- Permissions: iOS asks at the moment of use; when one is off, an alert drawn like iOS's own prompts leads to Settings.
+  When Bluetooth is off, iOS shows its own alert.
+- Honest **radar** (rings by signal strength, never direction) and plain proximity labels; a counter near the 180-byte limit.
 - WhatsApp-style You page: Privacy, Notifications, Bluetooth, Language, Move to another phone, Invite a friend, Help.
 
 Docs: [`PROTOCOL.md`](docs/nearsend-chat/PROTOCOL.md) · [`PRIVACY.md`](docs/nearsend-chat/PRIVACY.md) · [`RELEASING.md`](docs/nearsend-chat/RELEASING.md) ·
 [`IOS_LAUNCH.md`](docs/nearsend-chat/IOS_LAUNCH.md) · [`AUDIT_2026-11-26.md`](docs/nearsend-chat/AUDIT_2026-11-26.md) ·
-[`PRODUCT_VISION_REPORT_2026-11-26.md`](docs/nearsend-chat/PRODUCT_VISION_REPORT_2026-11-26.md)
+[`PRODUCT_VISION_REPORT_2026-11-26.md`](docs/nearsend-chat/PRODUCT_VISION_REPORT_2026-11-26.md) ·
+[`PRIVACY_PLAN_1.1.md`](docs/nearsend-chat/PRIVACY_PLAN_1.1.md)
 
 ## What's in this repo
 
@@ -97,8 +106,9 @@ Taken from the Nearsend web app's `DESIGN.md`:
 
 ## Known limitations
 
-- Only texts between two iPhones have been seen working on real hardware. Photos, voice notes, relaying over 3 phones and Android↔iPhone are not proven over the air.
-- Android does not reassemble write fragments yet, so photos and voice notes from a new iPhone to Android fail; Android also lacks voice notes, contact codes, message requests and the build 10 screens.
+- Only texts between two iPhones have been seen working on real hardware. Photos, voice notes, documents, group media, relaying over 3 phones and Android↔iPhone are not proven over the air.
+- Android does not reassemble write fragments yet, so photos and voice notes from a new iPhone to Android fail; Android also lacks voice notes, documents, group media, the content filter, contact codes, message requests and the newer iPhone screens.
+- Each phone broadcasts a device ID, public key and nickname that never change, so a Bluetooth scanner can follow a phone over days (plan: `PRIVACY_PLAN_1.1.md`).
 - Not audited. No forward secrecy; delivery and read receipts are not authenticated; announcements, the Nearby channel and SOS are public and unauthenticated by design; metadata is visible to relays.
 - Text messages are limited to 180 UTF-8 bytes. Messages carried for others are kept in memory only (lost when the app restarts).
 - Background operation: Android has a foreground service ("Keep running in the background", on by default) that also restarts itself after a reboot, an app update, a system kill or when Bluetooth is toggled; the start/restart wiring is verified on an emulator only; real Bluetooth in the background is untested, and some phone makers kill background apps. iOS keeps Bluetooth running in the background and has **state restoration** (iOS relaunches the app after the system terminates it), compiled but untested on a real iPhone. iOS does not relaunch an app the user force-quit from the app switcher, and it does not run our 8-second announcement timer while suspended.
@@ -107,11 +117,15 @@ Taken from the Nearsend web app's `DESIGN.md`:
 
 ## Next steps
 
-1. Run `REAL_PHONE_TEST_PLAN.md` with build 10, fix what breaks, then submit version 1.0 for review.
-2. Crews by QR, Meet point and Find my crew (GPS), the plan in `PRODUCT_VISION_REPORT_2026-11-26.md`.
-3. Bring Android level with iOS: write-fragment reassembly first, then voice notes, contact codes and message requests.
-4. Save carried messages across app restarts; sealed receipts; independent security review; forward secrecy.
-5. Native-speaker review of the translations; Play internal testing.
+1. Run `REAL_PHONE_TEST_PLAN.md` with build 19, fix what breaks, then submit version 1.0.1 (1.0 is in review).
+2. Privacy 1.1: a Bluetooth ID that changes over time and identities shown only inside an encrypted handshake
+   (`PRIVACY_PLAN_1.1.md`), on both apps; signed SOS and public messages.
+3. Bring Android level with iOS: write-fragment reassembly first, then voice notes, documents, group media, the content
+   filter, contact codes and message requests.
+4. Crowds: cap and rotate Bluetooth links, move Bluetooth work off the main thread.
+5. Crews by QR, Meet point and Find my crew (GPS), the plan in `PRODUCT_VISION_REPORT_2026-11-26.md`.
+6. Save carried messages across app restarts; sealed receipts; independent security review; forward secrecy.
+7. Native-speaker review of the translations; Play internal testing.
 
 ## Credits and licence
 

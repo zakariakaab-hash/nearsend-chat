@@ -204,6 +204,9 @@ phones that are not contacts.
   your friend does could be marked verified. Show the QR only to the person in front of you; codes die when the app restarts.
 - No replay protection beyond the id cache; no rate limiting or spam control; relays can drop or delay packets.
 - Bluetooth advertising reveals that a phone runs Nearsend Chat.
+- **Phones can be followed.** The device id, public key and nickname never change and are sent in the clear (identity
+  characteristic, `ann`, and `src` and `n` on packets), so a scanner can recognise the same phone over days even though
+  iOS rotates the Bluetooth hardware address. Planned fix: `PRIVACY_PLAN_1.1.md`.
 - **SOS alarms are public and unauthenticated.** Anyone nearby can read the note and position, and anyone can send a fake
   alarm under any name. The alarm only reaches phones within 5 hops; it does not contact emergency services.
 - **Group membership is not authenticated.** Any member can send a member list; there is no admin. Members learn each

@@ -5,7 +5,8 @@ Everything here is a draft for you to check; questions marked **YOU DECIDE** are
 
 ## 1. App Review notes (paste into "Notes" under App Review Information)
 
-Updated 26 Nov 2026 for build 10 (about 2,500 characters; the field allows 4,000).
+Updated 29 Nov 2026 for 1.0.1 build 19 (about 2,900 characters; the field allows 4,000). Version 1.0 was submitted with
+the 26 Nov text (build 12).
 
 ```
 Nearsend Chat is an offline messenger. Phones talk directly to each other over Bluetooth Low Energy: no internet, no account, no server. Messages hop from phone to phone (up to 5 hops), and private chats are end-to-end encrypted.
@@ -22,6 +23,7 @@ OTHER FEATURES
 - App lock (You > Privacy): off by default; uses Face ID or the device passcode.
 - Move to another phone (You tab): makes a password-encrypted file that the user shares themselves (AirDrop or Files). Nothing is uploaded.
 - Invite a friend (You tab): shows a QR code of this app's App Store page.
+- Attachments (+ in a chat): photo, camera, document (up to 60 KB) and location. They go only to the people in that chat.
 
 BACKGROUND MODES
 bluetooth-central and bluetooth-peripheral keep messages arriving, and being passed on to others, while the screen is locked (Core Bluetooth state restoration). No background location.
@@ -30,7 +32,8 @@ USER SAFETY (Guideline 1.2)
 - Message requests: a stranger cannot start a chat until the user accepts. Strangers can also be blocked entirely in You > Privacy.
 - Report and Block: on every person's profile. Open it with (i) in a private chat, or by tapping a sender's name or picture in a group, the Nearby channel or an announcement. Report opens an email to support@nearsend.app; Block takes effect at once on the phone.
 - Community rules: the last onboarding page says that by continuing, the user agrees to the rules (no harassment, hate, threats, sexual content or anything illegal). The rules are also in You > Help > Terms and Privacy Policy.
-- Block: long-press a message or announcement, the Block button in contact info, or Block on a message request.
+- Hide offensive words (You > Privacy, on by default): messages from others with offensive words stay hidden until tapped. The check runs on the phone.
+- Block is also offered on a message request.
 
 SOS
 SOS alerts only phones nearby that run Nearsend Chat. The screen states that it does not call emergency services and offers a call to the local emergency number.
@@ -66,7 +69,7 @@ between two phones.
 | 5–12 s | Open Nearsend Chat on both. Each one appears on the other's Nearby tab within a few seconds. | "The phones find each other over Bluetooth" |
 | 12–20 s | On phone A, tap "Ben" in the list under the radar and type "Hello from Anna". Tap send. | "Private chat, end-to-end encrypted" |
 | 20–27 s | Phone B shows the message (notification or open chat). Reply "Got it!". | "Delivered phone to phone. No server." |
-| 27–34 s | On phone B, tap the (i) button in the chat to show contact info with Block and Report. Close it. | "Report and Block, always one tap away" |
+| 27–34 s | On phone B, tap the (i) button in the chat to show the profile with Block and Report. Close it. | "Report and Block on every profile" |
 | 34–40 s | Open the SOS tab on one phone and show the text under the title. Do NOT send an alarm. | "SOS reaches phones nearby. It does not call emergency services." |
 
 **After recording**
@@ -108,10 +111,10 @@ Chat with strangers usually leads to a teen rating rather than 4+.
 
 - **Name:** Nearsend Chat · **Subtitle:** Bluetooth chat with no signal · **Category:** Social Networking
   (secondary: Utilities). Keywords, promotional text and description: `STORE_LISTING.md`.
-- **Copyright:** 2026 Zakaria Kaab (or your company name).
+- **Copyright:** 2026 Nearsend (changed 28 Nov 2026 so the copyright line does not show a personal name).
 - **Price:** Free.
-- **Screenshots:** `NearsendChatiOS/appstore-screenshots/` (6.3-inch and 6.9-inch iPhone, 13-inch iPad; all uploaded). They show the app's demo
-  data from the simulator; the people in them are sample names.
+- **Screenshots:** 1.0 uses `NearsendChatiOS/appstore-screenshots/`. For 1.0.1 use `screenshots/final/` (8 iPhone 6.9-inch,
+  8 iPad 13-inch, Airplane Mode status bar). They show the app's demo data from the simulator; the people are sample names.
 - **Sign-in required:** No (there are no accounts).
 
 ## 8. Known risks for review
