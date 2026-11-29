@@ -478,4 +478,5 @@
     <string name="filter_preview">Mensaje oculto</string>
     <string name="filter_toggle">Ocultar palabras ofensivas</string>
     <string name="filter_body">Los mensajes de otras personas con palabras ofensivas se ocultan hasta que los tocas. Se comprueba solo en este teléfono; no se envía nada.</string>
+    <string name="group_media_note">Las fotos y los mensajes de voz llegan a cada miembro cuando está cerca de ti.</string>
 </resources>

@@ -201,7 +201,9 @@ final class ChatStore: ObservableObject {
         r.onPost = { [weak self] from, name, post, text, exp, hops in
             Task { @MainActor in self?.receivePost(from: from, name: name, post: post, text: text, exp: exp, hops: hops) }
         }
-        r.onPhoto = { [weak self] from, name, photo, bytes in Task { @MainActor in self?.receivePhoto(from: from, name: name, photo: photo, bytes: bytes) } }
+        r.onPhoto = { [weak self] from, name, photo, bytes, group in
+            Task { @MainActor in self?.receivePhoto(from: from, name: name, photo: photo, bytes: bytes, group: group) }
+        }
         r.onKey = { [weak self] id, pk in Task { @MainActor in self?.learnKey(id, pk) } }
         let book = keyBook
         r.savedKey = { id in book.key(id) }
@@ -491,6 +493,7 @@ final class ChatStore: ObservableObject {
                         if m.state == .sending { update(m.id, in: c.id, .failed) }
                     } else { flushGroup(m, in: c.id) }
                 }
+                for m in c.messages where m.mine && m.photo != nil && (m.state == .sending || m.state == .sent) { flushPhoto(m, in: c.id) }
                 continue
             }
             // Sent but no receipt: the receipt (or the message) was lost. Send it again while they are in range; the
@@ -661,9 +664,9 @@ final class ChatStore: ObservableObject {
         return img
     }
 
-    /// Shrinks the picture, keeps it on this phone and sends it as soon as the contact is in direct range.
+    /// Shrinks the picture, keeps it on this phone and sends it as soon as the contact (or each group member) is in direct range.
     func sendPhoto(_ data: Data, in id: String) {
-        guard id != publicChannelID, !id.hasPrefix("g:"), index(id) != nil else { return }
+        guard id != publicChannelID, index(id) != nil else { return }
         // Shrinking a big picture takes a moment: do it off the main thread so the screen does not stall.
         Task { [weak self] in
             let bytes = await Task.detached(priority: .userInitiated) { Photos.compress(data) }.value
@@ -671,9 +674,9 @@ final class ChatStore: ObservableObject {
         }
     }
 
-    /// A recorded voice note (an .m4a file): sent to the contact like a photo.
+    /// A recorded voice note (an .m4a file): sent to the contact, or to each group member, like a photo.
     func sendVoice(_ bytes: Data, in id: String) {
-        guard id != publicChannelID, !id.hasPrefix("g:"), VoiceNote.looksLikeAudio(bytes) else { return }
+        guard id != publicChannelID, VoiceNote.looksLikeAudio(bytes) else { return }
         addPhoto(bytes, in: id, voice: true)
     }
 
@@ -700,6 +703,7 @@ final class ChatStore: ObservableObject {
     /// Sends a waiting photo when its person is a direct neighbour; sends it again if no receipt came, then gives up.
     private func flushPhoto(_ m: Message, in cid: String) {
         guard let router, let pid = m.photo else { return }
+        if cid.hasPrefix("g:") { flushGroupPhoto(m, in: cid, router: router, file: pid); return }
         if Date().timeIntervalSince(m.date) > MeshRouter.holdTime { update(m.id, in: cid, .failed); return }
         guard peers.contains(where: { $0.id == cid && $0.hops == 1 }) else { return }
         if let last = photoSentAt[m.id], Date().timeIntervalSince(last) < 30 { return }           // chunks are out, waiting for the receipt
@@ -721,9 +725,61 @@ final class ChatStore: ObservableObject {
         }
     }
 
-    private func receivePhoto(from: String, name sent: String, photo: String, bytes: Data) {
+    /// A group photo or voice note: one sealed copy per member, each sent when that member is in direct range, with the
+    /// copy id "<message id>.<member>" so receipts count toward "delivered" like group texts (see `markDelivered`).
+    private func flushGroupPhoto(_ m: Message, in gid: String, router: MeshRouter, file: String) {
+        let done = groupAcks[m.id] ?? []
+        let waiting = groupTargets(gid).filter { !done.contains($0) }
+        if waiting.isEmpty { return }
+        // Nobody got it within the hold time: failed. Some members got it: it stays "sent" for the rest.
+        if Date().timeIntervalSince(m.date) > MeshRouter.holdTime { if m.state == .sending { update(m.id, in: gid, .failed) }; return }
+        guard let bytes = try? Data(contentsOf: Self.photoURL(file)) else { update(m.id, in: gid, .failed); return }
+        for member in waiting where peers.contains(where: { $0.id == member && $0.hops == 1 }) {
+            let copy = m.id + "." + member
+            if let last = photoSentAt[copy], Date().timeIntervalSince(last) < 30 { continue }
+            if (photoTries[copy] ?? 0) >= 4 { continue }
+            let key = "photo." + copy
+            guard !inflight.contains(key) else { continue }
+            inflight.insert(key); photoTries[copy, default: 0] += 1
+            router.sendPhoto(bytes, to: member, photoID: copy, group: gid,
+                             progress: { [weak self] f in Task { @MainActor in self?.photoProgress[m.id] = f } }) { [weak self] outcome in
+                Task { @MainActor in
+                    guard let self else { return }
+                    self.inflight.remove(key); self.photoProgress[m.id] = nil
+                    switch outcome {
+                    case .sent:
+                        self.photoSentAt[copy] = Date()
+                        if self.conversations.first(where: { $0.id == gid })?.messages.first(where: { $0.id == m.id })?.state == .sending {
+                            self.update(m.id, in: gid, .sent)
+                        }
+                    case .failed: self.photoSentAt[copy] = Date().addingTimeInterval(-20)
+                    default: self.photoTries[copy, default: 1] -= 1
+                    }
+                }
+            }
+        }
+    }
+
+    private func receivePhoto(from: String, name sent: String, photo: String, bytes: Data, group gid: String? = nil) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
-        guard !blocked.contains(from), let request = strangerGate(from) else { return }
+        guard !blocked.contains(from) else { return }
+        // A group copy goes into the group we share with the sender; an unknown group falls back to the private chat.
+        if let gid, gid.hasPrefix("g:"), !leftGroups.contains(gid), let i = index(gid), conversations[i].isGroup,
+           conversations[i].members?.contains(where: { $0.id == from }) == true {
+            guard !conversations[i].messages.contains(where: { $0.id == photo }) else { return }
+            guard (try? bytes.write(to: Self.photoURL(photo), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return }
+            let name = peers.first { $0.id == from }?.name ?? sent
+            var m = Message(id: photo, text: "", date: .now, mine: false, sender: name, photo: photo, senderID: from)
+            if VoiceNote.looksLikeAudio(bytes) { m.voice = true }
+            conversations[i].messages.append(m)
+            if activeConversation != gid { conversations[i].unread += 1 }
+            let groupName = conversations[i].peer.name
+            alert(gid, title: "\(groupName) · \(name)", body: hidePreviews ? localized("New message") : (m.mediaLabel ?? ""))
+            if conversations[i].isMuted != true { Notifier.messageHaptic() }
+            save()
+            return
+        }
+        guard let request = strangerGate(from) else { return }
         let peer = peers.first { $0.id == from } ?? Peer(id: from, name: sent, hops: 1, rssi: -80)
         ensureConversation(peer)
         guard let i = index(from), !conversations[i].messages.contains(where: { $0.id == photo }) else { return }

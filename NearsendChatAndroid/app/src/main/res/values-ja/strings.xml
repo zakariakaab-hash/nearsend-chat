@@ -478,4 +478,5 @@
     <string name="filter_preview">非表示のメッセージ</string>
     <string name="filter_toggle">不快な言葉を非表示</string>
     <string name="filter_body">不快な言葉を含む他の人のメッセージは、タップするまで非表示になります。チェックはこの端末内だけで行われ、何も送信されません。</string>
+    <string name="group_media_note">写真とボイスメッセージは、各メンバーが近くにいるときに届きます。</string>
 </resources>

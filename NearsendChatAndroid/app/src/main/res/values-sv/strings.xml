@@ -478,4 +478,5 @@
     <string name="filter_preview">Dolt meddelande</string>
     <string name="filter_toggle">Dölj stötande ord</string>
     <string name="filter_body">Meddelanden från andra med stötande ord döljs tills du trycker på dem. Kontrolleras bara på den här telefonen; inget skickas någonstans.</string>
+    <string name="group_media_note">Foton och röstmeddelanden når varje medlem när de är nära dig.</string>
 </resources>

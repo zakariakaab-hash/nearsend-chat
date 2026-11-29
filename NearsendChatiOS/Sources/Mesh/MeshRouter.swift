@@ -23,6 +23,7 @@ struct Packet: Codable {
     var av: String? = nil    // ann: avatar "<emoji>|<colour index>"
     var ix: Int? = nil       // img: index of this chunk
     var cnt: Int? = nil      // img: number of chunks in the photo
+    var g: String? = nil     // img: group id when the photo or voice note belongs to a group chat (each member gets their own sealed copy)
 }
 
 /// Sealed body of a "gm" packet: group id ("g:..."), group name, members (id + name, sender included) and the text.
@@ -52,7 +53,7 @@ final class MeshRouter {
     private struct PeerInfo { var name: String; var pk: Data; var hops: Int; var lastSeen: Date; var direct: Bool; var via: String? = nil; var avatar: String? = nil }
 
     private final class Incoming {
-        let src: String; let cnt: Int; var parts: [Data?]; var last: Date
+        let src: String; let cnt: Int; var parts: [Data?]; var last: Date; var group: String?
         init(src: String, cnt: Int, last: Date) { self.src = src; self.cnt = cnt; parts = Array(repeating: nil, count: cnt); self.last = last }
     }
 
@@ -79,7 +80,7 @@ final class MeshRouter {
     /// Announcement `post` (stable id) from `from`, shown until `exp` (ms since epoch). Called once per post.
     var onPost: ((_ from: String, _ name: String, _ post: String, _ text: String, _ exp: Int64, _ hops: Int) -> Void)?
     /// A photo from a contact arrived complete and was opened: (from, name, photo id, image bytes).
-    var onPhoto: ((_ from: String, _ name: String, _ photo: String, _ bytes: Data) -> Void)?
+    var onPhoto: ((_ from: String, _ name: String, _ photo: String, _ bytes: Data, _ group: String?) -> Void)?
     /// Keys of people met before who are not in range now (saved contacts): to seal to them and to open what they sent through a carrier.
     var savedKey: ((_ id: String) -> Data?)?
     /// A peer's key was seen (direct or announced); the app saves it for contacts.
@@ -330,7 +331,7 @@ final class MeshRouter {
     /// Sends `bytes` (an already compressed image) to `dst`, which must be a direct Bluetooth neighbour we have the key of.
     /// Completion: `.sent` when every chunk was handed to Bluetooth (the receipt comes later through `onDelivered`),
     /// `.unreachable` when the person is not in direct range (or walked away), `.failed` on a write error.
-    func sendPhoto(_ bytes: Data, to dst: String, photoID: String, progress: @escaping (Double) -> Void, completion: @escaping (SendOutcome) -> Void) {
+    func sendPhoto(_ bytes: Data, to dst: String, photoID: String, group: String? = nil, progress: @escaping (Double) -> Void, completion: @escaping (SendOutcome) -> Void) {
         guard let pk = keyOf(dst) else { NLog.i("photo", "send to \(NLog.s(dst)) waits: no key yet"); completion(.unreachable); return }
         guard peers[dst]?.direct == true, bestLink(for: dst) != nil else {
             NLog.i("photo", "send to \(NLog.s(dst)) waits: not a direct neighbour (direct=\(peers[dst]?.direct == true), link=\(bestLink(for: dst) != nil))")
@@ -345,7 +346,7 @@ final class MeshRouter {
             guard let link = bestLink(for: dst) else { NLog.i("photo", "send stopped at chunk \(i)/\(cnt): peer gone"); completion(.unreachable); return }
             let lo = i * Self.photoChunk, hi = min(sealed.count, (i + 1) * Self.photoChunk)
             var p = Packet(t: "img", id: UUID().uuidString, src: myID, dst: dst, ttl: 1, ts: ms())
-            p.n = myName; p.ct = sealed.subdata(in: lo..<hi).base64EncodedString(); p.ref = photoID; p.ix = i; p.cnt = cnt
+            p.n = myName; p.ct = sealed.subdata(in: lo..<hi).base64EncodedString(); p.ref = photoID; p.ix = i; p.cnt = cnt; p.g = group
             remember(p.id)
             guard let data = try? encoder.encode(p), let t = transmit else { completion(.failed); return }
             t(link, data) { ok in
@@ -376,7 +377,7 @@ final class MeshRouter {
             incoming[ref] = inc
         }
         guard inc.src == p.src, inc.cnt == cnt else { return }
-        inc.parts[ix] = part; inc.last = now()
+        inc.parts[ix] = part; inc.last = now(); if let g = p.g { inc.group = g }
         guard !inc.parts.contains(where: { $0 == nil }) else { return }
         incoming.removeValue(forKey: ref)
         var sealed = Data()
@@ -386,7 +387,7 @@ final class MeshRouter {
         }
         NLog.i("photo", "received from \(NLog.s(p.src)): \(bytes.count) bytes in \(cnt) chunk(s)")
         donePhotos.append(ref); if donePhotos.count > 100 { donePhotos.removeFirst() }
-        onPhoto?(p.src, p.n ?? peers[p.src]?.name ?? "?", ref, bytes)
+        onPhoto?(p.src, p.n ?? peers[p.src]?.name ?? "?", ref, bytes, inc.group)
         // A photo is confirmed even when delivery receipts are off: without it the sender cannot tell a lost chunk from success.
         sendAck(to: p.src, ref: ref)
     }

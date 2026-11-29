@@ -478,4 +478,5 @@
     <string name="filter_preview">رسالة مخفية</string>
     <string name="filter_toggle">إخفاء الكلمات المسيئة</string>
     <string name="filter_body">تبقى رسائل الآخرين التي تحتوي على كلمات مسيئة مخفية حتى تنقر عليها. يتم الفحص على هذا الهاتف فقط، ولا يُرسل أي شيء.</string>
+    <string name="group_media_note">تصل الصور والرسائل الصوتية إلى كل عضو عندما يكون قريبًا منك.</string>
 </resources>

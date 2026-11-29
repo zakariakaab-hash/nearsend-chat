@@ -478,4 +478,5 @@
     <string name="filter_preview">Gizli mesaj</string>
     <string name="filter_toggle">Rahatsız edici kelimeleri gizle</string>
     <string name="filter_body">Başkalarından gelen ve rahatsız edici kelimeler içeren mesajlar, dokunana kadar gizli kalır. Yalnızca bu telefonda kontrol edilir; hiçbir şey gönderilmez.</string>
+    <string name="group_media_note">Fotoğraflar ve sesli mesajlar her üyeye, size yakın olduğunda ulaşır.</string>
 </resources>

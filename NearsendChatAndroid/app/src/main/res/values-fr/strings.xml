@@ -478,4 +478,5 @@
     <string name="filter_preview">Message masqué</string>
     <string name="filter_toggle">Masquer les mots offensants</string>
     <string name="filter_body">Les messages d\'autres personnes contenant des mots offensants restent masqués jusqu\'à ce que vous les touchiez. Vérifié sur ce téléphone uniquement ; rien n\'est envoyé.</string>
+    <string name="group_media_note">Les photos et messages vocaux parviennent à chaque membre quand il est près de vous.</string>
 </resources>

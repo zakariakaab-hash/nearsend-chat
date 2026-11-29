@@ -14,7 +14,7 @@ struct ThreadView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var recorder = VoiceRecorder()
     /// Voice notes go to one contact, like photos (not to groups or the Nearby channel).
-    private var canRecord: Bool { !isPublic && members == nil }
+    private var canRecord: Bool { !isPublic }   // private chats and groups; the open Nearby channel stays text only
     @State private var showAttach = false
     @State private var afterAttach: (() -> Void)?
     @State private var showCamera = false
@@ -116,7 +116,7 @@ struct ThreadView: View {
             let next = afterAttach; afterAttach = nil
             if let next { DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { next() } }
         }) {
-            AttachSheet(name: isPublic ? localized("Nearby channel") : livePeer.name, oneToOne: members == nil,
+            AttachSheet(name: isPublic ? localized("Nearby channel") : livePeer.name, allowsMedia: !isPublic, isGroup: members != nil,
                         hasCamera: UIImagePickerController.isSourceTypeAvailable(.camera)) { choice in
                 switch choice {
                 case .photo: afterAttach = { showPhotoPicker = true }
@@ -1014,28 +1014,33 @@ struct VoiceBubble: View {
 private struct AttachSheet: View {
     enum Choice { case photo, camera, location }
     let name: String
-    let oneToOne: Bool
+    let allowsMedia: Bool   // private chats and groups (not the open Nearby channel)
+    var isGroup = false
     let hasCamera: Bool
     let pick: (Choice) -> Void
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Send to \(name)").font(.headline).foregroundStyle(Theme.ink).padding(.horizontal, 4)
             VStack(spacing: 0) {
-                if oneToOne {
+                if allowsMedia {
                     row("Photo", "Made small, about 20 KB, so it fits Bluetooth", "photo", .photo)
                     if hasCamera { Divider().padding(.leading, 70); row("Camera", "Take a photo and send it", "camera", .camera) }
                     Divider().padding(.leading, 70)
                 }
                 row("Location", "Your position as a map pin", "mappin.and.ellipse", .location)
             }.glass(radius: 16)
-            if oneToOne {
+            if allowsMedia {
                 Label("For a voice message, hold the microphone button in the chat.", systemImage: "mic")
                     .font(.footnote).foregroundStyle(Theme.inkSecondary).padding(.horizontal, 4)
+                if isGroup {
+                    Label("Photos and voice messages reach each member when they are close to you.", systemImage: "person.3")
+                        .font(.footnote).foregroundStyle(Theme.inkSecondary).padding(.horizontal, 4)
+                }
             }
         }
         .padding(.horizontal, 16).padding(.top, 22).padding(.bottom, 8)
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(oneToOne ? (hasCamera ? 360 : 290) : 170)])
+        .presentationDetents([.height(allowsMedia ? (hasCamera ? 360 : 290) + (isGroup ? 40 : 0) : 170)])
         .presentationDragIndicator(.visible)
     }
     private func row(_ title: LocalizedStringKey, _ sub: LocalizedStringKey, _ icon: String, _ c: Choice) -> some View {

@@ -478,4 +478,5 @@
     <string name="filter_preview">Ausgeblendete Nachricht</string>
     <string name="filter_toggle">Anstößige Wörter ausblenden</string>
     <string name="filter_body">Nachrichten anderer mit anstößigen Wörtern bleiben ausgeblendet, bis du darauf tippst. Nur auf diesem Telefon geprüft; nichts wird gesendet.</string>
+    <string name="group_media_note">Fotos und Sprachnachrichten erreichen jedes Mitglied, wenn es in deiner Nähe ist.</string>
 </resources>

@@ -478,4 +478,5 @@
     <string name="filter_preview">Messaggio nascosto</string>
     <string name="filter_toggle">Nascondi parole offensive</string>
     <string name="filter_body">I messaggi di altri con parole offensive restano nascosti finché non li tocchi. Controllato solo su questo telefono; non viene inviato nulla.</string>
+    <string name="group_media_note">Foto e messaggi vocali arrivano a ogni membro quando è vicino a te.</string>
 </resources>

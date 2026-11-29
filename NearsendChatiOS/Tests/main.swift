@@ -41,7 +41,7 @@ do {
 final class Node {
     let id: String; let router: MeshRouter; let crypto: MeshCrypto
     var texts: [(from: String, text: String, hops: Int)] = []; var pubs: [String] = []; var delivered: [String] = []; var peers: [Peer] = []
-    var photos: [(id: String, bytes: Data)] = []; var posts: [String] = []
+    var photos: [(id: String, bytes: Data)] = []; var photoGroups: [String?] = []; var posts: [String] = []
     init(_ id: String, net: Net) {
         let c = MeshCrypto()
         self.id = id; self.crypto = c
@@ -51,7 +51,7 @@ final class Node {
         router.onText = { [unowned self] f, _, t, h, _ in self.texts.append((f, t, h)) }
         router.onPublic = { [unowned self] _, _, t, _ in self.pubs.append(t) }
         router.onDelivered = { [unowned self] in self.delivered.append($0) }
-        router.onPhoto = { [unowned self] _, _, id, bytes in self.photos.append((id, bytes)) }
+        router.onPhoto = { [unowned self] _, _, id, bytes, g in self.photos.append((id, bytes)); self.photoGroups.append(g) }
         router.onPost = { [unowned self] _, _, _, text, _, _ in self.posts.append(text) }
     }
 }
@@ -251,6 +251,10 @@ do {   // photos: chunked, sealed, only to a direct neighbour, confirmed, never 
     check(far == .unreachable && n[2].photos.isEmpty, "a photo does not travel through other phones")
     n[0].router.sendPhoto(photo, to: "B", photoID: "ph-1", progress: { _ in }) { _ in }
     check(n[1].photos.count == 1, "the same photo again is ignored")
+    check(n[1].photoGroups == [nil], "a private-chat photo carries no group")
+    n[0].router.sendPhoto(photo, to: "B", photoID: "ph-3.B", group: "g:crew", progress: { _ in }) { _ in }
+    check(n[1].photos.count == 2 && n[1].photoGroups.last == "g:crew", "a group copy arrives with its group id")
+    check(n[0].delivered.last == "ph-3.B", "the group copy's receipt names message and member, like group texts")
 }
 // 5. Writes to a connected phone hold at most 512 bytes (iOS and Android). Photo and voice chunk packets are bigger, so they
 //    must be fragmented; small packets must stay one plain JSON write so older versions still understand them.

@@ -288,6 +288,15 @@ over the internet relays.
 - A photo waits (shown as "sending") until the person is in direct range, for at most 24 hours.
 - Group chats and the public channel do not support photos.
 
+### 11.0 Group photos and voice notes
+
+In a group chat the sender seals one copy per member and sends it to that member when they are a direct neighbour,
+exactly like a private photo. Each copy's `ref` is `<message id>.<member id>`, so the receipt counts toward "delivered"
+the same way group text copies do, and the packet carries the optional field `g` (the group id, `g:...`). A receiver that
+knows the group and has the sender as a member shows it in the group; otherwise it shows it in the private chat with the
+sender (older versions and Android ignore `g` and do exactly that). `g` is not sealed: it is a random id, but it does reveal
+that two phones share a group.
+
 ### 11.1 Voice notes
 
 A voice note travels exactly like a photo (`img` chunks, sealed, to one direct neighbour, same receipt). The plain bytes

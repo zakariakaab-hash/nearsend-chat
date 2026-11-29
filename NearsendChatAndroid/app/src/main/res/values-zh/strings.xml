@@ -478,4 +478,5 @@
     <string name="filter_preview">已隐藏的消息</string>
     <string name="filter_toggle">隐藏冒犯性词语</string>
     <string name="filter_body">他人发来的含冒犯性词语的消息会保持隐藏，轻点后才显示。仅在本机检查，不会发送任何内容。</string>
+    <string name="group_media_note">照片和语音消息会在每位成员靠近你时送达。</string>
 </resources>
