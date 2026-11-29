@@ -268,7 +268,6 @@ struct RadarView: View {
     @ObservedObject private var power = PowerMode.shared
     private let tail = 0.16 // fraction of a turn the fading tail covers
     private static let rings: [CGFloat] = [0.34, 0.58, 0.80, 1.0]
-    private static let ringNames: [LocalizedStringKey] = ["Very close", "Near", "Far", "Through other phones"]
 
     var body: some View {
         GeometryReader { g in
@@ -293,15 +292,7 @@ struct RadarView: View {
                 .frame(width: size, height: size)
                 .rotationEffect(.degrees(sweep))
 
-                // Ring names at the top of each ring, where no one is placed.
-                ForEach(0..<4, id: \.self) { i in
-                    Text(Self.ringNames[i]).font(.system(.caption2, weight: .semibold)).dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // grows with the text size, capped so rings stay readable
-                        .foregroundStyle(Theme.inkSecondary)
-                        .lineLimit(1).fixedSize()
-                        .padding(.horizontal, 4).background(Capsule().fill(Theme.glassFill))
-                        .position(x: c.x, y: c.y - size * Self.rings[i] / 2)
-                }
-
+                // No labels on the rings: each person's distance is said in words in the list below.
                 Circle().fill(Theme.actionBlue).frame(width: 14, height: 14)
                     .overlay(Circle().stroke(.white, lineWidth: 2))
                     .shadow(color: Theme.actionBlue.opacity(0.6), radius: 8)
