@@ -1120,7 +1120,7 @@ final class ChatStore: ObservableObject {
         let now = Date()
         conversations = [
             Conversation(id: publicChannelID, peer: Peer(id: publicChannelID, name: "Nearby", hops: 1, rssi: -50), messages: [
-                Message(text: "Anyone near the main stage?", date: now.addingTimeInterval(-300), mine: false, sender: "Luca"),
+                Message(text: "Anyone near the main stage?", date: now.addingTimeInterval(-300), mine: false, sender: "Luca", senderID: "d"),
                 Message(text: "Yes, by the left speaker", date: now.addingTimeInterval(-240), mine: true, state: .sent)], unread: 0),
             Conversation(id: "a", peer: peers[0], messages: [
                 Message(text: "Are you at the north gate?", date: now.addingTimeInterval(-900), mine: false),
@@ -1129,8 +1129,8 @@ final class ChatStore: ObservableObject {
             Conversation(id: "c", peer: peers[2], messages: [
                 Message(text: "Relayed through Erik, nice range", date: now.addingTimeInterval(-7200), mine: false, hops: 2)]),
             Conversation(id: "g:demo", peer: Peer(id: "g:demo", name: "Festival crew", hops: 1, rssi: -50), messages: [
-                Message(text: "Meet at the food trucks at 8?", date: now.addingTimeInterval(-1500), mine: false, sender: "Maja"),
-                Message(text: "Works for me", date: now.addingTimeInterval(-1400), mine: false, hops: 2, sender: "Erik"),
+                Message(text: "Meet at the food trucks at 8?", date: now.addingTimeInterval(-1500), mine: false, sender: "Maja", senderID: "a"),
+                Message(text: "Works for me", date: now.addingTimeInterval(-1400), mine: false, hops: 2, sender: "Erik", senderID: "b"),
                 Message(text: "See you there", date: now.addingTimeInterval(-1300), mine: true)],
                 members: [Member(id: deviceID, name: nickname), Member(id: "a", name: "Maja"), Member(id: "b", name: "Erik")]),
         ]
