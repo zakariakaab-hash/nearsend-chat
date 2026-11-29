@@ -35,8 +35,19 @@ struct NearbyView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $chat) { p in ThreadView(conversationID: p.id, peer: p) }
-            .onAppear { batteryPercent = PowerMode.batteryLow || UserDefaults.standard.bool(forKey: "batteryHintDemo") ? max(1, PowerMode.batteryPercent) : nil }
+            .onAppear {
+                #if DEBUG
+                let demo = UserDefaults.standard.bool(forKey: "batteryHintDemo")   // simulator check: -batteryHintDemo YES
+                #else
+                let demo = false
+                #endif
+                batteryPercent = PowerMode.batteryLow || demo ? max(1, PowerMode.batteryPercent) : nil
+            }
+            // Level or charger changed: show the card only while the battery is low and not charging.
             .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
+                batteryPercent = PowerMode.batteryLow ? PowerMode.batteryPercent : nil
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryStateDidChangeNotification)) { _ in
                 batteryPercent = PowerMode.batteryLow ? PowerMode.batteryPercent : nil
             }
             .sheet(isPresented: $newPost) { NewPostSheet().environmentObject(store) }
