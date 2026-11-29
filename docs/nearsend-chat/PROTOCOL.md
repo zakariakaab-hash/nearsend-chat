@@ -297,6 +297,14 @@ knows the group and has the sender as a member shows it in the group; otherwise 
 sender (older versions and Android ignore `g` and do exactly that). `g` is not sealed: it is a random id, but it does reveal
 that two phones share a group.
 
+### 11.2 Documents
+
+A document travels exactly like a photo (same sealing, chunks, receipts and group copies). Its plaintext is wrapped as
+`"NSDOC1"`, one byte with the length of the file name in UTF-8 (at most 120), the name, then the file bytes, at most
+62,000 bytes so the sealed copy stays within 90 chunks of 700 bytes. The receiver recognises the `NSDOC1` prefix, strips
+folders and leading dots from the name and opens it in the system preview. Versions without document support show it as
+a photo that cannot be displayed.
+
 ### 11.1 Voice notes
 
 A voice note travels exactly like a photo (`img` chunks, sealed, to one direct neighbour, same receipt). The plain bytes

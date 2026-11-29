@@ -479,4 +479,12 @@
     <string name="filter_toggle">Скрывать оскорбительные слова</string>
     <string name="filter_body">Сообщения других людей с оскорбительными словами скрыты, пока вы на них не нажмёте. Проверка только на этом телефоне; ничего никуда не отправляется.</string>
     <string name="group_media_note">Фото и голосовые сообщения доходят до каждого участника, когда он рядом с вами.</string>
+    <string name="doc_row">Документ</string>
+    <string name="doc_sub">До 60 КБ, например билет или короткий PDF</string>
+    <string name="cam_none">На этом устройстве нет камеры</string>
+    <string name="doc_big">Файл слишком большой для Bluetooth</string>
+    <string name="doc_big_body">Подходят файлы до 60 КБ, например билет или короткий PDF.</string>
+    <string name="doc_unread">Не удалось прочитать этот файл</string>
+    <string name="hold_hint">Удерживайте для записи</string>
+    <string name="chars_left">Осталось символов: %1$d</string>
 </resources>

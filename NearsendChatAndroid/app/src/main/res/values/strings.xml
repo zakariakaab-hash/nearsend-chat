@@ -480,4 +480,12 @@
     <string name="filter_toggle">Hide offensive words</string>
     <string name="filter_body">Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere.</string>
     <string name="group_media_note">Photos and voice messages reach each member when they are close to you.</string>
+    <string name="doc_row">Document</string>
+    <string name="doc_sub">Up to 60 KB, like a ticket or a short PDF</string>
+    <string name="cam_none">No camera on this device</string>
+    <string name="doc_big">File too big for Bluetooth</string>
+    <string name="doc_big_body">Files up to 60 KB fit, like a ticket or a short PDF.</string>
+    <string name="doc_unread">Couldn\'t read this file</string>
+    <string name="hold_hint">Hold to record</string>
+    <string name="chars_left">%1$d characters left</string>
 </resources>

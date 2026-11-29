@@ -479,4 +479,12 @@
     <string name="filter_toggle">不快な言葉を非表示</string>
     <string name="filter_body">不快な言葉を含む他の人のメッセージは、タップするまで非表示になります。チェックはこの端末内だけで行われ、何も送信されません。</string>
     <string name="group_media_note">写真とボイスメッセージは、各メンバーが近くにいるときに届きます。</string>
+    <string name="doc_row">書類</string>
+    <string name="doc_sub">60 KB まで（チケットや短い PDF など）</string>
+    <string name="cam_none">このデバイスにはカメラがありません</string>
+    <string name="doc_big">ファイルが大きすぎて Bluetooth で送れません</string>
+    <string name="doc_big_body">60 KB までのファイル（チケットや短い PDF など）を送れます。</string>
+    <string name="doc_unread">このファイルを読み込めませんでした</string>
+    <string name="hold_hint">長押しで録音</string>
+    <string name="chars_left">残り %1$d 文字</string>
 </resources>

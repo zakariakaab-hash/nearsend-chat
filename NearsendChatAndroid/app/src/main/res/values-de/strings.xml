@@ -479,4 +479,12 @@
     <string name="filter_toggle">Anstößige Wörter ausblenden</string>
     <string name="filter_body">Nachrichten anderer mit anstößigen Wörtern bleiben ausgeblendet, bis du darauf tippst. Nur auf diesem Telefon geprüft; nichts wird gesendet.</string>
     <string name="group_media_note">Fotos und Sprachnachrichten erreichen jedes Mitglied, wenn es in deiner Nähe ist.</string>
+    <string name="doc_row">Dokument</string>
+    <string name="doc_sub">Bis 60 KB, etwa ein Ticket oder ein kurzes PDF</string>
+    <string name="cam_none">Keine Kamera auf diesem Gerät</string>
+    <string name="doc_big">Datei zu groß für Bluetooth</string>
+    <string name="doc_big_body">Dateien bis 60 KB passen, etwa ein Ticket oder ein kurzes PDF.</string>
+    <string name="doc_unread">Diese Datei konnte nicht gelesen werden</string>
+    <string name="hold_hint">Zum Aufnehmen gedrückt halten</string>
+    <string name="chars_left">Noch %1$d Zeichen</string>
 </resources>

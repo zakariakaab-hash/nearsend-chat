@@ -479,4 +479,12 @@
     <string name="filter_toggle">إخفاء الكلمات المسيئة</string>
     <string name="filter_body">تبقى رسائل الآخرين التي تحتوي على كلمات مسيئة مخفية حتى تنقر عليها. يتم الفحص على هذا الهاتف فقط، ولا يُرسل أي شيء.</string>
     <string name="group_media_note">تصل الصور والرسائل الصوتية إلى كل عضو عندما يكون قريبًا منك.</string>
+    <string name="doc_row">مستند</string>
+    <string name="doc_sub">حتى 60 كيلوبايت، مثل تذكرة أو ملف PDF قصير</string>
+    <string name="cam_none">لا توجد كاميرا في هذا الجهاز</string>
+    <string name="doc_big">الملف كبير جدًا على البلوتوث</string>
+    <string name="doc_big_body">تناسب الملفات حتى 60 كيلوبايت، مثل تذكرة أو ملف PDF قصير.</string>
+    <string name="doc_unread">تعذّرت قراءة هذا الملف</string>
+    <string name="hold_hint">اضغط مطولًا للتسجيل</string>
+    <string name="chars_left">متبقٍ %1$d حرفًا</string>
 </resources>

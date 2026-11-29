@@ -58,6 +58,7 @@ final class ChatStore: ObservableObject {
     private var receiptTries: [String: (at: Date, count: Int)] = [:]   // our sent messages with no delivery receipt yet
     private var photoSentAt: [String: Date] = [:]           // photo message id -> when all chunks last went out
     private var photoTries: [String: Int] = [:]
+    private var photoFolderMarked = false
     private let photoCache = NSCache<NSString, UIImage>()     // decoded pictures, so a redraw does not decode them again
     private var tickCount = 0
     private var savePending = false
@@ -124,6 +125,7 @@ final class ChatStore: ObservableObject {
 
     init() {
         let d = UserDefaults.standard
+        Self.removeLooseFiles()
         // A new user gets a random name once; it is saved now (didSet does not run in init), so it stays the same next launch.
         if d.string(forKey: "nickname") == nil { d.set("anon-\(Int.random(in: 1000...9999))", forKey: "nickname") }
         nickname = d.string(forKey: "nickname") ?? "anon"
@@ -246,6 +248,7 @@ final class ChatStore: ObservableObject {
         leftGroups = []; groupPending = [:]; groupAcks = [:]; alerts = []
         keyBook.replace([:]); handed = []; posts = []; photoSentAt = [:]; photoTries = [:]; photoProgress = [:]
         try? FileManager.default.removeItem(at: Self.photosDir); photoCache.removeAllObjects()
+        Self.removeLooseFiles()
         transport?.stop(); timer?.invalidate()
         router = nil; transport = nil; started = false; inflight = []
         KeyStore.wipe()
@@ -648,8 +651,28 @@ final class ChatStore: ObservableObject {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("photos", isDirectory: true)
     }
     private static func photoURL(_ id: String) -> URL {
-        try? FileManager.default.createDirectory(at: photosDir, withIntermediateDirectories: true)
+        if !FileManager.default.fileExists(atPath: photosDir.path) {
+            try? FileManager.default.createDirectory(at: photosDir, withIntermediateDirectories: true)
+            excludeFromBackup(photosDir)
+        }
         return photosDir.appendingPathComponent(id + ".img")
+    }
+
+    /// Chats, photos and contacts' keys stay on this phone: not in iCloud or computer backups (Move to another phone is the
+    /// way to take them along, encrypted with a password).
+    private static func excludeFromBackup(_ url: URL) {
+        var u = url, v = URLResourceValues(); v.isExcludedFromBackup = true
+        try? u.setResourceValues(v)
+    }
+
+    /// Files that should not outlive their use: transfer files made for Move to another phone, and documents unpacked for
+    /// a preview. Removed at launch and by Erase everything.
+    static func removeLooseFiles() {
+        let fm = FileManager.default
+        for f in (try? fm.contentsOfDirectory(at: fm.temporaryDirectory, includingPropertiesForKeys: nil)) ?? [] where f.pathExtension == "nearsend" {
+            try? fm.removeItem(at: f)
+        }
+        try? fm.removeItem(at: fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs", isDirectory: true))
     }
 
     /// Bytes of a stored photo (what went over Bluetooth), or nil when it is missing.
@@ -680,16 +703,40 @@ final class ChatStore: ObservableObject {
         addPhoto(bytes, in: id, voice: true)
     }
 
+    enum DocumentProblem: Error { case tooBig, unreadable }
+
+    /// A document from Files: wrapped with its name and sent like a photo (to the contact, or to each group member).
+    func sendDocument(_ url: URL, in id: String) -> DocumentProblem? {
+        guard id != publicChannelID, index(id) != nil else { return .unreadable }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let bytes = try? Data(contentsOf: url) else { return .unreadable }
+        guard let wrapped = DocumentFile.wrap(name: url.lastPathComponent, bytes: bytes) else { return bytes.isEmpty ? .unreadable : .tooBig }
+        addPhoto(wrapped, in: id, file: DocumentFile.unwrap(wrapped)?.name)
+        return nil
+    }
+
+    /// A received or sent document as a file with its own name, for the preview (kept in Caches, rebuilt when needed).
+    func documentURL(_ id: String) -> URL? {
+        guard let d = mediaData(id), let doc = DocumentFile.unwrap(d) else { return nil }
+        let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs/" + id, isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let url = dir.appendingPathComponent(doc.name)
+        guard (try? doc.bytes.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return nil }
+        return url
+    }
+
     /// Where a voice note's bytes are kept, for playing it.
     func mediaData(_ id: String) -> Data? { try? Data(contentsOf: Self.photoURL(id)) }
 
-    private func addPhoto(_ bytes: Data?, in id: String, voice: Bool = false) {
+    private func addPhoto(_ bytes: Data?, in id: String, voice: Bool = false, file: String? = nil) {
         guard let i = index(id) else { return }
         guard let bytes else { photoError = true; return }
         let pid = UUID().uuidString
         guard (try? bytes.write(to: Self.photoURL(pid), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { photoError = true; return }
         var m = Message(id: pid, text: "", date: .now, mine: true, state: .sending, photo: pid)
         if voice { m.voice = true }
+        m.file = file
         conversations[i].messages.append(m)
         save()
         if simulated {
@@ -770,7 +817,7 @@ final class ChatStore: ObservableObject {
             guard (try? bytes.write(to: Self.photoURL(photo), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return }
             let name = peers.first { $0.id == from }?.name ?? sent
             var m = Message(id: photo, text: "", date: .now, mine: false, sender: name, photo: photo, senderID: from)
-            if VoiceNote.looksLikeAudio(bytes) { m.voice = true }
+            if VoiceNote.looksLikeAudio(bytes) { m.voice = true } else if let doc = DocumentFile.unwrap(bytes) { m.file = doc.name }
             conversations[i].messages.append(m)
             if activeConversation != gid { conversations[i].unread += 1 }
             let groupName = conversations[i].peer.name
@@ -786,7 +833,7 @@ final class ChatStore: ObservableObject {
         if request { conversations[i].request = true }
         guard (try? bytes.write(to: Self.photoURL(photo), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return }
         var m = Message(id: photo, text: "", date: .now, mine: false, photo: photo)
-        if VoiceNote.looksLikeAudio(bytes) { m.voice = true }
+        if VoiceNote.looksLikeAudio(bytes) { m.voice = true } else if let doc = DocumentFile.unwrap(bytes) { m.file = doc.name }
         conversations[i].messages.append(m)
         if activeConversation != from { conversations[i].unread += 1 }
         alert(from, title: peer.name, body: hidePreviews ? localized("New message") : (m.mediaLabel ?? ""))
@@ -1040,6 +1087,8 @@ final class ChatStore: ObservableObject {
         let state = SavedState(nickname: nickname, conversations: conversations, verified: Array(verified), leftGroups: Array(leftGroups), keys: keys, blocked: Array(blocked))
         if let data = try? JSONEncoder().encode(state) {
             try? data.write(to: Self.fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            Self.excludeFromBackup(Self.fileURL)   // an atomic write makes a new file, so mark it each time
+            if !photoFolderMarked { photoFolderMarked = true; Self.excludeFromBackup(Self.photosDir) }   // folders from older versions
         }
     }
 

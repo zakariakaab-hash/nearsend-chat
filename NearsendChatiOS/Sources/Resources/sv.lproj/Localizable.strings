@@ -477,3 +477,11 @@
 "Hide offensive words" = "Dölj stötande ord";
 "Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "Meddelanden från andra med stötande ord döljs tills du trycker på dem. Kontrolleras bara på den här telefonen; inget skickas någonstans.";
 "Photos and voice messages reach each member when they are close to you." = "Foton och röstmeddelanden når varje medlem när de är nära dig.";
+"Document" = "Dokument";
+"Up to 60 KB, like a ticket or a short PDF" = "Upp till 60 kB, till exempel en biljett eller en kort PDF";
+"No camera on this device" = "Ingen kamera på den här enheten";
+"File too big for Bluetooth" = "Filen är för stor för Bluetooth";
+"Files up to 60 KB fit, like a ticket or a short PDF." = "Filer upp till 60 kB får plats, till exempel en biljett eller en kort PDF.";
+"Couldn't read this file" = "Det gick inte att läsa filen";
+"Hold to record" = "Håll in för att spela in";
+"%lld characters left" = "%lld tecken kvar";

@@ -479,4 +479,12 @@
     <string name="filter_toggle">Dölj stötande ord</string>
     <string name="filter_body">Meddelanden från andra med stötande ord döljs tills du trycker på dem. Kontrolleras bara på den här telefonen; inget skickas någonstans.</string>
     <string name="group_media_note">Foton och röstmeddelanden når varje medlem när de är nära dig.</string>
+    <string name="doc_row">Dokument</string>
+    <string name="doc_sub">Upp till 60 kB, till exempel en biljett eller en kort PDF</string>
+    <string name="cam_none">Ingen kamera på den här enheten</string>
+    <string name="doc_big">Filen är för stor för Bluetooth</string>
+    <string name="doc_big_body">Filer upp till 60 kB får plats, till exempel en biljett eller en kort PDF.</string>
+    <string name="doc_unread">Det gick inte att läsa filen</string>
+    <string name="hold_hint">Håll in för att spela in</string>
+    <string name="chars_left">%1$d tecken kvar</string>
 </resources>

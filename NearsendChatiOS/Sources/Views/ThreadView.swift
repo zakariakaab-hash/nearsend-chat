@@ -2,6 +2,8 @@
 import LocalAuthentication
 import MapKit
 import PhotosUI
+import QuickLook
+import UniformTypeIdentifiers
 import SwiftUI
 
 struct ThreadView: View {
@@ -23,9 +25,13 @@ struct ThreadView: View {
     @State private var bigPhoto: String?
     @State private var noPosition = false
     @State private var locationAsk: PermissionAsk?
+    @State private var pickDocument = false
+    @State private var previewDoc: URL?
+    @State private var docProblem: ChatStore.DocumentProblem?
     @State private var sendLocationWhenAllowed = false   // asked iOS from the attach sheet: send once allowed
     private static var offeredNotifications = false
     @State private var blockTarget: String?
+    @State private var profileOf: Peer?
     @State private var report: URL?
     @State private var replyTo: Message?
     @State private var forwarding: Message?
@@ -120,6 +126,7 @@ struct ThreadView: View {
                         hasCamera: UIImagePickerController.isSourceTypeAvailable(.camera)) { choice in
                 switch choice {
                 case .photo: afterAttach = { showPhotoPicker = true }
+                case .document: afterAttach = { pickDocument = true }
                 case .camera: afterAttach = { if let a = Permissions.camera(then: { showCamera = true }) { locationAsk = a } }
                 case .location:
                     if store.locationStatus == .notDetermined { afterAttach = { sendLocationWhenAllowed = true; store.requestLocation() } }
@@ -130,6 +137,16 @@ struct ThreadView: View {
             }
         }
         .photosPicker(isPresented: $showPhotoPicker, selection: $pickedPhoto, matching: .images)
+        .fileImporter(isPresented: $pickDocument, allowedContentTypes: [.item]) { r in
+            if case .success(let url) = r { docProblem = store.sendDocument(url, in: conversationID) }
+        }
+        .quickLookPreview($previewDoc)
+        .alert(docProblem == .tooBig ? "File too big for Bluetooth" : "Couldn't read this file",
+               isPresented: Binding(get: { docProblem != nil }, set: { if !$0 { docProblem = nil } })) {
+            Button("Close", role: .cancel) {}
+        } message: {
+            if docProblem == .tooBig { Text("Files up to 60 KB fit, like a ticket or a short PDF.") }
+        }
         .fullScreenCover(isPresented: $showCamera) {
             CameraPicker { img in
                 showCamera = false
@@ -150,6 +167,7 @@ struct ThreadView: View {
             }
         }
         .blockConfirmation(for: $blockTarget, store: store)
+        .sheet(item: $profileOf) { PeerInfoSheet(peer: $0).environmentObject(store) }
         .bottomConfirm(isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                        title: "Delete message?", message: "Only on this phone. The other person keeps their copy.",
                        action: "Delete for me") { if let m = deleting { store.deleteMessage(m.id, in: conversationID) } }
@@ -223,6 +241,15 @@ struct ThreadView: View {
                 .lineLimit(1...5).focused($focused).foregroundStyle(Theme.ink)
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .glass(radius: Theme.rField)
+                // Bluetooth fits 180 bytes per message: count down near the end so nothing is cut off by surprise.
+                .overlay(alignment: .bottomTrailing) {
+                    let left = MeshRouter.maxTextBytes - draft.utf8.count
+                    if left <= 30 {
+                        Text(verbatim: "\(left)").font(.caption2.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(left < 0 ? Color.red : Theme.inkSecondary).padding(.trailing, 12).padding(.bottom, 6)
+                            .accessibilityLabel(Text("\(max(left, 0)) characters left"))
+                    }
+                }
             if !isPublic {
                 Button { showAttach = true } label: {
                     Image(systemName: "plus").font(.system(size: 20, weight: .semibold)).foregroundStyle(Theme.link)
@@ -308,10 +335,11 @@ struct ThreadView: View {
 
     private func bubble(_ m: Message, isLastMine: Bool = false) -> Bubble {
         let group = isPublic || members != nil
-        // Report and Block on every message from someone else (App Store guideline 1.2), in private chats too.
-        let senderID = m.senderID ?? (group ? nil : livePeer.id)
-        let blockAction: (() -> Void)? = (!m.mine && senderID != nil) ? { blockTarget = senderID } : nil
-        let reportAction: (() -> Void)? = m.mine ? nil : { reportMessage(m) }
+        // Report and Block are on the person's profile: (i) in a private chat; tap the sender's name or picture in a group.
+        let openSender: (() -> Void)? = (!m.mine && group && m.senderID != nil) ? {
+            let sid = m.senderID ?? ""
+            profileOf = store.peers.first { $0.id == sid } ?? Peer(id: sid, name: m.sender ?? "?", hops: m.hops, rssi: -80)
+        } : nil
         let forwardAction: (() -> Void)? = m.photo == nil ? { forwarding = m } : nil
         let isPinnedNow = conversation?.pinnedMessage == m.id
         // Group chats read like Messages: the name on the first bubble of a run from one person, their picture beside the last.
@@ -325,19 +353,14 @@ struct ThreadView: View {
         return Bubble(message: m, hideOffensive: !m.mine && store.hides(m.text), showSender: group && first, avatarColumn: group, showAvatar: last, senderAvatar: pic,
                       showStatusText: isLastMine, photoBytes: m.mine ? m.photo.flatMap { store.photoSize($0) } : nil,
                       progress: store.photoProgress[m.id],
-                      loadPhoto: { store.loadPhoto($0) }, onOpenPhoto: { bigPhoto = $0 },
+                      loadPhoto: { store.loadPhoto($0) }, onOpenPhoto: { bigPhoto = $0 }, onOpenDocument: { previewDoc = store.documentURL($0) },
                       onRetry: { store.retry(m.id, in: conversationID) },
-                      onBlock: blockAction, onReport: reportAction,
+                      onOpenSender: openSender,
                       onReply: { replyTo = m; focused = true }, onForward: forwardAction,
                       onPin: { store.pinMessage(isPinnedNow ? nil : m.id, in: conversationID) }, isPinned: isPinnedNow,
                       onDelete: { deleting = m }, onInfo: m.mine ? { infoFor = m } : nil)
     }
 
-    private func reportMessage(_ m: Message) {
-        let direct = !isPublic && members == nil   // 1:1 chat: the sender is the other person
-        report = Support.reportURL(name: m.sender ?? livePeer.name, id: m.senderID ?? (direct ? livePeer.id : nil),
-                                   text: m.photo != nil ? (m.isVoice ? "[voice message]" : "[photo]") : m.text, date: m.date)
-    }
 
     /// Only an open, unlocked chat on screen counts as read (not a locked chat, not the phone in a pocket).
     private func readIfVisible() {
@@ -422,9 +445,9 @@ struct Bubble: View {
     var progress: Double? = nil
     var loadPhoto: (String) -> UIImage? = { _ in nil }
     var onOpenPhoto: (String) -> Void = { _ in }
+    var onOpenDocument: (String) -> Void = { _ in }
     var onRetry: () -> Void = {}
-    var onBlock: (() -> Void)? = nil       // set for other people's public-channel and group messages: long-press to block the sender
-    var onReport: (() -> Void)? = nil      // set for every message from someone else: long-press to report it by email
+    var onOpenSender: (() -> Void)? = nil  // groups and the Nearby channel: the sender's name or picture opens their profile
     var onReply: (() -> Void)? = nil
     var onForward: (() -> Void)? = nil
     var onPin: (() -> Void)? = nil
@@ -437,7 +460,7 @@ struct Bubble: View {
             if message.mine { Spacer(minLength: 60) }
             if avatarColumn && !message.mine {
                 Group {
-                    if showAvatar { Avatar(name: message.sender ?? "?", size: 28, avatar: senderAvatar) }
+                    if showAvatar { Avatar(name: message.sender ?? "?", size: 28, avatar: senderAvatar).onTapGesture { onOpenSender?() } }
                     else { Color.clear }
                 }
                 .frame(width: 28, height: 28).padding(.bottom, 18).accessibilityHidden(true)
@@ -445,8 +468,11 @@ struct Bubble: View {
             VStack(alignment: message.mine ? .trailing : .leading, spacing: 3) {
                 if showSender, !message.mine, let s = message.sender {
                     Text(verbatim: s).font(.caption2.weight(.semibold)).foregroundStyle(.white.opacity(0.9)).padding(.leading, 6)
+                        .onTapGesture { onOpenSender?() }.accessibilityAddTraits(onOpenSender == nil ? [] : .isButton)
                 }
-                if let pid = message.photo, message.isVoice {
+                if let pid = message.photo, message.isDocument {
+                    DocumentBubble(name: message.file ?? "", mine: message.mine, progress: progress).onTapGesture { onOpenDocument(pid) }
+                } else if let pid = message.photo, message.isVoice {
                     VoiceBubble(id: pid, mine: message.mine, progress: progress)
                 } else if let pid = message.photo {
                     PhotoBubble(image: loadPhoto(pid), progress: progress).onTapGesture { onOpenPhoto(pid) }
@@ -479,8 +505,6 @@ struct Bubble: View {
             if let onPin { Button { onPin() } label: { Label(isPinned ? "Unpin" : "Pin", systemImage: isPinned ? "pin.slash" : "pin") } }
             if message.mine, let onInfo { Button { onInfo() } label: { Label("Info", systemImage: "info.circle") } }
             if let onDelete { Button(role: .destructive) { onDelete() } label: { Label("Delete", systemImage: "trash") } }
-            if !message.mine, let onReport { Button { onReport() } label: { Label("Report", systemImage: "flag.fill") } }
-            if !message.mine, let onBlock { Button(role: .destructive) { onBlock() } label: { Label("Block", systemImage: "hand.raised.fill") } }
         }
     }
     /// Plain text, or a quoted line above the reply when the text starts with "↪ name: …".
@@ -541,7 +565,7 @@ struct Bubble: View {
     }
 }
 
-private struct BubbleBackground: ViewModifier {
+struct BubbleBackground: ViewModifier {
     let mine: Bool
     func body(content: Content) -> some View {
         if mine {
@@ -578,8 +602,14 @@ struct PeerInfoSheet: View {
                             .font(.footnote).foregroundStyle(Theme.inkSecondary)
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
-                PrimaryButton(title: peer.verified ? "Remove verification" : "Mark as verified") {
-                    store.toggleVerified(peer); dismiss()
+                // Marking as verified is the main step; taking it back is a quiet secondary button.
+                if peer.verified {
+                    Button { store.toggleVerified(peer); dismiss() } label: {
+                        Text("Remove verification").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.link)
+                            .frame(maxWidth: .infinity).padding(.vertical, 14).glass(radius: Theme.rButton)
+                    }
+                } else {
+                    PrimaryButton(title: "Mark as verified") { store.toggleVerified(peer); dismiss() }
                 }
                 let isBlocked = store.blocked.contains(peer.id)
                 if isBlocked { StatusPill(text: "Blocked · their messages are ignored", color: .red) }
@@ -742,6 +772,7 @@ extension Message {
     /// What lists, replies and notifications show for a photo or voice note.
     var mediaLabel: String? {
         guard photo != nil else { return nil }
+        if let file { return "\u{1F4C4} " + file }
         return isVoice ? "\u{1F3A4} " + localized("Voice message") : "\u{1F4F7} " + localized("Photo")
     }
 }
@@ -850,6 +881,8 @@ struct VoiceRecordButton: View {
     @State private var cancelling = false
     @State private var micAsk: PermissionAsk?
     @State private var checkedThisPress = false
+    @State private var pressStart: Date?
+    @State private var holdHint = false
 
     /// Records only when the microphone is allowed. The first time iOS asks (then hold the button again); if it is
     /// off or blocked, a sheet says so instead of starting.
@@ -870,15 +903,30 @@ struct VoiceRecordButton: View {
             .gesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { v in
+                        if pressStart == nil { pressStart = Date() }
                         if !recorder.isRecording && !cancelling { startIfAllowed() }
                         cancelling = v.translation.width < -90
                         if cancelling { recorder.stop(cancel: true) }
                     }
                     .onEnded { _ in
-                        if !cancelling { recorder.stop() }
+                        // A quick tap records nothing useful: drop it and say how it works.
+                        let quick = Date().timeIntervalSince(pressStart ?? Date()) < 0.4
+                        pressStart = nil
+                        if quick && recorder.isRecording {
+                            recorder.stop(cancel: true); holdHint = true
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { holdHint = false }
+                        } else if !cancelling { recorder.stop() }
                         cancelling = false; checkedThisPress = false
                     }
             )
+            .overlay(alignment: .top) {
+                if holdHint {
+                    Text("Hold to record").font(.caption.weight(.semibold)).foregroundStyle(.white).fixedSize()
+                        .padding(.horizontal, 10).padding(.vertical, 6).background(.black.opacity(0.75), in: Capsule())
+                        .offset(x: -30, y: -40).transition(.opacity).allowsHitTesting(false)
+                }
+            }
+            .animation(.easeOut(duration: 0.2), value: holdHint)
             .accessibilityLabel(Text(recorder.isRecording ? "Stop and send voice message" : "Record voice message"))
             .accessibilityAddTraits(.isButton)
             // VoiceOver cannot hold: activating starts recording, activating again sends it.
@@ -1012,7 +1060,7 @@ struct VoiceBubble: View {
 
 /// The + menu: "Send to <name>" and one row per kind of attachment, saying how it fits Bluetooth.
 private struct AttachSheet: View {
-    enum Choice { case photo, camera, location }
+    enum Choice { case photo, camera, document, location }
     let name: String
     let allowsMedia: Bool   // private chats and groups (not the open Nearby channel)
     var isGroup = false
@@ -1024,7 +1072,11 @@ private struct AttachSheet: View {
             VStack(spacing: 0) {
                 if allowsMedia {
                     row("Photo", "Made small, about 20 KB, so it fits Bluetooth", "photo", .photo)
-                    if hasCamera { Divider().padding(.leading, 70); row("Camera", "Take a photo and send it", "camera", .camera) }
+                    Divider().padding(.leading, 70)
+                    // Always listed; a device without a camera (iPad without one, the simulator) shows it as unavailable.
+                    row("Camera", hasCamera ? "Take a photo and send it" : "No camera on this device", "camera", .camera).disabled(!hasCamera).opacity(hasCamera ? 1 : 0.5)
+                    Divider().padding(.leading, 70)
+                    row("Document", "Up to 60 KB, like a ticket or a short PDF", "doc", .document)
                     Divider().padding(.leading, 70)
                 }
                 row("Location", "Your position as a map pin", "mappin.and.ellipse", .location)
@@ -1040,7 +1092,7 @@ private struct AttachSheet: View {
         }
         .padding(.horizontal, 16).padding(.top, 22).padding(.bottom, 8)
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(allowsMedia ? (hasCamera ? 360 : 290) + (isGroup ? 40 : 0) : 170)])
+        .presentationDetents([.height(allowsMedia ? 420 + (isGroup ? 44 : 0) : 170)])
         .presentationDragIndicator(.visible)
     }
     private func row(_ title: LocalizedStringKey, _ sub: LocalizedStringKey, _ icon: String, _ c: Choice) -> some View {

@@ -477,3 +477,11 @@
 "Hide offensive words" = "Скрывать оскорбительные слова";
 "Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "Сообщения других людей с оскорбительными словами скрыты, пока вы на них не нажмёте. Проверка только на этом телефоне; ничего никуда не отправляется.";
 "Photos and voice messages reach each member when they are close to you." = "Фото и голосовые сообщения доходят до каждого участника, когда он рядом с вами.";
+"Document" = "Документ";
+"Up to 60 KB, like a ticket or a short PDF" = "До 60 КБ, например билет или короткий PDF";
+"No camera on this device" = "На этом устройстве нет камеры";
+"File too big for Bluetooth" = "Файл слишком большой для Bluetooth";
+"Files up to 60 KB fit, like a ticket or a short PDF." = "Подходят файлы до 60 КБ, например билет или короткий PDF.";
+"Couldn't read this file" = "Не удалось прочитать этот файл";
+"Hold to record" = "Удерживайте для записи";
+"%lld characters left" = "Осталось символов: %lld";

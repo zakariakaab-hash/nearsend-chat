@@ -479,4 +479,12 @@
     <string name="filter_toggle">隐藏冒犯性词语</string>
     <string name="filter_body">他人发来的含冒犯性词语的消息会保持隐藏，轻点后才显示。仅在本机检查，不会发送任何内容。</string>
     <string name="group_media_note">照片和语音消息会在每位成员靠近你时送达。</string>
+    <string name="doc_row">文档</string>
+    <string name="doc_sub">最大 60 KB，例如门票或简短的 PDF</string>
+    <string name="cam_none">此设备没有相机</string>
+    <string name="doc_big">文件太大，无法通过蓝牙发送</string>
+    <string name="doc_big_body">最大 60 KB 的文件可以发送，例如门票或简短的 PDF。</string>
+    <string name="doc_unread">无法读取此文件</string>
+    <string name="hold_hint">按住录音</string>
+    <string name="chars_left">剩余 %1$d 个字符</string>
 </resources>

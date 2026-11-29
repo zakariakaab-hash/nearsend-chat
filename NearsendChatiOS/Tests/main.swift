@@ -317,5 +317,17 @@ check(!ContentFilter.isOffensive("Meet at the food trucks at 8?"), "filter: norm
 check(!ContentFilter.isOffensive("¿A qué hora nos vemos?"), "filter: Spanish 'hora' (hour) passes")
 check(!ContentFilter.isOffensive("Scunthorpe classic, assessment at 3"), "filter: words containing a bad word pass")
 check(!ContentFilter.isOffensive("Amina pede ajuda"), "filter: names and 'pede' (asks) pass")
+// Documents: the name travels with the file, safely; too big is refused before sending.
+do {
+    let pdf = Data("%PDF-1.4 ticket".utf8)
+    let w = DocumentFile.wrap(name: "Ticket.pdf", bytes: pdf)!
+    check(DocumentFile.isDocument(w) && !VoiceNote.looksLikeAudio(w), "a wrapped document is recognised, not taken for a voice note")
+    check(DocumentFile.unwrap(w)?.name == "Ticket.pdf" && DocumentFile.unwrap(w)?.bytes == pdf, "name and bytes come back unchanged")
+    check(DocumentFile.unwrap(DocumentFile.wrap(name: "../../etc/.hosts", bytes: pdf)!)?.name == "hosts", "folders and hidden-file dots are stripped from names")
+    check(DocumentFile.wrap(name: "big.pdf", bytes: Data(count: DocumentFile.maxBytes + 1)) == nil, "a file over the limit is refused")
+    check(!DocumentFile.isDocument(Data([0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3, 4])), "a JPEG photo is not a document")
+    let big = DocumentFile.wrap(name: String(repeating: "n", count: 200), bytes: Data(count: DocumentFile.maxBytes))!
+    check(big.count + 28 <= 90 * 700, "the biggest document still fits the photo limit once sealed")
+}
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)

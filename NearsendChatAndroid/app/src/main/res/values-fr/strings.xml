@@ -479,4 +479,12 @@
     <string name="filter_toggle">Masquer les mots offensants</string>
     <string name="filter_body">Les messages d\'autres personnes contenant des mots offensants restent masqués jusqu\'à ce que vous les touchiez. Vérifié sur ce téléphone uniquement ; rien n\'est envoyé.</string>
     <string name="group_media_note">Les photos et messages vocaux parviennent à chaque membre quand il est près de vous.</string>
+    <string name="doc_row">Document</string>
+    <string name="doc_sub">Jusqu\'à 60 Ko, comme un billet ou un court PDF</string>
+    <string name="cam_none">Pas d\'appareil photo sur cet appareil</string>
+    <string name="doc_big">Fichier trop volumineux pour le Bluetooth</string>
+    <string name="doc_big_body">Les fichiers jusqu\'à 60 Ko passent, comme un billet ou un court PDF.</string>
+    <string name="doc_unread">Impossible de lire ce fichier</string>
+    <string name="hold_hint">Maintenez pour enregistrer</string>
+    <string name="chars_left">%1$d caractères restants</string>
 </resources>

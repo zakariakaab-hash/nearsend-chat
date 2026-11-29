@@ -75,7 +75,44 @@ struct Message: Identifiable, Hashable, Codable {
     var readAt: Date? = nil        // our messages: when the read receipt arrived
     var readSent: Bool? = nil      // their messages: we already told them we read it
     var voice: Bool? = nil         // `photo` holds a voice note (AAC in .m4a), not a picture; it travels the same way
+    var file: String? = nil        // `photo` holds a document with this name (wrapped by `DocumentFile`), not a picture
     var isVoice: Bool { voice == true }
+    var isDocument: Bool { file != nil }
+}
+
+/// Documents travel like photos (PROTOCOL.md section 11.2), wrapped so the receiver knows the name:
+/// "NSDOC1", one byte with the name's UTF-8 length, the name, then the file. Up to `maxBytes`, so the sealed copy fits
+/// the photo limit (90 chunks of 700 bytes).
+enum DocumentFile {
+    static let magic = Data("NSDOC1".utf8)
+    static let maxBytes = 62_000
+
+    static func wrap(name: String, bytes: Data) -> Data? {
+        guard !bytes.isEmpty, bytes.count <= maxBytes else { return nil }
+        var n = Data(clean(name).utf8)
+        while n.count > 120 { n = Data(String(decoding: n.dropLast(), as: UTF8.self).utf8) }
+        var out = magic; out.append(UInt8(n.count)); out.append(n); out.append(bytes)
+        return out
+    }
+
+    static func isDocument(_ d: Data) -> Bool { d.count > magic.count + 1 && d.prefix(magic.count) == magic }
+
+    static func unwrap(_ d: Data) -> (name: String, bytes: Data)? {
+        guard isDocument(d) else { return nil }
+        let len = Int(d[d.startIndex + magic.count]), start = d.startIndex + magic.count + 1
+        guard start + len <= d.endIndex else { return nil }
+        let name = clean(String(decoding: d[start..<(start + len)], as: UTF8.self))
+        return (name.isEmpty ? "Document" : name, Data(d[(start + len)...]))
+    }
+
+    /// A name that is safe as a file name: no folders, no hidden files, no control characters.
+    static func clean(_ name: String) -> String {
+        let last = name.split(whereSeparator: { $0 == "/" || $0 == "\\" }).last.map(String.init) ?? ""
+        let kept = last.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) }
+        var s = String(String.UnicodeScalarView(kept)).trimmingCharacters(in: .whitespaces)
+        while s.hasPrefix(".") { s.removeFirst() }
+        return s
+    }
 }
 
 /// Voice notes are sent like photos (PROTOCOL.md section 11): the receiver tells them apart by the MPEG-4 "ftyp" box.

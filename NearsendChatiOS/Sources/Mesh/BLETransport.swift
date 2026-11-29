@@ -71,7 +71,10 @@ final class BLETransport: NSObject {
         // Nearby card says Bluetooth is off and where to turn it on instead.
         central = CBCentralManager(delegate: self, queue: .main, options: [CBCentralManagerOptionRestoreIdentifierKey: Self.centralRestoreID,
                                                                          CBCentralManagerOptionShowPowerAlertKey: false])
-        peripheralManager = CBPeripheralManager(delegate: self, queue: .main, options: [CBPeripheralManagerOptionRestoreIdentifierKey: Self.peripheralRestoreID])
+        // Bluetooth off: iOS's own alert ("would like to use Bluetooth for new connections", with Settings) comes from this
+        // manager, once; its Settings button is the only way into Settings › Bluetooth. The central keeps quiet so it shows once.
+        peripheralManager = CBPeripheralManager(delegate: self, queue: .main, options: [CBPeripheralManagerOptionRestoreIdentifierKey: Self.peripheralRestoreID,
+                                                                                        CBPeripheralManagerOptionShowPowerAlertKey: true])
         // Reading signal strength keeps the radio busy: every 6 s, or every 30 s when saving battery.
         timer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
             guard let self else { return }

@@ -479,4 +479,12 @@
     <string name="filter_toggle">Ocultar palavras ofensivas</string>
     <string name="filter_body">As mensagens de outras pessoas com palavras ofensivas ficam ocultas até lhes tocar. Verificado apenas neste telemóvel; nada é enviado.</string>
     <string name="group_media_note">As fotos e mensagens de voz chegam a cada membro quando estiver perto de si.</string>
+    <string name="doc_row">Documento</string>
+    <string name="doc_sub">Até 60 KB, como um bilhete ou um PDF curto</string>
+    <string name="cam_none">Este dispositivo não tem câmara</string>
+    <string name="doc_big">Ficheiro demasiado grande para Bluetooth</string>
+    <string name="doc_big_body">Cabem ficheiros até 60 KB, como um bilhete ou um PDF curto.</string>
+    <string name="doc_unread">Não foi possível ler este ficheiro</string>
+    <string name="hold_hint">Mantenha premido para gravar</string>
+    <string name="chars_left">Restam %1$d caracteres</string>
 </resources>

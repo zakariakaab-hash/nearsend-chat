@@ -477,3 +477,11 @@
 "Hide offensive words" = "Anstößige Wörter ausblenden";
 "Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "Nachrichten anderer mit anstößigen Wörtern bleiben ausgeblendet, bis du darauf tippst. Nur auf diesem Telefon geprüft; nichts wird gesendet.";
 "Photos and voice messages reach each member when they are close to you." = "Fotos und Sprachnachrichten erreichen jedes Mitglied, wenn es in deiner Nähe ist.";
+"Document" = "Dokument";
+"Up to 60 KB, like a ticket or a short PDF" = "Bis 60 KB, etwa ein Ticket oder ein kurzes PDF";
+"No camera on this device" = "Keine Kamera auf diesem Gerät";
+"File too big for Bluetooth" = "Datei zu groß für Bluetooth";
+"Files up to 60 KB fit, like a ticket or a short PDF." = "Dateien bis 60 KB passen, etwa ein Ticket oder ein kurzes PDF.";
+"Couldn't read this file" = "Diese Datei konnte nicht gelesen werden";
+"Hold to record" = "Zum Aufnehmen gedrückt halten";
+"%lld characters left" = "Noch %lld Zeichen";

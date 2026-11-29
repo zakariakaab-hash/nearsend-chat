@@ -358,7 +358,6 @@ struct ConnectionView: View {
     @EnvironmentObject var store: ChatStore
     @ObservedObject private var power = PowerMode.shared
     @State private var batteryLow = false
-    @State private var bluetoothOff = false
 
     private var direct: Int { max(0, store.peers.count - store.relayedCount) }
 
@@ -375,7 +374,7 @@ struct ConnectionView: View {
             if !store.simulated && ["off", "unauthorized"].contains(store.bluetoothState) {
                 Section {
                     if store.bluetoothState == "off" {
-                        Button { bluetoothOff = true } label: { Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right") }
+                        Button { BluetoothPowerAlert.show() } label: { Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right") }
                     } else {
                         Button { SystemSettings.open() } label: { Label("Open Settings", systemImage: "gear") }
                     }
@@ -397,8 +396,6 @@ struct ConnectionView: View {
             }
         }
         .onAppear { batteryLow = PowerMode.batteryLow }
-        .permissionDialog(isPresented: $bluetoothOff, ask: .bluetoothOff, onPrimary: {})
-        .onChange(of: store.bluetoothState) { _, s in if s == "on" { bluetoothOff = false } }
     }
 
     /// Why Bluetooth looks for phones less often right now, if it does.

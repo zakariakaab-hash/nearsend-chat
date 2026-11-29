@@ -93,14 +93,16 @@ struct PostCard: View {
     @EnvironmentObject var store: ChatStore
     let post: Post
     @State private var revealed = false
-    @State private var blockTarget: String?
-    @State private var report: URL?
+    @State private var profile: Peer?
     var body: some View {
         Card(padding: 14) {
             HStack(alignment: .top, spacing: 12) {
                 Image(systemName: "megaphone.fill").font(.title3).foregroundStyle(Theme.actionBlue).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
+                    // Report and Block live on the person's profile: tap the name.
                     Text(verbatim: post.mine ? post.name + " (" + localized("You") + ")" : post.name).font(.subheadline.weight(.semibold))
+                        .onTapGesture { if !post.mine { profile = store.peers.first { $0.id == post.from } ?? Peer(id: post.from, name: post.name, hops: post.hops, rssi: -80) } }
+                        .accessibilityAddTraits(post.mine ? [] : .isButton)
                     if !post.mine && !revealed && store.hides(post.text) {
                         Button { revealed = true } label: {
                             Label("Hidden: may be offensive. Tap to show.", systemImage: "eye.slash").font(.subheadline)
@@ -116,14 +118,7 @@ struct PostCard: View {
                 Spacer(minLength: 0)
             }.frame(maxWidth: .infinity, alignment: .leading)
         }
-        .contextMenu {
-            if !post.mine {
-                Button { report = Support.reportURL(name: post.name, id: post.from, text: post.text) } label: { Label("Report", systemImage: "flag.fill") }
-                Button(role: .destructive) { blockTarget = post.from } label: { Label("Block", systemImage: "hand.raised.fill") }
-            }
-        }
-        .blockConfirmation(for: $blockTarget, store: store)
-        .opensMail($report)
+        .sheet(item: $profile) { PeerInfoSheet(peer: $0).environmentObject(store) }
     }
     @ViewBuilder private var left: some View {
         let secs = post.exp.timeIntervalSinceNow
@@ -227,6 +222,29 @@ struct PhotoBubble: View {
     }
 }
 
+/// A document in a chat: its icon, name and kind; a tap opens the system preview (QuickLook).
+struct DocumentBubble: View {
+    let name: String
+    let mine: Bool
+    var progress: Double? = nil
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "doc.text.fill").font(.system(size: 26)).foregroundStyle(mine ? .white : Theme.actionBlue)
+                .frame(width: 40, height: 46).background((mine ? Color.white : Theme.actionBlue).opacity(0.15), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: name).font(.subheadline.weight(.semibold)).lineLimit(2)
+                if let progress { Text(verbatim: "\(Int(progress * 100))%").font(.caption) }
+                else { Text(verbatim: (name as NSString).pathExtension.uppercased()).font(.caption).opacity(0.75) }
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(mine ? Color.white : Theme.ink)
+        .padding(10).frame(maxWidth: 260, alignment: .leading)
+        .modifier(BubbleBackground(mine: mine))
+        .accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)
+    }
+}
+
 /// The body of `bottomConfirm`: sized to its content, like WhatsApp's delete sheet.
 struct ConfirmSheet: View {
     let title: LocalizedStringKey
@@ -264,27 +282,15 @@ struct ConfirmSheet: View {
 
 // MARK: - Permission sheets
 
-/// What a permission sheet explains. The first time, iOS asks with its own alert and no sheet of ours. This sheet is
-/// for later: when something is off or was refused, it says so and leads to the switch (icon, title, one honest
-/// paragraph, a small picture of what it is for, large buttons).
+/// A permission that is off or blocked, shown as a plain iOS alert (`permissionDialog`). The first time, iOS asks with its own
+/// prompt and the app shows nothing of its own.
 enum PermissionAsk: String, Identifiable {
-    case bluetoothOff, bluetoothDenied, locationDenied, locationServicesOff
+    case bluetoothDenied, locationDenied, locationServicesOff
     case cameraDenied, microphoneDenied, restricted
     var id: String { rawValue }
-    var isBluetooth: Bool { [.bluetoothOff, .bluetoothDenied].contains(self) }
-    var isLocation: Bool { [.locationDenied, .locationServicesOff].contains(self) }
-    var symbol: String {
-        switch self {
-        case .cameraDenied: "camera.fill"
-        case .microphoneDenied: "mic.fill"
-        case .restricted: "lock.fill"
-        default: isBluetooth ? "antenna.radiowaves.left.and.right" : "location.fill"
-        }
-    }
 
     var title: String {
         switch self {
-        case .bluetoothOff: "Bluetooth is off"
         case .bluetoothDenied: "Bluetooth is not allowed"
         case .locationDenied: "Location is off for Nearsend Chat"
         case .locationServicesOff: "Location Services is off"
@@ -295,7 +301,6 @@ enum PermissionAsk: String, Identifiable {
     }
     var message: String {
         switch self {
-        case .bluetoothOff: "Swipe down from the top-right corner to open Control Center, and tap Bluetooth so it turns blue. Apps can't turn it on for you."
         case .bluetoothDenied: "Nearsend Chat needs Bluetooth to find people nearby. Turn it on in Settings › Nearsend Chat › Bluetooth."
         case .locationDenied: "To share your position, allow location in Settings › Nearsend Chat › Location."
         case .locationServicesOff: "Attaching your position needs Location Services. Tap Turn on Location Services, then Settings, and switch it on."
@@ -304,168 +309,14 @@ enum PermissionAsk: String, Identifiable {
         case .restricted: "This is turned off by Screen Time or a profile on this iPhone, so Nearsend Chat's own settings can't change it. Ask whoever manages the phone, or check Settings › Screen Time › Content & Privacy Restrictions."
         }
     }
-    var chip: LocalizedStringKey {
-        switch self {
-        case .bluetoothOff, .bluetoothDenied: "No internet needed"
-        case .locationDenied, .locationServicesOff: "Only when you share"
-        case .cameraDenied, .microphoneDenied: "Only while you use it"
-        case .restricted: "Managed by Screen Time"
-        }
-    }
     var primary: LocalizedStringKey {
         switch self {
-        case .restricted, .bluetoothOff: "OK"
+        case .restricted: "OK"
         case .bluetoothDenied, .locationDenied, .cameraDenied, .microphoneDenied: "Open Settings"
         case .locationServicesOff: "Turn on Location Services"
         }
     }
-    var hasSecondary: Bool { self != .restricted && self != .bluetoothOff }
-}
-
-/// A dialog like iOS's own permission prompts: a solid card in the middle of a dimmed screen, fading in and out.
-/// Presented with `.permissionDialog(...)`, which shows it full screen with a clear background and no slide.
-struct PermissionSheet: View {
-    let ask: PermissionAsk
-    /// Off at the end of onboarding: "Not now" would leave the person stuck on the last page.
-    var allowsLater = true
-    var onPrimary: () -> Void = {}
-    /// Called when the dialog closes without the main button (Not now).
-    var onLater: () -> Void = {}
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var shown = false
-    @State private var acted = false
-
-    var body: some View {
-        ZStack {
-            Color.black.opacity(shown ? 0.45 : 0).ignoresSafeArea()
-            card
-                .opacity(shown ? 1 : 0)
-                .scaleEffect(shown || reduceMotion ? 1 : 0.92)
-        }
-        .presentationBackground(.clear)
-        .onAppear { withAnimation(.easeOut(duration: 0.22)) { shown = true } }
-        .onDisappear { if !acted { onLater() } }
-    }
-
-    private var card: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                ZStack(alignment: .bottomTrailing) {
-                    Image(systemName: ask.symbol)
-                        .font(.system(size: 30, weight: .semibold)).foregroundStyle(.white)
-                        .frame(width: 66, height: 66)
-                        .background(LinearGradient(colors: [Color(hex: 0x3F8CFF), Theme.actionBlue], startPoint: .top, endPoint: .bottom),
-                                    in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    Image(systemName: "hand.raised.fill").font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
-                        .frame(width: 26, height: 26).background(Theme.actionBlue, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).stroke(Color(.secondarySystemGroupedBackground), lineWidth: 2))
-                        .offset(x: 8, y: 7)
-                }
-                .padding(.top, 4).accessibilityHidden(true)
-                Text(verbatim: onDevice(ask.title)).font(.title3.weight(.bold)).foregroundStyle(.primary).fixedSize(horizontal: false, vertical: true)
-                Text(verbatim: onDevice(ask.message)).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                illustration.frame(height: 150).clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .overlay(alignment: .topLeading) {
-                        Label { Text(ask.chip) } icon: { Image(systemName: ask.isBluetooth ? "wifi.slash" : "hand.tap.fill") }
-                            .font(.footnote.weight(.semibold)).foregroundStyle(Theme.actionBlue)
-                            .padding(.horizontal, 10).padding(.vertical, 6).background(.white, in: Capsule()).padding(8)
-                    }
-                    .accessibilityHidden(true)
-                    .padding(.bottom, 4)
-                VStack(spacing: 10) {
-                    Button { close(acted: true); onPrimary() } label: {
-                        Text(ask.primary).font(.headline).frame(maxWidth: .infinity, minHeight: 50)
-                            .foregroundStyle(.white).background(Theme.actionBlue, in: Capsule())
-                    }
-                    if ask.hasSecondary && allowsLater {
-                        Button { close(acted: false) } label: {
-                            Text("Not now").font(.headline).frame(maxWidth: .infinity, minHeight: 50)
-                                .foregroundStyle(.primary).background(Color.primary.opacity(0.08), in: Capsule())
-                        }.buttonStyle(.plain)
-                    }
-                }
-            }
-            .padding(22)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: 400)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 32, style: .continuous))
-        .shadow(color: .black.opacity(0.25), radius: 24, y: 8)
-        .padding(.horizontal, 22)
-    }
-
-    /// Fades out, then closes without the slide-down a full-screen cover would otherwise use.
-    private func close(acted: Bool) {
-        self.acted = acted
-        withAnimation(.easeIn(duration: 0.16)) { shown = false }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.17) {
-            var t = Transaction(); t.disablesAnimations = true
-            withTransaction(t) { dismiss() }
-        }
-    }
-
-    @ViewBuilder private var illustration: some View {
-        if ask.isBluetooth { RadarPicture() }
-        else if ask.isLocation { MapPicture() }
-        else {
-            ZStack {
-                LinearGradient(colors: [Color(hex: 0xE8F1FF), Color(hex: 0xD3E4FF)], startPoint: .top, endPoint: .bottom)
-                Image(systemName: ask.symbol).font(.system(size: 64, weight: .regular)).foregroundStyle(Theme.actionBlue.opacity(0.75))
-            }
-        }
-    }
-}
-
-/// You in the middle, friends around you on rings: what Bluetooth is for.
-private struct RadarPicture: View {
-    var body: some View {
-        GeometryReader { g in
-            let c = CGPoint(x: g.size.width / 2, y: g.size.height / 2 + 10)
-            ZStack {
-                LinearGradient(colors: [Color(hex: 0xE8F1FF), Color(hex: 0xD3E4FF)], startPoint: .top, endPoint: .bottom)
-                ForEach(1...3, id: \.self) { i in
-                    Circle().stroke(Theme.actionBlue.opacity(0.18), lineWidth: 1.5)
-                        .frame(width: CGFloat(i) * 70, height: CGFloat(i) * 70).position(c)
-                }
-                ForEach(Array([("🦊", -0.9, 0.5), ("🌻", 0.35, 0.75), ("⚽️", 2.4, 1.0)].enumerated()), id: \.offset) { _, f in
-                    Text(f.0).font(.system(size: 22)).frame(width: 38, height: 38).background(.white, in: Circle())
-                        .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
-                        .position(x: c.x + cos(f.1) * 105 * f.2 * 0.66, y: c.y + sin(f.1) * 105 * f.2 * 0.5)
-                }
-                Circle().fill(Theme.actionBlue).frame(width: 22, height: 22).overlay(Circle().stroke(.white, lineWidth: 3))
-                    .shadow(color: Theme.actionBlue.opacity(0.5), radius: 8).position(c)
-            }
-        }
-    }
-}
-
-/// A small drawn map with your position: what location is for. Drawn, not loaded, so it works with no internet.
-private struct MapPicture: View {
-    var body: some View {
-        Canvas { ctx, size in
-            ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(hex: 0xF3EEE2)))
-            ctx.fill(Path(ellipseIn: CGRect(x: -40, y: size.height * 0.45, width: size.width * 0.55, height: size.height * 0.9)),
-                     with: .color(Color(hex: 0xC9E6B4)))
-            ctx.fill(Path(roundedRect: CGRect(x: size.width * 0.62, y: 18, width: size.width * 0.3, height: 52), cornerRadius: 10),
-                     with: .color(Color(hex: 0xC9E6B4)))
-            var roads = Path()
-            roads.move(to: CGPoint(x: 0, y: size.height * 0.3)); roads.addLine(to: CGPoint(x: size.width, y: size.height * 0.62))
-            roads.move(to: CGPoint(x: size.width * 0.38, y: 0)); roads.addLine(to: CGPoint(x: size.width * 0.58, y: size.height))
-            roads.move(to: CGPoint(x: size.width * 0.75, y: 0)); roads.addLine(to: CGPoint(x: size.width * 0.9, y: size.height))
-            ctx.stroke(roads, with: .color(.white), lineWidth: 9)
-            var highway = Path()
-            highway.move(to: CGPoint(x: size.width * 0.15, y: size.height)); highway.addLine(to: CGPoint(x: size.width, y: size.height * 0.78))
-            ctx.stroke(highway, with: .color(Color(hex: 0xB9B9C3)), lineWidth: 12)
-        }
-        .overlay {
-            Circle().fill(Theme.actionBlue).frame(width: 22, height: 22).overlay(Circle().stroke(.white, lineWidth: 3))
-                .shadow(color: .black.opacity(0.2), radius: 4)
-                .background(Circle().fill(Theme.actionBlue.opacity(0.15)).frame(width: 70, height: 70))
-                .offset(x: 10, y: 6)
-        }
-    }
+    var hasSecondary: Bool { self != .restricted }
 }
 
 /// Each framework's own permission status mapped onto the shared `PermissionStatus` (see `PermissionStep`), plus the
@@ -532,20 +383,27 @@ enum Permissions {
 }
 
 extension View {
-    /// Shows a permission dialog over everything (tab bar included), fading in instead of sliding up.
+    /// A permission that is off or blocked: a plain iOS alert with one line on how to fix it, the main button
+    /// (Open Settings, Turn on Location Services or OK) and Not now.
     func permissionDialog(item: Binding<PermissionAsk?>, allowsLater: Bool = true,
                           onPrimary: @escaping (PermissionAsk) -> Void, onLater: @escaping (PermissionAsk) -> Void = { _ in }) -> some View {
-        fullScreenCover(item: item) { a in
-            PermissionSheet(ask: a, allowsLater: allowsLater, onPrimary: { onPrimary(a) }, onLater: { onLater(a) })
+        alert(Text(verbatim: item.wrappedValue.map { onDevice($0.title) } ?? ""),
+              isPresented: Binding(get: { item.wrappedValue != nil }, set: { if !$0 { item.wrappedValue = nil } }),
+              presenting: item.wrappedValue) { a in
+            Button(a.primary) { onPrimary(a) }
+            if a.hasSecondary && allowsLater { Button("Not now", role: .cancel) { onLater(a) } }
+        } message: { a in
+            Text(verbatim: onDevice(a.message))
         }
-        .transaction(value: item.wrappedValue) { $0.disablesAnimations = true }
     }
 
     func permissionDialog(isPresented: Binding<Bool>, ask: PermissionAsk, allowsLater: Bool = true,
                           onPrimary: @escaping () -> Void, onLater: @escaping () -> Void = {}) -> some View {
-        fullScreenCover(isPresented: isPresented) {
-            PermissionSheet(ask: ask, allowsLater: allowsLater, onPrimary: onPrimary, onLater: onLater)
+        alert(Text(verbatim: onDevice(ask.title)), isPresented: isPresented) {
+            Button(ask.primary) { onPrimary() }
+            if ask.hasSecondary && allowsLater { Button("Not now", role: .cancel) { onLater() } }
+        } message: {
+            Text(verbatim: onDevice(ask.message))
         }
-        .transaction(value: isPresented.wrappedValue) { $0.disablesAnimations = true }
     }
 }

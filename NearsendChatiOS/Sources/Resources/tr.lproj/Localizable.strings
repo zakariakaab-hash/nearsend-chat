@@ -477,3 +477,11 @@
 "Hide offensive words" = "Rahatsız edici kelimeleri gizle";
 "Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "Başkalarından gelen ve rahatsız edici kelimeler içeren mesajlar, dokunana kadar gizli kalır. Yalnızca bu telefonda kontrol edilir; hiçbir şey gönderilmez.";
 "Photos and voice messages reach each member when they are close to you." = "Fotoğraflar ve sesli mesajlar her üyeye, size yakın olduğunda ulaşır.";
+"Document" = "Belge";
+"Up to 60 KB, like a ticket or a short PDF" = "60 KB'a kadar, örneğin bir bilet veya kısa bir PDF";
+"No camera on this device" = "Bu cihazda kamera yok";
+"File too big for Bluetooth" = "Dosya Bluetooth için çok büyük";
+"Files up to 60 KB fit, like a ticket or a short PDF." = "60 KB'a kadar dosyalar sığar, örneğin bir bilet veya kısa bir PDF.";
+"Couldn't read this file" = "Bu dosya okunamadı";
+"Hold to record" = "Kaydetmek için basılı tutun";
+"%lld characters left" = "%lld karakter kaldı";

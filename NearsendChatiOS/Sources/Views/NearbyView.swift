@@ -36,7 +36,7 @@ struct NearbyView: View {
             // switch Bluetooth on). Not allowed: our page in Settings has the switch.
             .permissionDialog(item: $ask, onPrimary: { a in if a == .bluetoothDenied { SystemSettings.open() } })
             #if DEBUG
-            // Simulator check of the dialogs: launch with -permissionDemo bluetoothOff|bluetoothDenied|locationDenied|…
+            // Simulator check of the dialogs: launch with -permissionDemo bluetoothDenied|locationDenied|…
             .onAppear { if let d = UserDefaults.standard.string(forKey: "permissionDemo"), let a = PermissionAsk(rawValue: d) { ask = a } }
             #endif
             // Bluetooth off or not allowed: say so once per launch, in a sheet like iOS's own prompts.
@@ -48,7 +48,8 @@ struct NearbyView: View {
                 Self.toldThisLaunch.insert(s)
                 // Wait for onboarding's screen change to finish, or iOS refuses to show this one.
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                    if store.bluetoothState == s { ask = s == "off" ? .bluetoothOff : .bluetoothDenied }
+                    // Off: iOS shows its own alert. Not allowed: our alert with Open Settings (the app's own page).
+                    if store.bluetoothState == s, s == "unauthorized" { ask = .bluetoothDenied }
                 }
             }
         }
@@ -90,7 +91,7 @@ struct NearbyView: View {
                     if needsSettings && store.bluetoothState == "unauthorized" {
                         Button("Open Settings") { SystemSettings.open() }.font(.footnote.weight(.semibold)).foregroundStyle(Theme.link)
                     } else if needsSettings {
-                        Button { ask = .bluetoothOff } label: {
+                        Button { BluetoothPowerAlert.show() } label: {
                             Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right").font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 14).frame(minHeight: 40)
                                 .foregroundStyle(.white).background(Theme.actionBlue, in: Capsule())
@@ -251,7 +252,8 @@ struct RadarView: View {
 
                 // Ring names at the top of each ring, where no one is placed.
                 ForEach(0..<4, id: \.self) { i in
-                    Text(Self.ringNames[i]).font(.system(size: 9, weight: .semibold)).foregroundStyle(Theme.inkSecondary)
+                    Text(Self.ringNames[i]).font(.system(.caption2, weight: .semibold)).dynamicTypeSize(...DynamicTypeSize.xxxLarge)   // grows with the text size, capped so rings stay readable
+                        .foregroundStyle(Theme.inkSecondary)
                         .lineLimit(1).fixedSize()
                         .padding(.horizontal, 4).background(Capsule().fill(Theme.glassFill))
                         .position(x: c.x, y: c.y - size * Self.rings[i] / 2)

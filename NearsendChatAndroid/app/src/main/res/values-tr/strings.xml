@@ -479,4 +479,12 @@
     <string name="filter_toggle">Rahatsız edici kelimeleri gizle</string>
     <string name="filter_body">Başkalarından gelen ve rahatsız edici kelimeler içeren mesajlar, dokunana kadar gizli kalır. Yalnızca bu telefonda kontrol edilir; hiçbir şey gönderilmez.</string>
     <string name="group_media_note">Fotoğraflar ve sesli mesajlar her üyeye, size yakın olduğunda ulaşır.</string>
+    <string name="doc_row">Belge</string>
+    <string name="doc_sub">60 KB\'a kadar, örneğin bir bilet veya kısa bir PDF</string>
+    <string name="cam_none">Bu cihazda kamera yok</string>
+    <string name="doc_big">Dosya Bluetooth için çok büyük</string>
+    <string name="doc_big_body">60 KB\'a kadar dosyalar sığar, örneğin bir bilet veya kısa bir PDF.</string>
+    <string name="doc_unread">Bu dosya okunamadı</string>
+    <string name="hold_hint">Kaydetmek için basılı tutun</string>
+    <string name="chars_left">%1$d karakter kaldı</string>
 </resources>

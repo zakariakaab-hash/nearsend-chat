@@ -477,3 +477,11 @@
 "Hide offensive words" = "Hide offensive words";
 "Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere.";
 "Photos and voice messages reach each member when they are close to you." = "Photos and voice messages reach each member when they are close to you.";
+"Document" = "Document";
+"Up to 60 KB, like a ticket or a short PDF" = "Up to 60 KB, like a ticket or a short PDF";
+"No camera on this device" = "No camera on this device";
+"File too big for Bluetooth" = "File too big for Bluetooth";
+"Files up to 60 KB fit, like a ticket or a short PDF." = "Files up to 60 KB fit, like a ticket or a short PDF.";
+"Couldn't read this file" = "Couldn't read this file";
+"Hold to record" = "Hold to record";
+"%lld characters left" = "%lld characters left";

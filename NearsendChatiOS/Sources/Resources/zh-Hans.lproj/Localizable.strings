@@ -477,3 +477,11 @@
 "Hide offensive words" = "隐藏冒犯性词语";
 "Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "他人发来的含冒犯性词语的消息会保持隐藏，轻点后才显示。仅在本机检查，不会发送任何内容。";
 "Photos and voice messages reach each member when they are close to you." = "照片和语音消息会在每位成员靠近你时送达。";
+"Document" = "文档";
+"Up to 60 KB, like a ticket or a short PDF" = "最大 60 KB，例如门票或简短的 PDF";
+"No camera on this device" = "此设备没有相机";
+"File too big for Bluetooth" = "文件太大，无法通过蓝牙发送";
+"Files up to 60 KB fit, like a ticket or a short PDF." = "最大 60 KB 的文件可以发送，例如门票或简短的 PDF。";
+"Couldn't read this file" = "无法读取此文件";
+"Hold to record" = "按住录音";
+"%lld characters left" = "剩余 %lld 个字符";
