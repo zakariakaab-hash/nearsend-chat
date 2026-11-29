@@ -14,6 +14,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Clearer messages when a permission is off
 • A counter shows when a message is close to the length limit
 • Your chats stay on your phone: they are no longer included in iCloud backups (use Move to another phone instead)
+• New warm sounds for messages and SOS, and soft tones in the open chat
+• Battery saver is now on the You page, and Nearby suggests it when your battery is low
 • Small fixes and improvements
 ```
 
@@ -28,6 +30,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Tydligare meddelanden när en behörighet är avstängd
 • En räknare visar när ett meddelande närmar sig längdgränsen
 • Dina chattar stannar på telefonen: de ingår inte längre i iCloud-säkerhetskopior (använd Flytta till en annan telefon i stället)
+• Nya varma ljud för meddelanden och SOS, och mjuka ljud i den öppna chatten
+• Batterisparläget finns nu på Du-sidan, och I närheten föreslår det när batteriet är lågt
 • Små rättelser och förbättringar
 ```
 
@@ -42,6 +46,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Mensajes más claros cuando un permiso está desactivado
 • Un contador avisa cuando un mensaje se acerca al límite de longitud
 • Tus chats se quedan en tu teléfono: ya no se incluyen en las copias de seguridad de iCloud (usa Pasar a otro teléfono)
+• Nuevos sonidos cálidos para mensajes y SOS, y tonos suaves en el chat abierto
+• El ahorro de batería está ahora en la página Tú, y Cerca lo sugiere cuando queda poca batería
 • Pequeñas correcciones y mejoras
 ```
 
@@ -56,6 +62,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Messages plus clairs lorsqu'une autorisation est désactivée
 • Un compteur s'affiche quand un message approche de la longueur maximale
 • Vos discussions restent sur votre téléphone : elles ne sont plus incluses dans les sauvegardes iCloud (utilisez Transférer vers un autre téléphone)
+• Nouveaux sons chaleureux pour les messages et le SOS, et sons discrets dans la discussion ouverte
+• L'économie de batterie est maintenant sur la page Moi, et À proximité la propose quand la batterie est faible
 • Petites corrections et améliorations
 ```
 
@@ -70,6 +78,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Klarere Hinweise, wenn eine Berechtigung ausgeschaltet ist
 • Ein Zähler zeigt an, wenn eine Nachricht fast die Längengrenze erreicht
 • Deine Chats bleiben auf deinem Handy: Sie sind nicht mehr in iCloud-Backups enthalten (nutze stattdessen „Auf ein anderes Handy umziehen“)
+• Neue warme Töne für Nachrichten und SOS, dazu leise Töne im geöffneten Chat
+• Der Energiesparmodus ist jetzt auf der Seite „Du“, und „In der Nähe“ schlägt ihn bei schwachem Akku vor
 • Kleine Fehlerbehebungen und Verbesserungen
 ```
 
@@ -84,6 +94,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Mensagens mais claras quando uma permissão está desativada
 • Um contador indica quando uma mensagem está perto do limite de tamanho
 • As suas conversas ficam no telemóvel: deixaram de ser incluídas nas cópias de segurança do iCloud (use Mudar para outro telefone)
+• Novos sons calorosos para mensagens e SOS, e sons suaves na conversa aberta
+• A economia de bateria está agora na página Você, e Por perto sugere-a quando a bateria está fraca
 • Pequenas correções e melhorias
 ```
 
@@ -98,6 +110,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Messaggi più chiari quando un'autorizzazione è disattivata
 • Un contatore avvisa quando un messaggio si avvicina al limite di lunghezza
 • Le tue chat restano sul telefono: non sono più incluse nei backup di iCloud (usa Passa a un altro telefono)
+• Nuovi suoni caldi per messaggi e SOS, e toni leggeri nella chat aperta
+• Il risparmio batteria ora è nella pagina Tu, e Vicino lo suggerisce quando la batteria è scarica
 • Piccole correzioni e miglioramenti
 ```
 
@@ -112,6 +126,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • رسائل أوضح عندما يكون أحد الأذونات متوقفًا
 • يظهر عدّاد عندما تقترب الرسالة من الحد الأقصى للطول
 • تبقى محادثاتك على هاتفك: لم تعد ضمن نسخ iCloud الاحتياطية (استخدم النقل إلى هاتف آخر بدلًا من ذلك)
+• أصوات دافئة جديدة للرسائل وSOS، ونغمات خفيفة في المحادثة المفتوحة
+• أصبح توفير البطارية في صفحة أنت، ويقترحه تبويب بالقرب مني عندما تنخفض البطارية
 • إصلاحات وتحسينات صغيرة
 ```
 
@@ -126,6 +142,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Bir izin kapalıyken daha anlaşılır mesajlar
 • Bir mesaj uzunluk sınırına yaklaştığında bir sayaç görünür
 • Sohbetleriniz telefonunuzda kalır: artık iCloud yedeklerine dahil edilmez (bunun yerine Başka telefona taşı'yı kullanın)
+• Mesajlar ve SOS için yeni sıcak sesler, açık sohbette yumuşak tonlar
+• Pil tasarrufu artık Sen sayfasında; pil azaldığında Yakınlar bunu önerir
 • Küçük düzeltmeler ve iyileştirmeler
 ```
 
@@ -140,6 +158,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Более понятные сообщения, когда разрешение выключено
 • Счётчик подскажет, когда сообщение приближается к пределу длины
 • Ваши чаты остаются на телефоне: они больше не попадают в резервные копии iCloud (используйте «Перенести на другой телефон»)
+• Новые тёплые звуки для сообщений и SOS, тихие звуки в открытом чате
+• Экономия заряда теперь в разделе «Профиль», а «Рядом» предлагает её при низком заряде
 • Небольшие исправления и улучшения
 ```
 
@@ -154,6 +174,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • 权限关闭时的提示更清楚
 • 消息接近长度上限时会显示计数
 • 你的聊天只保存在手机上：不再包含在 iCloud 备份中（请改用“迁移到另一部手机”）
+• 全新的温暖消息与 SOS 提示音，打开的聊天中使用轻柔提示音
+• 省电模式现在位于“我的”页面，电量低时“附近”会提示开启
 • 小修复和改进
 ```
 
@@ -168,5 +190,7 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • 権限がオフのときのメッセージをわかりやすくしました
 • メッセージが文字数の上限に近づくとカウンターが表示されます
 • チャットはスマホの中だけに保存され、iCloud バックアップには含まれなくなりました（代わりに「別のスマホへ移行」を使ってください）
+• メッセージと SOS の新しいあたたかな音、開いているチャットでは控えめな音
+• バッテリー節約が「自分」ページに移動し、残量が少ないと「近く」で提案されます
 • 細かな修正と改善
 ```
