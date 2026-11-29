@@ -487,4 +487,6 @@
     <string name="doc_unread">تعذّرت قراءة هذا الملف</string>
     <string name="hold_hint">اضغط مطولًا للتسجيل</string>
     <string name="chars_left">متبقٍ %1$d حرفًا</string>
+    <string name="conv_tones">نغمات المحادثة</string>
+    <string name="conv_tones_body">أصوات خفيفة للرسائل التي ترسلها وتستقبلها في المحادثة المفتوحة.</string>
 </resources>

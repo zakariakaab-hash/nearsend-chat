@@ -487,4 +487,6 @@
     <string name="doc_unread">Не удалось прочитать этот файл</string>
     <string name="hold_hint">Удерживайте для записи</string>
     <string name="chars_left">Осталось символов: %1$d</string>
+    <string name="conv_tones">Звуки в чате</string>
+    <string name="conv_tones_body">Тихие звуки для сообщений, которые вы отправляете и получаете в открытом чате.</string>
 </resources>

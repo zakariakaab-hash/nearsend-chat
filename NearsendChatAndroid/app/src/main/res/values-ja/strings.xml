@@ -487,4 +487,6 @@
     <string name="doc_unread">このファイルを読み込めませんでした</string>
     <string name="hold_hint">長押しで録音</string>
     <string name="chars_left">残り %1$d 文字</string>
+    <string name="conv_tones">会話の音</string>
+    <string name="conv_tones_body">開いているチャットでメッセージを送受信したときの控えめな音。</string>
 </resources>

@@ -488,4 +488,6 @@
     <string name="doc_unread">Couldn\'t read this file</string>
     <string name="hold_hint">Hold to record</string>
     <string name="chars_left">%1$d characters left</string>
+    <string name="conv_tones">Conversation tones</string>
+    <string name="conv_tones_body">Soft sounds for messages you send and receive in the open chat.</string>
 </resources>

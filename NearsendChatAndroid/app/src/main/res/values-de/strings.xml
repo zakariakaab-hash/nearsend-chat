@@ -487,4 +487,6 @@
     <string name="doc_unread">Diese Datei konnte nicht gelesen werden</string>
     <string name="hold_hint">Zum Aufnehmen gedrückt halten</string>
     <string name="chars_left">Noch %1$d Zeichen</string>
+    <string name="conv_tones">Chat-Töne</string>
+    <string name="conv_tones_body">Leise Töne für Nachrichten, die du im geöffneten Chat sendest und empfängst.</string>
 </resources>

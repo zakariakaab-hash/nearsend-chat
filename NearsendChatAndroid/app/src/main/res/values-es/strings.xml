@@ -487,4 +487,6 @@
     <string name="doc_unread">No se pudo leer este archivo</string>
     <string name="hold_hint">Mantén pulsado para grabar</string>
     <string name="chars_left">Quedan %1$d caracteres</string>
+    <string name="conv_tones">Tonos de conversación</string>
+    <string name="conv_tones_body">Sonidos suaves para los mensajes que envías y recibes en el chat abierto.</string>
 </resources>

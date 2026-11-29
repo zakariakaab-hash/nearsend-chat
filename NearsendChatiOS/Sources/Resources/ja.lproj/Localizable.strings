@@ -485,3 +485,5 @@
 "Couldn't read this file" = "このファイルを読み込めませんでした";
 "Hold to record" = "長押しで録音";
 "%lld characters left" = "残り %lld 文字";
+"Conversation tones" = "会話の音";
+"Soft sounds for messages you send and receive in the open chat." = "開いているチャットでメッセージを送受信したときの控えめな音。";

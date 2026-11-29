@@ -73,10 +73,30 @@ enum Notifier {
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "sos-" + title, content: c, trigger: nil))
     }
 
-    /// A new message with the app open: a tap and Nearsend's "hop" sound (quiet when the ring/silent switch is on silent).
-    static func messageHaptic() {
-        UINotificationFeedbackGenerator().notificationOccurred(.success)
-        if UIApplication.shared.applicationState == .active, let id = hopSound { AudioServicesPlaySystemSound(id) }
+    /// A new message with the app open, like WhatsApp: in the chat that is open, a soft "pop" (conversation tone) and a
+    /// light tap; anywhere else in the app, Nearsend's "hop" sound and a tap. In the background the notification plays
+    /// the sound instead. All sounds follow the ring/silent switch.
+    static func incoming(inOpenChat: Bool, tones: Bool) {
+        guard UIApplication.shared.applicationState == .active else { return }
+        if inOpenChat {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            if tones, let id = inSound { AudioServicesPlaySystemSound(id) }
+        } else {
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            if let id = hopSound { AudioServicesPlaySystemSound(id) }
+        }
+    }
+    /// Our own message leaves the open chat: a short soft "whoosh" (conversation tone).
+    static func sent(tones: Bool) {
+        guard tones, UIApplication.shared.applicationState == .active, let id = outSound else { return }
+        AudioServicesPlaySystemSound(id)
+    }
+    private static let inSound = sound("nearsend_in")
+    private static let outSound = sound("nearsend_out")
+    private static func sound(_ name: String) -> SystemSoundID? {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "caf") else { return nil }
+        var id: SystemSoundID = 0
+        return AudioServicesCreateSystemSoundID(url as CFURL, &id) == noErr ? id : nil
     }
     /// Nearsend's own sounds (Resources): "hop" for messages, a faster, longer version for SOS alarms.
     private static let hopSound: SystemSoundID? = {

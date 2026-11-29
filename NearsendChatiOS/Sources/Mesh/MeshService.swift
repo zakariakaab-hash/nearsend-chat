@@ -74,6 +74,15 @@ final class ChatStore: ObservableObject {
     @Published var receipts: Bool = UserDefaults.standard.object(forKey: "receipts") as? Bool ?? true {
         didSet { UserDefaults.standard.set(receipts, forKey: "receipts"); router?.sendAcks = receipts }
     }
+    /// Conversation tones, like WhatsApp: soft sounds for messages arriving in and leaving the open chat (on by default).
+    @Published var conversationTones: Bool = UserDefaults.standard.object(forKey: "convTones") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(conversationTones, forKey: "convTones") }
+    }
+    /// The sound and tap for a new message with the app open: soft in the open chat, the full chime elsewhere; none if muted.
+    private func chime(_ cid: String) {
+        guard conversations.first(where: { $0.id == cid })?.isMuted != true else { return }
+        Notifier.incoming(inOpenChat: activeConversation == cid, tones: conversationTones)
+    }
     @Published var hidePreviews = UserDefaults.standard.bool(forKey: "hidePreviews") {
         didSet { UserDefaults.standard.set(hidePreviews, forKey: "hidePreviews") }
     }
@@ -255,9 +264,9 @@ final class ChatStore: ObservableObject {
         try? FileManager.default.removeItem(at: Self.fileURL)
         let d = UserDefaults.standard
         ["nickname", "deviceID", "onboarded", "tab", "relay", "receipts", "hidePreviews", "autoDelete", "avatar", "announcements", "avatarChosen",
-         "strangers", "hideMe", "friendNearby", "lastSeen", "appLock", "filterWords"].forEach { d.removeObject(forKey: $0) }
+         "strangers", "hideMe", "friendNearby", "lastSeen", "appLock", "filterWords", "convTones"].forEach { d.removeObject(forKey: $0) }
         strangers = .ask; hideFromStrangers = false; friendNearbyAlerts = true; lastSeen = [:]; friendAlertAt = [:]
-        relayOthers = true; receipts = true; hidePreviews = false; autoDeleteDays = 0; myAvatar = nil; showAnnouncements = true; filterOffensive = true
+        relayOthers = true; receipts = true; hidePreviews = false; autoDeleteDays = 0; myAvatar = nil; showAnnouncements = true; filterOffensive = true; conversationTones = true
         deviceID = UUID().uuidString; d.set(deviceID, forKey: "deviceID")
         verified = []; blocked = []; peers = []; conversations = []
         myFingerprint = simulated ? myFingerprint : ""
@@ -438,6 +447,7 @@ final class ChatStore: ObservableObject {
         guard let i = index(id) else { return }
         let m = Message(text: text, date: .now, mine: true, state: .sending)
         conversations[i].messages.append(m)
+        Notifier.sent(tones: conversationTones)
         save()
         if simulated {
             Task {
@@ -549,7 +559,7 @@ final class ChatStore: ObservableObject {
         if activeConversation != from { conversations[i].unread += 1 }
         if conversations[i].isRequest { alert(from, title: localized("Message request"), body: peer.name) }
         else { alert(from, title: name, body: preview(text)) }
-        if conversations.first(where: { $0.id == from })?.isMuted != true { Notifier.messageHaptic() }
+        chime(from)
         save()
     }
 
@@ -738,6 +748,7 @@ final class ChatStore: ObservableObject {
         if voice { m.voice = true }
         m.file = file
         conversations[i].messages.append(m)
+        Notifier.sent(tones: conversationTones)
         save()
         if simulated {
             Task {
@@ -822,7 +833,7 @@ final class ChatStore: ObservableObject {
             if activeConversation != gid { conversations[i].unread += 1 }
             let groupName = conversations[i].peer.name
             alert(gid, title: "\(groupName) · \(name)", body: hidePreviews ? localized("New message") : (m.mediaLabel ?? ""))
-            if conversations[i].isMuted != true { Notifier.messageHaptic() }
+            chime(gid)
             save()
             return
         }
@@ -837,7 +848,7 @@ final class ChatStore: ObservableObject {
         conversations[i].messages.append(m)
         if activeConversation != from { conversations[i].unread += 1 }
         alert(from, title: peer.name, body: hidePreviews ? localized("New message") : (m.mediaLabel ?? ""))
-        if conversations.first(where: { $0.id == from })?.isMuted != true { Notifier.messageHaptic() }
+        chime(from)
         save()
     }
 
@@ -982,7 +993,7 @@ final class ChatStore: ObservableObject {
         conversations[i].messages.append(Message(id: id, text: text, date: .now, mine: false, hops: hops, sender: name, senderID: from))
         if activeConversation != gid { conversations[i].unread += 1 }
         alert(gid, title: "\(groupName) · \(name)", body: preview(text))
-        Notifier.messageHaptic()
+        chime(gid)
         save()
     }
 

@@ -485,3 +485,5 @@
 "Couldn't read this file" = "无法读取此文件";
 "Hold to record" = "按住录音";
 "%lld characters left" = "剩余 %lld 个字符";
+"Conversation tones" = "对话提示音";
+"Soft sounds for messages you send and receive in the open chat." = "在打开的聊天中收发消息时播放轻柔的提示音。";

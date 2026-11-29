@@ -485,3 +485,5 @@
 "Couldn't read this file" = "تعذّرت قراءة هذا الملف";
 "Hold to record" = "اضغط مطولًا للتسجيل";
 "%lld characters left" = "متبقٍ %lld حرفًا";
+"Conversation tones" = "نغمات المحادثة";
+"Soft sounds for messages you send and receive in the open chat." = "أصوات خفيفة للرسائل التي ترسلها وتستقبلها في المحادثة المفتوحة.";

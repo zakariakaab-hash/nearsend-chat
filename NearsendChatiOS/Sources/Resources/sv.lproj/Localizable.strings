@@ -485,3 +485,5 @@
 "Couldn't read this file" = "Det gick inte att läsa filen";
 "Hold to record" = "Håll in för att spela in";
 "%lld characters left" = "%lld tecken kvar";
+"Conversation tones" = "Konversationsljud";
+"Soft sounds for messages you send and receive in the open chat." = "Mjuka ljud för meddelanden som du skickar och tar emot i den öppna chatten.";

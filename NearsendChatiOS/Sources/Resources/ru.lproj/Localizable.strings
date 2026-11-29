@@ -485,3 +485,5 @@
 "Couldn't read this file" = "Не удалось прочитать этот файл";
 "Hold to record" = "Удерживайте для записи";
 "%lld characters left" = "Осталось символов: %lld";
+"Conversation tones" = "Звуки в чате";
+"Soft sounds for messages you send and receive in the open chat." = "Тихие звуки для сообщений, которые вы отправляете и получаете в открытом чате.";

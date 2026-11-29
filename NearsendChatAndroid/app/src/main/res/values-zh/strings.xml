@@ -487,4 +487,6 @@
     <string name="doc_unread">无法读取此文件</string>
     <string name="hold_hint">按住录音</string>
     <string name="chars_left">剩余 %1$d 个字符</string>
+    <string name="conv_tones">对话提示音</string>
+    <string name="conv_tones_body">在打开的聊天中收发消息时播放轻柔的提示音。</string>
 </resources>

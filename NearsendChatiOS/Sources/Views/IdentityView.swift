@@ -249,6 +249,7 @@ struct NotificationSettingsView: View {
             }
             Section {
                 settingToggle("Hide text in notifications", "Notifications show who wrote, not what.", icon: "bell.slash", $store.hidePreviews)
+                settingToggle("Conversation tones", "Soft sounds for messages you send and receive in the open chat.", icon: "speaker.wave.2", $store.conversationTones)
                 settingToggle("Notify me when a friend is nearby", "When someone you chat with comes back in range after 30 minutes away. At most every 2 hours per person. Works while the app is open or running in the background.",
                               icon: "person.2.wave.2", $store.friendNearbyAlerts)
                 settingToggle("Announcements", "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on.",

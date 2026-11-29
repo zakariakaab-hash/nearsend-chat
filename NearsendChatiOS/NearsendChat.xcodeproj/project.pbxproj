@@ -36,6 +36,8 @@
 		F861B1D61D3F1B6D29567FE3 /* Anton-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 232B4FB3BF6F535A13312310 /* Anton-Regular.ttf */; };
 		18CFFB8448AC39EC91B86F04 /* nearsend_sos.caf in Resources */ = {isa = PBXBuildFile; fileRef = BBAFDE89D389DEE291B1E6DF /* nearsend_sos.caf */; };
 		B481E83485CC0AE679A33147 /* nearsend_hop.caf in Resources */ = {isa = PBXBuildFile; fileRef = BC6A022E3B3C5C1469A6F4F2 /* nearsend_hop.caf */; };
+		A1C0FFEE0000000000000A03 /* nearsend_out.caf in Resources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE0000000000000A04 /* nearsend_out.caf */; };
+		A1C0FFEE0000000000000A01 /* nearsend_in.caf in Resources */ = {isa = PBXBuildFile; fileRef = A1C0FFEE0000000000000A02 /* nearsend_in.caf */; };
 		FDE0E33B7E5BD3077DD9467B /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52CA2C589CFEC6E0B48B454C /* ShareSheet.swift */; };
 /* End PBXBuildFile section */
 
@@ -51,6 +53,8 @@
 		232B4FB3BF6F535A13312310 /* Anton-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Anton-Regular.ttf"; sourceTree = "<group>"; };
 		BBAFDE89D389DEE291B1E6DF /* nearsend_sos.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = nearsend_sos.caf; sourceTree = "<group>"; };
 		BC6A022E3B3C5C1469A6F4F2 /* nearsend_hop.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = nearsend_hop.caf; sourceTree = "<group>"; };
+		A1C0FFEE0000000000000A04 /* nearsend_out.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = nearsend_out.caf; sourceTree = "<group>"; };
+		A1C0FFEE0000000000000A02 /* nearsend_in.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = nearsend_in.caf; sourceTree = "<group>"; };
 		27189BBA0B50CECDDF775F67 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		28CEAE65B3A970BA018742F3 /* NearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyView.swift; sourceTree = "<group>"; };
 		28D23FEEE99206B50AA5D8BE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -165,6 +169,8 @@
 				232B4FB3BF6F535A13312310 /* Anton-Regular.ttf */,
 				BBAFDE89D389DEE291B1E6DF /* nearsend_sos.caf */,
 				BC6A022E3B3C5C1469A6F4F2 /* nearsend_hop.caf */,
+				A1C0FFEE0000000000000A04 /* nearsend_out.caf */,
+				A1C0FFEE0000000000000A02 /* nearsend_in.caf */,
 				06C2AC2B316ACA9FD7CCFBA6 /* Assets.xcassets */,
 				A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy */,
 				D9AB179AB7D0AE6D8D7DCFF5 /* InfoPlist.strings */,
@@ -265,6 +271,8 @@
 				F861B1D61D3F1B6D29567FE3 /* Anton-Regular.ttf in Resources */,
 				18CFFB8448AC39EC91B86F04 /* nearsend_sos.caf in Resources */,
 				B481E83485CC0AE679A33147 /* nearsend_hop.caf in Resources */,
+				A1C0FFEE0000000000000A03 /* nearsend_out.caf in Resources */,
+				A1C0FFEE0000000000000A01 /* nearsend_in.caf in Resources */,
 				24B9C5BF1EE779DA9AA1EB75 /* Assets.xcassets in Resources */,
 				B2C3D4E5F60718293A4B5C6D /* PrivacyInfo.xcprivacy in Resources */,
 				AB66BB44A63B667FC433FF7E /* InfoPlist.strings in Resources */,

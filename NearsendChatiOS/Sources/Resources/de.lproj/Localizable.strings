@@ -485,3 +485,5 @@
 "Couldn't read this file" = "Diese Datei konnte nicht gelesen werden";
 "Hold to record" = "Zum Aufnehmen gedrückt halten";
 "%lld characters left" = "Noch %lld Zeichen";
+"Conversation tones" = "Chat-Töne";
+"Soft sounds for messages you send and receive in the open chat." = "Leise Töne für Nachrichten, die du im geöffneten Chat sendest und empfängst.";

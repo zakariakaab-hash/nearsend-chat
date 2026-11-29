@@ -487,4 +487,6 @@
     <string name="doc_unread">Impossibile leggere questo file</string>
     <string name="hold_hint">Tieni premuto per registrare</string>
     <string name="chars_left">%1$d caratteri rimasti</string>
+    <string name="conv_tones">Toni della chat</string>
+    <string name="conv_tones_body">Suoni leggeri per i messaggi che invii e ricevi nella chat aperta.</string>
 </resources>

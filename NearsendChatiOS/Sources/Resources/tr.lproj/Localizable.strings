@@ -485,3 +485,5 @@
 "Couldn't read this file" = "Bu dosya okunamadı";
 "Hold to record" = "Kaydetmek için basılı tutun";
 "%lld characters left" = "%lld karakter kaldı";
+"Conversation tones" = "Sohbet sesleri";
+"Soft sounds for messages you send and receive in the open chat." = "Açık sohbette gönderdiğiniz ve aldığınız mesajlar için yumuşak sesler.";

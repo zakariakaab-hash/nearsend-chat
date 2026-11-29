@@ -487,4 +487,6 @@
     <string name="doc_unread">Não foi possível ler este ficheiro</string>
     <string name="hold_hint">Mantenha premido para gravar</string>
     <string name="chars_left">Restam %1$d caracteres</string>
+    <string name="conv_tones">Sons das conversas</string>
+    <string name="conv_tones_body">Sons suaves para as mensagens que envia e recebe na conversa aberta.</string>
 </resources>

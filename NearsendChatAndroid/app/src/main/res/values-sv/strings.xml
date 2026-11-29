@@ -487,4 +487,6 @@
     <string name="doc_unread">Det gick inte att läsa filen</string>
     <string name="hold_hint">Håll in för att spela in</string>
     <string name="chars_left">%1$d tecken kvar</string>
+    <string name="conv_tones">Konversationsljud</string>
+    <string name="conv_tones_body">Mjuka ljud för meddelanden som du skickar och tar emot i den öppna chatten.</string>
 </resources>

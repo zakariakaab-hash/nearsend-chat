@@ -487,4 +487,6 @@
     <string name="doc_unread">Impossible de lire ce fichier</string>
     <string name="hold_hint">Maintenez pour enregistrer</string>
     <string name="chars_left">%1$d caractères restants</string>
+    <string name="conv_tones">Sons des discussions</string>
+    <string name="conv_tones_body">Sons discrets pour les messages envoyés et reçus dans la discussion ouverte.</string>
 </resources>
