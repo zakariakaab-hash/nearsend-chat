@@ -490,3 +490,5 @@
 "Black screen, dimmer, fewer animations" = "Écran noir, moins lumineux, moins d'animations";
 "Battery low" = "Batterie faible";
 "Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "L'économie de batterie fait durer Nearsend plus longtemps : écran noir, moins lumineux, moins d'animations.";
+"Couldn't confirm who sent this" = "Impossible de confirmer qui a envoyé ceci";
+"Verified sender" = "Expéditeur vérifié";

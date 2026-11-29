@@ -5,8 +5,8 @@ Repository: https://github.com/zakariakaab-hash/nearsend-chat (formerly `bitchat
 Offline, nearby chat for iPhone and Android over Bluetooth LE. No internet, no account, no phone number.
 Belongs to the [nearsend.app](https://nearsend.app) family and shares its "Open Sky" design.
 
-> **Status (29 Nov 2026):** the iPhone app's version 1.0 (build 12) is **Waiting for Review** in App Store Connect, set to
-> release automatically when approved. Version 1.0.1 (build 20) is uploaded to TestFlight (`docs/nearsend-chat/IOS_LAUNCH.md`).
+> **Status (30 Nov 2026):** the iPhone app **1.0 is live on the App Store** (https://apps.apple.com/app/nearsend-chat/id6839386595,
+> build 12, approved 30 Nov 2026). Version 1.0.1 (build 20) is uploaded to TestFlight (`docs/nearsend-chat/IOS_LAUNCH.md`).
 > Texts have worked between two real iPhones on TestFlight; photos, voice notes, documents, group media and everything after
 > build 10 still need a real-phone test (`REAL_PHONE_TEST_PLAN.md`). Tests pass (iOS 106 checks, Android 29 tests, including
 > a message encrypted by Python that both apps decrypt). Not security audited (`PROTOCOL.md` section 7). Not compatible with

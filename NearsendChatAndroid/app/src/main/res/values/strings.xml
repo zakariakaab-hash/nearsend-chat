@@ -493,4 +493,6 @@
     <string name="bat_row_sub">Black screen, dimmer, fewer animations</string>
     <string name="bat_low_title">Battery low</string>
     <string name="bat_low_body">Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations.</string>
+    <string name="sig_unconfirmed">Couldn\'t confirm who sent this</string>
+    <string name="sig_verified">Verified sender</string>
 </resources>

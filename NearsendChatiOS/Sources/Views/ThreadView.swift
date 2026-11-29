@@ -350,7 +350,7 @@ struct ThreadView: View {
         }
         let sid = m.senderID ?? m.sender ?? ""
         let pic = store.peers.first { $0.id == sid }?.shownAvatar ?? Avatars.fallback(for: sid)
-        return Bubble(message: m, hideOffensive: !m.mine && store.hides(m.text), showSender: group && first, avatarColumn: group, showAvatar: last, senderAvatar: pic,
+        return Bubble(message: m, hideOffensive: !m.mine && store.hides(m.text), senderCheck: isPublic && !m.mine ? store.senderCheck(m.senderID, signed: m.signed == true) : nil, showSender: group && first, avatarColumn: group, showAvatar: last, senderAvatar: pic,
                       showStatusText: isLastMine, photoBytes: m.mine ? m.photo.flatMap { store.photoSize($0) } : nil,
                       progress: store.photoProgress[m.id],
                       loadPhoto: { store.loadPhoto($0) }, onOpenPhoto: { bigPhoto = $0 }, onOpenDocument: { previewDoc = store.documentURL($0) },
@@ -435,6 +435,7 @@ struct ForwardSheet: View {
 struct Bubble: View {
     let message: Message
     var hideOffensive = false              // someone else's text with offensive words: hidden until tapped
+    var senderCheck: SenderCheck? = nil    // public channel: signed by a verified contact (check) or not confirmed
     @State private var revealed = false
     var showSender = false
     var avatarColumn = false               // groups and the Nearby channel: a column for the sender's picture
@@ -467,7 +468,12 @@ struct Bubble: View {
             }
             VStack(alignment: message.mine ? .trailing : .leading, spacing: 3) {
                 if showSender, !message.mine, let s = message.sender {
-                    Text(verbatim: s).font(.caption2.weight(.semibold)).foregroundStyle(.white.opacity(0.9)).padding(.leading, 6)
+                    HStack(spacing: 3) {
+                        Text(verbatim: s).font(.caption2.weight(.semibold)).foregroundStyle(.white.opacity(0.9))
+                        if senderCheck == .verified {
+                            Image(systemName: "checkmark.seal.fill").font(.caption2).foregroundStyle(.white).accessibilityLabel(Text("Verified sender"))
+                        }
+                    }.padding(.leading, 6)
                         .onTapGesture { onOpenSender?() }.accessibilityAddTraits(onOpenSender == nil ? [] : .isButton)
                 }
                 if let pid = message.photo, message.isDocument {

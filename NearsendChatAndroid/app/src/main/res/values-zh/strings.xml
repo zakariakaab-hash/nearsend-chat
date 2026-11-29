@@ -492,4 +492,6 @@
     <string name="bat_row_sub">黑色屏幕、更暗、更少动画</string>
     <string name="bat_low_title">电量不足</string>
     <string name="bat_low_body">省电模式让 Nearsend 运行更久：黑色屏幕、更暗、更少动画。</string>
+    <string name="sig_unconfirmed">无法确认发送者</string>
+    <string name="sig_verified">已验证的发送者</string>
 </resources>

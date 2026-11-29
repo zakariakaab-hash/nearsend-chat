@@ -492,4 +492,6 @@
     <string name="bat_row_sub">Pantalla negra, menos brillo, menos animaciones</string>
     <string name="bat_low_title">Batería baja</string>
     <string name="bat_low_body">El ahorro de batería mantiene Nearsend funcionando más tiempo: pantalla negra, menos brillo, menos animaciones.</string>
+    <string name="sig_unconfirmed">No se pudo confirmar quién lo envió</string>
+    <string name="sig_verified">Remitente verificado</string>
 </resources>

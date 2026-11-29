@@ -490,3 +490,5 @@
 "Black screen, dimmer, fewer animations" = "Svart skärm, dämpad, färre animationer";
 "Battery low" = "Lågt batteri";
 "Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "Batterisparläget håller Nearsend igång längre: svart skärm, dämpad, färre animationer.";
+"Couldn't confirm who sent this" = "Det gick inte att bekräfta vem som skickade detta";
+"Verified sender" = "Verifierad avsändare";

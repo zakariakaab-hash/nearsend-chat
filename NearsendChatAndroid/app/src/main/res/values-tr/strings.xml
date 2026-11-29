@@ -492,4 +492,6 @@
     <string name="bat_row_sub">Siyah ekran, daha loş, daha az animasyon</string>
     <string name="bat_low_title">Pil zayıf</string>
     <string name="bat_low_body">Pil tasarrufu Nearsend\'in daha uzun çalışmasını sağlar: siyah ekran, daha loş, daha az animasyon.</string>
+    <string name="sig_unconfirmed">Bunu kimin gönderdiği doğrulanamadı</string>
+    <string name="sig_verified">Doğrulanmış gönderen</string>
 </resources>

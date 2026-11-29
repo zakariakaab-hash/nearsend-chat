@@ -26,6 +26,8 @@ class Packet(
     val av: String? = null,      // ann: avatar "<emoji>|<colour index>"
     val ix: Int? = null,         // img: index of this chunk
     val cnt: Int? = null,        // img: number of chunks in the photo
+    val sk: String? = null,      // ann / hi (iOS): base64 Ed25519 signing key. Passed on unchanged (PROTOCOL.md section 12)
+    val sg: String? = null,      // pub / post / sos / sosx (iOS): base64 signature. Passed on unchanged so iPhones can check it
 ) {
     fun toBytes(): ByteArray {
         val o = JSONObject().put("v", 2).put("t", t).put("id", id).put("src", src)
@@ -34,10 +36,11 @@ class Packet(
         n?.let { o.put("n", it) }; pk?.let { o.put("pk", it) }; ct?.let { o.put("ct", it) }
         tx?.let { o.put("tx", it) }; ref?.let { o.put("ref", it) }; loc?.let { o.put("loc", it) }; exp?.let { o.put("exp", it) }; av?.let { o.put("av", it) }
         ix?.let { o.put("ix", it) }; cnt?.let { o.put("cnt", it) }
+        sk?.let { o.put("sk", it) }; sg?.let { o.put("sg", it) }
         return o.toString().toByteArray()
     }
 
-    fun withTtl(newTtl: Int) = Packet(t, id, src, dst, newTtl, ts, n, pk, ct, tx, ref, loc, exp, av, ix, cnt)
+    fun withTtl(newTtl: Int) = Packet(t, id, src, dst, newTtl, ts, n, pk, ct, tx, ref, loc, exp, av, ix, cnt, sk, sg)
 
     companion object {
         fun parse(bytes: ByteArray): Packet? = runCatching {
@@ -46,7 +49,7 @@ class Packet(
             fun opt(k: String) = if (o.has(k)) o.getString(k) else null
             Packet(o.getString("t"), o.getString("id"), o.getString("src"), opt("dst"), o.getInt("ttl"), o.getLong("ts"),
                 opt("n"), opt("pk"), opt("ct"), opt("tx"), opt("ref"), opt("loc"), if (o.has("exp")) o.getLong("exp") else null, opt("av"),
-                if (o.has("ix")) o.getInt("ix") else null, if (o.has("cnt")) o.getInt("cnt") else null)
+                if (o.has("ix")) o.getInt("ix") else null, if (o.has("cnt")) o.getInt("cnt") else null, opt("sk"), opt("sg"))
         }.getOrNull()
     }
 }
@@ -148,7 +151,7 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
         deliverHeld(id)
         for ((p, _) in held.values.toList()) if (p.dst != id && (relay || p.src == myId)) transmit?.invoke(link, p.withTtl(START_TTL).toBytes()) { }
         for (p in posts.values.toList()) if (relay || p.src == myId) {
-            val copy = Packet("post", UUID.randomUUID().toString(), p.src, null, 1, p.ts, p.n, tx = p.tx, ref = p.ref, exp = p.exp)
+            val copy = Packet("post", UUID.randomUUID().toString(), p.src, null, 1, p.ts, p.n, tx = p.tx, ref = p.ref, exp = p.exp, sg = p.sg)
             remember(copy.id)
             transmit?.invoke(link, copy.toBytes()) { }
         }
@@ -395,7 +398,7 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
                 val ref = p.ref ?: return; val tx = p.tx ?: return; val exp = minOf(p.exp ?: return, now() + HOLD_MS)
                 if (exp <= now()) return
                 val fresh = ref !in posts
-                keepPost(Packet(p.t, p.id, p.src, null, p.ttl, p.ts, p.n, tx = tx, ref = ref, exp = exp))
+                keepPost(Packet(p.t, p.id, p.src, null, p.ttl, p.ts, p.n, tx = tx, ref = ref, exp = exp, sg = p.sg))
                 if (fresh) onPost?.invoke(p.src, p.n ?: "?", ref, tx, exp, hops)
                 forward(p, from)
             }

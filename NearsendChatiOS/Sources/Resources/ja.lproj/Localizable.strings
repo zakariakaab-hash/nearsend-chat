@@ -490,3 +490,5 @@
 "Black screen, dimmer, fewer animations" = "黒い画面、暗め、アニメーション少なめ";
 "Battery low" = "バッテリー残量わずか";
 "Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "バッテリー節約で Nearsend がより長く動きます：黒い画面、暗め、アニメーション少なめ。";
+"Couldn't confirm who sent this" = "送信者を確認できませんでした";
+"Verified sender" = "確認済みの送信者";

@@ -137,7 +137,7 @@ struct SosView: View {
         } else {
             Text("Alarms nearby").textCase(.uppercase).font(Theme.display(24)).foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
-            ForEach(store.alerts) { a in AlertCard(alert: a, me: store.myLocation) }
+            ForEach(store.alerts) { a in AlertCard(alert: a, me: store.myLocation, check: store.senderCheck(a.from, signed: a.signed)) }
         }
     }
 
@@ -215,6 +215,7 @@ private struct SosButton: View {
 private struct AlertCard: View {
     let alert: SosAlert
     let me: CLLocation?
+    var check: SenderCheck? = nil
     @Environment(\.openURL) private var openURL
 
     /// Apple Maps at the alarm's position, when it came with one.
@@ -237,8 +238,12 @@ private struct AlertCard: View {
                 Image(systemName: "exclamationmark.triangle.fill").font(.title2)
                     .foregroundStyle(alert.active ? sosRed : Theme.inkSecondary)
                 VStack(alignment: .leading, spacing: 4) {
-                    (Text(verbatim: alert.name + " ").bold() + Text("needs help")).font(.headline)
+                    HStack(spacing: 4) {
+                        (Text(verbatim: alert.name + " ").bold() + Text("needs help")).font(.headline)
+                        if check == .verified { SignedBadge() }
+                    }
                     if let n = alert.note, !n.isEmpty { Text(verbatim: n).font(.subheadline) }
+                    if check == .unconfirmed { UnconfirmedLine() }
                     HStack(spacing: 4) {
                         if let d = distance { Text(verbatim: d) }
                         if alert.hops > 1 { Text("· \(alert.hops) hops") }

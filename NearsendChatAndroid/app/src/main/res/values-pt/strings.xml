@@ -492,4 +492,6 @@
     <string name="bat_row_sub">Ecrã preto, menos brilho, menos animações</string>
     <string name="bat_low_title">Bateria fraca</string>
     <string name="bat_low_body">A economia de bateria mantém o Nearsend a funcionar mais tempo: ecrã preto, menos brilho, menos animações.</string>
+    <string name="sig_unconfirmed">Não foi possível confirmar quem enviou isto</string>
+    <string name="sig_verified">Remetente verificado</string>
 </resources>

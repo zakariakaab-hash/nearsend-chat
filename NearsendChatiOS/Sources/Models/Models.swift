@@ -76,6 +76,7 @@ struct Message: Identifiable, Hashable, Codable {
     var readSent: Bool? = nil      // their messages: we already told them we read it
     var voice: Bool? = nil         // `photo` holds a voice note (AAC in .m4a), not a picture; it travels the same way
     var file: String? = nil        // `photo` holds a document with this name (wrapped by `DocumentFile`), not a picture
+    var signed: Bool? = nil        // Nearby channel: the sender's signature checked out (PROTOCOL.md section 12)
     var isVoice: Bool { voice == true }
     var isDocument: Bool { file != nil }
 }
@@ -164,6 +165,7 @@ struct Post: Identifiable, Hashable {
     var exp: Date
     var mine: Bool
     var hops: Int = 1
+    var signed = false             // the sender's signature checked out
 }
 
 /// Someone in a group (the creator included).
@@ -222,6 +224,10 @@ enum SharedLocation {
 }
 
 /// An SOS alarm heard from someone nearby. Repeats of one alarm update the same entry.
+/// Who sent a public message or SOS (PROTOCOL.md section 12): a verified contact whose signature checked out, or a sender
+/// that could not be confirmed (unknown signing key, or an older app).
+enum SenderCheck { case verified, unconfirmed }
+
 struct SosAlert: Identifiable, Hashable {
     var alarm: String
     var from: String
@@ -233,6 +239,7 @@ struct SosAlert: Identifiable, Hashable {
     var hops: Int
     var date: Date
     var active = true
+    var signed = false             // the sender's signature checked out; then only a signed "SOS ended" can end it
     var id: String { from + "|" + alarm }
 }
 

@@ -6,8 +6,8 @@ Apple account, a decision or real phones).
 ## Where it stands (29 Nov 2026)
 
 - App Store Connect: app **Nearsend Chat** (Apple ID 6839386595, bundle id `app.nearsend.chat`).
-- **Version 1.0, build 12: Waiting for Review** (submitted 28 Nov 2026, resubmitted after changing the copyright to
-  "2026 Nearsend"). Review notes and demo video attached. Release: **Automatically release this version**.
+- **Version 1.0, build 12: approved and live on the App Store (30 Nov 2026):**
+  https://apps.apple.com/app/nearsend-chat/id6839386595
 - **Version 1.0.1, build 20: uploaded to TestFlight**, not yet a version in App Store Connect. It adds photos, voice
   messages and documents in groups, Camera and Document in the + sheet, the offensive-word filter, the community-rules
   line in onboarding, Report and Block on profiles, iOS-style permission alerts and iOS's own Bluetooth-off alert.
@@ -39,7 +39,7 @@ Apple account, a decision or real phones).
 | Support inbox | DONE | nearsend.app forwards mail (Spaceship email forwarding) |
 
 ## C. Order of work from here
-1. Wait for Apple's review of 1.0 (build 12). If it is rejected, answer in App Store Connect and fix what is asked.
+1. DONE: 1.0 approved and live (30 Nov 2026). Update the website's "Coming soon" to the App Store link.
 2. TODO-YOU: install build 20 from TestFlight on two iPhones and run `REAL_PHONE_TEST_PLAN.md`.
 3. TODO-ME: fix whatever fails and upload a new build.
 4. TODO-YOU: create version 1.0.1, pick the tested build, upload the screenshots from `screenshots/final/`, paste

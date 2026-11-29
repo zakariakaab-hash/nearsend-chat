@@ -492,4 +492,6 @@
     <string name="bat_row_sub">شاشة سوداء، إضاءة أقل، حركات أقل</string>
     <string name="bat_low_title">البطارية منخفضة</string>
     <string name="bat_low_body">توفير البطارية يُبقي Nearsend يعمل لفترة أطول: شاشة سوداء، إضاءة أقل، حركات أقل.</string>
+    <string name="sig_unconfirmed">تعذّر التأكد من المُرسِل</string>
+    <string name="sig_verified">مُرسِل موثَّق</string>
 </resources>

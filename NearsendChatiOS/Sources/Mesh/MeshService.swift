@@ -12,6 +12,7 @@ private struct SavedState: Codable {
     var verified: [String]
     var leftGroups: [String]?
     var keys: [String: String]?     // contacts' public keys (base64), to message them while they are away
+    var skeys: [String: String]?    // contacts' signing keys (base64), to check their SOS and public messages
     var blocked: [String]?          // phones whose messages are ignored
 }
 
@@ -54,6 +55,7 @@ final class ChatStore: ObservableObject {
     private var groupPending: [String: Set<String>] = [:]   // group message id -> members not sent to yet
     private var groupAcks: [String: Set<String>] = [:]      // group message id -> members who confirmed
     private let keyBook = KeyBook()                         // contacts' keys, also read by the router
+    private let signBook = KeyBook()                        // contacts' signing keys (section 12), also read by the router
     private var handed = Set<String>()                      // message ids the router carries for us this session
     private var receiptTries: [String: (at: Date, count: Int)] = [:]   // our sent messages with no delivery receipt yet
     private var photoSentAt: [String: Date] = [:]           // photo message id -> when all chunks last went out
@@ -90,6 +92,12 @@ final class ChatStore: ObservableObject {
     /// Hide offensive words in other people's messages until tapped (on by default; checked on this phone only).
     @Published var filterOffensive: Bool = UserDefaults.standard.object(forKey: "filterWords") as? Bool ?? true {
         didSet { UserDefaults.standard.set(filterOffensive, forKey: "filterWords") }
+    }
+    /// The signature label (PROTOCOL.md section 12): a check for a verified contact whose signature checked out;
+    /// "couldn't confirm" for an unsigned one (shown on SOS alarms only, where it matters most).
+    func senderCheck(_ id: String?, signed: Bool) -> SenderCheck? {
+        guard signed else { return .unconfirmed }
+        return peers.first { $0.id == id }?.verified == true ? .verified : nil
     }
     /// True when this text from someone else should stay hidden until tapped.
     func hides(_ text: String) -> Bool { filterOffensive && ContentFilter.isOffensive(text) }
@@ -199,19 +207,22 @@ final class ChatStore: ObservableObject {
         r.onPeers = { [weak self] p in Task { @MainActor in self?.setPeers(p) } }
         r.onRepeat = { [weak self] from, id in Task { @MainActor in self?.resendRead(from: from, id: id) } }
         r.onText = { [weak self] from, name, text, hops, id in Task { @MainActor in self?.receiveText(from: from, name: name, text: text, hops: hops, id: id) } }
-        r.onPublic = { [weak self] from, name, text, id in Task { @MainActor in self?.receivePublic(from: from, name: name, text: text, id: id) } }
+        r.onPublic = { [weak self] from, name, text, id, signed in Task { @MainActor in self?.receivePublic(from: from, name: name, text: text, id: id, signed: signed) } }
         r.onDelivered = { [weak self] id in Task { @MainActor in self?.markDelivered(id) } }
         r.onGroup = { [weak self] from, name, g, gn, ms, text, hops, id in
             let members = ms.map { Member(id: $0.id, name: $0.name) }
             Task { @MainActor in self?.receiveGroup(from: from, name: name, group: g, groupName: gn, members: members, text: text, hops: hops, id: id) }
         }
-        r.onSos = { [weak self] from, name, alarm, note, loc, hops in
-            Task { @MainActor in self?.receiveSos(from: from, name: name, alarm: alarm, note: note, loc: loc, hops: hops) }
+        r.onSos = { [weak self] from, name, alarm, note, loc, hops, signed in
+            Task { @MainActor in self?.receiveSos(from: from, name: name, alarm: alarm, note: note, loc: loc, hops: hops, signed: signed) }
         }
-        r.onSosEnd = { [weak self] from, alarm in Task { @MainActor in self?.endSos(from: from, alarm: alarm) } }
-        r.onPost = { [weak self] from, name, post, text, exp, hops in
-            Task { @MainActor in self?.receivePost(from: from, name: name, post: post, text: text, exp: exp, hops: hops) }
+        r.onSosEnd = { [weak self] from, alarm, signed in Task { @MainActor in self?.endSos(from: from, alarm: alarm, signed: signed) } }
+        r.onPost = { [weak self] from, name, post, text, exp, hops, signed in
+            Task { @MainActor in self?.receivePost(from: from, name: name, post: post, text: text, exp: exp, hops: hops, signed: signed) }
         }
+        let signs = signBook
+        r.savedSigningKey = { signs.key($0) }
+        r.onSigningKey = { [weak self] id, key in Task { @MainActor in self?.learnSigningKey(id, key) } }
         r.onPhoto = { [weak self] from, name, photo, bytes, group in
             Task { @MainActor in self?.receivePhoto(from: from, name: name, photo: photo, bytes: bytes, group: group) }
         }
@@ -255,7 +266,7 @@ final class ChatStore: ObservableObject {
     func wipeAll() {
         stopSos()
         leftGroups = []; groupPending = [:]; groupAcks = [:]; alerts = []
-        keyBook.replace([:]); handed = []; posts = []; photoSentAt = [:]; photoTries = [:]; photoProgress = [:]
+        keyBook.replace([:]); signBook.replace([:]); handed = []; posts = []; photoSentAt = [:]; photoTries = [:]; photoProgress = [:]
         try? FileManager.default.removeItem(at: Self.photosDir); photoCache.removeAllObjects()
         Self.removeLooseFiles()
         transport?.stop(); timer?.invalidate()
@@ -563,10 +574,12 @@ final class ChatStore: ObservableObject {
         save()
     }
 
-    private func receivePublic(from: String, name: String, text: String, id: String) {
+    private func receivePublic(from: String, name: String, text: String, id: String, signed: Bool) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), let i = index(publicChannelID), !conversations[i].messages.contains(where: { $0.id == id }) else { return }
-        conversations[i].messages.append(Message(id: id, text: text, date: .now, mine: false, sender: name, senderID: from))
+        var m = Message(id: id, text: text, date: .now, mine: false, sender: name, senderID: from)
+        if signed { m.signed = true }
+        conversations[i].messages.append(m)
         if activeConversation != publicChannelID { conversations[i].unread += 1 }
         alert(publicChannelID, title: "#nearby · \(name)", body: preview(text))
         save()
@@ -615,6 +628,11 @@ final class ChatStore: ObservableObject {
     }
 
     /// A key was seen: keep it for people we have a chat or a group with, so we can still write to them when they are away.
+    private func learnSigningKey(_ id: String, _ key: Data) {
+        guard signBook.key(id) == nil, keepKeysFor().contains(id) else { return }
+        signBook.set(id, key)
+    }
+
     private func learnKey(_ id: String, _ pk: Data) {
         guard keyBook.key(id) == nil, keepKeysFor().contains(id) else { return }
         var all = keyBook.all(); all[id] = pk; keyBook.replace(all)
@@ -630,11 +648,12 @@ final class ChatStore: ObservableObject {
         posts.insert(Post(id: id, from: deviceID, name: nickname, text: MeshRouter.clip(clean), exp: exp, mine: true), at: 0)
     }
 
-    private func receivePost(from: String, name sent: String, post: String, text: String, exp: Int64, hops: Int) {
+    private func receivePost(from: String, name sent: String, post: String, text: String, exp: Int64, hops: Int, signed: Bool) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), !posts.contains(where: { $0.id == post }) else { return }
         let name = peers.first { $0.id == from }?.name ?? sent
-        posts.insert(Post(id: post, from: from, name: name, text: text, exp: Date(timeIntervalSince1970: Double(exp) / 1000), mine: false, hops: hops), at: 0)
+        posts.insert(Post(id: post, from: from, name: name, text: text, exp: Date(timeIntervalSince1970: Double(exp) / 1000), mine: false, hops: hops,
+                          signed: signed), at: 0)
         if showAnnouncements { Notifier.notify(title: "\u{1F4E2} \(name)", body: hides(text) ? localized("Hidden message") : preview(text)) }
     }
 
@@ -1042,14 +1061,15 @@ final class ChatStore: ObservableObject {
         if locationUsers > 0 && hasLocationPermission { location.start() }
     }
 
-    private func receiveSos(from: String, name sent: String, alarm: String, note: String?, loc: String?, hops: Int) {
+    private func receiveSos(from: String, name sent: String, alarm: String, note: String?, loc: String?, hops: Int, signed: Bool) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from) else { return }
         let parts = loc?.split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
         let p = parts?.count == 3 ? parts : nil
         let name = peers.first { $0.id == from }?.name ?? sent
-        let a = SosAlert(alarm: alarm, from: from, name: name, note: note, lat: p?[0], lon: p?[1], accuracy: p.map { Int($0[2].rounded()) },
+        var a = SosAlert(alarm: alarm, from: from, name: name, note: note, lat: p?[0], lon: p?[1], accuracy: p.map { Int($0[2].rounded()) },
                          hops: hops, date: .now)
+        a.signed = signed
         if let i = alerts.firstIndex(where: { $0.alarm == alarm && $0.from == from }) {
             let wasActive = alerts[i].active
             alerts[i] = a
@@ -1060,9 +1080,10 @@ final class ChatStore: ObservableObject {
         }
     }
 
-    private func endSos(from: String, alarm: String) {
+    /// A signed alarm can only be ended by a signed "SOS ended" from the same phone, so nobody can silence someone else's SOS.
+    private func endSos(from: String, alarm: String, signed: Bool) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
-        for i in alerts.indices where alerts[i].from == from && alerts[i].alarm == alarm { alerts[i].active = false }
+        for i in alerts.indices where alerts[i].from == from && alerts[i].alarm == alarm && (signed || !alerts[i].signed) { alerts[i].active = false }
     }
 
     private func ensurePublicChannel() {
@@ -1095,7 +1116,9 @@ final class ChatStore: ObservableObject {
         guard !simulated else { return }
         let keep = keepKeysFor()
         let keys = keyBook.all().filter { keep.contains($0.key) }.mapValues { $0.base64EncodedString() }
-        let state = SavedState(nickname: nickname, conversations: conversations, verified: Array(verified), leftGroups: Array(leftGroups), keys: keys, blocked: Array(blocked))
+        let skeys = signBook.all().filter { keep.contains($0.key) }.mapValues { $0.base64EncodedString() }
+        let state = SavedState(nickname: nickname, conversations: conversations, verified: Array(verified), leftGroups: Array(leftGroups), keys: keys,
+                               skeys: skeys, blocked: Array(blocked))
         if let data = try? JSONEncoder().encode(state) {
             try? data.write(to: Self.fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
             Self.excludeFromBackup(Self.fileURL)   // an atomic write makes a new file, so mark it each time
@@ -1110,6 +1133,7 @@ final class ChatStore: ObservableObject {
         leftGroups = Set(s.leftGroups ?? [])
         blocked = Set(s.blocked ?? [])
         keyBook.replace((s.keys ?? [:]).compactMapValues { Data(base64Encoded: $0) })
+        signBook.replace((s.skeys ?? [:]).compactMapValues { Data(base64Encoded: $0) })
         prune()
         // Group messages still "sending" go to every member again (who is pending is not saved).
         for c in conversations where c.isGroup {
@@ -1148,11 +1172,25 @@ final class ChatStore: ObservableObject {
         // Near the simulator's default position (Apple Park), so the SOS tab shows a distance and direction.
         myLocation = CLLocation(latitude: 37.3349, longitude: -122.0090)
         posts = [
-            Post(id: "demo-p1", from: "e", name: "Sofia", text: "Free water refills at the info tent until 18:00", exp: now.addingTimeInterval(5 * 3600), mine: false, hops: 2),
+            Post(id: "demo-p1", from: "e", name: "Sofia", text: "Free water refills at the info tent until 18:00", exp: now.addingTimeInterval(5 * 3600), mine: false, hops: 2,
+                 signed: true),
             Post(id: "demo-p2", from: "d", name: "Luca", text: "Found: blue backpack near stage B. Ask at the info tent.", exp: now.addingTimeInterval(40 * 60), mine: false, hops: 3),
         ]
         alerts = [SosAlert(alarm: "demo-sos", from: "c", name: "Noor", note: "Twisted ankle by the lake path",
                            lat: 37.3372, lon: -122.0071, accuracy: 9, hops: 2, date: now.addingTimeInterval(-120))]
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "signPreview") {   // a second alarm from a verified contact, for the preview
+            var maja = SosAlert(alarm: "demo-sos2", from: "a", name: "Maja", note: "Lost my group near the main stage",
+                                lat: 37.3361, lon: -122.0102, accuracy: 12, hops: 1, date: now.addingTimeInterval(-40))
+            maja.signed = true
+            alerts.insert(maja, at: 0)
+            if let i = index(publicChannelID) {   // a channel message from a verified contact
+                var m = Message(text: "Water is free at the info tent", date: now.addingTimeInterval(-200), mine: false, sender: "Maja", senderID: "a")
+                m.signed = true
+                conversations[i].messages.insert(m, at: 1)
+            }
+        }
+        #endif
     }
 
     private func drift() {

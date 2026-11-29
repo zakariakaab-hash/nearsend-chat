@@ -492,4 +492,6 @@
     <string name="bat_row_sub">Чёрный экран, тусклее, меньше анимаций</string>
     <string name="bat_low_title">Низкий заряд</string>
     <string name="bat_low_body">Экономия заряда продлевает работу Nearsend: чёрный экран, тусклее, меньше анимаций.</string>
+    <string name="sig_unconfirmed">Не удалось подтвердить отправителя</string>
+    <string name="sig_verified">Подтверждённый отправитель</string>
 </resources>

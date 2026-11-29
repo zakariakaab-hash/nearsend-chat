@@ -492,4 +492,6 @@
     <string name="bat_row_sub">Écran noir, moins lumineux, moins d\'animations</string>
     <string name="bat_low_title">Batterie faible</string>
     <string name="bat_low_body">L\'économie de batterie fait durer Nearsend plus longtemps : écran noir, moins lumineux, moins d\'animations.</string>
+    <string name="sig_unconfirmed">Impossible de confirmer qui a envoyé ceci</string>
+    <string name="sig_verified">Expéditeur vérifié</string>
 </resources>

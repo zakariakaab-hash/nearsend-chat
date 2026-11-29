@@ -7,11 +7,31 @@ enum CryptoError: Error { case badKey, badData }
 /// X25519 key agreement -> HKDF-SHA256 -> ChaCha20-Poly1305. Wire format of a sealed message: nonce(12) || ciphertext || tag(16).
 final class MeshCrypto {
     private let privateKey: Curve25519.KeyAgreement.PrivateKey
+    /// Ed25519 key for signing public messages and SOS (PROTOCOL.md section 12). Derived from the identity key, so it needs
+    /// no storage of its own and moves with "Move to another phone".
+    private let signer: Curve25519.Signing.PrivateKey
 
     init(privateKeyData: Data) throws {
         privateKey = try Curve25519.KeyAgreement.PrivateKey(rawRepresentation: privateKeyData)
+        signer = MeshCrypto.signingKey(from: privateKeyData)
     }
-    init() { privateKey = Curve25519.KeyAgreement.PrivateKey() }
+    init() {
+        privateKey = Curve25519.KeyAgreement.PrivateKey()
+        signer = MeshCrypto.signingKey(from: privateKey.rawRepresentation)
+    }
+
+    /// HKDF-SHA256(identity private key, salt "nearsend-sign-v1", info "ed25519") -> 32-byte Ed25519 seed.
+    static func signingKey(from identity: Data) -> Curve25519.Signing.PrivateKey {
+        let seed = HKDF<SHA256>.deriveKey(inputKeyMaterial: SymmetricKey(data: identity), salt: Data("nearsend-sign-v1".utf8),
+                                          info: Data("ed25519".utf8), outputByteCount: 32)
+        return try! Curve25519.Signing.PrivateKey(rawRepresentation: seed.withUnsafeBytes { Data($0) })   // any 32 bytes are a valid seed
+    }
+    var signingPublicKey: Data { signer.publicKey.rawRepresentation }
+    func sign(_ data: Data) -> Data? { try? signer.signature(for: data) }
+    static func verify(_ signature: Data, of data: Data, key: Data) -> Bool {
+        guard key.count == 32, let pk = try? Curve25519.Signing.PublicKey(rawRepresentation: key) else { return false }
+        return pk.isValidSignature(signature, for: data)
+    }
 
     var privateKeyData: Data { privateKey.rawRepresentation }
     var publicKey: Data { privateKey.publicKey.rawRepresentation }

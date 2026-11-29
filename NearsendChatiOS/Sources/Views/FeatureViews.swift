@@ -100,7 +100,10 @@ struct PostCard: View {
                 Image(systemName: "megaphone.fill").font(.title3).foregroundStyle(Theme.actionBlue).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     // Report and Block live on the person's profile: tap the name.
-                    Text(verbatim: post.mine ? post.name + " (" + localized("You") + ")" : post.name).font(.subheadline.weight(.semibold))
+                    HStack(spacing: 4) {
+                        Text(verbatim: post.mine ? post.name + " (" + localized("You") + ")" : post.name).font(.subheadline.weight(.semibold))
+                        if !post.mine, store.senderCheck(post.from, signed: post.signed) == .verified { SignedBadge() }
+                    }
                         .onTapGesture { if !post.mine { profile = store.peers.first { $0.id == post.from } ?? Peer(id: post.from, name: post.name, hops: post.hops, rssi: -80) } }
                         .accessibilityAddTraits(post.mine ? [] : .isButton)
                     if !post.mine && !revealed && store.hides(post.text) {
@@ -219,6 +222,22 @@ struct PhotoBubble: View {
         }
         .background(Color.black.opacity(0.15))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+}
+
+/// A signed message from a verified contact: a small blue check next to the name.
+struct SignedBadge: View {
+    var body: some View {
+        Image(systemName: "checkmark.seal.fill").font(.caption).foregroundStyle(Theme.actionBlue)
+            .accessibilityLabel(Text("Verified sender"))
+    }
+}
+
+/// A public message or SOS whose sender could not be confirmed (unknown signing key or an older app). Shown, never hidden.
+struct UnconfirmedLine: View {
+    var body: some View {
+        Label("Couldn't confirm who sent this", systemImage: "questionmark.circle")
+            .font(.caption).foregroundStyle(Theme.inkSecondary)
     }
 }
 

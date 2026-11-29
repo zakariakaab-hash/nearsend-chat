@@ -24,6 +24,8 @@ struct Packet: Codable {
     var ix: Int? = nil       // img: index of this chunk
     var cnt: Int? = nil      // img: number of chunks in the photo
     var g: String? = nil     // img: group id when the photo or voice note belongs to a group chat (each member gets their own sealed copy)
+    var sk: String? = nil    // ann / hi: base64 Ed25519 signing public key (section 12)
+    var sg: String? = nil    // pub / post / sos / sosx: base64 Ed25519 signature over `signedBytes` (section 12)
 }
 
 /// Sealed body of a "gm" packet: group id ("g:..."), group name, members (id + name, sender included) and the text.
@@ -67,7 +69,8 @@ final class MeshRouter {
     var transmit: ((_ link: String, _ data: Data, _ done: @escaping (Bool) -> Void) -> Void)?
     var onPeers: (([Peer]) -> Void)?
     var onText: ((_ from: String, _ name: String, _ text: String, _ hops: Int, _ msgID: String) -> Void)?
-    var onPublic: ((_ from: String, _ name: String, _ text: String, _ id: String) -> Void)?
+    /// `signed`: the sender's signature checked out with the signing key we know for them (section 12).
+    var onPublic: ((_ from: String, _ name: String, _ text: String, _ id: String, _ signed: Bool) -> Void)?
     var onDelivered: ((_ msgID: String) -> Void)?
     /// A private message we already had arrived again: the sender did not get our receipt. The app re-sends a read receipt.
     var onRepeat: ((_ from: String, _ msgID: String) -> Void)?
@@ -75,16 +78,19 @@ final class MeshRouter {
     var onVerify: ((_ from: String, _ fingerprint: String, _ code: String) -> Void)?
     var onGroup: ((_ from: String, _ name: String, _ group: String, _ groupName: String, _ members: [(id: String, name: String)],
                    _ text: String, _ hops: Int, _ msgID: String) -> Void)?
-    var onSos: ((_ from: String, _ name: String, _ alarm: String, _ note: String?, _ loc: String?, _ hops: Int) -> Void)?
-    var onSosEnd: ((_ from: String, _ alarm: String) -> Void)?
+    var onSos: ((_ from: String, _ name: String, _ alarm: String, _ note: String?, _ loc: String?, _ hops: Int, _ signed: Bool) -> Void)?
+    var onSosEnd: ((_ from: String, _ alarm: String, _ signed: Bool) -> Void)?
     /// Announcement `post` (stable id) from `from`, shown until `exp` (ms since epoch). Called once per post.
-    var onPost: ((_ from: String, _ name: String, _ post: String, _ text: String, _ exp: Int64, _ hops: Int) -> Void)?
+    var onPost: ((_ from: String, _ name: String, _ post: String, _ text: String, _ exp: Int64, _ hops: Int, _ signed: Bool) -> Void)?
     /// A photo from a contact arrived complete and was opened: (from, name, photo id, image bytes).
     var onPhoto: ((_ from: String, _ name: String, _ photo: String, _ bytes: Data, _ group: String?) -> Void)?
     /// Keys of people met before who are not in range now (saved contacts): to seal to them and to open what they sent through a carrier.
     var savedKey: ((_ id: String) -> Data?)?
     /// A peer's key was seen (direct or announced); the app saves it for contacts.
     var onKey: ((_ id: String, _ pk: Data) -> Void)?
+    /// Signing keys (section 12): saved ones for people met before, and a callback when a new one is learnt.
+    var savedSigningKey: ((_ id: String) -> Data?)?
+    var onSigningKey: ((_ id: String, _ key: Data) -> Void)?
     /// Privacy settings: pass on and carry other people's packets; confirm messages we receive.
     var relay = true
     var sendAcks = true
@@ -99,6 +105,7 @@ final class MeshRouter {
     private var held: [String: (packet: Packet, until: Date)] = [:]   // packet id -> packet for someone away
     private var heldOrder: [String] = []                              // oldest first
     private var posts: [String: Packet] = [:]                         // post id -> announcement
+    private var signingKeys: [String: Data] = [:]                     // peer id -> Ed25519 public key (first one seen is kept)
     private var incoming: [String: Incoming] = [:]                    // photo id -> chunks received so far
     private var donePhotos: [String] = []
     private let encoder = JSONEncoder()
@@ -155,9 +162,43 @@ final class MeshRouter {
 
     private func sendHello(to link: String) {
         var p = Packet(t: "hi", id: UUID().uuidString, src: myID, ttl: 1, ts: ms())
-        p.n = myName; p.pk = crypto.publicKey.base64EncodedString()
+        p.n = myName; p.pk = crypto.publicKey.base64EncodedString(); p.sk = crypto.signingPublicKey.base64EncodedString()
         remember(p.id)
         write(p, on: link)
+    }
+
+    // MARK: signatures (PROTOCOL.md section 12)
+
+    /// What a signature covers: everything a relay does not change (not the packet id, ttl or dst; a post's copies get new ids).
+    static func signedBytes(_ p: Packet) -> Data {
+        let parts = ["nearsend-sig-v1", p.t, p.src, String(p.ts), p.n ?? "", p.tx ?? "", p.ref ?? "", p.loc ?? "", p.exp.map(String.init) ?? ""]
+        return Data(parts.joined(separator: "\u{1F}").utf8)
+    }
+    private func signed(_ p: Packet) -> Packet {
+        var q = p; q.sg = crypto.sign(Self.signedBytes(p))?.base64EncodedString(); return q
+    }
+    /// Learns a peer's signing key; the first one seen for an id (or saved for a contact) is kept, a different one refused.
+    private func learnSigningKey(_ id: String, _ b64: String?) {
+        guard let b64, let key = Data(base64Encoded: b64), key.count == 32 else { return }
+        if let known = signingKeys[id] ?? savedSigningKey?(id) {
+            if known != key { NLog.i("mesh", "refused a different signing key for \(NLog.s(id))") }
+            else { signingKeys[id] = known }
+            return
+        }
+        signingKeys[id] = key
+        onSigningKey?(id, key)
+    }
+    /// `true` signed by the sender; `nil` cannot tell: no signing key known (a stranger) or no signature (an older app, or
+    /// relayed by one that drops the field); `false` forged: we know the sender's key and the signature is wrong.
+    /// Unconfirmed messages are still shown (never an SOS lost), but get no check mark and cannot end a signed SOS.
+    private func check(_ p: Packet) -> Bool? {
+        guard let key = signingKeys[p.src] ?? savedSigningKey?(p.src), let s = p.sg, let sig = Data(base64Encoded: s) else { return nil }
+        return MeshCrypto.verify(sig, of: Self.signedBytes(p), key: key)
+    }
+    /// SOS, SOS end and channel messages are live: refuse copies older than 15 minutes or more than 5 minutes ahead.
+    private func isFresh(_ p: Packet) -> Bool {
+        let age = ms() - p.ts
+        return age <= 15 * 60 * 1000 && age >= -5 * 60 * 1000
     }
 
     func updateRSSI(link: String, rssi value: Int) {
@@ -185,7 +226,7 @@ final class MeshRouter {
         }
         for p in Array(posts.values) where relay || p.src == myID {
             var copy = Packet(t: "post", id: UUID().uuidString, src: p.src, ttl: 1, ts: p.ts)
-            copy.n = p.n; copy.tx = p.tx; copy.ref = p.ref; copy.exp = p.exp
+            copy.n = p.n; copy.tx = p.tx; copy.ref = p.ref; copy.exp = p.exp; copy.sg = p.sg
             remember(copy.id)
             write(copy, on: link)
         }
@@ -246,7 +287,7 @@ final class MeshRouter {
 
     private func sendAnnounce(to targets: [String]) {
         var p = Packet(t: "ann", id: UUID().uuidString, src: myID, ttl: Self.startTTL, ts: ms())
-        p.n = myName; p.pk = crypto.publicKey.base64EncodedString(); p.av = myAvatar
+        p.n = myName; p.pk = crypto.publicKey.base64EncodedString(); p.av = myAvatar; p.sk = crypto.signingPublicKey.base64EncodedString()
         remember(p.id)
         guard let data = try? encoder.encode(p) else { return }
         for l in targets { transmit?(l, data) { _ in } }
@@ -276,6 +317,7 @@ final class MeshRouter {
         var p = Packet(t: "post", id: UUID().uuidString, src: myID, ttl: Self.startTTL, ts: ms())
         p.n = myName; p.tx = Self.clip(text); p.ref = postID
         p.exp = min(exp, ms() + Int64(Self.holdTime * 1000))
+        p = signed(p)
         remember(p.id); keepPost(p)
         route(p, except: nil, completion: nil)
     }
@@ -289,6 +331,7 @@ final class MeshRouter {
     func sendPublic(_ text: String, msgID: String, completion: @escaping (SendOutcome) -> Void) {
         var p = Packet(t: "pub", id: msgID, src: myID, dst: nil, ttl: Self.startTTL, ts: ms())
         p.n = myName; p.tx = Self.clip(text)
+        p = signed(p)
         remember(msgID)
         route(p, except: nil, completion: completion)
     }
@@ -322,6 +365,7 @@ final class MeshRouter {
         p.n = myName; p.ref = alarm
         if !end, let note, !note.trimmingCharacters(in: .whitespaces).isEmpty { p.tx = Self.clip(note) }
         if !end { p.loc = loc }
+        p = signed(p)
         remember(p.id)
         route(p, except: nil, completion: nil)
     }
@@ -409,9 +453,11 @@ final class MeshRouter {
         switch p.t {
         case "hi":                       // a phone that connected to us introduces itself; we can now reply over that connection
             guard let link, let s = p.pk, let pk = Data(base64Encoded: s), pk.count == 32 else { return }
+            if !keyConflicts(p.src, pk) { learnSigningKey(p.src, p.sk) }
             neighborConnected(link: link, id: p.src, name: p.n ?? "?", pk: pk, sayHello: false)
         case "ann":
             guard let s = p.pk, let pk = Data(base64Encoded: s), pk.count == 32, !keyConflicts(p.src, pk) else { return }
+            learnSigningKey(p.src, p.sk)
             let direct = peers[p.src]?.direct ?? false
             let wasKnown = peers[p.src] != nil
             peers[p.src] = PeerInfo(name: p.n ?? "?", pk: pk, hops: direct ? 1 : hops, lastSeen: now(), direct: direct,
@@ -433,12 +479,15 @@ final class MeshRouter {
             if p.dst == myID { receiveImg(p) }      // photos only ever go to one neighbour: never forwarded
         case "post":
             guard let ref = p.ref, let tx = p.tx, let e = p.exp else { return }
-            let exp = min(e, ms() + Int64(Self.holdTime * 1000))
-            if exp <= ms() { return }
+            let verdict = check(p)
+            if verdict == false { NLog.i("mesh", "post \(NLog.s(ref)) from \(NLog.s(p.src)) dropped: bad signature"); return }
+            // Senders cap posts at a day; one that claims longer is refused (its signed expiry cannot be shortened by us).
+            guard e > ms(), e <= ms() + Int64(Self.holdTime * 1000) + 5 * 60 * 1000 else { return }
+            let exp = e
             let fresh = posts[ref] == nil
-            var kept = p; kept.dst = nil; kept.exp = exp
+            var kept = p; kept.dst = nil
             keepPost(kept)
-            if fresh { onPost?(p.src, p.n ?? "?", ref, tx, exp, hops) }
+            if fresh { onPost?(p.src, p.n ?? "?", ref, tx, exp, hops, verdict == true) }
             forward(p, from: link)
         case "gm":
             if p.dst == myID {
@@ -453,14 +502,16 @@ final class MeshRouter {
                 onGroup?(p.src, p.n ?? peers[p.src]?.name ?? "?", body.g, gn, members, body.tx, hops, String(p.id.split(separator: ".").first ?? ""))
                 ack(p)
             } else { passOn(p, from: link) }
-        case "pub":
-            if let tx = p.tx { onPublic?(p.src, p.n ?? "?", tx, p.id) }
-            forward(p, from: link)
-        case "sos":
-            if let alarm = p.ref { onSos?(p.src, p.n ?? "?", alarm, p.tx, p.loc, hops) }
-            forward(p, from: link)
-        case "sosx":
-            if let alarm = p.ref { onSosEnd?(p.src, alarm) }
+        case "pub", "sos", "sosx":
+            // Forged (we know the sender's signing key and the signature fails) or stale: not shown, not passed on.
+            let verdict = check(p)
+            if verdict == false { NLog.i("mesh", "\(p.t) \(NLog.s(p.id)) from \(NLog.s(p.src)) dropped: bad signature"); return }
+            guard isFresh(p) else { NLog.i("mesh", "\(p.t) \(NLog.s(p.id)) dropped: too old or from the future"); return }
+            switch p.t {
+            case "pub": if let tx = p.tx { onPublic?(p.src, p.n ?? "?", tx, p.id, verdict == true) }
+            case "sos": if let alarm = p.ref { onSos?(p.src, p.n ?? "?", alarm, p.tx, p.loc, hops, verdict == true) }
+            default: if let alarm = p.ref { onSosEnd?(p.src, alarm, verdict == true) }
+            }
             forward(p, from: link)
         case "ack":
             if let ref = p.ref { dropHeld(ref) }            // delivered: carriers drop their copy as the ack passes

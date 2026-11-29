@@ -492,4 +492,6 @@
     <string name="bat_row_sub">Schermo nero, più scuro, meno animazioni</string>
     <string name="bat_low_title">Batteria scarica</string>
     <string name="bat_low_body">Il risparmio batteria fa durare Nearsend più a lungo: schermo nero, più scuro, meno animazioni.</string>
+    <string name="sig_unconfirmed">Impossibile confermare chi l\'ha inviato</string>
+    <string name="sig_verified">Mittente verificato</string>
 </resources>

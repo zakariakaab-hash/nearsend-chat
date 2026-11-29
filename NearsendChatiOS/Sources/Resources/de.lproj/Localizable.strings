@@ -490,3 +490,5 @@
 "Black screen, dimmer, fewer animations" = "Schwarzer Bildschirm, dunkler, weniger Animationen";
 "Battery low" = "Akku schwach";
 "Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations." = "Der Energiesparmodus hält Nearsend länger am Laufen: schwarzer Bildschirm, dunkler, weniger Animationen.";
+"Couldn't confirm who sent this" = "Absender konnte nicht bestätigt werden";
+"Verified sender" = "Bestätigter Absender";

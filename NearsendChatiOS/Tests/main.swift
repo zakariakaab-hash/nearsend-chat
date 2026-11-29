@@ -49,10 +49,10 @@ final class Node {
         router.transmit = { link, data, done in net.deliver(from: id, link: link, data); done(true) }
         router.onPeers = { [unowned self] in self.peers = $0 }
         router.onText = { [unowned self] f, _, t, h, _ in self.texts.append((f, t, h)) }
-        router.onPublic = { [unowned self] _, _, t, _ in self.pubs.append(t) }
+        router.onPublic = { [unowned self] _, _, t, _, _ in self.pubs.append(t) }
         router.onDelivered = { [unowned self] in self.delivered.append($0) }
         router.onPhoto = { [unowned self] _, _, id, bytes, g in self.photos.append((id, bytes)); self.photoGroups.append(g) }
-        router.onPost = { [unowned self] _, _, _, text, _, _ in self.posts.append(text) }
+        router.onPost = { [unowned self] _, _, _, text, _, _, _ in self.posts.append(text) }
     }
 }
 final class Net {
@@ -149,8 +149,8 @@ do {   // QR verification: the code only opens with the key that was in the scan
 do {   // SOS: public flood with location; the end packet reaches everyone too
     let net = Net(); let n = ["A", "B", "C"].map { net.add($0) }
     var got: [(String, String, String?, String?, Int)] = []; var ended: [String] = []
-    n[2].router.onSos = { from, _, alarm, note, loc, hops in got.append((from, alarm, note, loc, hops)) }
-    n[2].router.onSosEnd = { _, alarm in ended.append(alarm) }
+    n[2].router.onSos = { from, _, alarm, note, loc, hops, _ in got.append((from, alarm, note, loc, hops)) }
+    n[2].router.onSosEnd = { _, alarm, _ in ended.append(alarm) }
     net.connect("A", "B"); net.connect("B", "C"); net.settle()
     n[0].router.sendSos(alarm: "al-1", note: "hurt leg", loc: "59.32930,18.06860,12")
     n[0].router.sendSos(alarm: "al-1", note: nil, loc: nil)
@@ -328,6 +328,66 @@ do {
     check(!DocumentFile.isDocument(Data([0xFF, 0xD8, 0xFF, 0xE0, 1, 2, 3, 4])), "a JPEG photo is not a document")
     let big = DocumentFile.wrap(name: String(repeating: "n", count: 200), bytes: Data(count: DocumentFile.maxBytes))!
     check(big.count + 28 <= 90 * 700, "the biggest document still fits the photo limit once sealed")
+}
+// 12. Signed SOS and public messages (PROTOCOL.md section 12).
+do {
+    // The signing key is derived from the identity key: the same identity always gives the same signing key (also on Android).
+    let ident = Data((1...32).map { UInt8($0) })
+    let c1 = try! MeshCrypto(privateKeyData: ident), c2 = try! MeshCrypto(privateKeyData: ident)
+    check(c1.signingPublicKey == c2.signingPublicKey, "signing key is derived from the identity key")
+    check(c1.signingPublicKey.map { String(format: "%02x", $0) }.joined() == "7066fffe09068b287b9f480090e1d8f1f104bf3e8fb4b60d72c8f1554b3f1f35", "signing key matches the shared vector")
+    let msg = Data("hello".utf8), sig = c1.sign(msg)!
+    check(MeshCrypto.verify(sig, of: msg, key: c1.signingPublicKey), "a signature checks out with the signer's key")
+    check(!MeshCrypto.verify(sig, of: Data("hellO".utf8), key: c1.signingPublicKey), "a changed message fails the check")
+    check(!MeshCrypto.verify(sig, of: msg, key: MeshCrypto().signingPublicKey), "another key fails the check")
+
+    let net = Net(); let n = ["A", "B", "C"].map { net.add($0) }
+    var pubs: [(String, Bool)] = []; var sos: [(String, Bool)] = []; var ended: [(String, Bool)] = []; var posts: [(String, Bool)] = []
+    n[2].router.onPublic = { _, _, t, _, signed in pubs.append((t, signed)) }
+    n[2].router.onSos = { _, _, alarm, _, _, _, signed in sos.append((alarm, signed)) }
+    n[2].router.onSosEnd = { _, alarm, signed in ended.append((alarm, signed)) }
+    n[2].router.onPost = { _, _, _, text, _, _, signed in posts.append((text, signed)) }
+    net.connect("A", "B"); net.connect("B", "C"); net.settle()
+    n[0].router.sendPublic("signed hello", msgID: "sp-1") { _ in }
+    n[0].router.sendSos(alarm: "sa-1", note: "help", loc: nil)
+    check(pubs.count == 1 && pubs[0].1 && sos.count == 1 && sos[0].1, "a signed channel message and SOS arrive marked signed, 2 hops away")
+
+    // Forgeries injected at C under A's name: B (a stranger to A's signing key? no, C knows it) must refuse them.
+    func packet(_ t: String, ref: String? = nil, tx: String? = nil, ts: Int64 = Int64(Date().timeIntervalSince1970 * 1000), signer: MeshCrypto?) -> Data {
+        var p = Packet(t: t, id: UUID().uuidString, src: "A", ttl: 4, ts: ts)
+        p.n = "A"; p.tx = tx; p.ref = ref
+        if let signer { p.sg = signer.sign(MeshRouter.signedBytes(p))?.base64EncodedString() }
+        return try! JSONEncoder().encode(p)
+    }
+    let mallory = MeshCrypto()
+    n[2].router.receive(packet("pub", tx: "fake, wrong key", signer: mallory), from: "out:B")
+    check(pubs.count == 1, "a channel message under a known sender's name with a wrong signature is dropped")
+    n[2].router.receive(packet("pub", tx: "no signature (older app or relay)", signer: nil), from: "out:B")
+    check(pubs.count == 2 && !pubs[1].1, "a message without a signature is shown, but not marked signed")
+    n[2].router.receive(packet("sosx", ref: "sa-1", signer: mallory), from: "out:B")
+    n[2].router.receive(packet("sosx", ref: "sa-1", signer: nil), from: "out:B")
+    check(ended.count == 1 && !ended[0].1, "a forged SOS end is dropped; an unsigned one arrives marked unsigned (the app then keeps a signed alarm on)")
+    n[2].router.receive(packet("sos", ref: "old", ts: Int64(Date().timeIntervalSince1970 * 1000) - 20 * 60 * 1000, signer: n[0].crypto), from: "out:B")
+    check(sos.count == 1, "an SOS older than 15 minutes is refused, even when signed")
+    n[0].router.sendSos(alarm: "sa-1", note: nil, loc: nil, end: true)
+    check(ended.count == 2 && ended[1].1, "the sender's own signed SOS end works")
+
+    // A post shared later by a phone that kept it still checks out (copies get new ids, the signature covers the rest).
+    n[0].router.sendPost("lost keys at gate 2", postID: "pp-1", exp: Int64(Date().timeIntervalSince1970 * 1000) + 3_600_000)
+    check(posts.count == 1 && posts[0].1, "an announcement arrives signed")
+    let d = net.add("D"); var dPosts: [(String, Bool)] = []
+    d.router.onPost = { _, _, _, text, _, _, signed in dPosts.append((text, signed)) }
+    net.connect("C", "D"); net.settle()
+    check(dPosts.count == 1 && dPosts[0].0 == "lost keys at gate 2", "a late arrival gets the kept announcement")
+
+    // A sender whose signing key we do not know (a stranger, or an older app): shown, but not marked signed.
+    let net2 = Net(); let x = net2.add("X"), y = net2.add("Y")
+    var yp: [(String, Bool)] = []
+    y.router.onPublic = { _, _, t, _, signed in yp.append((t, signed)) }
+    var old = Packet(t: "pub", id: "op-1", src: "Z", ttl: 4, ts: Int64(Date().timeIntervalSince1970 * 1000)); old.n = "Z"; old.tx = "from an old app"
+    y.router.receive(try! JSONEncoder().encode(old), from: "out:X")
+    _ = x
+    check(yp.count == 1 && !yp[0].1, "an unsigned message from an unknown sender is shown, marked not confirmed")
 }
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)
