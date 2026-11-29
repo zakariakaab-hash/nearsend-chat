@@ -288,7 +288,7 @@ struct ChatsView: View {
     private func preview(_ c: Conversation) -> String {
         guard let m = c.last else { return "" }
         if let media = m.mediaLabel { return media }
-        let text = Reply.split(m.text)?.body ?? m.text
+        let text = !m.mine && store.hides(m.text) ? localized("Hidden message") : Reply.split(m.text)?.body ?? m.text
         if let s = m.sender { return "\(s): \(text)" }
         return text
     }

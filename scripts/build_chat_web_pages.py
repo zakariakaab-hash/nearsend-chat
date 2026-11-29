@@ -80,7 +80,6 @@ FOOTER = """<footer>
       <a href="/privacy/">Privacy</a>
       <a href="/support/">Support</a>
       <a href="mailto:support@nearsend.app">support@nearsend.app</a>
-      <a href="https://github.com/zakariakaab-hash/nearsend-chat">Source code</a>
     </nav>
     <p>© 2026 Nearsend Chat</p>
   </div>

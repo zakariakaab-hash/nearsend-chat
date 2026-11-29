@@ -225,6 +225,54 @@ enum PermissionStep: Equatable {
     }
 }
 
+// MARK: - Content filter
+
+/// Hides offensive words in messages from other people until the reader taps to show them (App Store guideline 1.2).
+/// Runs on this phone only: nothing is sent anywhere. Whole words after folding case, accents and common letter swaps
+/// (sh1t, $hit), plus a few phrases; Chinese and Japanese entries match inside text, which has no spaces.
+enum ContentFilter {
+    private static let words: Set<String> = [
+        // English
+        "fuck", "fucking", "fucked", "fucker", "fuckers", "motherfucker", "fck", "fuk", "shit", "shitty", "bullshit", "bitch",
+        "bitches", "bastard", "cunt", "cunts", "dick", "dickhead", "cock", "pussy", "asshole", "arsehole", "whore", "slut",
+        "fag", "fags", "faggot", "nigger", "niggers", "nigga", "niggas", "retard", "retarded", "kike", "spic", "chink",
+        "wetback", "tranny", "rape", "raped", "rapist", "kys", "twat", "wanker",
+        // Swedish
+        "fitta", "kuk", "horunge", "javla", "knulla", "neger", "mongo", "jakla",
+        // Spanish
+        "puta", "puto", "putas", "mierda", "cabron", "pendejo", "joder", "maricon", "gilipollas", "zorra", "hijueputa",
+        // French
+        "putain", "merde", "connard", "connasse", "salope", "encule", "pute", "nique", "batard", "negro",
+        // German
+        "scheisse", "fotze", "hurensohn", "wichser", "arschloch", "schlampe", "missgeburt", "spast",
+        // Portuguese
+        "porra", "caralho", "merda", "foda", "fodase", "viado", "buceta", "arrombado",
+        // Italian
+        "cazzo", "vaffanculo", "stronzo", "puttana", "troia", "frocio", "coglione",
+        // Turkish
+        "amk", "orospu", "siktir", "yarrak", "pezevenk", "kahpe",
+        // Russian
+        "блять", "бля", "сука", "хуй", "пизда", "ебать", "пидор", "пидорас", "мудак", "нахуй", "уебок",
+        // Arabic
+        "كس", "شرموطة", "عاهرة", "زب", "منيوك", "قحبة", "خول",
+    ]
+    private static let phrases = ["kill yourself", "go die", "kill urself", "va te faire", "hijo de puta", "filho da puta",
+                                  "figlio di puttana", "fils de pute", "ta mere", "du bist behindert"]
+    private static let inside = ["操你", "傻逼", "妈的", "贱人", "婊子", "他妈", "死ね", "くたばれ", "ちんこ", "まんこ", "売春婦", "クソ野郎"]
+    private static let swaps: [Character: Character] = ["0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"]
+
+    static func isOffensive(_ text: String) -> Bool {
+        let folded = text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+            .replacingOccurrences(of: "ß", with: "ss")
+        let swapped = String(folded.map { swaps[$0] ?? $0 })
+        let tokens = swapped.split(whereSeparator: { !$0.isLetter }).map(String.init)
+        if tokens.contains(where: words.contains) { return true }
+        let spaced = " " + tokens.joined(separator: " ") + " "
+        if phrases.contains(where: { spaced.contains(" " + $0 + " ") }) { return true }
+        return inside.contains(where: { folded.contains($0) })
+    }
+}
+
 /// Notifications are offered once the person has chatted (after their first sent message), never on first launch,
 /// at most once per launch, and only while iOS has not asked yet.
 enum NotificationOffer {

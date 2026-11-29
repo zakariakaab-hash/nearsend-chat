@@ -469,3 +469,10 @@
 "Copy address" = "アドレスをコピー";
 "No email app. Write to us at:" = "メールアプリがありません。こちらにご連絡ください：";
 "To report someone, long-press their message or open their contact info and tap Report." = "報告するには、メッセージを長押しするか、連絡先情報を開いて「報告」をタップします。";
+"Community rules" = "コミュニティルール";
+"By continuing, you agree to the community rules: no harassment, hate, threats, sexual content or anything illegal. Anyone can block and report you." = "続けると、コミュニティルールに同意したことになります：嫌がらせ、ヘイト、脅迫、性的なコンテンツ、違法なものは禁止です。誰でもあなたをブロックして報告できます。";
+"No harassment, hate, threats, sexual content or anything illegal. Anyone can block a person, and reports go to support@nearsend.app." = "嫌がらせ、ヘイト、脅迫、性的なコンテンツ、違法なものは禁止です。誰でも相手をブロックでき、報告は support@nearsend.app に届きます。";
+"Hidden: may be offensive. Tap to show." = "非表示：不快な内容の可能性があります。タップして表示。";
+"Hidden message" = "非表示のメッセージ";
+"Hide offensive words" = "不快な言葉を非表示";
+"Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "不快な言葉を含む他の人のメッセージは、タップするまで非表示になります。チェックはこの端末内だけで行われ、何も送信されません。";

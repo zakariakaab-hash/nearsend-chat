@@ -1,5 +1,5 @@
 "NSBluetoothAlwaysUsageDescription" = "Nearsend Chat uses Bluetooth to find and message people near you without internet.";
 "NSFaceIDUsageDescription" = "Nearsend Chat uses Face ID to open the app or chats you have locked.";
-"NSLocationWhenInUseUsageDescription" = "Only used when you share your location in a chat or send an SOS, so people nearby can find you.";
-"NSCameraUsageDescription" = "Used when you take a photo to send in a chat or scan a friend's QR code. Nothing is recorded or uploaded.";
+"NSLocationWhenInUseUsageDescription" = "Only used when you share your location in a chat or send an SOS, so people nearby can find you. It also shows how far away an SOS alarm is.";
+"NSCameraUsageDescription" = "Used when you take a photo to send in a chat or scan a friend's QR code. Nothing is uploaded to a server.";
 "NSMicrophoneUsageDescription" = "Only used while you hold the microphone button to record a voice message.";

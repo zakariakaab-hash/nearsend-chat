@@ -1,10 +1,10 @@
 # Nearsend Chat — Privacy Policy
 
-**Last updated:** 26 November 2026
+**Last updated:** 29 November 2026
 
 **Contact:** support@nearsend.app
 
-**Project:** Nearsend Chat, an open-source app (GPL-3.0). Source code: https://github.com/zakariakaab-hash/nearsend-chat
+**Project:** Nearsend Chat, an open-source app (GPL-3.0).
 
 <!-- Owner note: update this policy whenever the app starts doing something new with data, and change the date. -->
 
@@ -59,6 +59,9 @@ A "stranger" is someone you have no chat with yet. By default their first messag
 accept or block it, and they get no read receipt until you accept. You can also allow or block all strangers
 (You → Privacy).
 
+On iPhone, **Hide offensive words** (You → Privacy, on by default) hides messages from other people that contain offensive
+words until you tap them. The check runs on your phone only; no message is sent anywhere to be checked.
+
 ## Moving to another phone (iPhone)
 
 "Move to another phone" makes a **transfer file** with your identity (including your private key), chats, contacts and,
@@ -83,7 +86,7 @@ relay.damus.io, nos.lol, relay.primal.net and offchain.pub. They are run by othe
 
 - **Bluetooth** (nearby devices) — to find nearby phones and exchange messages. Required for the app to work.
 - **Notifications** — optional; to tell you about new messages. You can hide the message text in notifications
-  (You tab → Privacy).
+  (iPhone: You → Notifications; Android: You tab → Privacy).
 - **Foreground service / run in the background** — optional; keeps Bluetooth running while the app is closed, with a
   notification. You can switch it off on the You tab. The app can also start again after the phone restarts.
 - **Location** — optional. Used only to attach your position to an SOS alarm, to share a position in a chat when you

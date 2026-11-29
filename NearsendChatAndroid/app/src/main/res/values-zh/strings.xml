@@ -471,4 +471,11 @@
     <string name="copy_address">复制地址</string>
     <string name="no_mail_app">没有邮件应用。请写信至：</string>
     <string name="report_hint">要举报某人，请长按其消息，或打开其联系人信息并点按“举报”。</string>
+    <string name="community_title">社区规则</string>
+    <string name="community_agree">继续即表示你同意社区规则：禁止骚扰、仇恨、威胁、色情内容及任何违法内容。任何人都可以屏蔽和举报你。</string>
+    <string name="community_body">禁止骚扰、仇恨、威胁、色情内容及任何违法内容。任何人都可以屏蔽他人，举报会发送到 support@nearsend.app。</string>
+    <string name="filter_hidden">已隐藏：可能含冒犯性内容。轻点以显示。</string>
+    <string name="filter_preview">已隐藏的消息</string>
+    <string name="filter_toggle">隐藏冒犯性词语</string>
+    <string name="filter_body">他人发来的含冒犯性词语的消息会保持隐藏，轻点后才显示。仅在本机检查，不会发送任何内容。</string>
 </resources>

@@ -471,4 +471,11 @@
     <string name="copy_address">Kopiera adress</string>
     <string name="no_mail_app">Ingen e-postapp. Skriv till oss på:</string>
     <string name="report_hint">Rapportera någon genom att trycka länge på deras meddelande eller öppna deras kontaktinfo och trycka på Rapportera.</string>
+    <string name="community_title">Gemenskapsregler</string>
+    <string name="community_agree">Genom att fortsätta godkänner du gemenskapsreglerna: inga trakasserier, inget hat, inga hot, inget sexuellt innehåll och inget olagligt. Vem som helst kan blockera och anmäla dig.</string>
+    <string name="community_body">Inga trakasserier, inget hat, inga hot, inget sexuellt innehåll och inget olagligt. Vem som helst kan blockera en person, och anmälningar går till support@nearsend.app.</string>
+    <string name="filter_hidden">Dolt: kan vara stötande. Tryck för att visa.</string>
+    <string name="filter_preview">Dolt meddelande</string>
+    <string name="filter_toggle">Dölj stötande ord</string>
+    <string name="filter_body">Meddelanden från andra med stötande ord döljs tills du trycker på dem. Kontrolleras bara på den här telefonen; inget skickas någonstans.</string>
 </resources>

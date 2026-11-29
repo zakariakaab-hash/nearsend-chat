@@ -471,4 +471,11 @@
     <string name="copy_address">Copiar dirección</string>
     <string name="no_mail_app">No hay app de correo. Escríbenos a:</string>
     <string name="report_hint">Para denunciar a alguien, mantén pulsado su mensaje o abre su información de contacto y toca Denunciar.</string>
+    <string name="community_title">Normas de la comunidad</string>
+    <string name="community_agree">Al continuar, aceptas las normas de la comunidad: nada de acoso, odio, amenazas, contenido sexual ni nada ilegal. Cualquiera puede bloquearte y denunciarte.</string>
+    <string name="community_body">Nada de acoso, odio, amenazas, contenido sexual ni nada ilegal. Cualquiera puede bloquear a una persona, y las denuncias llegan a support@nearsend.app.</string>
+    <string name="filter_hidden">Oculto: puede ser ofensivo. Toca para verlo.</string>
+    <string name="filter_preview">Mensaje oculto</string>
+    <string name="filter_toggle">Ocultar palabras ofensivas</string>
+    <string name="filter_body">Los mensajes de otras personas con palabras ofensivas se ocultan hasta que los tocas. Se comprueba solo en este teléfono; no se envía nada.</string>
 </resources>

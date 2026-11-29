@@ -471,4 +471,11 @@
     <string name="copy_address">نسخ العنوان</string>
     <string name="no_mail_app">لا يوجد تطبيق بريد. راسلنا على:</string>
     <string name="report_hint">للإبلاغ عن شخص، اضغط مطولاً على رسالته أو افتح معلومات الاتصال الخاصة به واضغط إبلاغ.</string>
+    <string name="community_title">قواعد المجتمع</string>
+    <string name="community_agree">بالمتابعة، أنت توافق على قواعد المجتمع: لا تحرش ولا كراهية ولا تهديد ولا محتوى جنسي ولا أي شيء غير قانوني. يمكن لأي شخص حظرك والإبلاغ عنك.</string>
+    <string name="community_body">لا تحرش ولا كراهية ولا تهديد ولا محتوى جنسي ولا أي شيء غير قانوني. يمكن لأي شخص حظر أي مستخدم، وتصل البلاغات إلى support@nearsend.app.</string>
+    <string name="filter_hidden">مخفي: قد يكون مسيئًا. انقر للعرض.</string>
+    <string name="filter_preview">رسالة مخفية</string>
+    <string name="filter_toggle">إخفاء الكلمات المسيئة</string>
+    <string name="filter_body">تبقى رسائل الآخرين التي تحتوي على كلمات مسيئة مخفية حتى تنقر عليها. يتم الفحص على هذا الهاتف فقط، ولا يُرسل أي شيء.</string>
 </resources>

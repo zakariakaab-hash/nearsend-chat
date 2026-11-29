@@ -197,6 +197,10 @@ struct PrivacySettingsView: View {
                               icon: "eye.slash", $store.hideFromStrangers)
             } header: { settingHead("Strangers") } footer: { settingFoot(LocalizedStringKey(strangerFooter)) }
             Section {
+                settingToggle("Hide offensive words", "Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere.",
+                              icon: "eye.slash", $store.filterOffensive)
+            }
+            Section {
                 Toggle(isOn: Binding(get: { appLock }, set: { setAppLock($0) })) { Label("App lock", systemImage: "faceid") }
                 settingToggle("Delivery receipts", "Let senders see when their message reached you.", icon: "checkmark.circle", $store.receipts)
                 Picker(selection: $store.autoDeleteDays) {
@@ -340,6 +344,10 @@ struct TermsView: View {
             } footer: {
                 settingFoot("Nearsend Chat has no accounts and collects no data. The terms of use are Apple's standard licence agreement for App Store apps.")
             }
+            Section {
+                Text("No harassment, hate, threats, sexual content or anything illegal. Anyone can block a person, and reports go to support@nearsend.app.")
+                    .font(.subheadline).foregroundStyle(Theme.ink)
+            } header: { Text("Community rules") }
         }
     }
 }

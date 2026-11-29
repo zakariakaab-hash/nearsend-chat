@@ -147,8 +147,11 @@ struct SosView: View {
                 Text("Beyond Nearsend").font(.headline)
                 Text("Calls and texts need cell signal. Texts are not encrypted.").font(.footnote).foregroundStyle(Theme.inkSecondary)
                 HStack(spacing: 10) {
-                    SosAction(title: "Call \(EmergencyNumber.local)", icon: "phone.fill") {
-                        if let u = URL(string: "tel:" + EmergencyNumber.local) { openURL(u) }
+                    // Only on a phone: an iPad cannot place calls, and the button would do nothing.
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        SosAction(title: "Call \(EmergencyNumber.local)", icon: "phone.fill") {
+                            if let u = URL(string: "tel:" + EmergencyNumber.local) { openURL(u) }
+                        }
                     }
                     SosAction(title: "Text my position", icon: "message.fill") { if let u = smsURL { openURL(u) } }
                 }

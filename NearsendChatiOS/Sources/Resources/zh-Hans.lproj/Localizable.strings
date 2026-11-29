@@ -469,3 +469,10 @@
 "Copy address" = "复制地址";
 "No email app. Write to us at:" = "没有邮件应用。请写信至：";
 "To report someone, long-press their message or open their contact info and tap Report." = "要举报某人，请长按其消息，或打开其联系人信息并点按“举报”。";
+"Community rules" = "社区规则";
+"By continuing, you agree to the community rules: no harassment, hate, threats, sexual content or anything illegal. Anyone can block and report you." = "继续即表示你同意社区规则：禁止骚扰、仇恨、威胁、色情内容及任何违法内容。任何人都可以屏蔽和举报你。";
+"No harassment, hate, threats, sexual content or anything illegal. Anyone can block a person, and reports go to support@nearsend.app." = "禁止骚扰、仇恨、威胁、色情内容及任何违法内容。任何人都可以屏蔽他人，举报会发送到 support@nearsend.app。";
+"Hidden: may be offensive. Tap to show." = "已隐藏：可能含冒犯性内容。轻点以显示。";
+"Hidden message" = "已隐藏的消息";
+"Hide offensive words" = "隐藏冒犯性词语";
+"Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "他人发来的含冒犯性词语的消息会保持隐藏，轻点后才显示。仅在本机检查，不会发送任何内容。";

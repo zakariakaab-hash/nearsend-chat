@@ -302,5 +302,16 @@ do {
               "notifications are not offered again once iOS has an answer (\(s))")
     }
 }
+// Content filter: offensive words hidden, ordinary words that look alike left alone.
+check(ContentFilter.isOffensive("you are a b1tch"), "filter: letter swaps (b1tch)")
+check(ContentFilter.isOffensive("FUCK this"), "filter: capitals")
+check(ContentFilter.isOffensive("va te faire voir"), "filter: phrase")
+check(ContentFilter.isOffensive("Scheiße!"), "filter: ß and punctuation")
+check(ContentFilter.isOffensive("你个傻逼"), "filter: Chinese inside text")
+check(ContentFilter.isOffensive("ты сука"), "filter: Cyrillic")
+check(!ContentFilter.isOffensive("Meet at the food trucks at 8?"), "filter: normal text passes")
+check(!ContentFilter.isOffensive("¿A qué hora nos vemos?"), "filter: Spanish 'hora' (hour) passes")
+check(!ContentFilter.isOffensive("Scunthorpe classic, assessment at 3"), "filter: words containing a bad word pass")
+check(!ContentFilter.isOffensive("Amina pede ajuda"), "filter: names and 'pede' (asks) pass")
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)

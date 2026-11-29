@@ -23,6 +23,7 @@ struct ThreadView: View {
     @State private var bigPhoto: String?
     @State private var noPosition = false
     @State private var locationAsk: PermissionAsk?
+    @State private var sendLocationWhenAllowed = false   // asked iOS from the attach sheet: send once allowed
     private static var offeredNotifications = false
     @State private var blockTarget: String?
     @State private var report: URL?
@@ -121,7 +122,7 @@ struct ThreadView: View {
                 case .photo: afterAttach = { showPhotoPicker = true }
                 case .camera: afterAttach = { if let a = Permissions.camera(then: { showCamera = true }) { locationAsk = a } }
                 case .location:
-                    if store.locationStatus == .notDetermined { afterAttach = { store.requestLocation() } }   // iOS asks; attach again after
+                    if store.locationStatus == .notDetermined { afterAttach = { sendLocationWhenAllowed = true; store.requestLocation() } }
                     else if let a = Permissions.locationCard(store.locationStatus) { afterAttach = { locationAsk = a } }
                     else { store.sendLocation(in: conversationID) { ok in if !ok { noPosition = true } } }
                 }
@@ -134,6 +135,12 @@ struct ThreadView: View {
                 showCamera = false
                 if let img, let data = img.jpegData(compressionQuality: 0.9) { store.sendPhoto(data, in: conversationID) }
             }.ignoresSafeArea()
+        }
+        // The first time, iOS asks; once allowed, the pin goes out without tapping Location again.
+        .onChange(of: store.locationStatus) { _, s in
+            guard sendLocationWhenAllowed, s != .notDetermined else { return }
+            sendLocationWhenAllowed = false
+            if store.hasLocationPermission { store.sendLocation(in: conversationID) { ok in if !ok { noPosition = true } } }
         }
         .onChange(of: pickedPhoto) { _, item in
             guard let item else { return }
@@ -301,9 +308,10 @@ struct ThreadView: View {
 
     private func bubble(_ m: Message, isLastMine: Bool = false) -> Bubble {
         let group = isPublic || members != nil
-        let blockAction: (() -> Void)? = (!m.mine && m.senderID != nil && group) ? { blockTarget = m.senderID } : nil
-        // Private chats report from contact info (i); the long-press Report stays where senders may be strangers.
-        let reportAction: (() -> Void)? = (m.mine || !group) ? nil : { reportMessage(m) }
+        // Report and Block on every message from someone else (App Store guideline 1.2), in private chats too.
+        let senderID = m.senderID ?? (group ? nil : livePeer.id)
+        let blockAction: (() -> Void)? = (!m.mine && senderID != nil) ? { blockTarget = senderID } : nil
+        let reportAction: (() -> Void)? = m.mine ? nil : { reportMessage(m) }
         let forwardAction: (() -> Void)? = m.photo == nil ? { forwarding = m } : nil
         let isPinnedNow = conversation?.pinnedMessage == m.id
         // Group chats read like Messages: the name on the first bubble of a run from one person, their picture beside the last.
@@ -314,7 +322,7 @@ struct ThreadView: View {
         }
         let sid = m.senderID ?? m.sender ?? ""
         let pic = store.peers.first { $0.id == sid }?.shownAvatar ?? Avatars.fallback(for: sid)
-        return Bubble(message: m, showSender: group && first, avatarColumn: group, showAvatar: last, senderAvatar: pic,
+        return Bubble(message: m, hideOffensive: !m.mine && store.hides(m.text), showSender: group && first, avatarColumn: group, showAvatar: last, senderAvatar: pic,
                       showStatusText: isLastMine, photoBytes: m.mine ? m.photo.flatMap { store.photoSize($0) } : nil,
                       progress: store.photoProgress[m.id],
                       loadPhoto: { store.loadPhoto($0) }, onOpenPhoto: { bigPhoto = $0 },
@@ -403,6 +411,8 @@ struct ForwardSheet: View {
 
 struct Bubble: View {
     let message: Message
+    var hideOffensive = false              // someone else's text with offensive words: hidden until tapped
+    @State private var revealed = false
     var showSender = false
     var avatarColumn = false               // groups and the Nearby channel: a column for the sender's picture
     var showAvatar = false                 // the picture itself, on the last bubble of a run
@@ -443,7 +453,7 @@ struct Bubble: View {
                 } else if let loc = SharedLocation.parse(message.text) {
                     LocationBubble(lat: loc.lat, lon: loc.lon, mine: message.mine)
                 } else {
-                    textContent
+                    Group { if hideOffensive && !revealed { hiddenContent } else { textContent } }
                         .padding(.horizontal, 14).padding(.vertical, 10)
                         .foregroundStyle(message.mine ? Color.white : Theme.ink)
                         .modifier(BubbleBackground(mine: message.mine))
@@ -487,6 +497,12 @@ struct Bubble: View {
         } else {
             Text(verbatim: message.text)
         }
+    }
+    /// Offensive text from someone else: a tap shows it (the content filter, App Store guideline 1.2).
+    private var hiddenContent: some View {
+        Button { revealed = true } label: {
+            Label("Hidden: may be offensive. Tap to show.", systemImage: "eye.slash").font(.subheadline)
+        }.buttonStyle(.plain)
     }
 
     private var icon: String {

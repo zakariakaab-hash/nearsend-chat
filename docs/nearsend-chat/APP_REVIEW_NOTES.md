@@ -1,6 +1,6 @@
 # Nearsend Chat — App Store Connect answers and App Review notes
 
-Written 21 Nov 2026 for the first iOS submission, updated 27 Nov 2026 for version 1.0 build 10 (bundle id `app.nearsend.chat`).
+Written 21 Nov 2026 for the first iOS submission, updated 29 Nov 2026 for version 1.0.1 build 15 (bundle id `app.nearsend.chat`).
 Everything here is a draft for you to check; questions marked **YOU DECIDE** are yours to answer.
 
 ## 1. App Review notes (paste into "Notes" under App Review Information)
@@ -28,7 +28,8 @@ bluetooth-central and bluetooth-peripheral keep messages arriving, and being pas
 
 USER SAFETY (Guideline 1.2)
 - Message requests: a stranger cannot start a chat until the user accepts. Strangers can also be blocked entirely in You > Privacy.
-- Report: in a private chat tap (i) > Report; in the Nearby channel, a group or an announcement, long-press > Report. Report opens an email to support@nearsend.app.
+- Report and Block: long-press any message from someone else (private chats, groups, the Nearby channel, announcements) > Report or Block; also in contact info (i). Report opens an email to support@nearsend.app; Block takes effect at once on the phone.
+- Community rules: the last onboarding page says that by continuing, the user agrees to the rules (no harassment, hate, threats, sexual content or anything illegal). The rules are also in You > Help > Terms and Privacy Policy.
 - Block: long-press a message or announcement, the Block button in contact info, or Block on a message request.
 
 SOS
@@ -117,5 +118,5 @@ Chat with strangers usually leads to a teen rating rather than 4+.
 
 - **One-device testing** (guideline 2.1): if the reviewer cannot test with two devices they may reject or ask
   questions. The notes and video above are the answer; reply in App Store Connect if asked.
-- **Build 10 is not tested on real phones yet.** Texts worked between two iPhones on earlier builds; run `REAL_PHONE_TEST_PLAN.md` with build 10 before submitting.
+- **Build 15 is not tested on real phones yet.** Texts worked between two iPhones on earlier builds; run `REAL_PHONE_TEST_PLAN.md` with build 15 before submitting.
 - **Bitchat fork:** the app is a GPL-3.0 fork. Keep the source public (it is) and do not use the Bitchat name or icon.

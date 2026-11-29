@@ -1,5 +1,5 @@
 "NSBluetoothAlwaysUsageDescription" = "يستخدم Nearsend Chat البلوتوث للعثور على الأشخاص القريبين ومراسلتهم دون إنترنت.";
 "NSFaceIDUsageDescription" = "يستخدم Nearsend Chat ميزة Face ID لفتح التطبيق أو المحادثات التي قفلتها.";
-"NSLocationWhenInUseUsageDescription" = "يُستخدم فقط عند مشاركة موقعك في محادثة أو إرسال نداء SOS، ليتمكن من حولك من العثور عليك.";
-"NSCameraUsageDescription" = "تُستخدم عندما تلتقط صورة لإرسالها في محادثة أو تمسح رمز QR لصديق. لا يُسجَّل أو يُرفع أي شيء.";
+"NSLocationWhenInUseUsageDescription" = "يُستخدم فقط عند مشاركة موقعك في محادثة أو إرسال نداء SOS، ليتمكن من حولك من العثور عليك. كما يُظهر مدى بُعد إنذار SOS.";
+"NSCameraUsageDescription" = "تُستخدم عند التقاط صورة لإرسالها في محادثة أو مسح رمز QR لصديق. لا يُرفع أي شيء إلى خادم.";
 "NSMicrophoneUsageDescription" = "يُستخدم فقط أثناء الضغط المطوّل على زر الميكروفون لتسجيل رسالة صوتية.";

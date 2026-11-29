@@ -22,7 +22,7 @@ struct ChipButton<Label: View>: View {
 
 /// Reporting and contact (App Store guideline 1.2). The app has no server, so a report is an email the user sends themself.
 enum Support {
-    /// PLACEHOLDER: replace with the real support address before release (also in docs/nearsend-chat/PRIVACY.md).
+    /// Forwarded to the developer's inbox (nearsend.app mail forwarding).
     static let email = "support@nearsend.app"
 
     static var contactURL: URL? { mail(subject: "Nearsend Chat", body: "") }
@@ -92,6 +92,7 @@ extension View {
 struct PostCard: View {
     @EnvironmentObject var store: ChatStore
     let post: Post
+    @State private var revealed = false
     @State private var blockTarget: String?
     @State private var report: URL?
     var body: some View {
@@ -100,7 +101,13 @@ struct PostCard: View {
                 Image(systemName: "megaphone.fill").font(.title3).foregroundStyle(Theme.actionBlue).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: post.mine ? post.name + " (" + localized("You") + ")" : post.name).font(.subheadline.weight(.semibold))
-                    Text(verbatim: post.text)
+                    if !post.mine && !revealed && store.hides(post.text) {
+                        Button { revealed = true } label: {
+                            Label("Hidden: may be offensive. Tap to show.", systemImage: "eye.slash").font(.subheadline)
+                        }.buttonStyle(.plain).foregroundStyle(Theme.inkSecondary)
+                    } else {
+                        Text(verbatim: post.text)
+                    }
                     HStack(spacing: 4) {
                         left
                         if post.hops > 1 { Text("\u{00B7} \(post.hops) hops") }

@@ -471,4 +471,11 @@
     <string name="copy_address">Adresse kopieren</string>
     <string name="no_mail_app">Keine E-Mail-App. Schreib uns an:</string>
     <string name="report_hint">Um jemanden zu melden, drück lange auf die Nachricht oder öffne die Kontaktinfo und tippe auf Melden.</string>
+    <string name="community_title">Community-Regeln</string>
+    <string name="community_agree">Wenn du fortfährst, stimmst du den Community-Regeln zu: keine Belästigung, kein Hass, keine Drohungen, keine sexuellen Inhalte und nichts Illegales. Alle können dich blockieren und melden.</string>
+    <string name="community_body">Keine Belästigung, kein Hass, keine Drohungen, keine sexuellen Inhalte und nichts Illegales. Alle können eine Person blockieren, und Meldungen gehen an support@nearsend.app.</string>
+    <string name="filter_hidden">Ausgeblendet: möglicherweise anstößig. Zum Anzeigen tippen.</string>
+    <string name="filter_preview">Ausgeblendete Nachricht</string>
+    <string name="filter_toggle">Anstößige Wörter ausblenden</string>
+    <string name="filter_body">Nachrichten anderer mit anstößigen Wörtern bleiben ausgeblendet, bis du darauf tippst. Nur auf diesem Telefon geprüft; nichts wird gesendet.</string>
 </resources>

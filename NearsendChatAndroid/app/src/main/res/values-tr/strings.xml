@@ -471,4 +471,11 @@
     <string name="copy_address">Adresi kopyala</string>
     <string name="no_mail_app">E-posta uygulaması yok. Bize şu adresten yazın:</string>
     <string name="report_hint">Birini bildirmek için mesajına uzun basın veya kişi bilgilerini açıp Bildir\'e dokunun.</string>
+    <string name="community_title">Topluluk kuralları</string>
+    <string name="community_agree">Devam ederek topluluk kurallarını kabul edersiniz: taciz, nefret, tehdit, cinsel içerik ve yasa dışı hiçbir şey yok. Herkes sizi engelleyebilir ve şikâyet edebilir.</string>
+    <string name="community_body">Taciz, nefret, tehdit, cinsel içerik ve yasa dışı hiçbir şey yok. Herkes bir kişiyi engelleyebilir; şikâyetler support@nearsend.app adresine gelir.</string>
+    <string name="filter_hidden">Gizlendi: rahatsız edici olabilir. Göstermek için dokunun.</string>
+    <string name="filter_preview">Gizli mesaj</string>
+    <string name="filter_toggle">Rahatsız edici kelimeleri gizle</string>
+    <string name="filter_body">Başkalarından gelen ve rahatsız edici kelimeler içeren mesajlar, dokunana kadar gizli kalır. Yalnızca bu telefonda kontrol edilir; hiçbir şey gönderilmez.</string>
 </resources>

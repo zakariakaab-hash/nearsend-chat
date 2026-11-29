@@ -77,6 +77,12 @@ final class ChatStore: ObservableObject {
         didSet { UserDefaults.standard.set(hidePreviews, forKey: "hidePreviews") }
     }
     /// Off: announcements are hidden on the Nearby tab and give no notifications (phones still pass them on for others).
+    /// Hide offensive words in other people's messages until tapped (on by default; checked on this phone only).
+    @Published var filterOffensive: Bool = UserDefaults.standard.object(forKey: "filterWords") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(filterOffensive, forKey: "filterWords") }
+    }
+    /// True when this text from someone else should stay hidden until tapped.
+    func hides(_ text: String) -> Bool { filterOffensive && ContentFilter.isOffensive(text) }
     @Published var showAnnouncements: Bool = UserDefaults.standard.object(forKey: "announcements") as? Bool ?? true {
         didSet { UserDefaults.standard.set(showAnnouncements, forKey: "announcements") }
     }
@@ -244,9 +250,9 @@ final class ChatStore: ObservableObject {
         try? FileManager.default.removeItem(at: Self.fileURL)
         let d = UserDefaults.standard
         ["nickname", "deviceID", "onboarded", "tab", "relay", "receipts", "hidePreviews", "autoDelete", "avatar", "announcements", "avatarChosen",
-         "strangers", "hideMe", "friendNearby", "lastSeen", "appLock"].forEach { d.removeObject(forKey: $0) }
+         "strangers", "hideMe", "friendNearby", "lastSeen", "appLock", "filterWords"].forEach { d.removeObject(forKey: $0) }
         strangers = .ask; hideFromStrangers = false; friendNearbyAlerts = true; lastSeen = [:]; friendAlertAt = [:]
-        relayOthers = true; receipts = true; hidePreviews = false; autoDeleteDays = 0; myAvatar = nil; showAnnouncements = true
+        relayOthers = true; receipts = true; hidePreviews = false; autoDeleteDays = 0; myAvatar = nil; showAnnouncements = true; filterOffensive = true
         deviceID = UUID().uuidString; d.set(deviceID, forKey: "deviceID")
         verified = []; blocked = []; peers = []; conversations = []
         myFingerprint = simulated ? myFingerprint : ""
@@ -613,7 +619,7 @@ final class ChatStore: ObservableObject {
         guard !blocked.contains(from), !posts.contains(where: { $0.id == post }) else { return }
         let name = peers.first { $0.id == from }?.name ?? sent
         posts.insert(Post(id: post, from: from, name: name, text: text, exp: Date(timeIntervalSince1970: Double(exp) / 1000), mine: false, hops: hops), at: 0)
-        if showAnnouncements { Notifier.notify(title: "\u{1F4E2} \(name)", body: preview(text)) }
+        if showAnnouncements { Notifier.notify(title: "\u{1F4E2} \(name)", body: hides(text) ? localized("Hidden message") : preview(text)) }
     }
 
     /// Drops expired announcements and, if auto-delete is on, messages older than the chosen number of days.
@@ -810,7 +816,7 @@ final class ChatStore: ObservableObject {
         guard c?.isMuted != true else { return }
         let appLocked = UserDefaults.standard.bool(forKey: "appLock")   // App lock: no message text on the Lock Screen
         Notifier.notify(title: c?.isLocked == true ? localized("Locked chat") : title,
-                        body: c?.isLocked == true || appLocked ? localized("New message") : body)
+                        body: c?.isLocked == true || appLocked ? localized("New message") : hides(body) ? localized("Hidden message") : body)
     }
 
     /// Local only. A private chat or group is removed from this phone (a group is left, so its new messages are ignored);

@@ -469,3 +469,10 @@
 "Copy address" = "نسخ العنوان";
 "No email app. Write to us at:" = "لا يوجد تطبيق بريد. راسلنا على:";
 "To report someone, long-press their message or open their contact info and tap Report." = "للإبلاغ عن شخص، اضغط مطولاً على رسالته أو افتح معلومات الاتصال الخاصة به واضغط إبلاغ.";
+"Community rules" = "قواعد المجتمع";
+"By continuing, you agree to the community rules: no harassment, hate, threats, sexual content or anything illegal. Anyone can block and report you." = "بالمتابعة، أنت توافق على قواعد المجتمع: لا تحرش ولا كراهية ولا تهديد ولا محتوى جنسي ولا أي شيء غير قانوني. يمكن لأي شخص حظرك والإبلاغ عنك.";
+"No harassment, hate, threats, sexual content or anything illegal. Anyone can block a person, and reports go to support@nearsend.app." = "لا تحرش ولا كراهية ولا تهديد ولا محتوى جنسي ولا أي شيء غير قانوني. يمكن لأي شخص حظر أي مستخدم، وتصل البلاغات إلى support@nearsend.app.";
+"Hidden: may be offensive. Tap to show." = "مخفي: قد يكون مسيئًا. انقر للعرض.";
+"Hidden message" = "رسالة مخفية";
+"Hide offensive words" = "إخفاء الكلمات المسيئة";
+"Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "تبقى رسائل الآخرين التي تحتوي على كلمات مسيئة مخفية حتى تنقر عليها. يتم الفحص على هذا الهاتف فقط، ولا يُرسل أي شيء.";

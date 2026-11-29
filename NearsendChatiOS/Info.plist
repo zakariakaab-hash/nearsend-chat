@@ -57,11 +57,11 @@
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Nearsend Chat uses Bluetooth to find and message people near you without internet.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Used when you take a photo to send in a chat or scan a friend's QR code. Nothing is recorded or uploaded.</string>
+	<string>Used when you take a photo to send in a chat or scan a friend's QR code. Nothing is uploaded to a server.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Nearsend Chat uses Face ID to open the app or chats you have locked.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Only used when you share your location in a chat or send an SOS, so people nearby can find you.</string>
+	<string>Only used when you share your location in a chat or send an SOS, so people nearby can find you. It also shows how far away an SOS alarm is.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Only used while you hold the microphone button to record a voice message.</string>
 	<key>UIAppFonts</key>

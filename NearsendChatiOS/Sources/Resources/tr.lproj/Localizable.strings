@@ -469,3 +469,10 @@
 "Copy address" = "Adresi kopyala";
 "No email app. Write to us at:" = "E-posta uygulaması yok. Bize şu adresten yazın:";
 "To report someone, long-press their message or open their contact info and tap Report." = "Birini bildirmek için mesajına uzun basın veya kişi bilgilerini açıp Bildir'e dokunun.";
+"Community rules" = "Topluluk kuralları";
+"By continuing, you agree to the community rules: no harassment, hate, threats, sexual content or anything illegal. Anyone can block and report you." = "Devam ederek topluluk kurallarını kabul edersiniz: taciz, nefret, tehdit, cinsel içerik ve yasa dışı hiçbir şey yok. Herkes sizi engelleyebilir ve şikâyet edebilir.";
+"No harassment, hate, threats, sexual content or anything illegal. Anyone can block a person, and reports go to support@nearsend.app." = "Taciz, nefret, tehdit, cinsel içerik ve yasa dışı hiçbir şey yok. Herkes bir kişiyi engelleyebilir; şikâyetler support@nearsend.app adresine gelir.";
+"Hidden: may be offensive. Tap to show." = "Gizlendi: rahatsız edici olabilir. Göstermek için dokunun.";
+"Hidden message" = "Gizli mesaj";
+"Hide offensive words" = "Rahatsız edici kelimeleri gizle";
+"Messages from others with offensive words stay hidden until you tap them. Checked on this phone only; nothing is sent anywhere." = "Başkalarından gelen ve rahatsız edici kelimeler içeren mesajlar, dokunana kadar gizli kalır. Yalnızca bu telefonda kontrol edilir; hiçbir şey gönderilmez.";

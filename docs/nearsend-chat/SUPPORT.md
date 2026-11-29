@@ -14,7 +14,7 @@ Nearsend Chat lets you chat with people nearby over Bluetooth, with no internet,
 
 **I can't see anyone nearby.**
 Check that Bluetooth is on, that the other person has the app open or running in the background, and that you are within
-about 10 to 30 metres. Walls and crowds shorten the range. On iPhone, You → Bluetooth shows how many people are in range
+about 10 to 50 metres. Walls and crowds shorten the range. On iPhone, You → Bluetooth shows how many people are in range
 and through other phones.
 
 **Nearby says "Bluetooth is off".**

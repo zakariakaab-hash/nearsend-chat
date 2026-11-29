@@ -73,6 +73,10 @@ struct OnboardingView: View {
                     .onSubmit { nameFocused = false }
                     .padding(.vertical, 14).padding(.horizontal, 16).glass(radius: Theme.rField)
                 SkyPill { Text("People nearby see this name. No account, no phone number. You can change it any time on the You tab.").font(.body.weight(.medium)).multilineTextAlignment(.center) }
+                // Agreeing to the rules is part of starting (App Store guideline 1.2: no tolerance for abuse).
+                Text("By continuing, you agree to the community rules: no harassment, hate, threats, sexual content or anything illegal. Anyone can block and report you.")
+                    .font(.footnote.weight(.medium)).foregroundStyle(.white).multilineTextAlignment(.center)
+                    .shadow(color: Color(hex: 0x0C2444, opacity: 0.45), radius: 4, y: 1)
             }.padding(.horizontal, 24)
         }
     }

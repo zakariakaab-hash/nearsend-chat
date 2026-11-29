@@ -471,4 +471,11 @@
     <string name="copy_address">アドレスをコピー</string>
     <string name="no_mail_app">メールアプリがありません。こちらにご連絡ください：</string>
     <string name="report_hint">報告するには、メッセージを長押しするか、連絡先情報を開いて「報告」をタップします。</string>
+    <string name="community_title">コミュニティルール</string>
+    <string name="community_agree">続けると、コミュニティルールに同意したことになります：嫌がらせ、ヘイト、脅迫、性的なコンテンツ、違法なものは禁止です。誰でもあなたをブロックして報告できます。</string>
+    <string name="community_body">嫌がらせ、ヘイト、脅迫、性的なコンテンツ、違法なものは禁止です。誰でも相手をブロックでき、報告は support@nearsend.app に届きます。</string>
+    <string name="filter_hidden">非表示：不快な内容の可能性があります。タップして表示。</string>
+    <string name="filter_preview">非表示のメッセージ</string>
+    <string name="filter_toggle">不快な言葉を非表示</string>
+    <string name="filter_body">不快な言葉を含む他の人のメッセージは、タップするまで非表示になります。チェックはこの端末内だけで行われ、何も送信されません。</string>
 </resources>

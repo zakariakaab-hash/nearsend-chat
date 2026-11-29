@@ -1,5 +1,5 @@
 "NSBluetoothAlwaysUsageDescription" = "Nearsend Chat, yakınınızdaki kişileri bulmak ve internetsiz mesajlaşmak için Bluetooth kullanır.";
 "NSFaceIDUsageDescription" = "Nearsend Chat, uygulamayı veya kilitlediğin sohbetleri açmak için Face ID kullanır.";
-"NSLocationWhenInUseUsageDescription" = "Yalnızca bir sohbette konumunuzu paylaştığınızda veya SOS gönderdiğinizde, yakındakiler sizi bulabilsin diye kullanılır.";
-"NSCameraUsageDescription" = "Sohbette göndermek için fotoğraf çektiğinde veya bir arkadaşının QR kodunu taradığında kullanılır. Hiçbir şey kaydedilmez veya yüklenmez.";
+"NSLocationWhenInUseUsageDescription" = "Yalnızca bir sohbette konumunuzu paylaştığınızda veya SOS gönderdiğinizde, yakındakiler sizi bulabilsin diye kullanılır. Ayrıca bir SOS alarmının ne kadar uzakta olduğunu gösterir.";
+"NSCameraUsageDescription" = "Sohbette göndermek için fotoğraf çektiğinizde veya bir arkadaşınızın QR kodunu taradığınızda kullanılır. Hiçbir şey bir sunucuya yüklenmez.";
 "NSMicrophoneUsageDescription" = "Yalnızca sesli mesaj kaydetmek için mikrofon düğmesini basılı tuttuğunuzda kullanılır.";
