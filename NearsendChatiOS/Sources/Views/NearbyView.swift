@@ -282,7 +282,7 @@ struct RadarView: View {
                 // Thin sweep: shows the app is looking for phones. It says nothing about where they are.
                 // Driven by the clock, so it keeps turning after tab switches and coming back from the background
                 // (a one-time repeating animation stopped there and never restarted).
-                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !sweeping)) { tl in
+                if !Self.hideSweep { TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !sweeping)) { tl in
                     AngularGradient(stops: [
                         .init(color: .clear, location: 0),
                         .init(color: .clear, location: 1 - tail),
@@ -292,7 +292,7 @@ struct RadarView: View {
                     .mask(Circle())
                     .rotationEffect(.degrees(sweeping ? tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 4) / 4 * 360 : 0))
                 }
-                .frame(width: size, height: size)
+                .frame(width: size, height: size) }
 
                 // No labels on the rings: each person's distance is said in words in the list below.
                 Circle().fill(Theme.actionBlue).frame(width: 14, height: 14)
@@ -334,5 +334,11 @@ struct RadarView: View {
     }
 
     /// The sweep turns while the app is in front, motion is allowed, and neither Low Power Mode nor Battery saver is on.
+    /// Website picture (`-noSweep YES`, debug builds): the radar without its sweep, which the website animates itself.
+    #if DEBUG
+    private static let hideSweep = UserDefaults.standard.bool(forKey: "noSweep")
+    #else
+    private static let hideSweep = false
+    #endif
     private var sweeping: Bool { scenePhase == .active && !reduceMotion && !power.lowPower }
 }

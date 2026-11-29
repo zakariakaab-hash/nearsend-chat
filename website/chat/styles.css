@@ -77,7 +77,18 @@ section { padding: 72px 0 0; scroll-margin-top: 90px; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .facts li { background: var(--card); border: 1px solid var(--card-line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
 .phone { position: relative; width: min(320px, 78vw); margin: 0 auto; border-radius: 46px; padding: 10px; background: #0C1A36; box-shadow: 0 30px 60px rgba(20, 60, 120, .4); }
-.phone img { border-radius: 37px; width: 100%; height: auto; aspect-ratio: 1206 / 2622; }
+.phone img { border-radius: 37px; width: 100%; height: auto; aspect-ratio: 1320 / 2868; }
+/* The radar's sweep, turning like in the app, laid over the Nearby picture (taken without it). Its circle is the radar's
+   outer ring: centre at 50 % across and 42.78 % down the screen, diameter 56.82 % of the screen width. */
+.phone { --pad: 10px; }
+.shots .phone { --pad: 8px; }
+.sweep { position: absolute; z-index: 1; pointer-events: none; border-radius: 50%;
+  width: calc((100% - 2 * var(--pad)) * .5682); aspect-ratio: 1;
+  left: calc(var(--pad) + (100% - 2 * var(--pad)) * .2159); top: calc(var(--pad) + (100% - 2 * var(--pad)) * .2971);
+  background: conic-gradient(from 0deg, transparent 0 84%, rgba(47, 111, 224, .35) 99.6%, transparent 100%);
+  animation: sweep 4s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sweep { animation: none; } }
 @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 36px; } .hero .phone { margin-top: 16px; } }
 
 /* Steps */

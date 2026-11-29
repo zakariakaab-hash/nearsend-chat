@@ -1170,14 +1170,17 @@ final class ChatStore: ObservableObject {
                 members: [Member(id: deviceID, name: nickname), Member(id: "a", name: "Maja"), Member(id: "b", name: "Erik")]),
         ]
         // Near the simulator's default position (Apple Park), so the SOS tab shows a distance and direction.
-        myLocation = CLLocation(latitude: 37.3349, longitude: -122.0090)
+        myLocation = CLLocation(coordinate: CLLocationCoordinate2D(latitude: 37.3349, longitude: -122.0090), altitude: 0,
+                                horizontalAccuracy: 6, verticalAccuracy: 10, timestamp: now)
         posts = [
             Post(id: "demo-p1", from: "e", name: "Sofia", text: "Free water refills at the info tent until 18:00", exp: now.addingTimeInterval(5 * 3600), mine: false, hops: 2,
                  signed: true),
             Post(id: "demo-p2", from: "d", name: "Luca", text: "Found: blue backpack near stage B. Ask at the info tent.", exp: now.addingTimeInterval(40 * 60), mine: false, hops: 3),
         ]
-        alerts = [SosAlert(alarm: "demo-sos", from: "c", name: "Noor", note: "Twisted ankle by the lake path",
-                           lat: 37.3372, lon: -122.0071, accuracy: 9, hops: 2, date: now.addingTimeInterval(-120))]
+        var noor = SosAlert(alarm: "demo-sos", from: "c", name: "Noor", note: "Twisted ankle by the lake path",
+                            lat: 37.3372, lon: -122.0071, accuracy: 9, hops: 2, date: now.addingTimeInterval(-120))
+        noor.signed = !UserDefaults.standard.bool(forKey: "signPreview")   // signed in demo data; unsigned only for the label preview
+        alerts = [noor]
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "signPreview") {   // a second alarm from a verified contact, for the preview
             var maja = SosAlert(alarm: "demo-sos2", from: "a", name: "Maja", note: "Lost my group near the main stage",
