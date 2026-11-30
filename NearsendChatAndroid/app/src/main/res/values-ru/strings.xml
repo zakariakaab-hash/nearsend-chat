@@ -254,6 +254,10 @@
     <string name="forward_to">Переслать</string>
     <string name="announcements_body">Показывать объявления людей рядом и уведомлять. Выкл.: они скрыты, но телефон продолжает их передавать.</string>
     <string name="nearby_channel_body">Показывать открытый канал рядом в Чатах и уведомлять меня. Выкл.: он скрыт и писать в него нельзя, но телефон продолжает передавать его сообщения.</string>
+    <string name="invite_card_title">Nearsend работает, когда он есть и у ваших друзей</string>
+    <string name="invite_card_body">Установите его вместе перед выходом. Интернет нужен один раз, потом больше никогда.</string>
+    <string name="invite_your_crew">Пригласите своих</string>
+    <string name="invite_card_range">Люди появляются на радаре, когда они примерно в 10–50 метрах.</string>
     <string name="select_chats">Выбрать чаты</string>
     <string name="read_all">Прочитать все</string>
     <string name="more_options">Другие действия</string>

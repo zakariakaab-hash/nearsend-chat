@@ -49,7 +49,7 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 
 - [x] 1.0.2: page titles and the Language row fit at the largest text sizes.
 - [x] 1.0.2: rating prompt after the 3rd and 25th message that reaches a friend (iOS decides if it shows).
-- [ ] 1.0.2: "Invite your crew" on the empty Nearby screen (design options shown, waiting for your pick).
+- [x] 1.0.2: "Invite your crew" card under the radar when nobody is in range (design A), opens the QR and Share link.
 - [ ] Crashes: check Xcode Organizer after each release (no in-app reporting, no servers).
 
 ## Later: Android

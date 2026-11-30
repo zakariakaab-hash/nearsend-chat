@@ -254,6 +254,10 @@
     <string name="forward_to">Vidarebefordra till</string>
     <string name="announcements_body">Visa meddelanden från personer i närheten och avisera mig. Av: de döljs, men telefonen skickar ändå vidare dem.</string>
     <string name="nearby_channel_body">Visa den öppna kanalen i närheten i Chattar och avisera mig. Av: den döljs och du kan inte skriva där, men telefonen skickar ändå vidare dess meddelanden.</string>
+    <string name="invite_card_title">Nearsend fungerar när dina vänner också har appen</string>
+    <string name="invite_card_body">Installera den tillsammans innan ni åker. De behöver internet en gång, sedan aldrig mer.</string>
+    <string name="invite_your_crew">Bjud in gänget</string>
+    <string name="invite_card_range">Personer syns på radarn när de är ungefär 10 till 50 meter bort.</string>
     <string name="select_chats">Välj chattar</string>
     <string name="read_all">Markera alla som lästa</string>
     <string name="more_options">Fler alternativ</string>

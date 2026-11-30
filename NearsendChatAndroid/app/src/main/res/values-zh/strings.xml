@@ -254,6 +254,10 @@
     <string name="forward_to">转发给</string>
     <string name="announcements_body">显示附近人员的公告并通知我。关闭时：公告被隐藏，但手机仍会转发。</string>
     <string name="nearby_channel_body">在“聊天”中显示公开的附近频道并通知我。关闭后：频道会隐藏，你无法在其中发言，但手机仍会转发其中的消息。</string>
+    <string name="invite_card_title">你的朋友也安装后，Nearsend 才能用起来</string>
+    <string name="invite_card_body">出发前一起安装吧。只需联网一次，之后再也不用。</string>
+    <string name="invite_your_crew">邀请你的伙伴</string>
+    <string name="invite_card_range">当对方在约 10 到 50 米范围内时，会出现在雷达上。</string>
     <string name="select_chats">选择聊天</string>
     <string name="read_all">全部已读</string>
     <string name="more_options">更多选项</string>

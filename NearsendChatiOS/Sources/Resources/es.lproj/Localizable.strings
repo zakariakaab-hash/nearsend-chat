@@ -252,6 +252,10 @@
 "Forward to" = "Reenviar a";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "Mostrar anuncios de personas cercanas y avisarme. Desactivado: se ocultan, pero tu teléfono los sigue reenviando.";
 "Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "Mostrar el canal público cercano en Chats y avisarme. Desactivado: se oculta y no puedes publicar en él, pero tu teléfono sigue reenviando sus mensajes.";
+"Nearsend works when your friends have it too" = "Nearsend funciona cuando tus amigos también la tienen";
+"Install it together before you go. They need internet once, then never again." = "Instaladla juntos antes de salir. Necesitan internet una vez y después nunca más.";
+"Invite your crew" = "Invita a tu grupo";
+"People show up on the radar when they are about 10 to 50 metres away." = "Las personas aparecen en el radar cuando están a unos 10 a 50 metros.";
 "Select chats" = "Seleccionar chats";
 "Read all" = "Marcar todo como leído";
 "More options" = "Más opciones";

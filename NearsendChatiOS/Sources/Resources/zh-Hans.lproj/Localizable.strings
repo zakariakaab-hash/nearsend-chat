@@ -252,6 +252,10 @@
 "Forward to" = "转发给";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "显示附近人员的公告并通知我。关闭时：公告被隐藏，但手机仍会转发。";
 "Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "在“聊天”中显示公开的附近频道并通知我。关闭后：频道会隐藏，你无法在其中发言，但手机仍会转发其中的消息。";
+"Nearsend works when your friends have it too" = "你的朋友也安装后，Nearsend 才能用起来";
+"Install it together before you go. They need internet once, then never again." = "出发前一起安装吧。只需联网一次，之后再也不用。";
+"Invite your crew" = "邀请你的伙伴";
+"People show up on the radar when they are about 10 to 50 metres away." = "当对方在约 10 到 50 米范围内时，会出现在雷达上。";
 "Select chats" = "选择聊天";
 "Read all" = "全部已读";
 "More options" = "更多选项";

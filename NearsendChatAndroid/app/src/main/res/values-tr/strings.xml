@@ -254,6 +254,10 @@
     <string name="forward_to">Şuraya ilet</string>
     <string name="announcements_body">Yakındaki kişilerin duyurularını göster ve bildir. Kapalı: gizlenir ama telefonun yine de iletir.</string>
     <string name="nearby_channel_body">Herkese açık Yakındaki kanalı Sohbetler\'de göster ve bana bildir. Kapalı: gizlenir ve oraya yazamazsın, ama telefonun mesajlarını iletmeye devam eder.</string>
+    <string name="invite_card_title">Nearsend, arkadaşlarında da olduğunda çalışır</string>
+    <string name="invite_card_body">Gitmeden önce birlikte yükleyin. Bir kez internete ihtiyaçları var, sonra asla.</string>
+    <string name="invite_your_crew">Ekibini davet et</string>
+    <string name="invite_card_range">Kişiler yaklaşık 10 ila 50 metre uzaktayken radarda görünür.</string>
     <string name="select_chats">Sohbet seç</string>
     <string name="read_all">Tümünü okundu yap</string>
     <string name="more_options">Diğer seçenekler</string>

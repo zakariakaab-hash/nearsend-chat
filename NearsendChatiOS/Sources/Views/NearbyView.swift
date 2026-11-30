@@ -4,6 +4,7 @@ struct NearbyView: View {
     @EnvironmentObject var store: ChatStore
     @State private var chat: Peer?
     @State private var newPost = false
+    @State private var invite = false
     @State private var ask: PermissionAsk?
     @ObservedObject private var power = PowerMode.shared
     @State private var batteryPercent: Int?   // set when the battery is low and Battery saver is off
@@ -19,7 +20,6 @@ struct NearbyView: View {
                         PageTitle(text: "Nearby").padding(.top, 8)
                         header
                         if let p = batteryPercent, !power.saver, !Self.batteryHintDismissed { batteryHint(p) }
-                        if showEmpty { emptyCard }
                         Card(padding: 12) {
                             VStack(spacing: 8) {
                                 RadarView(peers: RadarView.emptyRadar ? [] : store.peers).frame(height: 250)
@@ -28,13 +28,15 @@ struct NearbyView: View {
                                     .font(.caption).foregroundStyle(Theme.inkSecondary).multilineTextAlignment(.center)
                             }
                         }
-                        peerList
+                        if showEmpty { emptyCard }
+                        if !RadarView.emptyRadar { peerList }
                         if store.showAnnouncements { announcements }
                     }.padding(.horizontal, 20).padding(.bottom, 24).readableWidth()
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(item: $chat) { p in ThreadView(conversationID: p.id, peer: p) }
+            .navigationDestination(isPresented: $invite) { ShareAppView() }
             .onAppear {
                 #if DEBUG
                 let demo = UserDefaults.standard.bool(forKey: "batteryHintDemo")   // simulator check: -batteryHintDemo YES
@@ -142,7 +144,9 @@ struct NearbyView: View {
     }
 
     /// Nobody in range on a working phone: say what is happening and what helps. Bluetooth off is handled by the header.
-    private var showEmpty: Bool { store.peers.isEmpty && !store.simulated && store.meshActive && store.bluetoothState == "ready" }
+    private var showEmpty: Bool {
+        (store.peers.isEmpty && !store.simulated && store.meshActive && store.bluetoothState == "ready") || RadarView.emptyRadar
+    }
     /// Battery at 20 % or less and not charging: offer Battery saver once per launch (it lives on the You page).
     private func batteryHint(_ percent: Int) -> some View {
         Card {
@@ -167,22 +171,20 @@ struct NearbyView: View {
         }
     }
 
+    /// Nobody around: the app only works when friends have it too, so the next step is to invite them (design A).
     private var emptyCard: some View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
-                Text("No one in range yet").font(.headline)
-                Text("Nearsend Chat reaches phones about 10 to 50 metres away. People show up here when they come close.")
+                Text("Nearsend works when your friends have it too").font(.headline)
+                Text("Install it together before you go. They need internet once, then never again.")
                     .font(.subheadline).foregroundStyle(Theme.inkSecondary)
-                VStack(alignment: .leading, spacing: 6) {
-                    Label("Bluetooth is on", systemImage: "checkmark.circle.fill")
-                    Label("Your friends need Nearsend Chat too", systemImage: "person.2.fill")
-                    Label("Open the app on both phones to connect faster", systemImage: "iphone.radiowaves.left.and.right")
-                }.font(.footnote).foregroundStyle(Theme.ink)
-                ShareLink(item: URL(string: "https://chat.nearsend.app")!) {
-                    Label("Invite friends", systemImage: "square.and.arrow.up").font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity).frame(height: 44)
+                Button { invite = true } label: {
+                    Label("Invite your crew", systemImage: "person.badge.plus").font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 44)
                         .foregroundStyle(.white).background(Theme.actionBlue, in: RoundedRectangle(cornerRadius: Theme.rButton, style: .continuous))
-                }
+                }.buttonStyle(.plain)
+                Text("People show up on the radar when they are about 10 to 50 metres away.")
+                    .font(.caption).foregroundStyle(Theme.inkSecondary)
             }.frame(maxWidth: .infinity, alignment: .leading)
         }
     }

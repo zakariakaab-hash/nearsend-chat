@@ -254,6 +254,10 @@
     <string name="forward_to">إعادة توجيه إلى</string>
     <string name="announcements_body">إظهار الإعلانات من الأشخاص القريبين وإشعاري. عند الإيقاف: تُخفى، لكن هاتفك يواصل تمريرها.</string>
     <string name="nearby_channel_body">اعرض قناة القريبين العامة في الدردشات وأرسل لي إشعارات. عند الإيقاف: تُخفى ولا يمكنك النشر فيها، لكن هاتفك يواصل تمرير رسائلها.</string>
+    <string name="invite_card_title">يعمل Nearsend عندما يكون لدى أصدقائك أيضًا</string>
+    <string name="invite_card_body">ثبّتوه معًا قبل أن تذهبوا. يحتاجون إلى الإنترنت مرة واحدة فقط، ثم لا يحتاجونه أبدًا.</string>
+    <string name="invite_your_crew">ادعُ مجموعتك</string>
+    <string name="invite_card_range">يظهر الأشخاص على الرادار عندما يكونون على بعد 10 إلى 50 مترًا تقريبًا.</string>
     <string name="select_chats">تحديد الدردشات</string>
     <string name="read_all">تحديد الكل كمقروء</string>
     <string name="more_options">خيارات أخرى</string>

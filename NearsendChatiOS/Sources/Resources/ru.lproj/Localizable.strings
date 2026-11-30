@@ -252,6 +252,10 @@
 "Forward to" = "Переслать";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "Показывать объявления людей рядом и уведомлять. Выкл.: они скрыты, но телефон продолжает их передавать.";
 "Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "Показывать открытый канал рядом в Чатах и уведомлять меня. Выкл.: он скрыт и писать в него нельзя, но телефон продолжает передавать его сообщения.";
+"Nearsend works when your friends have it too" = "Nearsend работает, когда он есть и у ваших друзей";
+"Install it together before you go. They need internet once, then never again." = "Установите его вместе перед выходом. Интернет нужен один раз, потом больше никогда.";
+"Invite your crew" = "Пригласите своих";
+"People show up on the radar when they are about 10 to 50 metres away." = "Люди появляются на радаре, когда они примерно в 10–50 метрах.";
 "Select chats" = "Выбрать чаты";
 "Read all" = "Прочитать все";
 "More options" = "Другие действия";

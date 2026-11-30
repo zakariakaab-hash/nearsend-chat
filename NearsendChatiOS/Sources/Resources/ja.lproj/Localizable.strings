@@ -252,6 +252,10 @@
 "Forward to" = "転送先";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "近くの人のお知らせを表示して通知します。オフ：非表示になりますが、端末は引き続き中継します。";
 "Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "公開の近くのチャンネルをチャットに表示して通知します。オフ：非表示になり投稿できませんが、このiPhoneはメッセージの中継を続けます。";
+"Nearsend works when your friends have it too" = "友だちも入れていると Nearsend が使えます";
+"Install it together before you go. They need internet once, then never again." = "出かける前に一緒に入れておきましょう。インターネットが必要なのは一度だけです。";
+"Invite your crew" = "仲間を招待";
+"People show up on the radar when they are about 10 to 50 metres away." = "約10〜50メートル以内に来ると、レーダーに表示されます。";
 "Select chats" = "チャットを選択";
 "Read all" = "すべて既読にする";
 "More options" = "その他のオプション";

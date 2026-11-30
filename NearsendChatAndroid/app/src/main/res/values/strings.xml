@@ -255,6 +255,10 @@
     <string name="forward_to">Forward to</string>
     <string name="announcements_body">Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on.</string>
     <string name="nearby_channel_body">Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can\'t post there, but your phone still passes its messages on.</string>
+    <string name="invite_card_title">Nearsend works when your friends have it too</string>
+    <string name="invite_card_body">Install it together before you go. They need internet once, then never again.</string>
+    <string name="invite_your_crew">Invite your crew</string>
+    <string name="invite_card_range">People show up on the radar when they are about 10 to 50 metres away.</string>
     <string name="select_chats">Select chats</string>
     <string name="read_all">Read all</string>
     <string name="more_options">More options</string>

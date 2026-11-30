@@ -252,6 +252,10 @@
 "Forward to" = "Vidarebefordra till";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "Visa meddelanden från personer i närheten och avisera mig. Av: de döljs, men telefonen skickar ändå vidare dem.";
 "Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "Visa den öppna kanalen i närheten i Chattar och avisera mig. Av: den döljs och du kan inte skriva där, men telefonen skickar ändå vidare dess meddelanden.";
+"Nearsend works when your friends have it too" = "Nearsend fungerar när dina vänner också har appen";
+"Install it together before you go. They need internet once, then never again." = "Installera den tillsammans innan ni åker. De behöver internet en gång, sedan aldrig mer.";
+"Invite your crew" = "Bjud in gänget";
+"People show up on the radar when they are about 10 to 50 metres away." = "Personer syns på radarn när de är ungefär 10 till 50 meter bort.";
 "Select chats" = "Välj chattar";
 "Read all" = "Markera alla som lästa";
 "More options" = "Fler alternativ";

@@ -252,6 +252,10 @@
 "Forward to" = "إعادة توجيه إلى";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "إظهار الإعلانات من الأشخاص القريبين وإشعاري. عند الإيقاف: تُخفى، لكن هاتفك يواصل تمريرها.";
 "Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "اعرض قناة القريبين العامة في الدردشات وأرسل لي إشعارات. عند الإيقاف: تُخفى ولا يمكنك النشر فيها، لكن هاتفك يواصل تمرير رسائلها.";
+"Nearsend works when your friends have it too" = "يعمل Nearsend عندما يكون لدى أصدقائك أيضًا";
+"Install it together before you go. They need internet once, then never again." = "ثبّتوه معًا قبل أن تذهبوا. يحتاجون إلى الإنترنت مرة واحدة فقط، ثم لا يحتاجونه أبدًا.";
+"Invite your crew" = "ادعُ مجموعتك";
+"People show up on the radar when they are about 10 to 50 metres away." = "يظهر الأشخاص على الرادار عندما يكونون على بعد 10 إلى 50 مترًا تقريبًا.";
 "Select chats" = "تحديد الدردشات";
 "Read all" = "تحديد الكل كمقروء";
 "More options" = "خيارات أخرى";
