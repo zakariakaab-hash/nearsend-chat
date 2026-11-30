@@ -6,8 +6,7 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 ## Now: 1.0.1 (build 23) submitted for review on 30 Nov 2026
 
 - [ ] Wait for App Review of 1.0.1 (submitted 30 Nov 2026; released automatically when approved).
-- [ ] YOU: install build 23 from TestFlight on two or more iPhones and run `REAL_PHONE_TEST_PLAN.md`, including "Crowds"
-      and "Build 23 checks".
+- [x] YOU: tested build 23 on two iPhones, works (30 Nov 2026). Still to do: a third phone for relaying and "Crowds".
 - [x] Radar centring fix and Keychain safety fixes are in build 23.
 - [ ] ME: fix whatever the real-phone test finds, in the next version.
 - [x] Version 1.0.1 created with build 23, new name "Nearsend: Offline Messenger", subtitle, keywords, description,
@@ -47,6 +46,11 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 - [ ] Android idea: "Share the app" offline. The app sends its own APK to a nearby Android phone (Quick Share or
       Wi-Fi Direct; plain Bluetooth is too slow for a file this size). Not possible on iPhone: apps install only from
       the App Store.
+
+- [x] 1.0.2: page titles and the Language row fit at the largest text sizes.
+- [x] 1.0.2: rating prompt after the 3rd and 25th message that reaches a friend (iOS decides if it shows).
+- [ ] 1.0.2: "Invite your crew" on the empty Nearby screen (design options shown, waiting for your pick).
+- [ ] Crashes: check Xcode Organizer after each release (no in-app reporting, no servers).
 
 ## Later: Android
 

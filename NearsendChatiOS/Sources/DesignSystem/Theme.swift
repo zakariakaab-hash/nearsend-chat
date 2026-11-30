@@ -139,6 +139,8 @@ struct PageTitle: View {
     let text: LocalizedStringKey
     var body: some View {
         Text(text).textCase(.uppercase).font(Theme.display(40)).foregroundStyle(.white)
+            .lineLimit(1).minimumScaleFactor(0.6)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)   // big titles grow a little, never off the screen
             .accessibilityAddTraits(.isHeader)
             .shadow(color: Color(hex: 0x0C2444, opacity: 0.35), radius: 8, y: 2)
             .frame(maxWidth: .infinity, alignment: .leading)

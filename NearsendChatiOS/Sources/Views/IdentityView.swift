@@ -16,6 +16,13 @@ struct IdentityView: View {
     @State private var showMyCode = false
     @State private var scanResult: String?      // the verified person's name, or "" when the code matched nobody
 
+    private var languagePicker: some View {
+        Picker("Language", selection: $language) {
+            Text("System default").tag("system")
+            ForEach(AppLanguage.all) { Text(verbatim: $0.name).tag($0.code) }
+        }.pickerStyle(.menu).labelsHidden().tint(Theme.inkSecondary).lineLimit(1)
+    }
+
     private func rowGroup<C: View>(@ViewBuilder _ c: () -> C) -> some View {
         VStack(spacing: 0, content: c).glass().buttonStyle(.plain)
     }
@@ -86,15 +93,24 @@ struct IdentityView: View {
                             }
                             .tint(Theme.actionBlue).padding(.horizontal, 16).frame(minHeight: 56)
                             rowDivider
-                            HStack(spacing: 14) {
-                                SettingsIcon(icon: "globe")
-                                Text("Language").foregroundStyle(Theme.ink).layoutPriority(1)
-                                Spacer(minLength: 4)
-                                Picker("Language", selection: $language) {
-                                    Text("System default").tag("system")
-                                    ForEach(AppLanguage.all) { Text(verbatim: $0.name).tag($0.code) }
-                                }.pickerStyle(.menu).labelsHidden().tint(Theme.inkSecondary).lineLimit(1).fixedSize()
-                            }.padding(.horizontal, 16).frame(minHeight: 56)
+                            // Side by side when it fits; at the largest text sizes the menu goes under the title,
+                            // so the row never gets wider than the screen.
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 14) {
+                                    SettingsIcon(icon: "globe")
+                                    Text("Language").foregroundStyle(Theme.ink).layoutPriority(1)
+                                    Spacer(minLength: 4)
+                                    languagePicker.fixedSize()
+                                }
+                                HStack(alignment: .top, spacing: 14) {
+                                    SettingsIcon(icon: "globe")
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text("Language").foregroundStyle(Theme.ink)
+                                        languagePicker
+                                    }
+                                    Spacer(minLength: 0)
+                                }
+                            }.padding(.horizontal, 16).padding(.vertical, 6).frame(minHeight: 56)
                         }
                         rowGroup {
                             NavigationLink { ShareAppView() } label: { SettingsRow(icon: "heart", title: "Invite a friend") }

@@ -129,7 +129,7 @@ struct NearbyView: View {
     private var announcements: some View {
         VStack(spacing: 12) {
             HStack {
-                Text("Announcements").textCase(.uppercase).font(Theme.display(24)).foregroundStyle(.white)
+                Text("Announcements").textCase(.uppercase).font(Theme.display(24)).dynamicTypeSize(...DynamicTypeSize.accessibility1).foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button { newPost = true } label: {

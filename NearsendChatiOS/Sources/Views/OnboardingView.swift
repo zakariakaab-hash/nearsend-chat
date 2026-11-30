@@ -19,7 +19,7 @@ struct OnboardingView: View {
             SkyBackground()
             VStack(spacing: 0) {
                 HStack {
-                    Text(verbatim: "NEARSEND").font(Theme.display(22)).foregroundStyle(.white)
+                    Text(verbatim: "NEARSEND").font(Theme.display(22)).dynamicTypeSize(...DynamicTypeSize.accessibility1).foregroundStyle(.white)
                     Spacer()
                 }.padding(.horizontal, 24).padding(.top, 8)
                 TabView(selection: $page) {
@@ -37,7 +37,7 @@ struct OnboardingView: View {
                                     .glass(radius: 56)
                             }.frame(height: 270).accessibilityHidden(true)
                             VStack(spacing: 16) {
-                                Text(pages[i].title).textCase(.uppercase).font(Theme.display(40)).foregroundStyle(.white)
+                                Text(pages[i].title).textCase(.uppercase).font(Theme.display(40)).dynamicTypeSize(...DynamicTypeSize.accessibility1).foregroundStyle(.white)
                                     .multilineTextAlignment(.center).shadow(color: Color(hex: 0x0C2444, opacity: 0.35), radius: 8, y: 2)
                                     .accessibilityAddTraits(.isHeader)
                                 SkyPill { Text(pages[i].body).font(.body.weight(.medium)).multilineTextAlignment(.center) }
@@ -62,7 +62,7 @@ struct OnboardingView: View {
             Avatar(name: name.isEmpty ? store.nickname : name, size: 112, avatar: store.myAvatar).accessibilityHidden(true)
                 .frame(height: 200)
             VStack(spacing: 16) {
-                Text("Your name on the radar").textCase(.uppercase).font(Theme.display(40)).foregroundStyle(.white).multilineTextAlignment(.center)
+                Text("Your name on the radar").textCase(.uppercase).font(Theme.display(40)).dynamicTypeSize(...DynamicTypeSize.accessibility1).foregroundStyle(.white).multilineTextAlignment(.center)
                     .shadow(color: Color(hex: 0x0C2444, opacity: 0.35), radius: 8, y: 2).accessibilityAddTraits(.isHeader)
                 // Empty with the random name as the hint: leaving it empty keeps that name.
                 TextField(text: $name, prompt: Text(verbatim: store.nickname)) { Text("Your name") }

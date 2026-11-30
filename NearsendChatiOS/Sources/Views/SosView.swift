@@ -135,7 +135,7 @@ struct SosView: View {
                 Label("All quiet nearby.", systemImage: "checkmark.shield").font(.subheadline).frame(maxWidth: .infinity, alignment: .leading)
             }
         } else {
-            Text("Alarms nearby").textCase(.uppercase).font(Theme.display(24)).foregroundStyle(.white)
+            Text("Alarms nearby").textCase(.uppercase).font(Theme.display(24)).dynamicTypeSize(...DynamicTypeSize.accessibility1).foregroundStyle(.white)
                 .frame(maxWidth: .infinity, alignment: .leading).accessibilityAddTraits(.isHeader)
             ForEach(store.alerts) { a in AlertCard(alert: a, me: store.myLocation, check: store.senderCheck(a.from, signed: a.signed)) }
         }
@@ -185,7 +185,7 @@ private struct SosButton: View {
             Circle().fill(LinearGradient(colors: [sosRed, sosRedDeep], startPoint: .top, endPoint: .bottom)).padding(14)
                 .scaleEffect(active && pulse ? 1.04 : 1)
             VStack(spacing: 2) {
-                Text(verbatim: "SOS").font(Theme.display(56)).foregroundStyle(.white)
+                Text(verbatim: "SOS").font(Theme.display(56)).dynamicTypeSize(...DynamicTypeSize.xxLarge).foregroundStyle(.white)
                 if !active { Text("hold").font(.caption.weight(.semibold)).textCase(.uppercase).foregroundStyle(.white.opacity(0.85)) }
             }
         }

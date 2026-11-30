@@ -610,6 +610,15 @@ final class ChatStore: ObservableObject {
         save()
     }
 
+    /// Set after a happy moment (our 3rd and 25th message that reached a friend): the app root asks iOS for a rating.
+    /// iOS decides whether to show it, at most 3 times a year; never after an error.
+    @Published var askForReview = false
+    private func noteDelivered() {
+        let n = UserDefaults.standard.integer(forKey: "deliveredCount") + 1
+        UserDefaults.standard.set(n, forKey: "deliveredCount")
+        if n == 3 || n == 25 { askForReview = true }
+    }
+
     private func markDelivered(_ id: String) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
         if id.hasPrefix("r:") {   // read receipt for one of our private messages
@@ -624,7 +633,9 @@ final class ChatStore: ObservableObject {
             if Set(groupTargets(c.id)).isSubset(of: groupAcks[parts[0]] ?? []) { update(parts[0], in: c.id, .delivered); groupAcks[parts[0]] = nil }
             return
         }
+        let firstTime = conversations.contains { $0.messages.contains { $0.id == id && $0.mine && [.sending, .sent, .relayed].contains($0.state) } }
         for c in conversations where c.messages.contains(where: { $0.id == id }) { update(id, in: c.id, .delivered) }
+        if firstTime { noteDelivered() }
     }
 
     private func update(_ mid: String, in id: String, _ s: DeliveryState) {

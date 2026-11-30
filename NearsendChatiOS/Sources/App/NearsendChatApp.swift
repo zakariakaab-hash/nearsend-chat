@@ -1,4 +1,5 @@
 import LocalAuthentication
+import StoreKit
 import SwiftUI
 
 @main
@@ -76,6 +77,7 @@ struct RootView: View {
     /// iPad shows a text-only tab bar at the top when the width is regular. Rendering the TabView as compact gives
     /// iPad the iPhone's bottom bar with icons; each screen gets the real size class back, so its layout stays iPad's.
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.requestReview) private var requestReview
     var body: some View {
         TabView(selection: $tab) {
             NearbyView().environment(\.horizontalSizeClass, sizeClass)
@@ -93,6 +95,13 @@ struct RootView: View {
             }.tag(2)
         }
         .environment(\.horizontalSizeClass, .compact)
+        // A friend just got our message: a good moment to ask for a rating (iOS decides if it shows; never during an SOS).
+        .onChange(of: store.askForReview) { _, ask in
+            guard ask else { return }
+            store.askForReview = false
+            guard store.activeAlerts == 0 else { return }
+            Task { try? await Task.sleep(for: .seconds(2)); requestReview() }
+        }
     }
 }
 

@@ -424,7 +424,7 @@ struct ThreadView: View {
     private var lockedView: some View {
         VStack(spacing: 16) {
             Image(systemName: "lock.fill").font(.system(size: 44)).foregroundStyle(.white)
-            Text("Locked chat").font(Theme.display(28)).foregroundStyle(.white).textCase(.uppercase)
+            Text("Locked chat").font(Theme.display(28)).dynamicTypeSize(...DynamicTypeSize.accessibility1).foregroundStyle(.white).textCase(.uppercase)
             PrimaryButton(title: "Unlock") { authenticate() }.frame(maxWidth: 260)
         }
     }
