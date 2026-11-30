@@ -42,7 +42,7 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
       (add only permission). Done on iPhone, 30 Nov 2026, not in a build yet.
 - [x] Settings › Notifications: "Nearby channel" switch. Off: the channel is hidden in Chats, keeps no new messages
       and gives no notifications; the phone still passes channel messages on. Done on iPhone, not in a build yet.
-- [ ] Website: republish the privacy page (PRIVACY.md now lists the Photos add only permission). Needs your OK.
+- [x] Website: privacy page republished with the Photos add only permission (30 Nov 2026).
 - [ ] Android: the same picture menu and the Nearby channel switch.
 - [ ] Android idea: "Share the app" offline. The app sends its own APK to a nearby Android phone (Quick Share or
       Wi-Fi Direct; plain Bluetooth is too slow for a file this size). Not possible on iPhone: apps install only from
