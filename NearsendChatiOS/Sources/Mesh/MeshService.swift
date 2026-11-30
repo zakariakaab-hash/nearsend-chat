@@ -234,6 +234,8 @@ final class ChatStore: ObservableObject {
         t.onLost = { r.neighborLost(link: $0) }
         t.onPacket = { data, link in r.receive(data, from: link) }
         t.onRSSI = { r.updateRSSI(link: $0, rssi: $1) }
+        t.keep = { r.isContactLink($0) }
+        t.redundant = { r.hasOtherLink($0) }
         t.onState = { [weak self, weak r] s in
             Task { @MainActor in
                 self?.bluetoothState = s

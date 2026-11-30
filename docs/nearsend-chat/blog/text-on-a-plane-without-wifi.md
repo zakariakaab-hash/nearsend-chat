@@ -43,7 +43,7 @@ Between iPhones, AirDrop also works without internet. It is great for sending a 
 
 Bluetooth usually reaches about 10 to 50 metres between two phones. A plane cabin is a tricky place for radio: seats, bags, metal and passengers all absorb some of the signal. In practice, expect a few rows to a dozen rows from one phone to the next.
 
-That is where a mesh app helps. In Nearsend Chat every phone with the app passes messages on for others, up to 5 hops. If other passengers between you and your friend use the app too, your message can travel the length of the cabin. If you are both near each other, it works directly.
+That is where a mesh app helps ([how Bluetooth mesh messaging works](/blog/bluetooth-mesh-messaging/)). In Nearsend Chat every phone with the app passes messages on for others, up to 5 hops. If other passengers between you and your friend use the app too, your message can travel the length of the cabin. If you are both near each other, it works directly.
 
 ## How to set it up before you board
 

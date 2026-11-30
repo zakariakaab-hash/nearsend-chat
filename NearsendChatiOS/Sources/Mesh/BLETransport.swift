@@ -46,6 +46,19 @@ final class BLETransport: NSObject {
     var onPacket: ((_ data: Data, _ link: String) -> Void)?
     var onRSSI: ((_ link: String, _ rssi: Int) -> Void)?
     var onState: ((String) -> Void)?
+    /// Asked before a link is swapped out in a crowd: true keeps it (a contact).
+    var keep: ((_ link: String) -> Bool)?
+    /// True when the phone behind a link is also connected to us the other way: such links go first when swapping.
+    var redundant: ((_ link: String) -> Bool)?
+
+    /// Crowds: an iPhone handles about 8–10 Bluetooth links well. We open at most `maxOut` ourselves (other phones connect
+    /// to us as well), prefer strong signals, and every 90 s swap our weakest link for a phone we have not linked to
+    /// lately, so messages keep finding a way through the whole crowd (PROTOCOL.md section 14).
+    static let maxOut = 7
+    private struct Heard { let p: CBPeripheral; var rssi: Int; var at: Date }
+    private var around: [UUID: Heard] = [:]                  // Nearsend phones heard but not linked to (we were full)
+    private var linkRSSI: [UUID: Int] = [:]
+    private var linkedAt: [UUID: Date] = [:]                 // when we last opened a link to a phone
 
     private var identity: Identity
     private var central: CBCentralManager?
@@ -81,6 +94,9 @@ final class BLETransport: NSObject {
             self.rssiTick += 1
             self.dropStalledLinks()
             self.dutyCycleScan()
+            if self.rssiTick % 30 == 0 { self.rotate() }
+            // Full: restart the scan every 30 s so phones around us are heard again with a fresh signal strength.
+            if self.rssiTick % 10 == 5, self.links.count >= Self.maxOut, self.scanning, !self.saving { self.central?.stopScan(); self.scanning = false; self.startScan() }
             guard self.rssiTick % (self.saving ? 10 : 2) == 0 else { return }
             self.links.values.forEach { if $0.peripheral.state == .connected, $0.announced { $0.peripheral.readRSSI() } }
         }
@@ -119,7 +135,7 @@ final class BLETransport: NSObject {
         central?.stopScan(); scanning = false
         links.values.forEach { central?.cancelPeripheralConnection($0.peripheral) }
         for (id, l) in links { l.writes.forEach { $0(false) }; if l.announced { onLost?("out:\(id.uuidString)") } }
-        links.removeAll()
+        links.removeAll(); around.removeAll(); linkRSSI.removeAll()
         for id in subscribers.keys { onLost?("in:\(id.uuidString)") }
         subscribers.removeAll(); notifySeq.removeAll(); inRx.removeAll()
         outgoing.forEach { $0.done(false) }; outgoing.removeAll()
@@ -236,10 +252,40 @@ extension BLETransport: CBCentralManagerDelegate {
 
     func centralManager(_ c: CBCentralManager, didDiscover p: CBPeripheral, advertisementData: [String: Any], rssi RSSI: NSNumber) {
         guard links[p.identifier] == nil else { return }
-        NLog.i("ble", "found \(NLog.l("out:\(p.identifier.uuidString)")) rssi=\(RSSI), connecting")
+        let r = RSSI.intValue == 127 ? -100 : RSSI.intValue      // 127: not available
+        guard links.count < Self.maxOut else { around[p.identifier] = Heard(p: p, rssi: r, at: Date()); return }  // full: maybe later
+        NLog.i("ble", "found \(NLog.l("out:\(p.identifier.uuidString)")) rssi=\(r), connecting")
+        open(p)
+    }
+
+    private func open(_ p: CBPeripheral) {
+        around.removeValue(forKey: p.identifier)
+        linkedAt[p.identifier] = Date()
         links[p.identifier] = Link(p)
         p.delegate = self
-        c.connect(p)
+        central?.connect(p)
+    }
+
+    /// Full and someone new is around: swap our weakest link (never a contact's; links that are doubled by a connection
+    /// the other way go first) for the phone we have not linked to for longest, or a much stronger one.
+    private func rotate() {
+        guard let c = central, c.state == .poweredOn, links.count >= Self.maxOut else { return }
+        let t = Date()
+        around = around.filter { t.timeIntervalSince($0.value.at) < 60 && links[$0.key] == nil }
+        linkedAt = linkedAt.filter { t.timeIntervalSince($0.value) < 3600 }
+        func isNew(_ id: UUID) -> Bool { linkedAt[id].map { t.timeIntervalSince($0) > 600 } ?? true }
+        guard let cand = around.values.max(by: { (isNew($0.p.identifier) ? 1 : 0, $0.rssi) < (isNew($1.p.identifier) ? 1 : 0, $1.rssi) }) else { return }
+        let name = { (l: Link) in "out:\(l.peripheral.identifier.uuidString)" }
+        let swappable = links.values.filter { $0.announced && t.timeIntervalSince($0.since) > 60 && !(keep?(name($0)) ?? false) }
+        guard let weakest = swappable.min(by: {
+            ((redundant?(name($0)) ?? false) ? 0 : 1, linkRSSI[$0.peripheral.identifier] ?? -100) <
+            ((redundant?(name($1)) ?? false) ? 0 : 1, linkRSSI[$1.peripheral.identifier] ?? -100)
+        }) else { return }
+        let weakRSSI = linkRSSI[weakest.peripheral.identifier] ?? -100
+        guard isNew(cand.p.identifier) || cand.rssi > weakRSSI + 6 else { return }
+        NLog.i("ble", "crowd: swapping \(NLog.l(name(weakest))) (rssi \(weakRSSI)) for \(NLog.l("out:\(cand.p.identifier.uuidString)")) (rssi \(cand.rssi))")
+        c.cancelPeripheralConnection(weakest.peripheral)
+        open(cand.p)
     }
 
     func centralManager(_ c: CBCentralManager, didConnect p: CBPeripheral) {
@@ -257,6 +303,7 @@ extension BLETransport: CBCentralManagerDelegate {
 
     private func drop(_ p: CBPeripheral) {
         guard let l = links.removeValue(forKey: p.identifier) else { return }
+        linkRSSI.removeValue(forKey: p.identifier)
         l.writes.forEach { $0(false) }
         if l.announced { onLost?("out:\(p.identifier.uuidString)") }
         // Re-report the phone if it comes back into range.
@@ -301,6 +348,7 @@ extension BLETransport: CBPeripheralDelegate {
 
     func peripheral(_ p: CBPeripheral, didReadRSSI RSSI: NSNumber, error: Error?) {
         guard error == nil, links[p.identifier]?.announced == true else { return }
+        linkRSSI[p.identifier] = RSSI.intValue
         onRSSI?("out:\(p.identifier.uuidString)", RSSI.intValue)
     }
 
@@ -320,7 +368,7 @@ extension BLETransport: CBPeripheralManagerDelegate {
     /// forget every connection now. Otherwise people stay listed as in range with Bluetooth off.
     private func dropAllLinks() {
         for (id, l) in links { l.writes.forEach { $0(false) }; if l.announced { onLost?("out:\(id.uuidString)") } }
-        links.removeAll()
+        links.removeAll(); around.removeAll(); linkRSSI.removeAll()
         for id in subscribers.keys { onLost?("in:\(id.uuidString)") }
         subscribers.removeAll(); notifySeq.removeAll(); inRx.removeAll()
         outgoing.forEach { $0.done(false) }; outgoing.removeAll()

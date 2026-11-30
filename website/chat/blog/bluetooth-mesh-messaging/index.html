@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Bluetooth Mesh Messaging? How Offline Chat Apps Work</title>
+<meta name="description" content="How phones pass messages to each other over Bluetooth without internet: hops, store and forward, encryption, range and the honest limits.">
+<link rel="canonical" href="https://chat.nearsend.app/blog/bluetooth-mesh-messaging/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#356CB5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#040B1F">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/icon-v2.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nearsend Chat">
+<meta property="og:title" content="What Is Bluetooth Mesh Messaging? How Offline Chat Apps Work">
+<meta property="og:description" content="How phones pass messages to each other over Bluetooth without internet: hops, store and forward, encryption, range and the honest limits.">
+<meta property="og:url" content="https://chat.nearsend.app/blog/bluetooth-mesh-messaging/">
+<meta property="og:image" content="https://chat.nearsend.app/images/scene-stadium.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<meta property="article:published_time" content="2026-11-30">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Is Bluetooth Mesh Messaging? How Offline Chat Apps Work","description":"How phones pass messages to each other over Bluetooth without internet: hops, store and forward, encryption, range and the honest limits.","image":"https://chat.nearsend.app/images/scene-stadium.jpg","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"Nearsend Chat","url":"https://chat.nearsend.app/"},"publisher":{"@type":"Organization","name":"Nearsend Chat","logo":{"@type":"ImageObject","url":"https://chat.nearsend.app/apple-touch-icon.png"}},"mainEntityOfPage":"https://chat.nearsend.app/blog/bluetooth-mesh-messaging/","keywords":"bluetooth mesh network, bluetooth mesh messaging, how offline messaging works, mesh messaging app, peer to peer messaging without internet","wordCount":1136,"inLanguage":"en"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://chat.nearsend.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://chat.nearsend.app/blog/"},{"@type":"ListItem","position":3,"name":"What Is Bluetooth Mesh Messaging? How Offline Chat Apps Work","item":"https://chat.nearsend.app/blog/bluetooth-mesh-messaging/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Bluetooth mesh network?","acceptedAnswer":{"@type":"Answer","text":"A network in which devices talk to each other over Bluetooth and pass messages along for one another, with no central server or router. In a mesh messaging app, every phone is both a user and a relay."}},{"@type":"Question","name":"How far can Bluetooth mesh messages travel?","acceptedAnswer":{"@type":"Answer","text":"Each hop covers roughly 10 to 50 metres. With several phones in between, a message can cover much more. Nearsend Chat allows up to 5 hops."}},{"@type":"Question","name":"Can people in the middle read my messages?","acceptedAnswer":{"@type":"Answer","text":"Not private ones. In Nearsend Chat, private chats and groups are end-to-end encrypted, so relaying phones only see scrambled data. Public channel posts and SOS alarms are not encrypted."}},{"@type":"Question","name":"Does Bluetooth mesh messaging need internet?","acceptedAnswer":{"@type":"Answer","text":"No. Phones talk directly over Bluetooth. That is why it works in airplane mode, in remote places and during outages."}},{"@type":"Question","name":"Is Bluetooth mesh the same as Wi-Fi Direct or AirDrop?","acceptedAnswer":{"@type":"Answer","text":"No. AirDrop and Wi-Fi Direct connect two nearby devices for a one-off transfer. A mesh messenger keeps many phones connected and passes chat messages through them, across several hops."}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/icon-v2.svg" alt="" width="34" height="34"><span>Nearsend Chat</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="opt" href="/#why">Where it helps</a>
+      <a class="opt" href="/#how">How it works</a>
+      <a class="opt" href="/#screens">Screens</a>
+      <a href="/blog/">Blog</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap post">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a></nav>
+<article>
+  <header class="post-head">
+    <h1>What is Bluetooth mesh messaging?</h1>
+    <p class="post-meta">By the Nearsend Chat team · <time datetime="2026-11-30">30 November 2026</time> · 5 min read</p>
+  </header>
+  <img class="post-hero" src="/images/scene-stadium.jpg" width="960" height="717" alt="Two fans in a full stadium looking at a phone">
+  <div class="post-body card">
+    <nav class="toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#the-building-blocks">The building blocks</a></li><li><a href="#how-a-message-travels-step-by-step">How a message travels, step by step</a></li><li><a href="#is-it-private">Is it private?</a></li><li><a href="#bluetooth-mesh-is-also-a-standard-and-it-is-a-different-thing">&quot;Bluetooth Mesh&quot; is also a standard, and it is a different thing</a></li><li><a href="#when-mesh-messaging-works-well">When mesh messaging works well</a></li><li><a href="#where-it-falls-short">Where it falls short</a></li></ol></nav>
+
+<p>Most messaging apps feel like they send a message straight to your friend. In reality, every message makes a round trip through the internet: from your phone to a mast or router, to the company's servers, and back down to your friend's phone. Take away the internet and nothing moves.</p>
+<p>Bluetooth mesh messaging takes a different route. Phones send messages directly to each other, and pass them along for others, so a message can cross a crowd, a street or a plane with no network at all. This article explains how that works, in plain language, and where its limits are.</p>
+<blockquote><p><strong>The short answer:</strong> in a Bluetooth mesh messenger, every phone running the app is both a user and a relay. Your phone sends a message to phones within Bluetooth range; they pass it on to the phones near them, and so on, until it reaches the person it is for. Private messages are encrypted so that the phones in between cannot read them.</p></blockquote>
+<h2 id="the-building-blocks">The building blocks</h2>
+<h3>Bluetooth Low Energy</h3>
+<p>Modern phones have Bluetooth Low Energy (BLE), the same radio that talks to your headphones and smartwatch. It uses little power and can run in the background. A messaging app uses it in two ways: phones <strong>advertise</strong> that they are running the app, and phones nearby <strong>connect</strong> to each other to exchange messages.</p>
+<p>Range is short: roughly 10 to 50 metres from phone to phone, more in the open and less through walls, metal and crowds, because the human body absorbs the 2.4 GHz signal.</p>
+<h3>Mesh: everyone is a relay</h3>
+<p>In a mesh network there is no centre. When your phone receives a message that is not for you, it passes it on to the other phones it is connected to. Each pass is called a <strong>hop</strong>. If there are enough phones with the app between you and your friend, the message hops across them.</p>
+<p>Mesh apps limit the number of hops, so a message does not bounce around forever. In Nearsend Chat a message can make up to 5 hops. Each message also has a unique ID, so a phone that sees the same message twice ignores the copy instead of sending it again.</p>
+<h3>Store and forward</h3>
+<p>Sometimes there is no path at all: your friend has walked out of range, or the phones in between have left. Instead of giving up, phones nearby keep the message and try again when the person comes back. In Nearsend Chat they keep it for up to 24 hours. This is called store and forward, and it is what makes mesh messaging work in places where people move around, like festivals and campsites.</p>
+<h2 id="how-a-message-travels-step-by-step">How a message travels, step by step</h2>
+<ol><li>You write "Meet at the north gate?" to Maja.</li><li>Your phone encrypts it so that only Maja's phone can read it.</li><li>Your phone sends it to every phone with the app within range.</li><li>Those phones check the ID. It is new, it is not for them, and it has hops left, so they pass it on.</li><li>Maja's phone receives it, decrypts it and shows it. It sends back a small receipt, which travels the same way, so you see "Delivered".</li></ol>
+<h2 id="is-it-private">Is it private?</h2>
+<p>The phones that carry your message are strangers' phones, so encryption matters. In Nearsend Chat, private chats and groups are <strong>end-to-end encrypted</strong> with modern public-key cryptography: the relays only see scrambled data. You can confirm that you are talking to the right person by scanning each other's code when you meet.</p>
+<p>Some messages are public on purpose: posts on the Nearby channel and SOS alarms are meant for everyone in range and are not encrypted.</p>
+<p>Two honest caveats. First, Nearsend Chat has no accounts and no servers, but phones nearby can see that a phone running the app is present. Second, the app is new and has not yet been independently security audited, so do not rely on it where your safety depends on secrecy.</p>
+<h2 id="bluetooth-mesh-is-also-a-standard-and-it-is-a-different-thing">"Bluetooth Mesh" is also a standard, and it is a different thing</h2>
+<p>You may come across "Bluetooth Mesh" as an official standard from the Bluetooth group. That standard is designed for smart buildings: light switches, sensors and lamps sending tiny commands to each other. Messaging apps like Nearsend Chat do not use it. They build their own mesh on top of Bluetooth Low Energy, because phones, people and chat messages behave very differently from light bulbs.</p>
+<h2 id="when-mesh-messaging-works-well">When mesh messaging works well</h2>
+<ul><li><strong>Dense crowds</strong>: festivals, stadiums and concerts, where thousands of phones are close and the mobile network is overloaded. See our guide to <a href="/blog/festival-no-signal/">staying in touch at a festival</a>.</li><li><strong>Planes and trains</strong>, where everyone is within a few rows. See <a href="/blog/text-on-a-plane-without-wifi/">how to text on a plane without Wi-Fi</a>.</li><li><strong>Outages</strong>, when masts lose power but neighbours are still close. See <a href="/blog/power-outage-communication/">staying in touch during a power outage</a>.</li><li><strong>Groups outdoors</strong> that stay fairly close together. See <a href="/blog/hiking-without-signal/">hiking without signal</a>.</li></ul>
+<h2 id="where-it-falls-short">Where it falls short</h2>
+<ul><li><strong>Distance.</strong> It cannot reach someone in another city without phones in between.</li><li><strong>Density.</strong> In an empty area, there may be no relays at all.</li><li><strong>Everyone needs the app.</strong> That includes the people you write to and, ideally, people around you.</li><li><strong>Small messages.</strong> Bluetooth is slow compared with the internet, so mesh apps are built for text, small photos and short voice notes, not video.</li><li><strong>Background limits.</strong> On iPhone, the app keeps working in the background, but if you swipe it away in the app switcher, iOS stops it until you open it again.</li></ul>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3>What is a Bluetooth mesh network?</h3>
+<p>A network in which devices talk to each other over Bluetooth and pass messages along for one another, with no central server or router. In a mesh messaging app, every phone is both a user and a relay.</p>
+<h3>How far can Bluetooth mesh messages travel?</h3>
+<p>Each hop covers roughly 10 to 50 metres. With several phones in between, a message can cover much more. Nearsend Chat allows up to 5 hops.</p>
+<h3>Can people in the middle read my messages?</h3>
+<p>Not private ones. In Nearsend Chat, private chats and groups are end-to-end encrypted, so relaying phones only see scrambled data. Public channel posts and SOS alarms are not encrypted.</p>
+<h3>Does Bluetooth mesh messaging need internet?</h3>
+<p>No. Phones talk directly over Bluetooth. That is why it works in airplane mode, in remote places and during outages.</p>
+<h3>Is Bluetooth mesh the same as Wi-Fi Direct or AirDrop?</h3>
+<p>No. AirDrop and Wi-Fi Direct connect two nearby devices for a one-off transfer. A mesh messenger keeps many phones connected and passes chat messages through them, across several hops.</p>
+    <aside class="post-cta">
+      <h2 class="display">Get Nearsend Chat</h2>
+      <p>Free messaging over Bluetooth for iPhone. No account, no phone number, no internet needed.</p>
+      <div class="actions"><a class="store" href="https://apps.apple.com/app/nearsend-chat/id6839386595" aria-label="Download Nearsend Chat on the App Store"><small>Download on the</small><b>App Store</b></a><span class="store store-soon" aria-label="Google Play: coming soon"><small>Google Play</small><b>Coming soon</b></span></div>
+    </aside>
+  </div>
+</article>
+<section class="related" aria-labelledby="related-h">
+  <h2 id="related-h" class="display">Keep reading</h2>
+  <div class="post-grid">
+<a class="post-card" href="/blog/festival-no-signal/">
+  <img src="/images/scene-festival.jpg" width="960" height="717" loading="lazy" alt="Four friends at an outdoor music festival at sunset, one holding up a phone">
+  <span class="post-meta">30 November 2026 · 6 min read</span>
+  <h3>No Signal at a Festival? How to Find Your Friends and Stay in Touch</h3>
+  <p>Festival networks jam when thousands of phones connect at once. Here is why it happens and a simple plan to keep your group together without signal.</p>
+</a>
+<a class="post-card" href="/blog/text-on-a-plane-without-wifi/">
+  <img src="/images/scene-plane.jpg" width="960" height="717" loading="lazy" alt="Passengers on a plane in flight, one typing on a phone">
+  <span class="post-meta">30 November 2026 · 5 min read</span>
+  <h3>How to Text on a Plane Without Wi-Fi (Airplane Mode Guide)</h3>
+  <p>Want to message a friend on the same flight without paying for Wi-Fi? How Bluetooth messaging works in airplane mode, what airlines allow, and its limits.</p>
+</a>
+<a class="post-card" href="/blog/hiking-without-signal/">
+  <img src="/images/scene-hiking.jpg" width="960" height="717" loading="lazy" alt="Two hikers on a mountain trail above a sea of clouds, one looking at a phone">
+  <span class="post-meta">30 November 2026 · 5 min read</span>
+  <h3>How to Stay in Touch While Hiking and Camping Without Cell Signal</h3>
+  <p>Mountains, forests and campsites often have no coverage. How hiking groups can keep in touch without signal, and what to carry for emergencies.</p>
+</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <nav aria-labelledby="foot-use">
+      <h2 id="foot-use">Use it at</h2>
+      <a href="/#festivals">Festivals</a>
+      <a href="/#stadiums">Stadiums and concerts</a>
+      <a href="/#travel">On a plane</a>
+      <a href="/#outdoors">Hiking and camping</a>
+      <a href="/#outages">Power cuts and storms</a>
+      <a href="/#campus">Campus and buildings</a>
+    </nav>
+    <nav aria-labelledby="foot-app">
+      <h2 id="foot-app">The app</h2>
+      <a href="/#how">How it works</a>
+      <a href="/#screens">Screens</a>
+      <a href="/#privacy">Privacy and encryption</a>
+      <a href="/#sos">SOS alarms</a>
+      <a href="/#limits">Limits</a>
+      <a href="https://apps.apple.com/app/nearsend-chat/id6839386595">Download for iPhone</a>
+    </nav>
+    <nav aria-labelledby="foot-guides">
+      <h2 id="foot-guides">Guides</h2>
+      <a href="/blog/message-without-internet/">Message without internet</a>
+      <a href="/blog/festival-no-signal/">No signal at a festival</a>
+      <a href="/blog/text-on-a-plane-without-wifi/">Text on a plane without Wi-Fi</a>
+      <a href="/blog/power-outage-communication/">Power outages</a>
+      <a href="/blog/hiking-without-signal/">Hiking without signal</a>
+      <a href="/blog/bluetooth-mesh-messaging/">How mesh messaging works</a>
+      <a class="more" href="/blog/">All articles &#8594;</a>
+    </nav>
+    <nav aria-labelledby="foot-res">
+      <h2 id="foot-res">Resources</h2>
+      <a href="/support/">Support and FAQ</a>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="mailto:support@nearsend.app">Contact</a>
+      <a href="https://nearsend.app/">Nearsend file sharing</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <a class="brand" href="/"><img src="/icon-v2.svg" alt="" width="28" height="28"><span>Nearsend Chat</span></a>
+    <span class="foot-tag">Messaging without internet</span>
+    <span>&#169; 2026</span>
+    <span class="foot-note"><span class="dot" aria-hidden="true"></span>No account, no servers, no tracking</span>
+  </div>
+</footer>
+</body>
+</html>

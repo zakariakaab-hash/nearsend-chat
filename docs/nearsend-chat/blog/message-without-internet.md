@@ -4,8 +4,8 @@ title: How to Send Messages Without Internet or Cell Service (2026 Guide)
 short: Message without internet
 description: No signal and no Wi-Fi? The ways to send messages without internet in 2026: Bluetooth mesh apps, satellite texting and radios, and when each one works.
 date: 2026-11-30
-image: /images/scene-powercut.jpg
-image_alt: Neighbours on a dark street after a storm, lit by their phone screens
+image: /images/scene-campus.jpg
+image_alt: Students on a university lawn using their phones
 keywords: message without internet, text without cell service, offline messaging app, chat without wifi, bluetooth messaging
 ---
 
@@ -32,6 +32,8 @@ In all three cases the phones themselves still work perfectly. They have Bluetoo
 ## Option 1: Bluetooth mesh messaging
 
 A Bluetooth mesh messenger sends your message straight from your phone to phones nearby, with no mast, no router and no internet in between. "Mesh" means that every phone running the app also passes messages on for others. So a message can reach someone who is too far away for your own phone, by hopping through the phones in between.
+
+For the full picture, read [how Bluetooth mesh messaging works](/blog/bluetooth-mesh-messaging/).
 
 ### How a message hops
 
@@ -79,8 +81,8 @@ When mobile data is congested but the network is not completely down, an ordinar
 
 - **At a festival, concert or stadium:** Bluetooth mesh. Thousands of phones nearby are exactly what it needs. Read our guide on [staying in touch at a festival with no signal](/blog/festival-no-signal/).
 - **On a plane:** Bluetooth mesh, if your friends are on the same flight. See [how to text on a plane without Wi-Fi](/blog/text-on-a-plane-without-wifi/).
-- **During a power cut or storm:** Bluetooth mesh for neighbours and your street, SMS when a mast still works, and the emergency number whenever you have any signal.
-- **Hiking with a group:** Bluetooth mesh for the group, plus satellite or a radio if you split up far apart.
+- **During a power cut or storm:** Bluetooth mesh for neighbours and your street, SMS when a mast still works, and the emergency number whenever you have any signal. Read [how to stay in touch during a power outage](/blog/power-outage-communication/).
+- **Hiking with a group:** Bluetooth mesh for the group, plus satellite or a radio if you split up far apart. See [hiking and camping without signal](/blog/hiking-without-signal/).
 - **Alone in the wilderness:** satellite messaging.
 
 ## How to set up offline messaging before you need it

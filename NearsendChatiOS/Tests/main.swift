@@ -389,5 +389,145 @@ do {
     _ = x
     check(yp.count == 1 && !yp[0].1, "an unsigned message from an unknown sender is shown, marked not confirmed")
 }
+
+// 13. Crowds (PROTOCOL.md section 14). 150 phones on a 150 x 150 m field, each opening links to its 7 nearest phones within
+//     30 m, as BLETransport does. Packets are delivered in the order they were sent (a queue), like radio time.
+final class CrowdNet {
+    final class Phone {
+        let id: String; let router: MeshRouter; let crypto = MeshCrypto()
+        var pubs = Set<String>(); var texts: [String] = []; var delivered: [String] = []; var posts: [String] = []
+        init(_ id: String, net: CrowdNet, seed: UInt64) {
+            self.id = id
+            router = MeshRouter(id: id, name: id, crypto: crypto)
+            var x = seed                                    // SplitMix64: independent coin flips per phone
+            router.random = {
+                x &+= 0x9E3779B97F4A7C15
+                var z = x; z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9; z = (z ^ (z >> 27)) &* 0x94D049BB133111EB; z ^= z >> 31
+                return Double(z >> 11) / Double(1 << 53)
+            }
+            router.transmit = { link, data, done in net.send(from: id, link: link, data); done(true) }
+            router.now = { [unowned net] in net.clock }
+            router.onPublic = { [unowned self] _, _, t, _, _ in self.pubs.insert(t) }
+            router.onText = { [unowned self] _, _, t, _, _ in self.texts.append(t) }
+            router.onDelivered = { [unowned self] in self.delivered.append($0) }
+            router.onPost = { [unowned self] _, _, _, t, _, _, _ in self.posts.append(t) }
+        }
+    }
+    var phones: [String: Phone] = [:]; var order: [String] = []
+    var clock = Date()                                       // simulated time: every round of ticks is 8 s
+    var queue: [(String, String, Data)] = []; var sent = 0
+    var where_: [String: (Double, Double)] = [:]
+    func send(from: String, link: String, _ data: Data) { sent += 1; queue.append((from, link, data)) }
+    func run() {
+        var i = 0
+        while i < queue.count {
+            let (from, link, data) = queue[i]; i += 1
+            if link.hasPrefix("out:") { phones[String(link.dropFirst(4))]?.router.receive(data, from: "in:\(from)") }
+            else { phones[String(link.dropFirst(3))]?.router.receive(data, from: "out:\(from)") }
+        }
+        queue.removeAll()
+    }
+    func tickAll() { clock += 8; for id in order { phones[id]!.router.tick() }; run() }
+    init(count: Int, seed: UInt64, field: Double = 150, range: Double = 30, maxOut: Int = 7) {
+        var s = seed
+        func rnd() -> Double { s = s &* 6364136223846793005 &+ 1442695040888963407; return Double(s >> 11) / Double(1 << 53) }
+        for i in 0..<count {
+            let id = "P\(i)"; order.append(id)
+            phones[id] = Phone(id, net: self, seed: seed &+ UInt64(i) &* 7919)
+            where_[id] = (rnd() * field, rnd() * field)
+        }
+        for a in order {
+            let (ax, ay) = where_[a]!
+            let near = order.filter { $0 != a }.map { b -> (String, Double) in let (bx, by) = where_[b]!; return (b, ((ax - bx) * (ax - bx) + (ay - by) * (ay - by)).squareRoot()) }
+                .filter { $0.1 <= range }.sorted { $0.1 < $1.1 }.prefix(maxOut)
+            for (b, _) in near { phones[a]!.router.neighborConnected(link: "out:\(b)", id: b, name: b, pk: phones[b]!.crypto.publicKey) }
+        }
+        run()
+    }
+    /// Phones a flood from `start` can reach within `hops` hops over the links that exist.
+    func reachable(from start: String, hops: Int) -> Set<String> {
+        var adj: [String: Set<String>] = [:]
+        for a in order { for b in phones[a]!.router.neighbourIDs() { adj[a, default: []].insert(b); adj[b, default: []].insert(a) } }
+        var seen: Set<String> = [start]; var frontier = [start]
+        for _ in 0..<hops { frontier = frontier.flatMap { adj[$0] ?? [] }.filter { seen.insert($0).inserted } }
+        return seen
+    }
+}
+
+do {
+    // Several crowd layouts: thinning must keep reach close to a full flood while sending less, and private messages
+    // must take the known path.
+    var worstReach = 1.0, worstSaving = 0.0
+    for seed in [UInt64(42), 7, 1234, 99, 2026] {
+        let net = CrowdNet(count: 150, seed: seed)
+        for _ in 0..<6 { net.tickAll() }
+        let flood = CrowdNet(count: 150, seed: seed)
+        for _ in 0..<6 { flood.tickAll() }
+        for id in flood.order { flood.phones[id]!.router.random = { 0 } }     // every relay passes it on: a plain flood
+        net.sent = 0; flood.sent = 0
+        net.phones["P0"]!.router.sendPublic("Water at the info tent", msgID: "crowd-pub") { _ in }
+        flood.phones["P0"]!.router.sendPublic("Water at the info tent", msgID: "crowd-pub") { _ in }
+        net.run(); flood.run()
+        let got = net.order.filter { net.phones[$0]!.pubs.contains("Water at the info tent") }.count
+        let full = flood.order.filter { flood.phones[$0]!.pubs.contains("Water at the info tent") }.count
+        worstReach = min(worstReach, Double(got) / Double(max(full, 1)))
+        worstSaving = max(worstSaving, Double(net.sent) / Double(flood.sent))
+    }
+    check(worstReach >= 0.85, "in a crowd a public message still reaches \(Int(worstReach * 100))% or more of the phones a full flood reaches")
+    check(worstSaving < 0.95, "and needs fewer Bluetooth writes (at worst \(Int(worstSaving * 100))% of a full flood)")
+
+    let net = CrowdNet(count: 150, seed: 42)
+    for _ in 0..<6 { net.tickAll() }
+    let crowded = net.order.filter { net.phones[$0]!.router.crowded }.count
+    check(crowded > 100, "most phones in a 150-phone crowd know they are in a crowd (\(crowded))")
+
+    // Announcements: in a crowd each phone announces every other tick, passed on to 2 hops, once per 20 s per phone.
+    net.sent = 0; net.tickAll(); net.tickAll()
+    let perPhone = Double(net.sent) / 150 / 2
+    // (A full 5-hop flood of one announcement costs about as much as the public-message flood above: hundreds of writes.)
+    check(perPhone < 50, "announcements stay light in a crowd: \(String(format: "%.1f", perPhone)) writes per phone per tick")
+
+    // A private message to someone two hops away goes along the path their announcement came, and so does the receipt.
+    let a = net.phones["P0"]!
+    let twoHops = net.reachable(from: "P0", hops: 2).subtracting(net.reachable(from: "P0", hops: 1))
+    if let b = twoHops.sorted().first, let bp = net.phones[b] {
+        net.sent = 0
+        a.router.sendText("meet at gate 3", to: b, msgID: "crowd-dm-1") { _ in }
+        net.run()
+        check(bp.texts.contains("meet at gate 3") && a.delivered.contains("crowd-dm-1"), "a private message in a crowd arrives and its receipt comes back")
+        check(net.sent <= 6, "both take the known path: \(net.sent) writes for message and receipt")
+        // Sent again (no receipt): flooded, in case the path is gone. The receiver confirms again.
+        net.sent = 0
+        a.router.sendText("meet at gate 3", to: b, msgID: "crowd-dm-1") { _ in }
+        net.run()
+        check(net.sent > 20 && a.delivered.filter { $0 == "crowd-dm-1" }.count == 2, "a repeat is flooded (\(net.sent) writes) and confirmed again")
+    } else { check(false, "found a phone two hops away") }
+
+    // Fair share: one phone sending 100 public messages at once gets at most 30 of them passed on by each phone.
+    let spam = net.phones["P1"]!
+    let neighbour = net.phones[spam.router.neighbourIDs().sorted().first!]!
+    for i in 0..<100 { spam.router.sendPublic("spam \(i)", msgID: "spam-\(i)") { _ in } }
+    net.run()
+    let far = net.reachable(from: "P1", hops: 3).subtracting(net.reachable(from: "P1", hops: 1))
+    let maxFar = far.map { id in net.phones[id]!.pubs.filter { $0.hasPrefix("spam ") }.count }.max() ?? 0
+    check(neighbour.pubs.filter { $0.hasPrefix("spam ") }.count == 100, "neighbours still see everything sent to them directly")
+    check(maxFar <= 60, "phones further away get only a fair share of the flood (at most \(maxFar) of 100)")
+}
+
+do { // Fair share of storage: one sender cannot fill a carrier's store, and keeps at most 5 announcements there.
+    let net = Net(); let x = net.add("X"), y = net.add("Y")
+    net.connect("X", "Y"); net.settle()
+    let z = MeshCrypto()
+    x.router.onKey?("Z", z.publicKey)
+    // X knows Z's key from a saved contact, Z is away: X's messages are carried by Y.
+    x.router.savedKey = { $0 == "Z" ? z.publicKey : nil }
+    for i in 0..<60 { x.router.sendText("hello \(i)", to: "Z", msgID: "far-\(i)") { _ in } }
+    check(y.router.heldCount(from: "X") == MeshRouter.maxHeldPerSender, "a carrier keeps at most \(MeshRouter.maxHeldPerSender) packets from one sender (\(y.router.heldCount(from: "X")))")
+    let exp = Int64(Date().timeIntervalSince1970 * 1000) + 3_600_000
+    for i in 0..<8 { x.router.sendPost("notice \(i)", postID: "np-\(i)", exp: exp + Int64(i)) }
+    let late = net.add("L"); net.connect("Y", "L"); net.settle()
+    check(late.posts.filter { $0.hasPrefix("notice") }.count == MeshRouter.maxPostsPerSender, "a phone arriving later gets at most \(MeshRouter.maxPostsPerSender) announcements from one sender")
+}
+
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)

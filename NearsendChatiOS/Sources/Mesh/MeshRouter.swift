@@ -51,6 +51,19 @@ final class MeshRouter {
     static let photoChunk = 700                         // bytes of sealed photo per packet
     static let maxPhotoChunks = 90                      // about 60 KB sealed, the most we accept
 
+    // Crowds (PROTOCOL.md section 14). Nothing here changes what goes over the air, only how much of it each phone sends.
+    static let crowdNeighbours = 6                      // this many phones in direct range, or
+    static let crowdPeople = 25                         // this many people known, counts as a crowd
+    static let crowdAnnHops = 2                         // in a crowd, announcements are passed on only to 2 hops
+    static let annRelayGap: TimeInterval = 20           // and each phone's announcement at most once per 20 s
+    static let crowdPeerTimeout: TimeInterval = 75      // announcements come less often in a crowd: forget people later
+    static let aimFreshness: TimeInterval = 60          // a path learnt from an announcement is trusted this long
+    static let thinFrom = 8                             // public messages are thinned by phones with this many neighbours
+    static let relayBurst = 30.0                        // fair share: a sender's packets we pass on, at once...
+    static let relayPerSecond = 0.5                     // ...and refilled per second (30 a minute)
+    static let maxHeldPerSender = 40                    // of the 200 carried packets, at most 40 from one sender
+    static let maxPostsPerSender = 5                    // of the 50 kept announcements, at most 5 from one sender
+
     /// `via`: the neighbour a relayed peer's announcement came through (network view).
     private struct PeerInfo { var name: String; var pk: Data; var hops: Int; var lastSeen: Date; var direct: Bool; var via: String? = nil; var avatar: String? = nil }
 
@@ -93,6 +106,8 @@ final class MeshRouter {
     var onSigningKey: ((_ id: String, _ key: Data) -> Void)?
     /// Privacy settings: pass on and carry other people's packets; confirm messages we receive.
     var relay = true
+    /// Random numbers for thinning public floods in a crowd; tests replace it to get the same result every run.
+    var random: () -> Double = { Double.random(in: 0..<1) }
     var sendAcks = true
     /// Our own picture (emoji and colour), announced to everyone nearby.
     var myAvatar: String?
@@ -108,6 +123,10 @@ final class MeshRouter {
     private var signingKeys: [String: Data] = [:]                     // peer id -> Ed25519 public key (first one seen is kept)
     private var incoming: [String: Incoming] = [:]                    // photo id -> chunks received so far
     private var donePhotos: [String] = []
+    private var ticks = 0
+    private var annRelayedAt: [String: Date] = [:]                    // peer id -> when we last passed on its announcement
+    private var reAckedAt: [String: Date] = [:]                       // message id -> when we last confirmed a repeat of it
+    private var budget: [String: (tokens: Double, at: Date)] = [:]    // sender id -> relay allowance left
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
@@ -249,6 +268,9 @@ final class MeshRouter {
         let sent = Date(timeIntervalSince1970: Double(p.ts) / 1000)
         held[p.id] = (p, min(sent, now()).addingTimeInterval(Self.holdTime))   // a sender clock in the future cannot keep it longer
         heldOrder.append(p.id)
+        // Fair share of the store: one sender cannot push everyone else's carried messages out.
+        let mine = heldOrder.filter { held[$0]?.packet.src == p.src }
+        if mine.count > Self.maxHeldPerSender, let oldest = mine.first { dropHeld(oldest) }
         while heldOrder.count > Self.maxHeld { held.removeValue(forKey: heldOrder.removeFirst()) }
     }
 
@@ -275,14 +297,61 @@ final class MeshRouter {
 
     /// Call every ~8 seconds: floods our announcement and forgets relayed peers we stopped hearing about.
     func tick() {
-        let cutoff = now().addingTimeInterval(-Self.peerTimeout)
+        ticks += 1
+        let crowd = crowded
+        let cutoff = now().addingTimeInterval(-(crowd ? Self.crowdPeerTimeout : Self.peerTimeout))
         let before = peers.count
         peers = peers.filter { $0.value.direct || $0.value.lastSeen > cutoff }
         if peers.count != before { emitPeers() }
         expire()
         let t = now()
         incoming = incoming.filter { t.timeIntervalSince($0.value.last) <= 120 }
-        sendAnnounce(to: allBestLinks(except: nil))
+        annRelayedAt = annRelayedAt.filter { t.timeIntervalSince($0.value) < 60 }
+        reAckedAt = reAckedAt.filter { t.timeIntervalSince($0.value) < 60 }
+        budget = budget.filter { t.timeIntervalSince($0.value.at) < 120 }
+        // In a crowd, announce every other tick: with hundreds of phones the announcements alone would fill the air.
+        if !crowd || ticks % 2 == 1 { sendAnnounce(to: allBestLinks(except: nil)) }
+    }
+
+    // MARK: crowds
+
+    /// Bluetooth asks before swapping a link out in a crowd: links to contacts stay.
+    func isContactLink(_ link: String) -> Bool {
+        guard let id = links[link] else { return false }
+        return savedKey?(id) != nil
+    }
+
+    /// Ids of the phones in direct range.
+    func neighbourIDs() -> Set<String> { Set(links.values) }
+
+    /// How many carried packets come from `src` (tests: the fair share of the store).
+    func heldCount(from src: String) -> Int { held.values.filter { $0.packet.src == src }.count }
+
+    /// The phone behind `link` is also connected through another link (it connected to us as well).
+    func hasOtherLink(_ link: String) -> Bool {
+        guard let id = links[link] else { return false }
+        return links.contains { $0.key != link && $0.value == id }
+    }
+
+    /// Many phones in direct range, or many people known: send less (see the constants above).
+    var crowded: Bool { Set(links.values).count >= Self.crowdNeighbours || peers.count >= Self.crowdPeople }
+
+    /// Chance that we pass on a public message (pub, post) that did not come straight from its sender: always with fewer
+    /// than 8 neighbours, three in four or more with many, where every phone hears it from several neighbours anyway.
+    func relayChance() -> Double {
+        let n = Set(links.values).count
+        guard n >= Self.thinFrom else { return 1 }
+        return max(0.75, min(1, 6.5 / Double(n)))
+    }
+
+    /// Fair share: each sender gets `relayBurst` packets passed on at once, refilled at `relayPerSecond`.
+    private func spend(_ src: String) -> Bool {
+        let t = now()
+        var b = budget[src] ?? (Self.relayBurst, t)
+        b.tokens = min(Self.relayBurst, b.tokens + t.timeIntervalSince(b.at) * Self.relayPerSecond); b.at = t
+        guard b.tokens >= 1 else { budget[src] = b; return false }
+        b.tokens -= 1; budget[src] = b
+        return true
     }
 
     private func sendAnnounce(to targets: [String]) {
@@ -306,8 +375,10 @@ final class MeshRouter {
     }
 
     private func sendOrCarry(_ p: Packet, completion: @escaping (SendOutcome) -> Void) {
+        // A message sent again (no receipt yet) is flooded: the path we aimed it at the first time may be gone.
+        let retry = seen.contains(p.id)
         remember(p.id)
-        if let dst = p.dst, peers[dst] != nil { route(p, except: nil, completion: completion); return }
+        if let dst = p.dst, peers[dst] != nil { route(p, except: nil, aimed: !retry, completion: completion); return }
         hold(p)
         route(p, except: nil) { r in completion(r == .sent ? .carried : .held) }
     }
@@ -325,6 +396,10 @@ final class MeshRouter {
     private func keepPost(_ p: Packet) {
         guard let ref = p.ref else { return }
         posts[ref] = p
+        let theirs = posts.filter { $0.value.src == p.src }
+        if theirs.count > Self.maxPostsPerSender, let oldest = theirs.min(by: { ($0.value.exp ?? 0) < ($1.value.exp ?? 0) })?.key {
+            posts.removeValue(forKey: oldest)
+        }
         while posts.count > Self.maxPosts, let victim = posts.min(by: { ($0.value.exp ?? 0) < ($1.value.exp ?? 0) })?.key { posts.removeValue(forKey: victim) }
     }
 
@@ -441,8 +516,11 @@ final class MeshRouter {
     func receive(_ data: Data, from link: String?) {
         guard let p = try? decoder.decode(Packet.self, from: data), p.v == 2, p.src != myID else { return }
         if seen.contains(p.id) {
-            // A repeat of a private message for us means our receipt was lost on the way: answer it again.
-            if p.t == "msg", p.dst == myID { ack(p); onRepeat?(p.src, p.id) }
+            // A repeat of a private message for us means our receipt was lost on the way: answer it again, once (a flooded
+            // repeat arrives here as several copies).
+            if p.t == "msg", p.dst == myID, now().timeIntervalSince(reAckedAt[p.id] ?? .distantPast) > 10 {
+                reAckedAt[p.id] = now(); ack(p); onRepeat?(p.src, p.id)
+            }
             return
         }
         remember(p.id)
@@ -543,8 +621,7 @@ final class MeshRouter {
     private func sendAck(to dst: String, ref: String) {
         var ack = Packet(t: "ack", id: UUID().uuidString, src: myID, dst: dst, ttl: Self.startTTL, ts: ms())
         ack.ref = ref
-        remember(ack.id)
-        sendOrCarry(ack) { _ in }
+        sendOrCarry(ack) { _ in }                         // (sendOrCarry remembers its id)
     }
 
     /// A packet for someone else: pass it on, and keep a copy to carry if that person is not reachable now.
@@ -556,6 +633,21 @@ final class MeshRouter {
 
     private func forward(_ p: Packet, from link: String?) {
         guard relay, p.ttl > 1 else { return }
+        switch p.t {
+        case "sos", "sosx", "ack":
+            break                                    // alarms and receipts always travel
+        case "ann":
+            // In a crowd only to 2 hops, and each phone's announcement at most once per 20 s.
+            if crowded {
+                if Self.startTTL + 1 - p.ttl >= Self.crowdAnnHops { return }
+                if let last = annRelayedAt[p.src], now().timeIntervalSince(last) < Self.annRelayGap { return }
+                annRelayedAt[p.src] = now()
+            }
+        default:
+            guard spend(p.src) else { NLog.i("mesh", "not passing on \(p.t) \(NLog.s(p.id)): \(NLog.s(p.src)) used its share"); return }
+            // Public messages are thinned in a crowd; the sender's own neighbours always pass them on.
+            if p.dst == nil, Self.startTTL + 1 - p.ttl > 1, random() >= relayChance() { return }
+        }
         var q = p; q.ttl -= 1
         route(q, except: link, completion: nil)
     }
@@ -570,10 +662,16 @@ final class MeshRouter {
         Set(links.values).filter { $0 != exceptPeer }.sorted().compactMap { bestLink(for: $0) }
     }
 
-    /// Sends straight to the destination if it is a neighbour, otherwise floods to all other neighbours.
-    private func route(_ p: Packet, except: String?, completion: ((SendOutcome) -> Void)?) {
-        var targets = allBestLinks(except: except.flatMap { links[$0] })
-        if let dst = p.dst, let direct = bestLink(for: dst) { targets = [direct] }
+    /// Sends straight to the destination if it is a neighbour. A packet for someone we heard about recently goes only
+    /// towards the neighbour their announcement came through; otherwise (and when the app sends it again) it floods.
+    private func route(_ p: Packet, except: String?, aimed: Bool = true, completion: ((SendOutcome) -> Void)?) {
+        let from = except.flatMap { links[$0] }
+        var targets = allBestLinks(except: from)
+        if let dst = p.dst {
+            if let direct = bestLink(for: dst) { targets = [direct] }
+            else if aimed, let info = peers[dst], !info.direct, let via = info.via, via != from,
+                    now().timeIntervalSince(info.lastSeen) < Self.aimFreshness, let l = bestLink(for: via) { targets = [l] }
+        }
         guard !targets.isEmpty, let data = try? encoder.encode(p) else {
             if p.t != "ann" { NLog.i("mesh", "tx \(p.t) \(NLog.s(p.id)): \(targets.isEmpty ? "nobody in range" : "could not encode")") }
             completion?(targets.isEmpty ? .unreachable : .failed); return

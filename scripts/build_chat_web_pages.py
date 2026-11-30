@@ -206,7 +206,7 @@ for p in posts:
     ]
     if faq:
         schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq})
-    related = "\n".join(card(o) for o in posts if o is not p)
+    related = "\n".join(card(o) for o in [o for o in posts if o is not p][:3])
     page_title = p["title"] if len(p["title"]) > 48 else f"{p['title']} | Nearsend Chat"
     write(url, head(page_title, p["description"], url, "article", p["image"],
                     f'<meta property="article:published_time" content="{p["date"]}">\n' + "".join(ld(s) for s in schema)) + f"""<main id="main" class="wrap post">

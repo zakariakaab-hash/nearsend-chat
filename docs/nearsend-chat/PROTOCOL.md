@@ -373,3 +373,34 @@ plain  = JSON {v: 1, deviceID, nickname, avatar?, key: base64 private key, state
 Restoring replaces the Keychain key, the device id, the name, the chat file and the photos, then restarts Bluetooth as that
 identity. Readers refuse a file whose `rounds` is outside 100,000 to 5,000,000. Passwords must be at least 10 characters.
 The same identity must not run on two phones at once (both would answer as the same id).
+
+## 14. Crowds (iPhone, build 21 and later)
+
+Nothing in this section changes a packet. It only changes how much each phone sends, so phones without it keep working with
+phones that have it. Measured in the simulated crowd test (`Tests/main.swift`, section 13: 150 phones on a 150 m field, each
+opening links to its 7 nearest phones within 30 m).
+
+- **Crowd.** A phone counts as in a crowd with 6 or more phones in direct range, or 25 or more people known.
+- **Links.** Each phone opens at most 7 Bluetooth links itself (other phones still connect to it), preferring strong signals.
+  When full, every 90 s it swaps its weakest link for a phone it has not linked to in the last 10 minutes, or for one at least
+  6 dB stronger. Links to contacts are never swapped out; a link to a phone that is also connected the other way goes first.
+  While full, the scan restarts every 30 s so phones around are heard again.
+- **Announcements (`ann`).** In a crowd a phone announces every other tick (about every 16 s instead of 8 s), passes other
+  phones' announcements on only to 2 hops, and passes on each phone's announcement at most once per 20 s. People known only
+  through others are forgotten after 75 s instead of 40 s. In the test this is about 35 writes per phone per tick, where a
+  full 5-hop flood of each announcement costs hundreds. Consequence: in a crowd, the Nearby list shows people up to 2 hops
+  away; contacts stay reachable further, because their keys are saved.
+- **Public messages (`pub`, `post`).** A phone with 8 or more neighbours passes on a public message that did not come
+  straight from its sender with a chance of max(0.75, 6.5 / neighbours). The sender's own neighbours always pass it on.
+  `sos`, `sosx` and `ack` are always passed on. In the test this reaches at least 93% of the phones a full flood reaches
+  with 12–23% fewer writes.
+- **Private packets (`msg`, `gm`, `ack`, `vfy`).** A packet for someone not in direct range, but heard in the last 60 s,
+  goes only to the neighbour their latest announcement came through. A packet the app sends again (same id: no receipt
+  yet) is flooded as before, in case that path is gone. In the test a message two hops away and its receipt take 4 writes
+  instead of about 250. A repeat of a message that arrives as several copies is confirmed once per 10 s.
+- **Fair share.** Each phone passes on at most 30 packets at once from any one sender, refilled at one every 2 s; alarms,
+  receipts and announcements are not counted. Of the 200 carried packets, at most 40 come from one sender, and of the 50
+  kept announcements, at most 5.
+
+Not done yet: Bluetooth work still runs on the main thread, and writes still wait for a response. Both need tests on real
+phones. Android has the same packets but not yet these rules.

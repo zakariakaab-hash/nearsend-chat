@@ -50,3 +50,18 @@ Simulators → Open Console (filter `app.nearsend.chat`).
 ## After the run
 Put the table in a dated file. Fix only what failed, in this order: discovery, delivery (texts, then photos and voice),
 interoperability, then battery.
+
+## Crowds (build 21)
+
+The crowd rules (PROTOCOL.md section 14) are proven in the simulator only for routing. The Bluetooth half needs phones.
+
+1. **Link cap.** With 9 or more phones in one room, share the debug log of one iPhone (You → Help → Share debug log): no more than 7
+   "link ready out:" lines are open at the same time, and after a few minutes "crowd: swapping" lines appear.
+2. **Contacts stay.** Add one phone as a contact on the test iPhone. Over 10 minutes it is never in a "crowd: swapping" line.
+3. **Messages still flow.** In the same room, send private messages to a phone two hops away (move it to the edge of the
+   room or behind a wall): it arrives, with Delivered, within a few seconds. Turn the middle phone's Bluetooth off for 30 s,
+   then on: the message sent during that time arrives after the app sends it again (within about a minute).
+4. **Nearby list.** With many phones, the Nearby list shows people up to 2 hops away; contacts further away can still be
+   messaged.
+5. **Smooth screens.** With 9 or more phones, scrolling chats and the radar stay smooth (Bluetooth still runs on the main
+   thread; note any stutter).

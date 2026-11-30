@@ -49,6 +49,8 @@ Here is the clever part. A Bluetooth mesh messenger does not need masts. Your ph
 
 Private messages and groups are end-to-end encrypted, so the strangers whose phones carry your message cannot read it. If a friend is out of reach for a while, phones nearby hold the message for up to 24 hours and deliver it when they come back in range.
 
+If you want to know more about how this works, read [what Bluetooth mesh messaging is](/blog/bluetooth-mesh-messaging/).
+
 One honest caveat: human bodies absorb Bluetooth signals. In a dense crowd, the range from one phone to the next is shorter than in an empty field, sometimes only 10 metres or so. The more people around you use the app, the better it works. Tell your friends, and the group next to you.
 
 ### 4. Look after your battery
