@@ -68,6 +68,7 @@ section { padding: 72px 0 0; scroll-margin-top: 90px; }
 .store { display: inline-flex; flex-direction: column; line-height: 1.2; background: #0B1220; color: #fff; border-radius: 14px; padding: 10px 18px; text-decoration: none; }
 .store small { font-size: 11px; opacity: .75; text-transform: uppercase; letter-spacing: .06em; }
 .store b { font-size: 18px; }
+.store-soon { background: #3A4356; color: #fff; outline: 1px dashed rgba(255, 255, 255, .45); outline-offset: -5px; cursor: default; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding: 56px 0 0; }
@@ -99,20 +100,19 @@ section { padding: 72px 0 0; scroll-margin-top: 90px; }
 /* Screens */
 .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; margin: 0 calc(-1 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); }
 .shots figure { flex: 0 0 auto; width: 240px; margin: 0; scroll-snap-align: center; }
-/* Carousel: arrows on the sides, dots below; carousel.js moves it every 5 s (not with reduced motion, paused on hover). */
+/* Carousel: endless cover-flow, carousel.js moves it every 3 s (still with reduced motion, paused on hover or touch). */
 .carousel { position: relative; }
-.shots { scroll-behavior: smooth; scrollbar-width: none; }
+.shots { scrollbar-width: none; padding-top: 18px; padding-bottom: 26px; }
 .shots::-webkit-scrollbar { display: none; }
-.car-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 0;
-  background: rgba(255, 255, 255, .92); color: #1B2A4A; font-size: 30px; line-height: 44px; cursor: pointer;
-  box-shadow: 0 8px 20px rgba(20, 60, 120, .25); }
-.car-btn:hover { background: #fff; }
-.car-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.car-btn.prev { left: -6px; } .car-btn.next { right: -6px; }
+.shots figure { transform-origin: 50% 50%; will-change: transform, opacity; }
+.shots figure .phone { transition: box-shadow .5s ease; }
+.shots figure.is-centre .phone { box-shadow: 0 24px 50px rgba(20, 60, 120, .45), 0 0 0 3px rgba(255, 255, 255, .55); }
+.shots figure figcaption { transition: opacity .4s ease; opacity: 0; }
+.shots figure.is-centre figcaption { opacity: 1; }
 .car-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
-.car-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .45); cursor: pointer; }
+.car-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .45); cursor: pointer; transition: width .35s ease, background .35s ease; }
 .car-dots button[aria-selected="true"] { background: #fff; width: 22px; border-radius: 5px; }
-@media (max-width: 600px) { .car-btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .shots figure figcaption { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .shots { scroll-behavior: auto; } }
 .shots .phone { width: 240px; border-radius: 36px; padding: 8px; box-shadow: 0 16px 36px rgba(20, 60, 120, .3); }
 .shots .phone img { border-radius: 29px; }
