@@ -98,7 +98,22 @@ section { padding: 72px 0 0; scroll-margin-top: 90px; }
 
 /* Screens */
 .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; margin: 0 calc(-1 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); }
-.shots figure { flex: 0 0 auto; width: 240px; margin: 0; scroll-snap-align: start; }
+.shots figure { flex: 0 0 auto; width: 240px; margin: 0; scroll-snap-align: center; }
+/* Carousel: arrows on the sides, dots below; carousel.js moves it every 5 s (not with reduced motion, paused on hover). */
+.carousel { position: relative; }
+.shots { scroll-behavior: smooth; scrollbar-width: none; }
+.shots::-webkit-scrollbar { display: none; }
+.car-btn { position: absolute; top: calc(50% - 40px); z-index: 2; width: 48px; height: 48px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, .92); color: #1B2A4A; font-size: 30px; line-height: 44px; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(20, 60, 120, .25); }
+.car-btn:hover { background: #fff; }
+.car-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.car-btn.prev { left: -6px; } .car-btn.next { right: -6px; }
+.car-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+.car-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .45); cursor: pointer; }
+.car-dots button[aria-selected="true"] { background: #fff; width: 22px; border-radius: 5px; }
+@media (max-width: 600px) { .car-btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .shots { scroll-behavior: auto; } }
 .shots .phone { width: 240px; border-radius: 36px; padding: 8px; box-shadow: 0 16px 36px rgba(20, 60, 120, .3); }
 .shots .phone img { border-radius: 29px; }
 .shots figcaption { color: #fff; font-weight: 600; text-align: center; margin-top: 12px; text-shadow: 0 1px 4px rgba(12, 36, 68, .35); }

@@ -55,7 +55,7 @@
         <li>No account</li><li>No ads or tracking</li><li>End-to-end encrypted chats</li>
       </ul>
     </div>
-    <div class="phone"><span class="sweep" aria-hidden="true"></span><img src="/images/1-nearby.jpg" width="598" height="1300" alt="The Nearby screen: a radar showing five people in range, and an announcement about free water at the info tent"></div>
+    <div class="phone"><span class="sweep" aria-hidden="true"></span><img src="/images/1-nearby-v2.jpg" width="598" height="1300" alt="The Nearby screen: a radar showing five people in range, and an announcement about free water at the info tent"></div>
   </div>
 
   <section id="why" aria-labelledby="why-h">
@@ -86,15 +86,20 @@
   <section id="screens" aria-labelledby="screens-h">
     <div class="section-head">
       <h2 id="screens-h" class="display">A chat that looks like the sky.</h2>
-      <p>The real iPhone app. Swipe to see more.</p>
+      <p>The real iPhone app. Swipe, or use the arrows.</p>
     </div>
-    <div class="shots" tabindex="0" aria-label="App screenshots">
-      <figure><div class="phone"><span class="sweep" aria-hidden="true"></span><img src="/images/1-nearby.jpg" width="598" height="1300" loading="lazy" alt="Nearby: radar of people in range and announcements"></div><figcaption>See who is near</figcaption></figure>
-      <figure><div class="phone"><img src="/images/2-chat.jpg" width="598" height="1300" loading="lazy" alt="A private chat marked end-to-end encrypted"></div><figcaption>Private, encrypted chats</figcaption></figure>
-      <figure><div class="phone"><img src="/images/3-chats.jpg" width="598" height="1300" loading="lazy" alt="Chats list with the Nearby channel, a person and a group"></div><figcaption>People, groups and the Nearby channel</figcaption></figure>
-      <figure><div class="phone"><img src="/images/4-group.jpg" width="598" height="1300" loading="lazy" alt="A group chat, encrypted separately for each member"></div><figcaption>Group chats</figcaption></figure>
-      <figure><div class="phone"><img src="/images/5-sos.jpg" width="598" height="1300" loading="lazy" alt="The SOS screen with a hold-to-send button"></div><figcaption>SOS to everyone nearby</figcaption></figure>
-      <figure><div class="phone"><img src="/images/6-you.jpg" width="598" height="1300" loading="lazy" alt="The You tab: picture, fingerprint, language and privacy switches"></div><figcaption>No account, no phone number</figcaption></figure>
+    <div class="carousel" data-carousel>
+    <button class="car-btn prev" type="button" aria-label="Previous screen" data-prev>&#8249;</button>
+    <div class="shots" tabindex="0" aria-label="App screenshots" aria-roledescription="carousel">
+      <figure><div class="phone"><span class="sweep" aria-hidden="true"></span><img src="/images/1-nearby-v2.jpg" width="598" height="1300" loading="lazy" alt="Nearby: radar of people in range and announcements"></div><figcaption>See who is near</figcaption></figure>
+      <figure><div class="phone"><img src="/images/2-chat-v2.jpg" width="598" height="1300" loading="lazy" alt="A private chat marked end-to-end encrypted"></div><figcaption>Private, encrypted chats</figcaption></figure>
+      <figure><div class="phone"><img src="/images/3-chats-v2.jpg" width="598" height="1300" loading="lazy" alt="Chats list with the Nearby channel, a person and a group"></div><figcaption>People, groups and the Nearby channel</figcaption></figure>
+      <figure><div class="phone"><img src="/images/4-group-v2.jpg" width="598" height="1300" loading="lazy" alt="A group chat, encrypted separately for each member"></div><figcaption>Group chats</figcaption></figure>
+      <figure><div class="phone"><img src="/images/5-sos-v2.jpg" width="598" height="1300" loading="lazy" alt="The SOS screen with a hold-to-send button"></div><figcaption>SOS to everyone nearby</figcaption></figure>
+      <figure><div class="phone"><img src="/images/6-you-v2.jpg" width="598" height="1300" loading="lazy" alt="The You tab: picture, fingerprint, language and privacy switches"></div><figcaption>No account, no phone number</figcaption></figure>
+    </div>
+    <button class="car-btn next" type="button" aria-label="Next screen" data-next>&#8250;</button>
+    <div class="car-dots" role="tablist" aria-label="Choose a screen" data-dots></div>
     </div>
     <p class="note">Screens from the app's demo mode. The names are samples.</p>
   </section>
@@ -181,5 +186,6 @@
     <p>© 2026 Nearsend Chat</p>
   </div>
 </footer>
+<script src="/carousel.js" defer></script>
 </body>
 </html>
