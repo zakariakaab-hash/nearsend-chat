@@ -1,4 +1,4 @@
-# What's New in version 1.0.1 (build 20)
+# What's New in version 1.0.1 (build 21)
 
 Paste each block into App Store Connect › 1.0.1 › the language › "What's New in This Version".
 Names in the app (You › Privacy, Move to another phone) match the app's own translations.
@@ -16,6 +16,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Your chats stay on your phone: they are no longer included in iCloud backups (use Move to another phone instead)
 • New warm sounds for messages and SOS, and soft tones in the open chat
 • Battery saver is now on the You page, and Nearby suggests it when your battery is low
+• SOS alarms, Nearby channel messages and announcements show a check when they come from someone you have verified, so a fake under their name stands out
+• Works better in big crowds such as festivals and stadiums: phones send much less, so messages get through more easily
 • Small fixes and improvements
 ```
 
@@ -32,6 +34,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Dina chattar stannar på telefonen: de ingår inte längre i iCloud-säkerhetskopior (använd Flytta till en annan telefon i stället)
 • Nya varma ljud för meddelanden och SOS, och mjuka ljud i den öppna chatten
 • Batterisparläget finns nu på Du-sidan, och I närheten föreslår det när batteriet är lågt
+• SOS-larm, meddelanden i Kanal i närheten och anslag visar en bock när de kommer från någon du har verifierat, så att en förfalskning i deras namn syns
+• Fungerar bättre i stora folkmassor som festivaler och arenor: telefonerna skickar mycket mindre, så meddelanden kommer fram lättare
 • Små rättelser och förbättringar
 ```
 
@@ -48,6 +52,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Tus chats se quedan en tu teléfono: ya no se incluyen en las copias de seguridad de iCloud (usa Pasar a otro teléfono)
 • Nuevos sonidos cálidos para mensajes y SOS, y tonos suaves en el chat abierto
 • El ahorro de batería está ahora en la página Tú, y Cerca lo sugiere cuando queda poca batería
+• Las alarmas SOS, los mensajes del Canal cercano y los anuncios muestran una marca cuando vienen de alguien que has verificado, así se nota una falsificación con su nombre
+• Funciona mejor entre mucha gente, como en festivales y estadios: los teléfonos envían mucho menos, así que los mensajes llegan con más facilidad
 • Pequeñas correcciones y mejoras
 ```
 
@@ -64,6 +70,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Vos discussions restent sur votre téléphone : elles ne sont plus incluses dans les sauvegardes iCloud (utilisez Transférer vers un autre téléphone)
 • Nouveaux sons chaleureux pour les messages et le SOS, et sons discrets dans la discussion ouverte
 • L'économie de batterie est maintenant sur la page Moi, et À proximité la propose quand la batterie est faible
+• Les alertes SOS, les messages du Canal de proximité et les annonces affichent une coche quand ils viennent d'une personne que vous avez vérifiée : un faux à son nom se remarque
+• Fonctionne mieux dans les grandes foules, comme les festivals et les stades : les téléphones envoient beaucoup moins, les messages passent plus facilement
 • Petites corrections et améliorations
 ```
 
@@ -80,6 +88,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Deine Chats bleiben auf deinem Handy: Sie sind nicht mehr in iCloud-Backups enthalten (nutze stattdessen „Auf ein anderes Handy umziehen“)
 • Neue warme Töne für Nachrichten und SOS, dazu leise Töne im geöffneten Chat
 • Der Energiesparmodus ist jetzt auf der Seite „Du“, und „In der Nähe“ schlägt ihn bei schwachem Akku vor
+• SOS-Alarme, Nachrichten im „Kanal in der Nähe“ und Aushänge zeigen ein Häkchen, wenn sie von jemandem kommen, den du verifiziert hast – so fällt eine Fälschung unter seinem Namen auf
+• Funktioniert besser in großen Menschenmengen wie auf Festivals und in Stadien: Die Telefone senden viel weniger, so kommen Nachrichten leichter an
 • Kleine Fehlerbehebungen und Verbesserungen
 ```
 
@@ -96,6 +106,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • As suas conversas ficam no telemóvel: deixaram de ser incluídas nas cópias de segurança do iCloud (use Mudar para outro telefone)
 • Novos sons calorosos para mensagens e SOS, e sons suaves na conversa aberta
 • A economia de bateria está agora na página Você, e Por perto sugere-a quando a bateria está fraca
+• Os alarmes SOS, as mensagens do Canal próximo e os avisos mostram um visto quando vêm de alguém que verificou, para que uma falsificação em nome dessa pessoa se note
+• Funciona melhor em grandes multidões, como festivais e estádios: os telemóveis enviam muito menos, por isso as mensagens chegam com mais facilidade
 • Pequenas correções e melhorias
 ```
 
@@ -112,6 +124,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Le tue chat restano sul telefono: non sono più incluse nei backup di iCloud (usa Passa a un altro telefono)
 • Nuovi suoni caldi per messaggi e SOS, e toni leggeri nella chat aperta
 • Il risparmio batteria ora è nella pagina Tu, e Vicino lo suggerisce quando la batteria è scarica
+• Gli allarmi SOS, i messaggi del Canale vicino e gli annunci mostrano un segno di spunta quando arrivano da qualcuno che hai verificato, così un falso a suo nome si nota
+• Funziona meglio tra molte persone, come a festival e stadi: i telefoni inviano molto meno, così i messaggi arrivano più facilmente
 • Piccole correzioni e miglioramenti
 ```
 
@@ -128,6 +142,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • تبقى محادثاتك على هاتفك: لم تعد ضمن نسخ iCloud الاحتياطية (استخدم النقل إلى هاتف آخر بدلًا من ذلك)
 • أصوات دافئة جديدة للرسائل وSOS، ونغمات خفيفة في المحادثة المفتوحة
 • أصبح توفير البطارية في صفحة أنت، ويقترحه تبويب بالقرب مني عندما تنخفض البطارية
+• تظهر علامة تحقق على إنذارات SOS ورسائل قناة القريبين والإعلانات عندما تأتي من شخص تحققت منه، فيظهر أي تزوير باسمه
+• يعمل بشكل أفضل وسط الحشود الكبيرة مثل المهرجانات والملاعب: ترسل الهواتف أقل بكثير، فتصل الرسائل بسهولة أكبر
 • إصلاحات وتحسينات صغيرة
 ```
 
@@ -144,6 +160,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Sohbetleriniz telefonunuzda kalır: artık iCloud yedeklerine dahil edilmez (bunun yerine Başka telefona taşı'yı kullanın)
 • Mesajlar ve SOS için yeni sıcak sesler, açık sohbette yumuşak tonlar
 • Pil tasarrufu artık Sen sayfasında; pil azaldığında Yakınlar bunu önerir
+• SOS alarmları, Yakındaki kanal mesajları ve duyurular, doğruladığın birinden geldiğinde onay işareti gösterir; böylece onun adına yapılan bir sahtesi fark edilir
+• Festival ve stadyum gibi büyük kalabalıklarda daha iyi çalışır: telefonlar çok daha az veri gönderir, mesajlar daha kolay ulaşır
 • Küçük düzeltmeler ve iyileştirmeler
 ```
 
@@ -160,6 +178,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Ваши чаты остаются на телефоне: они больше не попадают в резервные копии iCloud (используйте «Перенести на другой телефон»)
 • Новые тёплые звуки для сообщений и SOS, тихие звуки в открытом чате
 • Экономия заряда теперь в разделе «Профиль», а «Рядом» предлагает её при низком заряде
+• Сигналы SOS, сообщения в «Канале рядом» и объявления отмечаются галочкой, если пришли от подтверждённого вами человека, — так подделку от его имени легко заметить
+• Лучше работает в большой толпе, например на фестивалях и стадионах: телефоны передают гораздо меньше, и сообщения доходят легче
 • Небольшие исправления и улучшения
 ```
 
@@ -176,6 +196,8 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • 你的聊天只保存在手机上：不再包含在 iCloud 备份中（请改用“迁移到另一部手机”）
 • 全新的温暖消息与 SOS 提示音，打开的聊天中使用轻柔提示音
 • 省电模式现在位于“我的”页面，电量低时“附近”会提示开启
+• 来自你已验证联系人的 SOS 警报、附近频道消息和公告会显示对勾，冒用其名字的假消息一眼可辨
+• 在音乐节、体育场等人多的地方表现更好：手机发送的数据大大减少，消息更容易送达
 • 小修复和改进
 ```
 
@@ -192,5 +214,7 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • チャットはスマホの中だけに保存され、iCloud バックアップには含まれなくなりました（代わりに「別のスマホへ移行」を使ってください）
 • メッセージと SOS の新しいあたたかな音、開いているチャットでは控えめな音
 • バッテリー節約が「自分」ページに移動し、残量が少ないと「近く」で提案されます
+• 確認済みの相手からの SOS、近くのチャンネルのメッセージ、お知らせにはチェックが付くため、その人になりすました偽物を見分けられます
+• フェスやスタジアムなど大勢の人がいる場所での動作を改善：スマホが送るデータを大幅に減らし、メッセージが届きやすくなりました
 • 細かな修正と改善
 ```
