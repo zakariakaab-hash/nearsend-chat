@@ -239,6 +239,11 @@
     <string name="reply">Antworten</string>
     <string name="forward">Weiterleiten</string>
     <string name="copy">Kopieren</string>
+    <string name="reply_privately">Privat antworten</string>
+    <string name="save_photo">Sichern</string>
+    <string name="saved_to_photos">In Fotos gesichert</string>
+    <string name="save_failed">Das Bild konnte nicht gesichert werden</string>
+    <string name="save_failed_body">Erlaube Nearsend Chat in den Einstellungen, Fotos hinzuzufügen.</string>
     <string name="delete">Löschen</string>
     <string name="delete_msg_q">Nachricht löschen?</string>
     <string name="delete_for_me">Für mich löschen</string>
@@ -248,6 +253,7 @@
     <string name="unlock_this_chat">Diesen Chat entsperren</string>
     <string name="forward_to">Weiterleiten an</string>
     <string name="announcements_body">Ankündigungen von Personen in der Nähe anzeigen und mich benachrichtigen. Aus: Sie werden ausgeblendet, dein Telefon leitet sie aber weiter.</string>
+    <string name="nearby_channel_body">Den öffentlichen Kanal in der Nähe in Chats anzeigen und mich benachrichtigen. Aus: Er ist ausgeblendet und du kannst dort nicht schreiben, aber dein Telefon leitet seine Nachrichten weiter.</string>
     <string name="select_chats">Chats auswählen</string>
     <string name="read_all">Alle als gelesen markieren</string>
     <string name="more_options">Weitere Optionen</string>

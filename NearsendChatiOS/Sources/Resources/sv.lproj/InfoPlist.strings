@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "Används bara när du delar din plats i en chatt eller skickar ett SOS, så att personer i närheten kan hitta dig. Den visar också hur långt bort ett SOS-larm är.";
 "NSCameraUsageDescription" = "Används när du tar ett foto att skicka i en chatt eller skannar en väns QR-kod. Inget laddas upp till någon server.";
 "NSMicrophoneUsageDescription" = "Används bara medan du håller in mikrofonknappen för att spela in ett röstmeddelande.";
+"NSPhotoLibraryAddUsageDescription" = "Används bara när du sparar en bild från en chatt i Bilder.";

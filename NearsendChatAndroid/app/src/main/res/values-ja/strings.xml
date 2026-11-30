@@ -239,6 +239,11 @@
     <string name="reply">返信</string>
     <string name="forward">転送</string>
     <string name="copy">コピー</string>
+    <string name="reply_privately">個別に返信</string>
+    <string name="save_photo">保存</string>
+    <string name="saved_to_photos">写真に保存しました</string>
+    <string name="save_failed">画像を保存できませんでした</string>
+    <string name="save_failed_body">設定で Nearsend Chat に写真の追加を許可してください。</string>
     <string name="delete">削除</string>
     <string name="delete_msg_q">メッセージを削除しますか？</string>
     <string name="delete_for_me">自分の端末から削除</string>
@@ -248,6 +253,7 @@
     <string name="unlock_this_chat">このチャットのロックを解除</string>
     <string name="forward_to">転送先</string>
     <string name="announcements_body">近くの人のお知らせを表示して通知します。オフ：非表示になりますが、端末は引き続き中継します。</string>
+    <string name="nearby_channel_body">公開の近くのチャンネルをチャットに表示して通知します。オフ：非表示になり投稿できませんが、このiPhoneはメッセージの中継を続けます。</string>
     <string name="select_chats">チャットを選択</string>
     <string name="read_all">すべて既読にする</string>
     <string name="more_options">その他のオプション</string>

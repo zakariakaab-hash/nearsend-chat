@@ -239,6 +239,11 @@
     <string name="reply">Yanıtla</string>
     <string name="forward">İlet</string>
     <string name="copy">Kopyala</string>
+    <string name="reply_privately">Özelden yanıtla</string>
+    <string name="save_photo">Kaydet</string>
+    <string name="saved_to_photos">Fotoğraflar\'a kaydedildi</string>
+    <string name="save_failed">Resim kaydedilemedi</string>
+    <string name="save_failed_body">Ayarlar\'da Nearsend Chat\'in fotoğraf eklemesine izin ver.</string>
     <string name="delete">Sil</string>
     <string name="delete_msg_q">Mesaj silinsin mi?</string>
     <string name="delete_for_me">Benden sil</string>
@@ -248,6 +253,7 @@
     <string name="unlock_this_chat">Bu sohbetin kilidini aç</string>
     <string name="forward_to">Şuraya ilet</string>
     <string name="announcements_body">Yakındaki kişilerin duyurularını göster ve bildir. Kapalı: gizlenir ama telefonun yine de iletir.</string>
+    <string name="nearby_channel_body">Herkese açık Yakındaki kanalı Sohbetler\'de göster ve bana bildir. Kapalı: gizlenir ve oraya yazamazsın, ama telefonun mesajlarını iletmeye devam eder.</string>
     <string name="select_chats">Sohbet seç</string>
     <string name="read_all">Tümünü okundu yap</string>
     <string name="more_options">Diğer seçenekler</string>

@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "يُستخدم فقط عند مشاركة موقعك في محادثة أو إرسال نداء SOS، ليتمكن من حولك من العثور عليك. كما يُظهر مدى بُعد إنذار SOS.";
 "NSCameraUsageDescription" = "تُستخدم عند التقاط صورة لإرسالها في محادثة أو مسح رمز QR لصديق. لا يُرفع أي شيء إلى خادم.";
 "NSMicrophoneUsageDescription" = "يُستخدم فقط أثناء الضغط المطوّل على زر الميكروفون لتسجيل رسالة صوتية.";
+"NSPhotoLibraryAddUsageDescription" = "يُستخدم فقط عند حفظ صورة من دردشة في الصور.";

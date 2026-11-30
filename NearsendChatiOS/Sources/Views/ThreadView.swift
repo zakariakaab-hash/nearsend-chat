@@ -1,6 +1,7 @@
 @preconcurrency import AVFoundation
 import LocalAuthentication
 import MapKit
+import Photos
 import PhotosUI
 import QuickLook
 import UniformTypeIdentifiers
@@ -10,6 +11,8 @@ struct ThreadView: View {
     @EnvironmentObject var store: ChatStore
     let conversationID: String
     let peer: Peer
+    var startReply: Message? = nil        // "Reply privately" from a group: the private chat opens with that message quoted
+    @State private var startedReply = false
     @State private var draft = ""
     @State private var showInfo = UserDefaults.standard.bool(forKey: "showInfo")   // `-showInfo YES` launch argument (screenshots)
     @FocusState private var focused: Bool
@@ -35,6 +38,10 @@ struct ThreadView: View {
     @State private var report: URL?
     @State private var replyTo: Message?
     @State private var forwarding: Message?
+    @State private var privateChat: Peer?            // "Reply privately": the sender's private chat, pushed on top
+    @State private var privateQuote: Message?
+    @State private var savedToast = UserDefaults.standard.bool(forKey: "savedToast")   // `-savedToast YES` (previews)
+    @State private var saveFailed = false
     @State private var deleting: Message?
     @State private var unlocked = false
     @State private var infoFor: Message?
@@ -82,6 +89,11 @@ struct ThreadView: View {
         .onChange(of: unlocked) { _, _ in readIfVisible() }
         .onChange(of: scenePhase) { _, _ in readIfVisible() }
         .onAppear { store.activeConversation = conversationID; readIfVisible() }
+        .onAppear {
+            guard let startReply, !startedReply else { return }
+            startedReply = true; replyTo = startReply; focused = true
+        }
+        .modifier(PhotoActions(privateChat: $privateChat, privateQuote: privateQuote, savedToast: savedToast, saveFailed: $saveFailed))
         .onDisappear { if store.activeConversation == conversationID { store.activeConversation = nil } }
         .onChange(of: messages.count) { _, _ in readIfVisible() }
         .navigationBarTitleDisplayMode(.inline)
@@ -173,7 +185,7 @@ struct ThreadView: View {
                        action: "Delete for me") { if let m = deleting { store.deleteMessage(m.id, in: conversationID) } }
         .sheet(item: $infoFor) { m in MessageInfoSheet(message: m, chatName: members != nil ? livePeer.name : nil) }
         .sheet(item: $forwarding) { m in
-            ForwardSheet(text: Reply.split(m.text)?.body ?? m.text, from: conversationID).environmentObject(store)
+            ForwardSheet(text: Reply.split(m.text)?.body ?? m.text, photo: m.photo, from: conversationID).environmentObject(store)
         }
         .opensMail($report)
         .alert("Couldn't use this picture", isPresented: $store.photoError) { Button("Close", role: .cancel) {} }
@@ -233,6 +245,7 @@ struct ThreadView: View {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.inkSecondary).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
                 }.accessibilityLabel("Cancel reply")
             }
+            .fixedSize(horizontal: false, vertical: true)   // the blue line must not stretch the bar in a short chat
             .padding(.horizontal, 14).padding(.vertical, 8).glass(radius: Theme.rField)
             .padding(.horizontal, 12).padding(.top, 8)
         }
@@ -340,7 +353,16 @@ struct ThreadView: View {
             let sid = m.senderID ?? ""
             profileOf = store.peers.first { $0.id == sid } ?? Peer(id: sid, name: m.sender ?? "?", hops: m.hops, rssi: -80)
         } : nil
-        let forwardAction: (() -> Void)? = m.photo == nil ? { forwarding = m } : nil
+        let plainPhoto = m.photo != nil && !m.isVoice && !m.isDocument
+        let forwardAction: (() -> Void)? = (m.photo == nil || plainPhoto) ? { forwarding = m } : nil
+        // Groups and the Nearby channel: answer one person in your private chat with them, their message quoted.
+        let replyPrivately: (() -> Void)? = (group && !m.mine && m.senderID != nil && !store.blocked.contains(m.senderID ?? "")) ? {
+            let sid = m.senderID ?? ""
+            let p = store.peers.first { $0.id == sid } ?? store.conversations.first { $0.id == sid }?.peer
+                ?? Peer(id: sid, name: m.sender ?? "?", hops: m.hops, rssi: -80)
+            store.ensureConversation(p)
+            privateQuote = m; privateChat = p
+        } : nil
         let isPinnedNow = conversation?.pinnedMessage == m.id
         // Group chats read like Messages: the name on the first bubble of a run from one person, their picture beside the last.
         var first = true, last = true
@@ -356,7 +378,8 @@ struct ThreadView: View {
                       loadPhoto: { store.loadPhoto($0) }, onOpenPhoto: { bigPhoto = $0 }, onOpenDocument: { previewDoc = store.documentURL($0) },
                       onRetry: { store.retry(m.id, in: conversationID) },
                       onOpenSender: openSender,
-                      onReply: { replyTo = m; focused = true }, onForward: forwardAction,
+                      onReply: { replyTo = m; focused = true }, onReplyPrivately: replyPrivately, onForward: forwardAction,
+                      onSave: plainPhoto ? { savePhoto(m.photo ?? "") } : nil,
                       onPin: { store.pinMessage(isPinnedNow ? nil : m.id, in: conversationID) }, isPinned: isPinnedNow,
                       onDelete: { deleting = m }, onInfo: m.mine ? { infoFor = m } : nil)
     }
@@ -369,6 +392,19 @@ struct ThreadView: View {
     }
 
     private func replyName(_ m: Message) -> String { m.mine ? store.nickname : (m.sender ?? livePeer.name) }
+
+    /// Save: adds the picture to Photos (iOS asks once for "add only" access; nothing in the library is read).
+    private func savePhoto(_ pid: String) {
+        guard let img = store.loadPhoto(pid) else { return }
+        Task {
+            guard await PhotoSaver.save(img) else { saveFailed = true; return }
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+            UIAccessibility.post(notification: .announcement, argument: String(localized: "Saved to Photos"))
+            withAnimation { savedToast = true }
+            try? await Task.sleep(for: .seconds(2))
+            withAnimation { savedToast = false }
+        }
+    }
 
     private func pinnedBar(_ m: Message, proxy: ScrollViewProxy) -> some View {
         Button { withAnimation { proxy.scrollTo(m.id, anchor: .center) } } label: {
@@ -409,12 +445,13 @@ struct ForwardSheet: View {
     @EnvironmentObject var store: ChatStore
     @Environment(\.dismiss) private var dismiss
     let text: String
+    var photo: String? = nil      // a picture: forwarded to private chats and groups (the Nearby channel is text only)
     let from: String
     var body: some View {
         NavigationStack {
-            List(store.conversations.filter { $0.id != from }) { c in
+            List(store.conversations.filter { $0.id != from && ($0.id != publicChannelID || (photo == nil && store.showChannel)) }) { c in
                 Button {
-                    store.send(text, in: c.id)
+                    if let photo { store.forwardPhoto(photo, in: c.id) } else { store.send(text, in: c.id) }
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
                     dismiss()
                 } label: {
@@ -450,7 +487,9 @@ struct Bubble: View {
     var onRetry: () -> Void = {}
     var onOpenSender: (() -> Void)? = nil  // groups and the Nearby channel: the sender's name or picture opens their profile
     var onReply: (() -> Void)? = nil
+    var onReplyPrivately: (() -> Void)? = nil  // groups and the Nearby channel: answer the sender in your private chat
     var onForward: (() -> Void)? = nil
+    var onSave: (() -> Void)? = nil            // pictures: save to Photos
     var onPin: (() -> Void)? = nil
     var isPinned = false
     var onDelete: (() -> Void)? = nil
@@ -504,9 +543,13 @@ struct Bubble: View {
         .onTapGesture { if message.state == .failed { onRetry() } }
         .contextMenu {
             if let onReply { Button { onReply() } label: { Label("Reply", systemImage: "arrowshape.turn.up.left") } }
+            if let onReplyPrivately { Button { onReplyPrivately() } label: { Label("Reply privately", systemImage: "arrowshape.turn.up.left.circle") } }
             if let onForward { Button { onForward() } label: { Label("Forward", systemImage: "arrowshape.turn.up.right") } }
             if message.photo == nil {
                 Button { UIPasteboard.general.string = Reply.split(message.text)?.body ?? message.text } label: { Label("Copy", systemImage: "doc.on.doc") }
+            } else if let onSave, let pid = message.photo {
+                Button { if let img = loadPhoto(pid) { UIPasteboard.general.image = img } } label: { Label("Copy", systemImage: "doc.on.doc") }
+                Button { onSave() } label: { Label("Save", systemImage: "square.and.arrow.down") }
             }
             if let onPin { Button { onPin() } label: { Label(isPinned ? "Unpin" : "Pin", systemImage: isPinned ? "pin.slash" : "pin") } }
             if message.mine, let onInfo { Button { onInfo() } label: { Label("Info", systemImage: "info.circle") } }
@@ -1146,5 +1189,41 @@ struct StatusRing: View {
         .padding(w / 2)
         .frame(width: size, height: size)
         .accessibilityHidden(true)
+    }
+}
+
+/// What the picture menu needs on the chat screen: the private chat it opens, the "Saved" note and the Settings hint.
+private struct PhotoActions: ViewModifier {
+    @Binding var privateChat: Peer?
+    let privateQuote: Message?
+    let savedToast: Bool
+    @Binding var saveFailed: Bool
+    func body(content: Content) -> some View {
+        content
+            .navigationDestination(item: $privateChat) { p in ThreadView(conversationID: p.id, peer: p, startReply: privateQuote) }
+            .overlay(alignment: .bottom) {
+                if savedToast {           // just above the message field, clear of the chat header
+                    Label("Saved to Photos", systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.ink)
+                        .padding(.horizontal, 16).padding(.vertical, 10).glass(radius: 20).padding(.bottom, 96)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .alert("Couldn't save the picture", isPresented: $saveFailed) {
+                Button("Open Settings") { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } }
+                Button("Close", role: .cancel) {}
+            } message: { Text("Allow Nearsend Chat to add photos in Settings.") }
+    }
+}
+
+/// Adds a picture to the Photos library with "add only" access.
+enum PhotoSaver {
+    static func save(_ image: UIImage) async -> Bool {
+        let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+        guard status == .authorized || status == .limited else { return false }
+        do {
+            try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.creationRequestForAsset(from: image) }
+            return true
+        } catch { return false }
     }
 }

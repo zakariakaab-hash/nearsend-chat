@@ -239,6 +239,11 @@
     <string name="reply">رد</string>
     <string name="forward">إعادة توجيه</string>
     <string name="copy">نسخ</string>
+    <string name="reply_privately">الرد بشكل خاص</string>
+    <string name="save_photo">حفظ</string>
+    <string name="saved_to_photos">تم الحفظ في الصور</string>
+    <string name="save_failed">تعذّر حفظ الصورة</string>
+    <string name="save_failed_body">اسمح لـ Nearsend Chat بإضافة الصور من الإعدادات.</string>
     <string name="delete">حذف</string>
     <string name="delete_msg_q">حذف الرسالة؟</string>
     <string name="delete_for_me">حذف لدي</string>
@@ -248,6 +253,7 @@
     <string name="unlock_this_chat">افتح قفل هذه الدردشة</string>
     <string name="forward_to">إعادة توجيه إلى</string>
     <string name="announcements_body">إظهار الإعلانات من الأشخاص القريبين وإشعاري. عند الإيقاف: تُخفى، لكن هاتفك يواصل تمريرها.</string>
+    <string name="nearby_channel_body">اعرض قناة القريبين العامة في الدردشات وأرسل لي إشعارات. عند الإيقاف: تُخفى ولا يمكنك النشر فيها، لكن هاتفك يواصل تمرير رسائلها.</string>
     <string name="select_chats">تحديد الدردشات</string>
     <string name="read_all">تحديد الكل كمقروء</string>
     <string name="more_options">خيارات أخرى</string>

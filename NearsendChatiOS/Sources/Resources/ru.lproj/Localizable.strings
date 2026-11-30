@@ -237,6 +237,11 @@
 "Reply" = "Ответить";
 "Forward" = "Переслать";
 "Copy" = "Копировать";
+"Reply privately" = "Ответить лично";
+"Save" = "Сохранить";
+"Saved to Photos" = "Сохранено в Фото";
+"Couldn't save the picture" = "Не удалось сохранить изображение";
+"Allow Nearsend Chat to add photos in Settings." = "Разрешите Nearsend Chat добавлять фото в Настройках.";
 "Delete" = "Удалить";
 "Delete message?" = "Удалить сообщение?";
 "Delete for me" = "Удалить у меня";
@@ -246,6 +251,7 @@
 "Unlock this chat" = "Разблокировать этот чат";
 "Forward to" = "Переслать";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "Показывать объявления людей рядом и уведомлять. Выкл.: они скрыты, но телефон продолжает их передавать.";
+"Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "Показывать открытый канал рядом в Чатах и уведомлять меня. Выкл.: он скрыт и писать в него нельзя, но телефон продолжает передавать его сообщения.";
 "Select chats" = "Выбрать чаты";
 "Read all" = "Прочитать все";
 "More options" = "Другие действия";

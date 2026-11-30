@@ -240,6 +240,11 @@
     <string name="reply">Reply</string>
     <string name="forward">Forward</string>
     <string name="copy">Copy</string>
+    <string name="reply_privately">Reply privately</string>
+    <string name="save_photo">Save</string>
+    <string name="saved_to_photos">Saved to Photos</string>
+    <string name="save_failed">Couldn\'t save the picture</string>
+    <string name="save_failed_body">Allow Nearsend Chat to add photos in Settings.</string>
     <string name="delete">Delete</string>
     <string name="delete_msg_q">Delete message?</string>
     <string name="delete_for_me">Delete for me</string>
@@ -249,6 +254,7 @@
     <string name="unlock_this_chat">Unlock this chat</string>
     <string name="forward_to">Forward to</string>
     <string name="announcements_body">Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on.</string>
+    <string name="nearby_channel_body">Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can\'t post there, but your phone still passes its messages on.</string>
     <string name="select_chats">Select chats</string>
     <string name="read_all">Read all</string>
     <string name="more_options">More options</string>

@@ -36,6 +36,18 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 - [ ] Android: the crowd rules of `PROTOCOL.md` section 14 (link cap and rotation, quieter announcements, aimed private
       messages, thinned public messages, fair share).
 
+## Next version (after 1.0.1)
+
+- [x] Picture menu in chats: Reply, Reply privately (groups and the Nearby channel), Forward, Copy, Save to Photos
+      (add only permission). Done on iPhone, 30 Nov 2026, not in a build yet.
+- [x] Settings › Notifications: "Nearby channel" switch. Off: the channel is hidden in Chats, keeps no new messages
+      and gives no notifications; the phone still passes channel messages on. Done on iPhone, not in a build yet.
+- [ ] Website: republish the privacy page (PRIVACY.md now lists the Photos add only permission). Needs your OK.
+- [ ] Android: the same picture menu and the Nearby channel switch.
+- [ ] Android idea: "Share the app" offline. The app sends its own APK to a nearby Android phone (Quick Share or
+      Wi-Fi Direct; plain Bluetooth is too slow for a file this size). Not possible on iPhone: apps install only from
+      the App Store.
+
 ## Later: Android
 
 - [ ] Signed SOS and public messages (`PROTOCOL.md` section 12): signing and checking, like iPhone.

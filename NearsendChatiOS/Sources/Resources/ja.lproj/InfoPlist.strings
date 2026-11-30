@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "チャットで位置情報を共有するときや SOS を送るときだけ使い、近くの人があなたを見つけられるようにします。SOSアラームまでの距離の表示にも使います。";
 "NSCameraUsageDescription" = "チャットに送る写真を撮るときや、友だちの QR コードを読み取るときに使います。サーバーには何もアップロードされません。";
 "NSMicrophoneUsageDescription" = "マイクボタンを押している間、音声メッセージの録音にだけ使います。";
+"NSPhotoLibraryAddUsageDescription" = "チャットの画像を写真に保存するときだけ使用します。";

@@ -237,6 +237,11 @@
 "Reply" = "Rispondi";
 "Forward" = "Inoltra";
 "Copy" = "Copia";
+"Reply privately" = "Rispondi in privato";
+"Save" = "Salva";
+"Saved to Photos" = "Salvata in Foto";
+"Couldn't save the picture" = "Impossibile salvare l'immagine";
+"Allow Nearsend Chat to add photos in Settings." = "Consenti a Nearsend Chat di aggiungere foto in Impostazioni.";
 "Delete" = "Elimina";
 "Delete message?" = "Eliminare il messaggio?";
 "Delete for me" = "Elimina per me";
@@ -246,6 +251,7 @@
 "Unlock this chat" = "Sblocca questa chat";
 "Forward to" = "Inoltra a";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "Mostra gli annunci delle persone vicine e avvisami. Disattivato: sono nascosti, ma il telefono li inoltra comunque.";
+"Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "Mostra il canale pubblico vicino in Chat e avvisami. Disattivato: è nascosto e non puoi scriverci, ma il telefono continua a inoltrarne i messaggi.";
 "Select chats" = "Seleziona chat";
 "Read all" = "Segna tutto come letto";
 "More options" = "Altre opzioni";

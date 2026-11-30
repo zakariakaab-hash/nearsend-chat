@@ -267,6 +267,8 @@ struct NotificationSettingsView: View {
                               icon: "person.2.wave.2", $store.friendNearbyAlerts)
                 settingToggle("Announcements", "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on.",
                               icon: "megaphone", $store.showAnnouncements)
+                settingToggle("Nearby channel", "Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on.",
+                              icon: "dot.radiowaves.left.and.right", $store.showChannel)
             }
         }
         .task(id: scenePhase) {

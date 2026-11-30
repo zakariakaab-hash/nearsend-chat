@@ -98,6 +98,8 @@ relay.damus.io, nos.lol, relay.primal.net and offchain.pub. They are run by othe
 - **Camera** — when you scan a QR code to add or verify a contact (images are not saved or sent), and on iPhone when you
   take a photo to send in a chat. Documents are picked from the Files app, which needs no permission.
 - **Microphone** (iPhone) — only while you hold the microphone button to record a voice note.
+- **Photos, add only** (iPhone): only when you choose Save on a picture in a chat. The app can add that picture to your
+  library but can't see your photos.
 - **Face ID / Touch ID** (iPhone) — only if you turn on App lock or lock a chat. iOS checks your face or finger; the app
   only learns "yes" or "no" and never sees biometric data.
 - **Internet** — only used when you switch on the "Internet" option.

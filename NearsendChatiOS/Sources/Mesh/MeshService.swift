@@ -105,6 +105,14 @@ final class ChatStore: ObservableObject {
     @Published var showAnnouncements: Bool = UserDefaults.standard.object(forKey: "announcements") as? Bool ?? true {
         didSet { UserDefaults.standard.set(showAnnouncements, forKey: "announcements") }
     }
+    /// Off: the public Nearby channel is hidden in Chats, keeps no new messages and gives no notifications.
+    /// The phone still passes channel messages on for others (that is the router's job, not this switch's).
+    @Published var showChannel: Bool = UserDefaults.standard.object(forKey: "nearbyChannel") == nil || UserDefaults.standard.bool(forKey: "nearbyChannel") {
+        didSet {
+            UserDefaults.standard.set(showChannel, forKey: "nearbyChannel")
+            if !showChannel, let i = index(publicChannelID) { conversations[i].unread = 0; save() }
+        }
+    }
     @Published var autoDeleteDays = UserDefaults.standard.integer(forKey: "autoDelete") {
         didSet { UserDefaults.standard.set(autoDeleteDays, forKey: "autoDelete"); prune() }
     }
@@ -191,7 +199,7 @@ final class ChatStore: ObservableObject {
         default: return "Starting…"
         }
     }
-    var unreadTotal: Int { conversations.reduce(0) { $0 + $1.unread } }
+    var unreadTotal: Int { conversations.reduce(0) { $0 + ($1.id == publicChannelID && !showChannel ? 0 : $1.unread) } }
 
     // MARK: lifecycle
 
@@ -292,9 +300,9 @@ final class ChatStore: ObservableObject {
         try? FileManager.default.removeItem(at: Self.fileURL)
         let d = UserDefaults.standard
         ["nickname", "deviceID", "onboarded", "tab", "relay", "receipts", "hidePreviews", "autoDelete", "avatar", "announcements", "avatarChosen",
-         "strangers", "hideMe", "friendNearby", "lastSeen", "appLock", "filterWords", "convTones"].forEach { d.removeObject(forKey: $0) }
+         "strangers", "hideMe", "friendNearby", "lastSeen", "appLock", "filterWords", "convTones", "nearbyChannel"].forEach { d.removeObject(forKey: $0) }
         strangers = .ask; hideFromStrangers = false; friendNearbyAlerts = true; lastSeen = [:]; friendAlertAt = [:]
-        relayOthers = true; receipts = true; hidePreviews = false; autoDeleteDays = 0; myAvatar = nil; showAnnouncements = true; filterOffensive = true; conversationTones = true
+        relayOthers = true; receipts = true; hidePreviews = false; autoDeleteDays = 0; myAvatar = nil; showAnnouncements = true; showChannel = true; filterOffensive = true; conversationTones = true
         deviceID = UUID().uuidString; d.set(deviceID, forKey: "deviceID")
         verified = []; blocked = []; peers = []; conversations = []
         myFingerprint = simulated ? myFingerprint : ""
@@ -592,7 +600,7 @@ final class ChatStore: ObservableObject {
     }
 
     private func receivePublic(from: String, name: String, text: String, id: String, signed: Bool) {
-        guard !simulated else { return }   // simulator demo data: no Bluetooth input
+        guard !simulated, showChannel else { return }   // simulator demo data: no Bluetooth input; channel switched off: ignore
         guard !blocked.contains(from), let i = index(publicChannelID), !conversations[i].messages.contains(where: { $0.id == id }) else { return }
         var m = Message(id: id, text: text, date: .now, mine: false, sender: name, senderID: from)
         if signed { m.signed = true }
@@ -743,6 +751,12 @@ final class ChatStore: ObservableObject {
         }
     }
 
+    /// Forward: the picture is already small enough for Bluetooth, so it goes out again as it is.
+    func forwardPhoto(_ pid: String, in id: String) {
+        guard id != publicChannelID, index(id) != nil else { return }
+        addPhoto(try? Data(contentsOf: Self.photoURL(pid)), in: id)
+    }
+
     /// A recorded voice note (an .m4a file): sent to the contact, or to each group member, like a photo.
     func sendVoice(_ bytes: Data, in id: String) {
         guard id != publicChannelID, VoiceNote.looksLikeAudio(bytes) else { return }
@@ -777,6 +791,15 @@ final class ChatStore: ObservableObject {
 
     /// Demo data only: a 7-second voice note (a made-up voice-like sound, AAC in .m4a) for the store pictures, written
     /// where received voice notes live. Debug builds; the App Store build never has demo data with it.
+    /// Debug only: a picture in the demo group when one was copied into the photos folder (`demo-photo.img`), for previews.
+    private static func demoPhoto() -> Bool {
+        #if DEBUG
+        return FileManager.default.fileExists(atPath: photoURL("demo-photo").path)
+        #else
+        return false
+        #endif
+    }
+
     private static func demoVoice() -> Bool {
         #if DEBUG
         let url = photoURL("demo-voice")
@@ -1209,14 +1232,17 @@ final class ChatStore: ObservableObject {
                 Message(text: "Are you at the north gate?", date: now.addingTimeInterval(-900), mine: false),
                 Message(text: "Yes, by the water stand", date: now.addingTimeInterval(-840), mine: true),
                 Message(text: "Coming now 👋", date: now.addingTimeInterval(-60), mine: false)]
-                + (Self.demoVoice() ? [Message(id: "demo-voice", text: "", date: now.addingTimeInterval(-30), mine: false, photo: "demo-voice", voice: true)] : []),
+                + (Self.demoVoice() ? [Message(id: "demo-voice", text: "", date: now.addingTimeInterval(-30), mine: false, photo: "demo-voice", voice: true)] : [])
+                + (Self.demoPhoto() ? [Message(id: "demo-photo-a", text: "", date: now.addingTimeInterval(-20), mine: false, photo: "demo-photo")] : []),
                 unread: 1),
             Conversation(id: "c", peer: peers[2], messages: [
                 Message(text: "Relayed through Erik, nice range", date: now.addingTimeInterval(-7200), mine: false, hops: 2)]),
             Conversation(id: "g:demo", peer: Peer(id: "g:demo", name: "Festival crew", hops: 1, rssi: -50), messages: [
                 Message(text: "Meet at the food trucks at 8?", date: now.addingTimeInterval(-1500), mine: false, sender: "Maja", senderID: "a"),
                 Message(text: "Works for me", date: now.addingTimeInterval(-1400), mine: false, hops: 2, sender: "Erik", senderID: "b"),
-                Message(text: "See you there", date: now.addingTimeInterval(-1300), mine: true)],
+                Message(text: "See you there", date: now.addingTimeInterval(-1300), mine: true)]
+                + (Self.demoPhoto() ? [Message(id: "demo-photo", text: "", date: now.addingTimeInterval(-1200), mine: false, sender: "Maja",
+                                               photo: "demo-photo", senderID: "a")] : []),
                 members: [Member(id: deviceID, name: nickname), Member(id: "a", name: "Maja"), Member(id: "b", name: "Erik")]),
         ]
         // Near the simulator's default position (Apple Park), so the SOS tab shows a distance and direction.

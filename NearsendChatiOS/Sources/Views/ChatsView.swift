@@ -22,6 +22,7 @@ struct ChatsView: View {
 
     private var sorted: [Conversation] {
         store.conversations
+            .filter { $0.id != publicChannelID || store.showChannel }
             .filter {
                 switch filter {
                 case .all: true
@@ -44,7 +45,7 @@ struct ChatsView: View {
                 SkyBackground()
                 List {
                     header.plainRow()
-                    if store.conversations.count <= 1 && filter == .all {
+                    if !store.conversations.contains(where: { $0.id != publicChannelID }) && filter == .all {
                         Card {
                             VStack(spacing: 8) {
                                 Image(systemName: "bubble.left.and.text.bubble.right").font(.system(size: 30)).foregroundStyle(Theme.actionBlue)

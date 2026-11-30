@@ -239,6 +239,11 @@
     <string name="reply">Responder</string>
     <string name="forward">Reencaminhar</string>
     <string name="copy">Copiar</string>
+    <string name="reply_privately">Responder em privado</string>
+    <string name="save_photo">Guardar</string>
+    <string name="saved_to_photos">Guardada em Fotografias</string>
+    <string name="save_failed">Não foi possível guardar a imagem</string>
+    <string name="save_failed_body">Permita que o Nearsend Chat adicione fotografias nos Ajustes.</string>
     <string name="delete">Apagar</string>
     <string name="delete_msg_q">Apagar mensagem?</string>
     <string name="delete_for_me">Apagar para mim</string>
@@ -248,6 +253,7 @@
     <string name="unlock_this_chat">Desbloquear esta conversa</string>
     <string name="forward_to">Reencaminhar para</string>
     <string name="announcements_body">Mostrar anúncios de pessoas por perto e notificar-me. Desligado: ficam ocultos, mas o telemóvel continua a passá-los.</string>
+    <string name="nearby_channel_body">Mostrar o canal público próximo em Conversas e notificar-me. Desativado: fica oculto e não pode publicar nele, mas o seu telefone continua a reencaminhar as mensagens.</string>
     <string name="select_chats">Selecionar conversas</string>
     <string name="read_all">Marcar tudo como lido</string>
     <string name="more_options">Mais opções</string>

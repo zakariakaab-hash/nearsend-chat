@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "Usata solo quando condividi la tua posizione in una chat o invii un SOS, così le persone vicine possono trovarti. Mostra anche quanto è lontano un allarme SOS.";
 "NSCameraUsageDescription" = "Usata quando scatti una foto da inviare in una chat o scansioni il codice QR di un amico. Niente viene caricato su un server.";
 "NSMicrophoneUsageDescription" = "Usato solo mentre tieni premuto il pulsante del microfono per registrare un messaggio vocale.";
+"NSPhotoLibraryAddUsageDescription" = "Usato solo quando salvi un'immagine da una chat in Foto.";

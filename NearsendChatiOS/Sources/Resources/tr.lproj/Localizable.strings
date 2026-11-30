@@ -237,6 +237,11 @@
 "Reply" = "Yanıtla";
 "Forward" = "İlet";
 "Copy" = "Kopyala";
+"Reply privately" = "Özelden yanıtla";
+"Save" = "Kaydet";
+"Saved to Photos" = "Fotoğraflar'a kaydedildi";
+"Couldn't save the picture" = "Resim kaydedilemedi";
+"Allow Nearsend Chat to add photos in Settings." = "Ayarlar'da Nearsend Chat'in fotoğraf eklemesine izin ver.";
 "Delete" = "Sil";
 "Delete message?" = "Mesaj silinsin mi?";
 "Delete for me" = "Benden sil";
@@ -246,6 +251,7 @@
 "Unlock this chat" = "Bu sohbetin kilidini aç";
 "Forward to" = "Şuraya ilet";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "Yakındaki kişilerin duyurularını göster ve bildir. Kapalı: gizlenir ama telefonun yine de iletir.";
+"Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "Herkese açık Yakındaki kanalı Sohbetler'de göster ve bana bildir. Kapalı: gizlenir ve oraya yazamazsın, ama telefonun mesajlarını iletmeye devam eder.";
 "Select chats" = "Sohbet seç";
 "Read all" = "Tümünü okundu yap";
 "More options" = "Diğer seçenekler";

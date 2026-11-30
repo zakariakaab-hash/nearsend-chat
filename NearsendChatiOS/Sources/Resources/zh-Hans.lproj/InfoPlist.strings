@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "仅在你于聊天中分享位置或发送 SOS 时使用，以便附近的人找到你。也用于显示 SOS 警报的距离。";
 "NSCameraUsageDescription" = "在你拍照发送到聊天或扫描好友的二维码时使用。不会上传任何内容到服务器。";
 "NSMicrophoneUsageDescription" = "仅在你按住麦克风按钮录制语音消息时使用。";
+"NSPhotoLibraryAddUsageDescription" = "仅在你将聊天中的图片存储到“照片”时使用。";

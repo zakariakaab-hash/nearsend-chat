@@ -237,6 +237,11 @@
 "Reply" = "رد";
 "Forward" = "إعادة توجيه";
 "Copy" = "نسخ";
+"Reply privately" = "الرد بشكل خاص";
+"Save" = "حفظ";
+"Saved to Photos" = "تم الحفظ في الصور";
+"Couldn't save the picture" = "تعذّر حفظ الصورة";
+"Allow Nearsend Chat to add photos in Settings." = "اسمح لـ Nearsend Chat بإضافة الصور من الإعدادات.";
 "Delete" = "حذف";
 "Delete message?" = "حذف الرسالة؟";
 "Delete for me" = "حذف لدي";
@@ -246,6 +251,7 @@
 "Unlock this chat" = "افتح قفل هذه الدردشة";
 "Forward to" = "إعادة توجيه إلى";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "إظهار الإعلانات من الأشخاص القريبين وإشعاري. عند الإيقاف: تُخفى، لكن هاتفك يواصل تمريرها.";
+"Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "اعرض قناة القريبين العامة في الدردشات وأرسل لي إشعارات. عند الإيقاف: تُخفى ولا يمكنك النشر فيها، لكن هاتفك يواصل تمرير رسائلها.";
 "Select chats" = "تحديد الدردشات";
 "Read all" = "تحديد الكل كمقروء";
 "More options" = "خيارات أخرى";

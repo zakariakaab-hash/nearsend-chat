@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "Wird nur verwendet, wenn du deinen Standort in einem Chat teilst oder ein SOS sendest, damit Menschen in der Nähe dich finden. Außerdem zeigt sie, wie weit ein SOS-Alarm entfernt ist.";
 "NSCameraUsageDescription" = "Wird verwendet, wenn du ein Foto für einen Chat aufnimmst oder den QR-Code eines Freundes scannst. Nichts wird auf einen Server hochgeladen.";
 "NSMicrophoneUsageDescription" = "Wird nur verwendet, solange du die Mikrofontaste hältst, um eine Sprachnachricht aufzunehmen.";
+"NSPhotoLibraryAddUsageDescription" = "Wird nur verwendet, wenn du ein Bild aus einem Chat in Fotos sicherst.";

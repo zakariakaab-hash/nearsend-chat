@@ -237,6 +237,11 @@
 "Reply" = "Svara";
 "Forward" = "Vidarebefordra";
 "Copy" = "Kopiera";
+"Reply privately" = "Svara privat";
+"Save" = "Spara";
+"Saved to Photos" = "Sparad i Bilder";
+"Couldn't save the picture" = "Det gick inte att spara bilden";
+"Allow Nearsend Chat to add photos in Settings." = "Tillåt Nearsend Chat att lägga till bilder i Inställningar.";
 "Delete" = "Radera";
 "Delete message?" = "Radera meddelandet?";
 "Delete for me" = "Radera för mig";
@@ -246,6 +251,7 @@
 "Unlock this chat" = "Lås upp den här chatten";
 "Forward to" = "Vidarebefordra till";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "Visa meddelanden från personer i närheten och avisera mig. Av: de döljs, men telefonen skickar ändå vidare dem.";
+"Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "Visa den öppna kanalen i närheten i Chattar och avisera mig. Av: den döljs och du kan inte skriva där, men telefonen skickar ändå vidare dess meddelanden.";
 "Select chats" = "Välj chattar";
 "Read all" = "Markera alla som lästa";
 "More options" = "Fler alternativ";

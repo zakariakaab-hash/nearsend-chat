@@ -239,6 +239,11 @@
     <string name="reply">Répondre</string>
     <string name="forward">Transférer</string>
     <string name="copy">Copier</string>
+    <string name="reply_privately">Répondre en privé</string>
+    <string name="save_photo">Enregistrer</string>
+    <string name="saved_to_photos">Enregistrée dans Photos</string>
+    <string name="save_failed">Impossible d\'enregistrer l\'image</string>
+    <string name="save_failed_body">Autorisez Nearsend Chat à ajouter des photos dans Réglages.</string>
     <string name="delete">Supprimer</string>
     <string name="delete_msg_q">Supprimer le message ?</string>
     <string name="delete_for_me">Supprimer pour moi</string>
@@ -248,6 +253,7 @@
     <string name="unlock_this_chat">Déverrouiller cette discussion</string>
     <string name="forward_to">Transférer à</string>
     <string name="announcements_body">Afficher les annonces des personnes à proximité et me notifier. Désactivé : elles sont masquées, mais votre téléphone continue de les relayer.</string>
+    <string name="nearby_channel_body">Afficher le canal public de proximité dans Discussions et me prévenir. Désactivé : il est masqué et vous ne pouvez pas y écrire, mais votre téléphone continue de transmettre ses messages.</string>
     <string name="select_chats">Sélectionner des discussions</string>
     <string name="read_all">Tout marquer comme lu</string>
     <string name="more_options">Plus d\'options</string>

@@ -24,6 +24,7 @@ Every permission goes through one rule (`PermissionStep` in `Sources/Models/Mode
 | Location (while using) | Attach my location in SOS, or Location in a chat (the pin is sent once allowed) | No | Refused → Open Settings; the SOS switch turns itself off. Location Services off → Turn on Location Services |
 | Camera | Take a photo in a chat, or Scan a QR code | No | Open Settings |
 | Microphone | First hold of the voice button | No (then hold again) | Open Settings |
+| Photos (add only) | First Save on a picture in a chat | Yes, the picture is saved after Allow | "Couldn't save the picture" → Open Settings |
 | Notifications | After you send your first message in a chat | No | You → Notifications shows "Notifications are off" with Open Settings |
 | Face ID | Turning on App lock, or opening a locked chat | The switch itself | Falls back to the passcode |
 

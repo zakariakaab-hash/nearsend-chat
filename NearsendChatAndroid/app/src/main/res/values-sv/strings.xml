@@ -239,6 +239,11 @@
     <string name="reply">Svara</string>
     <string name="forward">Vidarebefordra</string>
     <string name="copy">Kopiera</string>
+    <string name="reply_privately">Svara privat</string>
+    <string name="save_photo">Spara</string>
+    <string name="saved_to_photos">Sparad i Bilder</string>
+    <string name="save_failed">Det gick inte att spara bilden</string>
+    <string name="save_failed_body">Tillåt Nearsend Chat att lägga till bilder i Inställningar.</string>
     <string name="delete">Radera</string>
     <string name="delete_msg_q">Radera meddelandet?</string>
     <string name="delete_for_me">Radera för mig</string>
@@ -248,6 +253,7 @@
     <string name="unlock_this_chat">Lås upp den här chatten</string>
     <string name="forward_to">Vidarebefordra till</string>
     <string name="announcements_body">Visa meddelanden från personer i närheten och avisera mig. Av: de döljs, men telefonen skickar ändå vidare dem.</string>
+    <string name="nearby_channel_body">Visa den öppna kanalen i närheten i Chattar och avisera mig. Av: den döljs och du kan inte skriva där, men telefonen skickar ändå vidare dess meddelanden.</string>
     <string name="select_chats">Välj chattar</string>
     <string name="read_all">Markera alla som lästa</string>
     <string name="more_options">Fler alternativ</string>

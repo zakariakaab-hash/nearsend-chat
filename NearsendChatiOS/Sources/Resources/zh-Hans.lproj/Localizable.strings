@@ -237,6 +237,11 @@
 "Reply" = "回复";
 "Forward" = "转发";
 "Copy" = "复制";
+"Reply privately" = "私下回复";
+"Save" = "保存";
+"Saved to Photos" = "已存储到照片";
+"Couldn't save the picture" = "无法保存图片";
+"Allow Nearsend Chat to add photos in Settings." = "请在“设置”中允许 Nearsend Chat 添加照片。";
 "Delete" = "删除";
 "Delete message?" = "删除消息？";
 "Delete for me" = "为我删除";
@@ -246,6 +251,7 @@
 "Unlock this chat" = "解锁此聊天";
 "Forward to" = "转发给";
 "Show announcements from people nearby and notify me. Off: they are hidden, but your phone still passes them on." = "显示附近人员的公告并通知我。关闭时：公告被隐藏，但手机仍会转发。";
+"Show the public Nearby channel in Chats and notify me. Off: it is hidden and you can't post there, but your phone still passes its messages on." = "在“聊天”中显示公开的附近频道并通知我。关闭后：频道会隐藏，你无法在其中发言，但手机仍会转发其中的消息。";
 "Select chats" = "选择聊天";
 "Read all" = "全部已读";
 "More options" = "更多选项";

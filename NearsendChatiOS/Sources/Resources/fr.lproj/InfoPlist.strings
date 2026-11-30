@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "Utilisée uniquement quand vous partagez votre position dans une discussion ou envoyez un SOS, pour que les personnes proches puissent vous trouver. Elle sert aussi à afficher la distance d'une alerte SOS.";
 "NSCameraUsageDescription" = "Utilisée quand vous prenez une photo à envoyer dans une discussion ou scannez le code QR d'un ami. Rien n'est envoyé à un serveur.";
 "NSMicrophoneUsageDescription" = "Utilisé uniquement pendant que vous maintenez le bouton micro pour enregistrer un message vocal.";
+"NSPhotoLibraryAddUsageDescription" = "Utilisé uniquement lorsque vous enregistrez une image d'une discussion dans Photos.";

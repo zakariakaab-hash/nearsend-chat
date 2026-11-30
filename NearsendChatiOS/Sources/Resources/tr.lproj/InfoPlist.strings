@@ -3,3 +3,4 @@
 "NSLocationWhenInUseUsageDescription" = "Yalnızca bir sohbette konumunuzu paylaştığınızda veya SOS gönderdiğinizde, yakındakiler sizi bulabilsin diye kullanılır. Ayrıca bir SOS alarmının ne kadar uzakta olduğunu gösterir.";
 "NSCameraUsageDescription" = "Sohbette göndermek için fotoğraf çektiğinizde veya bir arkadaşınızın QR kodunu taradığınızda kullanılır. Hiçbir şey bir sunucuya yüklenmez.";
 "NSMicrophoneUsageDescription" = "Yalnızca sesli mesaj kaydetmek için mikrofon düğmesini basılı tuttuğunuzda kullanılır.";
+"NSPhotoLibraryAddUsageDescription" = "Yalnızca bir sohbetteki resmi Fotoğraflar'a kaydettiğinde kullanılır.";

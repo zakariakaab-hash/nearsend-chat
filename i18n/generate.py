@@ -51,6 +51,7 @@ for r in rows(os.path.join(root, "plist.txt")):
         f.write(f'"NSLocationWhenInUseUsageDescription" = "{ios_str(r[3])}";\n')
         f.write(f'"NSCameraUsageDescription" = "{ios_str(r[4])}";\n')
         f.write(f'"NSMicrophoneUsageDescription" = "{ios_str(r[5])}";\n')
+        f.write(f'"NSPhotoLibraryAddUsageDescription" = "{ios_str(r[6])}";\n')
 
 os.makedirs(os.path.join(and_res, "xml"), exist_ok=True)
 with open(os.path.join(and_res, "xml/locales_config.xml"), "w", encoding="utf-8") as f:
