@@ -170,3 +170,18 @@ Both phones need Bluetooth on and the app open or running in the background. Eac
 
 Nearsend Chat is free. Install it before you need it.
 ```
+
+## App Store 1.0.2: proposal (30 Nov 2026, not entered yet)
+
+Data: Sonar, US App Store, 30 Nov 2026. "bluetooth chat" popularity 22, difficulty 11 (top result weak, top 3
+reachable); "offline messenger" 20 / 12; "walkie talkie" 58 / 59; "mesh chat" 8 / 34; "no internet chat" 5 / 5.
+Checked with a script: lengths, no word repeated across name, subtitle and keywords, no spaces after commas.
+
+| Field | 1.0.1 (live) | 1.0.2 proposal | Why |
+|---|---|---|---|
+| Name | `Nearsend: Offline Messenger` (27) | `Offline Messenger: Nearsend` (27) | New brand nobody searches yet: lead with the term people type. No dash. |
+| Subtitle | `Chat with no internet, signal` (29) | `Bluetooth chat, no internet` (27) | Puts the best-ratio phrase "bluetooth chat" together in one field. |
+| Keywords | 96 bytes (see above) | `mesh,nearby,signal,airplane mode,festival,hiking,camping,sos,walkie talkie,blackout,encrypted` (93) | "bluetooth" moves to the subtitle, "signal" moves here. |
+
+Measure for 2 to 4 weeks after release: rank for "offline messenger" and "bluetooth chat", product page conversion in
+App Store Connect. Keep the name order that converts better.
