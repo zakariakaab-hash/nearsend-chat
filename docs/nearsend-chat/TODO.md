@@ -1,0 +1,45 @@
+# Nearsend Chat: to-do list
+
+Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; this file keeps the work that waits for later.
+**Who:** ME = Claude can do it, YOU = needs you (accounts, phones, decisions).
+
+## Now: ship 1.0.1 (build 21)
+
+- [ ] YOU: install build 21 from TestFlight on two or more iPhones and run `REAL_PHONE_TEST_PLAN.md`, including "Crowds".
+- [ ] ME: fix whatever fails, then a new build.
+- [ ] YOU: in App Store Connect create version 1.0.1, pick the tested build, upload the 16 screenshots from
+      `screenshots/final-1.0.1/`, paste `WHATS_NEW_1.0.1.md` per language, submit.
+
+## Later: privacy
+
+- [ ] **Quick step** (about a day; code done, parked on branch `privacy-quick-step`, commit 8fbf0a1). Private packets
+      (`msg`, `gm`, `img`, `vfy`) stop carrying the sender's name, on iPhone and Android; receivers use the name they know.
+      "Hide me from strangers" is on by default for new installs. 133 protocol checks pass.
+      Before merging: look at a fresh install in the simulator (Privacy switch on; Nearby and the channel show
+      "Nearsend user" for people who have not swapped codes) and decide; then merge into `ios-app`, republish the website's
+      privacy page (`PRIVACY.md` already describes it), and say it in the next "What's New".
+- [ ] **Privacy 1.1: a Bluetooth ID that changes over time** (about 2½–3½ weeks, its own release). Plan in
+      `PRIVACY_PLAN_1.1.md`: rotating mesh id every 15 minutes, identity only inside an encrypted handshake (Noise XX),
+      trial decryption for private messages, protocol v3 with one release of v2 compatibility. iPhone and Android, then
+      tests with 2–3 real phones, iPhone ↔ Android and old ↔ new versions.
+
+## Later: crowds, part 2 (needs real phones)
+
+- [ ] Move Bluetooth work off the main thread (its own queue), so screens stay smooth with many phones.
+- [ ] Faster writes: write without response with flow control (photos and documents about 2–3 times faster).
+- [ ] Android: the crowd rules of `PROTOCOL.md` section 14 (link cap and rotation, quieter announcements, aimed private
+      messages, thinned public messages, fair share).
+
+## Later: Android
+
+- [ ] Signed SOS and public messages (`PROTOCOL.md` section 12): signing and checking, like iPhone.
+- [ ] Test with iPhones (text, photos, voice, SOS), then the Google Play listing; the website says "Coming soon".
+
+## Later: other
+
+- [ ] YOU: create a GitHub organization; ME: move the repository there and update remotes and links.
+- [ ] YOU: China mainland in App Store Connect: a security assessment and an AI-content declaration by 31 Jan 2027, or
+      remove China mainland in Pricing and Availability.
+- [ ] Before April 2027: builds must use the iOS 27 SDK (Xcode 27); Apple's warning ITMS-90725 on build 21.
+- [ ] Website (optional): videos for the other 5 scenes (Higgsfield, 35 credits each, 175 in all).
+- [ ] Website: ask Google to index `/blog/bluetooth-mesh-messaging/` (the daily request limit was reached on 30 Nov).

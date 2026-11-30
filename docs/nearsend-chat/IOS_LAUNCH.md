@@ -1,6 +1,6 @@
 # iOS App Store launch checklist
 
-Started 18 Nov 2026, updated 29 Nov 2026. Status words: **DONE**, **TODO-ME** (Claude can do it), **TODO-YOU** (needs your
+Started 18 Nov 2026, updated 30 Nov 2026. Work for later: `TODO.md`. Status words: **DONE**, **TODO-ME** (Claude can do it), **TODO-YOU** (needs your
 Apple account, a decision or real phones).
 
 ## Where it stands (29 Nov 2026)
@@ -34,15 +34,15 @@ Apple account, a decision or real phones).
 | Privacy policy and support pages | DONE | https://chat.nearsend.app/privacy/ and /support/, built from `PRIVACY.md` / `SUPPORT.md` (`python3 scripts/build_chat_web_pages.py`), deployed to the Cloudflare Pages project "nearsend-chat" (`npx wrangler pages deploy website/chat --project-name nearsend-chat --branch main`). Re-uploaded 28 Nov 2026 |
 | Privacy label | DONE | Data not collected; `PrivacyInfo.xcprivacy` |
 | Export compliance | DONE | `ITSAppUsesNonExemptEncryption = false` (CryptoKit only), answered 25 Nov 2026 |
-| Real-phone test | **TODO-YOU** | `REAL_PHONE_TEST_PLAN.md`, with build 20 from TestFlight |
+| Real-phone test | **TODO-YOU** | `REAL_PHONE_TEST_PLAN.md`, with build 21 from TestFlight |
 | Demo video for the review notes | DONE | Attached to 1.0 in App Store Connect; script in `APP_REVIEW_NOTES.md` section 2 |
 | Support inbox | DONE | nearsend.app forwards mail (Spaceship email forwarding) |
 
 ## C. Order of work from here
 1. DONE: 1.0 approved and live (30 Nov 2026). Update the website's "Coming soon" to the App Store link.
-2. TODO-YOU: install build 20 from TestFlight on two iPhones and run `REAL_PHONE_TEST_PLAN.md`.
+2. TODO-YOU: install build 21 from TestFlight on two iPhones and run `REAL_PHONE_TEST_PLAN.md`.
 3. TODO-ME: fix whatever fails and upload a new build.
-4. TODO-YOU: create version 1.0.1, pick the tested build, upload the screenshots from `screenshots/final/`, paste
+4. TODO-YOU: create version 1.0.1, pick the tested build, upload the screenshots from `screenshots/final-1.0.1/`, paste
    "What's New" (`WHATS_NEW_1.0.1.md`) and the review notes (`APP_REVIEW_NOTES.md`), keep the demo video, Add for Review.
 
 Honest status: the tests pass (106 checks) and every screen has been checked in the simulator, but nothing after build 10
