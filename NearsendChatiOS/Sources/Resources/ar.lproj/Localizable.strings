@@ -204,7 +204,7 @@
 "Battery saver" = "توفير البطارية";
 "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power." = "خلفية سوداء تمامًا وبدون حركات. يوفّر البطارية في شاشات OLED. لا يزال البلوتوث يستهلك الطاقة.";
 "Your picture" = "صورتك";
-"Pick an emoji and a colour. People nearby see it next to your name." = "اختر رمزًا تعبيريًا ولونًا. يراه الأشخاص القريبون بجانب اسمك.";
+"Pick an emoji and a colour. Friends you add see it next to your name." = "اختر رمزًا تعبيريًا ولونًا. يراه الأصدقاء الذين تضيفهم بجانب اسمك.";
 "Use my initial" = "استخدام الحرف الأول";
 "Tap to change" = "المس للتغيير";
 "Couldn't use this picture" = "تعذّر استخدام هذه الصورة";
@@ -318,7 +318,7 @@
 "Turn on Bluetooth" = "شغّل البلوتوث";
 "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on." = "افتح مركز التحكم (اسحب للأسفل من الزاوية العلوية اليمنى) واضغط على أيقونة البلوتوث حتى تصبح زرقاء. إذا ظهر في الإعدادات > البلوتوث خيار السماح باتصالات جديدة، فاضغط عليه. لا يسمح iPhone للتطبيقات بتشغيل البلوتوث.";
 "Your name on the radar" = "اسمك على الرادار";
-"People nearby see this name. No account, no phone number. You can change it any time on the You tab." = "يرى الأشخاص القريبون هذا الاسم. لا حساب ولا رقم هاتف. يمكنك تغييره في أي وقت من تبويب أنت.";
+"Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number." = "يرى الأصدقاء الذين تضيفهم هذا الاسم. ويرى من لا يعرفك «Nearsend user» (غيّر ذلك من أنت › الخصوصية). بلا حساب وبلا رقم هاتف.";
 "Location is off for Nearsend Chat" = "الموقع متوقف لتطبيق Nearsend Chat";
 "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it." = "لإرفاق موقعك بنداء SOS، اسمح بالموقع لتطبيق Nearsend Chat في الإعدادات. حتى ذلك الحين يُرسل الإنذار من دونه.";
 "Not now" = "ليس الآن";

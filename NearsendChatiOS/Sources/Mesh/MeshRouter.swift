@@ -370,7 +370,7 @@ final class MeshRouter {
         guard let pk = keyOf(dst) else { completion(.unreachable); return }
         guard let ct = try? crypto.seal(Self.clip(text), peerPK: pk, myID: myID, peerID: dst, aad: msgID) else { completion(.failed); return }
         var p = Packet(t: "msg", id: msgID, src: myID, dst: dst, ttl: Self.startTTL, ts: ms())
-        p.n = myName; p.ct = ct.base64EncodedString()
+        p.ct = ct.base64EncodedString()               // no name: private packets don't repeat it (PROTOCOL.md, Names)
         sendOrCarry(p, completion: completion)
     }
 
@@ -416,7 +416,7 @@ final class MeshRouter {
         let id = UUID().uuidString
         guard let ct = try? crypto.seal(code, peerPK: pk, myID: myID, peerID: dst, aad: id) else { completion(.failed); return }
         var p = Packet(t: "vfy", id: id, src: myID, dst: dst, ttl: Self.startTTL, ts: ms())
-        p.n = myName; p.ct = ct.base64EncodedString()
+        p.ct = ct.base64EncodedString()               // no name: private packets don't repeat it (PROTOCOL.md, Names)
         remember(id)
         route(p, except: nil, completion: completion)
     }
@@ -430,7 +430,7 @@ final class MeshRouter {
         guard let json = try? encoder.encode(body), let str = String(data: json, encoding: .utf8),
               let ct = try? crypto.seal(str, peerPK: pk, myID: myID, peerID: dst, aad: id) else { completion(.failed); return }
         var p = Packet(t: "gm", id: id, src: myID, dst: dst, ttl: Self.startTTL, ts: ms())
-        p.n = myName; p.ct = ct.base64EncodedString()
+        p.ct = ct.base64EncodedString()               // no name: private packets don't repeat it (PROTOCOL.md, Names)
         sendOrCarry(p, completion: completion)
     }
 
@@ -465,7 +465,7 @@ final class MeshRouter {
             guard let link = bestLink(for: dst) else { NLog.i("photo", "send stopped at chunk \(i)/\(cnt): peer gone"); completion(.unreachable); return }
             let lo = i * Self.photoChunk, hi = min(sealed.count, (i + 1) * Self.photoChunk)
             var p = Packet(t: "img", id: UUID().uuidString, src: myID, dst: dst, ttl: 1, ts: ms())
-            p.n = myName; p.ct = sealed.subdata(in: lo..<hi).base64EncodedString(); p.ref = photoID; p.ix = i; p.cnt = cnt; p.g = group
+            p.ct = sealed.subdata(in: lo..<hi).base64EncodedString(); p.ref = photoID; p.ix = i; p.cnt = cnt; p.g = group
             remember(p.id)
             guard let data = try? encoder.encode(p), let t = transmit else { completion(.failed); return }
             t(link, data) { ok in

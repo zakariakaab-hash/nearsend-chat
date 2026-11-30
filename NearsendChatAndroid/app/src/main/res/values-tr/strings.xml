@@ -206,7 +206,7 @@
     <string name="bat_title">Pil tasarrufu</string>
     <string name="bat_body">Tam siyah arka plan ve animasyon yok. OLED ekranlarda pil tasarrufu sağlar. Bluetooth yine de pil harcar.</string>
     <string name="avatar_title">Resmin</string>
-    <string name="avatar_hint">Bir emoji ve renk seç. Yakındaki kişiler adının yanında görür.</string>
+    <string name="avatar_hint">Bir emoji ve renk seç. Eklediğin arkadaşlar bunu adının yanında görür.</string>
     <string name="avatar_initial">Baş harfimi kullan</string>
     <string name="avatar_tap">Değiştirmek için dokun</string>
     <string name="photo_error">Bu resim kullanılamadı</string>
@@ -320,7 +320,7 @@
     <string name="bt_turn_on">Bluetooth\'u açın</string>
     <string name="bt_how_body">Denetim Merkezi\'ni açın (sağ üst köşeden aşağı kaydırın) ve Bluetooth simgesine mavi olana kadar dokunun. Ayarlar > Bluetooth\'ta Yeni Bağlantılara İzin Ver görünüyorsa ona dokunun. iPhone, uygulamaların Bluetooth\'u açmasına izin vermez.</string>
     <string name="pick_name">Radardaki adınız</string>
-    <string name="name_note">Yakındaki kişiler bu adı görür. Hesap yok, telefon numarası yok. İstediğiniz zaman Sen sekmesinden değiştirebilirsiniz.</string>
+    <string name="name_note">Eklediğin arkadaşların bu adı görür. Tanımadığın kişiler “Nearsend user” görür (Sen › Gizlilik bölümünden değiştir). Hesap yok, telefon numarası yok.</string>
     <string name="loc_off_title">Nearsend Chat için konum kapalı</string>
     <string name="loc_off_body">SOS\'a konumunuzu eklemek için Ayarlar\'da Nearsend Chat\'e konum izni verin. O zamana kadar alarm konumsuz gönderilir.</string>
     <string name="not_now">Şimdi değil</string>

@@ -204,7 +204,7 @@
 "Battery saver" = "Batterisparläge";
 "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power." = "Helsvart bakgrund och inga animationer. Sparar batteri på OLED-skärmar. Bluetooth drar fortfarande ström.";
 "Your picture" = "Din bild";
-"Pick an emoji and a colour. People nearby see it next to your name." = "Välj en emoji och en färg. Folk i närheten ser den bredvid ditt namn.";
+"Pick an emoji and a colour. Friends you add see it next to your name." = "Välj en emoji och en färg. Vänner du lägger till ser den bredvid ditt namn.";
 "Use my initial" = "Använd min initial";
 "Tap to change" = "Tryck för att ändra";
 "Couldn't use this picture" = "Kunde inte använda bilden";
@@ -318,7 +318,7 @@
 "Turn on Bluetooth" = "Slå på Bluetooth";
 "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on." = "Öppna Kontrollcenter (svep nedåt från det övre högra hörnet) och tryck på Bluetooth-symbolen så att den blir blå. Om Inställningar > Bluetooth visar Tillåt nya anslutningar, tryck på det. iPhone låter inte appar slå på Bluetooth.";
 "Your name on the radar" = "Ditt namn på radarn";
-"People nearby see this name. No account, no phone number. You can change it any time on the You tab." = "Personer i närheten ser det här namnet. Inget konto, inget telefonnummer. Du kan ändra det när som helst under fliken Du.";
+"Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number." = "Vänner du lägger till ser det här namnet. Personer du inte känner ser ”Nearsend user” (ändra under Du › Integritet). Inget konto, inget telefonnummer.";
 "Location is off for Nearsend Chat" = "Plats är avstängd för Nearsend Chat";
 "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it." = "För att bifoga din position till ett SOS, tillåt plats för Nearsend Chat i Inställningar. Tills dess skickas larmet utan den.";
 "Not now" = "Inte nu";

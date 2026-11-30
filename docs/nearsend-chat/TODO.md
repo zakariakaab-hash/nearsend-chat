@@ -16,7 +16,8 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 
 ## Later: privacy
 
-- [ ] **Quick step** (about a day; code done, parked on branch `privacy-quick-step`, commit 8fbf0a1). Private packets
+- [x] **Quick step** merged into `ios-app` for 1.0.2 (30 Nov 2026). Website privacy page to republish with the release.
+- [ ] ~~Quick step~~ (kept below for reference; branch `privacy-quick-step`, commit 8fbf0a1). Private packets
       (`msg`, `gm`, `img`, `vfy`) stop carrying the sender's name, on iPhone and Android; receivers use the name they know.
       "Hide me from strangers" is on by default for new installs. 133 protocol checks pass.
       Before merging: look at a fresh install in the simulator (Privacy switch on; Nearby and the channel show

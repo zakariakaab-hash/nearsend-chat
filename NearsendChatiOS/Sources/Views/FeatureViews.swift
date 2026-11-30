@@ -174,7 +174,7 @@ struct AvatarPickerSheet: View {
                 VStack(spacing: 14) {
                     Text("Your picture").font(.title2.weight(.semibold)).foregroundStyle(.white).padding(.top, 20)
                     Avatar(name: store.nickname, size: 88, avatar: store.myAvatar).accessibilityHidden(true)
-                    Text("Pick an emoji and a colour. People nearby see it next to your name.").font(.footnote).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.9))
+                    Text("Pick an emoji and a colour. Friends you add see it next to your name.").font(.footnote).multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.9))
                     Card {
                         VStack(spacing: 14) {
                             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {

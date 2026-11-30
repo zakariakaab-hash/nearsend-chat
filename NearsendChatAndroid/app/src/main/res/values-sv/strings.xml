@@ -206,7 +206,7 @@
     <string name="bat_title">Batterisparläge</string>
     <string name="bat_body">Helsvart bakgrund och inga animationer. Sparar batteri på OLED-skärmar. Bluetooth drar fortfarande ström.</string>
     <string name="avatar_title">Din bild</string>
-    <string name="avatar_hint">Välj en emoji och en färg. Folk i närheten ser den bredvid ditt namn.</string>
+    <string name="avatar_hint">Välj en emoji och en färg. Vänner du lägger till ser den bredvid ditt namn.</string>
     <string name="avatar_initial">Använd min initial</string>
     <string name="avatar_tap">Tryck för att ändra</string>
     <string name="photo_error">Kunde inte använda bilden</string>
@@ -320,7 +320,7 @@
     <string name="bt_turn_on">Slå på Bluetooth</string>
     <string name="bt_how_body">Öppna Kontrollcenter (svep nedåt från det övre högra hörnet) och tryck på Bluetooth-symbolen så att den blir blå. Om Inställningar > Bluetooth visar Tillåt nya anslutningar, tryck på det. iPhone låter inte appar slå på Bluetooth.</string>
     <string name="pick_name">Ditt namn på radarn</string>
-    <string name="name_note">Personer i närheten ser det här namnet. Inget konto, inget telefonnummer. Du kan ändra det när som helst under fliken Du.</string>
+    <string name="name_note">Vänner du lägger till ser det här namnet. Personer du inte känner ser ”Nearsend user” (ändra under Du › Integritet). Inget konto, inget telefonnummer.</string>
     <string name="loc_off_title">Plats är avstängd för Nearsend Chat</string>
     <string name="loc_off_body">För att bifoga din position till ett SOS, tillåt plats för Nearsend Chat i Inställningar. Tills dess skickas larmet utan den.</string>
     <string name="not_now">Inte nu</string>

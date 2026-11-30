@@ -204,7 +204,7 @@
 "Battery saver" = "バッテリーセーバー";
 "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power." = "真っ黒の背景でアニメーションなし。OLED画面で電池を節約します。Bluetoothは引き続き電力を使います。";
 "Your picture" = "あなたの画像";
-"Pick an emoji and a colour. People nearby see it next to your name." = "絵文字と色を選んでください。近くの人に名前の横に表示されます。";
+"Pick an emoji and a colour. Friends you add see it next to your name." = "絵文字と色を選んでください。追加した友だちには名前の横に表示されます。";
 "Use my initial" = "頭文字を使う";
 "Tap to change" = "タップして変更";
 "Couldn't use this picture" = "この画像は使用できません";
@@ -318,7 +318,7 @@
 "Turn on Bluetooth" = "Bluetooth をオンにしてください";
 "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on." = "コントロールセンターを開き（右上隅から下にスワイプ）、Bluetooth アイコンをタップして青にします。設定 > Bluetooth に「新しい接続を許可」が表示されている場合はタップしてください。iPhone ではアプリが Bluetooth をオンにすることはできません。";
 "Your name on the radar" = "レーダーに表示される名前";
-"People nearby see this name. No account, no phone number. You can change it any time on the You tab." = "近くの人にはこの名前が表示されます。アカウントも電話番号も不要です。「自分」タブでいつでも変更できます。";
+"Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number." = "追加した友だちにはこの名前が表示されます。知らない人には「Nearsend user」と表示されます（自分 › プライバシーで変更できます）。アカウントも電話番号も不要です。";
 "Location is off for Nearsend Chat" = "Nearsend Chat の位置情報がオフです";
 "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it." = "SOS に位置情報を添付するには、設定で Nearsend Chat に位置情報を許可してください。それまではアラームは位置情報なしで送信されます。";
 "Not now" = "今はしない";

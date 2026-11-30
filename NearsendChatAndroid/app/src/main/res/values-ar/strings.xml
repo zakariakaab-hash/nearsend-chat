@@ -206,7 +206,7 @@
     <string name="bat_title">توفير البطارية</string>
     <string name="bat_body">خلفية سوداء تمامًا وبدون حركات. يوفّر البطارية في شاشات OLED. لا يزال البلوتوث يستهلك الطاقة.</string>
     <string name="avatar_title">صورتك</string>
-    <string name="avatar_hint">اختر رمزًا تعبيريًا ولونًا. يراه الأشخاص القريبون بجانب اسمك.</string>
+    <string name="avatar_hint">اختر رمزًا تعبيريًا ولونًا. يراه الأصدقاء الذين تضيفهم بجانب اسمك.</string>
     <string name="avatar_initial">استخدام الحرف الأول</string>
     <string name="avatar_tap">المس للتغيير</string>
     <string name="photo_error">تعذّر استخدام هذه الصورة</string>
@@ -320,7 +320,7 @@
     <string name="bt_turn_on">شغّل البلوتوث</string>
     <string name="bt_how_body">افتح مركز التحكم (اسحب للأسفل من الزاوية العلوية اليمنى) واضغط على أيقونة البلوتوث حتى تصبح زرقاء. إذا ظهر في الإعدادات > البلوتوث خيار السماح باتصالات جديدة، فاضغط عليه. لا يسمح iPhone للتطبيقات بتشغيل البلوتوث.</string>
     <string name="pick_name">اسمك على الرادار</string>
-    <string name="name_note">يرى الأشخاص القريبون هذا الاسم. لا حساب ولا رقم هاتف. يمكنك تغييره في أي وقت من تبويب أنت.</string>
+    <string name="name_note">يرى الأصدقاء الذين تضيفهم هذا الاسم. ويرى من لا يعرفك «Nearsend user» (غيّر ذلك من أنت › الخصوصية). بلا حساب وبلا رقم هاتف.</string>
     <string name="loc_off_title">الموقع متوقف لتطبيق Nearsend Chat</string>
     <string name="loc_off_body">لإرفاق موقعك بنداء SOS، اسمح بالموقع لتطبيق Nearsend Chat في الإعدادات. حتى ذلك الحين يُرسل الإنذار من دونه.</string>
     <string name="not_now">ليس الآن</string>

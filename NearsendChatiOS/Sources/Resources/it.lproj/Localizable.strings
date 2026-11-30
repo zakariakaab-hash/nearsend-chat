@@ -204,7 +204,7 @@
 "Battery saver" = "Risparmio batteria";
 "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power." = "Sfondo nero puro e nessuna animazione. Risparmia batteria sugli schermi OLED. Il Bluetooth consuma comunque energia.";
 "Your picture" = "La tua immagine";
-"Pick an emoji and a colour. People nearby see it next to your name." = "Scegli un emoji e un colore. Le persone vicine lo vedono accanto al tuo nome.";
+"Pick an emoji and a colour. Friends you add see it next to your name." = "Scegli un'emoji e un colore. Gli amici che aggiungi la vedono accanto al tuo nome.";
 "Use my initial" = "Usa la mia iniziale";
 "Tap to change" = "Tocca per cambiare";
 "Couldn't use this picture" = "Impossibile usare questa immagine";
@@ -318,7 +318,7 @@
 "Turn on Bluetooth" = "Attiva il Bluetooth";
 "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on." = "Apri il Centro di Controllo (scorri verso il basso dall'angolo in alto a destra) e tocca l'icona del Bluetooth finché diventa blu. Se Impostazioni > Bluetooth mostra Consenti nuove connessioni, toccalo. L'iPhone non permette alle app di attivare il Bluetooth.";
 "Your name on the radar" = "Il tuo nome sul radar";
-"People nearby see this name. No account, no phone number. You can change it any time on the You tab." = "Le persone vicine vedono questo nome. Nessun account, nessun numero di telefono. Puoi cambiarlo quando vuoi nella scheda Tu.";
+"Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number." = "Gli amici che aggiungi vedono questo nome. Chi non ti conosce vede «Nearsend user» (puoi cambiarlo in Tu › Privacy). Nessun account, nessun numero di telefono.";
 "Location is off for Nearsend Chat" = "La posizione è disattivata per Nearsend Chat";
 "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it." = "Per allegare la tua posizione a un SOS, consenti la posizione per Nearsend Chat in Impostazioni. Fino ad allora l'allarme viene inviato senza.";
 "Not now" = "Non ora";

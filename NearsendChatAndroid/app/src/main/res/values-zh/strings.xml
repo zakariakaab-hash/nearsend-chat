@@ -206,7 +206,7 @@
     <string name="bat_title">省电模式</string>
     <string name="bat_body">纯黑背景且无动画。可在 OLED 屏幕上省电。蓝牙仍会耗电。</string>
     <string name="avatar_title">你的头像</string>
-    <string name="avatar_hint">选择表情和颜色。附近的人会在你的名字旁看到它。</string>
+    <string name="avatar_hint">选择一个表情和颜色。你添加的朋友会在你的名字旁看到它。</string>
     <string name="avatar_initial">使用我的首字母</string>
     <string name="avatar_tap">点按更改</string>
     <string name="photo_error">无法使用这张图片</string>
@@ -320,7 +320,7 @@
     <string name="bt_turn_on">打开蓝牙</string>
     <string name="bt_how_body">打开控制中心（从右上角向下轻扫），轻点蓝牙图标使其变为蓝色。如果“设置”>“蓝牙”中显示“允许新连接”，请轻点它。iPhone 不允许应用自行打开蓝牙。</string>
     <string name="pick_name">你在雷达上的名字</string>
-    <string name="name_note">附近的人会看到这个名字。无需账号，无需手机号。你可以随时在“我的”标签中更改。</string>
+    <string name="name_note">你添加的朋友会看到这个名字。陌生人看到的是“Nearsend user”（可在 我的 › 隐私 中更改）。无需账号，无需手机号。</string>
     <string name="loc_off_title">Nearsend Chat 的定位已关闭</string>
     <string name="loc_off_body">若要在 SOS 中附上你的位置，请在“设置”中允许 Nearsend Chat 使用定位。在此之前，警报将不带位置发送。</string>
     <string name="not_now">暂不</string>

@@ -204,7 +204,7 @@
 "Battery saver" = "省电模式";
 "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power." = "纯黑背景且无动画。可在 OLED 屏幕上省电。蓝牙仍会耗电。";
 "Your picture" = "你的头像";
-"Pick an emoji and a colour. People nearby see it next to your name." = "选择表情和颜色。附近的人会在你的名字旁看到它。";
+"Pick an emoji and a colour. Friends you add see it next to your name." = "选择一个表情和颜色。你添加的朋友会在你的名字旁看到它。";
 "Use my initial" = "使用我的首字母";
 "Tap to change" = "点按更改";
 "Couldn't use this picture" = "无法使用这张图片";
@@ -318,7 +318,7 @@
 "Turn on Bluetooth" = "打开蓝牙";
 "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on." = "打开控制中心（从右上角向下轻扫），轻点蓝牙图标使其变为蓝色。如果“设置”>“蓝牙”中显示“允许新连接”，请轻点它。iPhone 不允许应用自行打开蓝牙。";
 "Your name on the radar" = "你在雷达上的名字";
-"People nearby see this name. No account, no phone number. You can change it any time on the You tab." = "附近的人会看到这个名字。无需账号，无需手机号。你可以随时在“我的”标签中更改。";
+"Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number." = "你添加的朋友会看到这个名字。陌生人看到的是“Nearsend user”（可在 我的 › 隐私 中更改）。无需账号，无需手机号。";
 "Location is off for Nearsend Chat" = "Nearsend Chat 的定位已关闭";
 "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it." = "若要在 SOS 中附上你的位置，请在“设置”中允许 Nearsend Chat 使用定位。在此之前，警报将不带位置发送。";
 "Not now" = "暂不";

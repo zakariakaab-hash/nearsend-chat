@@ -206,7 +206,7 @@
     <string name="bat_title">Économie de batterie</string>
     <string name="bat_body">Fond tout noir et aucune animation. Économise la batterie sur les écrans OLED. Le Bluetooth consomme toujours de l\'énergie.</string>
     <string name="avatar_title">Votre image</string>
-    <string name="avatar_hint">Choisissez un emoji et une couleur. Les personnes proches le voient à côté de votre nom.</string>
+    <string name="avatar_hint">Choisissez un emoji et une couleur. Les amis que vous ajoutez le voient à côté de votre nom.</string>
     <string name="avatar_initial">Utiliser mon initiale</string>
     <string name="avatar_tap">Touchez pour changer</string>
     <string name="photo_error">Impossible d\'utiliser cette image</string>
@@ -320,7 +320,7 @@
     <string name="bt_turn_on">Activez le Bluetooth</string>
     <string name="bt_how_body">Ouvrez le Centre de contrôle (balayez vers le bas depuis le coin supérieur droit) et touchez l\'icône Bluetooth pour qu\'elle devienne bleue. Si Réglages > Bluetooth affiche Autoriser les nouvelles connexions, touchez-le. L\'iPhone ne permet pas aux apps d\'activer le Bluetooth.</string>
     <string name="pick_name">Votre nom sur le radar</string>
-    <string name="name_note">Les personnes à proximité voient ce nom. Pas de compte, pas de numéro de téléphone. Vous pouvez le changer à tout moment dans l\'onglet Moi.</string>
+    <string name="name_note">Les amis que vous ajoutez voient ce nom. Les inconnus voient « Nearsend user » (à changer dans Moi › Confidentialité). Pas de compte, pas de numéro.</string>
     <string name="loc_off_title">La localisation est désactivée pour Nearsend Chat</string>
     <string name="loc_off_body">Pour joindre votre position à un SOS, autorisez la localisation pour Nearsend Chat dans Réglages. En attendant, l\'alarme est envoyée sans elle.</string>
     <string name="not_now">Pas maintenant</string>

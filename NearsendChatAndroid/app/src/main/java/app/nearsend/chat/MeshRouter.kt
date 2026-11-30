@@ -204,7 +204,7 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
             if (i == cnt) { NLog.i("photo", "send done, $cnt chunk(s) handed to Bluetooth"); return completion(SendOutcome.Sent) }
             val link = bestLink(dst) ?: run { NLog.i("photo", "send stopped at chunk $i/$cnt: peer gone"); return completion(SendOutcome.Unreachable) }
             val part = sealed.copyOfRange(i * PHOTO_CHUNK, minOf(sealed.size, (i + 1) * PHOTO_CHUNK))
-            val p = Packet("img", UUID.randomUUID().toString(), myId, dst, 1, now(), n = myName, ct = b64.encodeToString(part), ref = photoId, ix = i, cnt = cnt)
+            val p = Packet("img", UUID.randomUUID().toString(), myId, dst, 1, now(), ct = b64.encodeToString(part), ref = photoId, ix = i, cnt = cnt)
             remember(p.id)
             val t = transmit ?: return completion(SendOutcome.Failed)
             t(link, p.toBytes()) { ok -> if (ok) { progress((i + 1f) / cnt); next(i + 1) } else { NLog.i("photo", "chunk $i/$cnt write failed"); completion(SendOutcome.Failed) } }
@@ -280,7 +280,7 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
     fun sendText(text: String, dst: String, msgId: String, completion: (SendOutcome) -> Unit) {
         val pk = keyOf(dst) ?: return completion(SendOutcome.Unreachable)
         val ct = runCatching { crypto.seal(clip(text), pk, myId, dst, msgId) }.getOrNull() ?: return completion(SendOutcome.Failed)
-        sendOrCarry(Packet("msg", msgId, myId, dst, START_TTL, now(), n = myName, ct = b64.encodeToString(ct)), completion)
+        sendOrCarry(Packet("msg", msgId, myId, dst, START_TTL, now(), ct = b64.encodeToString(ct)), completion)   // no name in private packets (PROTOCOL.md, Names)
     }
 
     private fun sendOrCarry(p: Packet, completion: (SendOutcome) -> Unit) {
@@ -335,7 +335,7 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
     fun sendVerify(code: String, dst: String, pk: ByteArray, completion: (SendOutcome) -> Unit) {
         val id = UUID.randomUUID().toString()
         val ct = runCatching { crypto.seal(code, pk, myId, dst, id) }.getOrNull() ?: return completion(SendOutcome.Failed)
-        val p = Packet("vfy", id, myId, dst, START_TTL, now(), n = myName, ct = b64.encodeToString(ct))
+        val p = Packet("vfy", id, myId, dst, START_TTL, now(), ct = b64.encodeToString(ct))
         remember(id)
         route(p, null, completion)
     }
@@ -349,7 +349,7 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
         val json = JSONObject().put("g", group).put("gn", groupName).put("tx", clip(text))
             .put("m", JSONArray(members.map { JSONObject().put("id", it.first).put("n", it.second) })).toString()
         val ct = runCatching { crypto.seal(json, pk, myId, dst, id) }.getOrNull() ?: return completion(SendOutcome.Failed)
-        sendOrCarry(Packet("gm", id, myId, dst, START_TTL, now(), n = myName, ct = b64.encodeToString(ct)), completion)
+        sendOrCarry(Packet("gm", id, myId, dst, START_TTL, now(), ct = b64.encodeToString(ct)), completion)
     }
 
     /** SOS goes to everyone, unencrypted, like "pub". The app repeats it while the alarm is on; [alarm] ties repeats together. */

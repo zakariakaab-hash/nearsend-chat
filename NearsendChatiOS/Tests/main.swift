@@ -529,5 +529,17 @@ do { // Fair share of storage: one sender cannot fill a carrier's store, and kee
     check(late.posts.filter { $0.hasPrefix("notice") }.count == MeshRouter.maxPostsPerSender, "a phone arriving later gets at most \(MeshRouter.maxPostsPerSender) announcements from one sender")
 }
 
+do { // Names: private packets don't repeat the sender's name (PROTOCOL.md, Names); public ones keep it.
+    let net = Net(); let a = net.add("A"), b = net.add("B")
+    net.connect("A", "B"); net.settle()
+    var sent: [Packet] = []
+    let orig = a.router.transmit
+    a.router.transmit = { l, d, done in if let p = try? JSONDecoder().decode(Packet.self, from: d) { sent.append(p) }; orig?(l, d, done) }
+    a.router.sendText("hi B", to: "B", msgID: "nm-1") { _ in }
+    a.router.sendPublic("hello all", msgID: "nm-2") { _ in }
+    check(sent.first { $0.t == "msg" }.map { $0.n == nil } == true && sent.first { $0.t == "pub" }?.n == "A", "private messages carry no name; public ones do")
+    check(b.texts.last?.text == "hi B", "a message without a name still arrives")
+}
+
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)

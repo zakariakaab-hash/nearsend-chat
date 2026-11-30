@@ -204,7 +204,7 @@
 "Battery saver" = "Battery saver";
 "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power." = "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power.";
 "Your picture" = "Your picture";
-"Pick an emoji and a colour. People nearby see it next to your name." = "Pick an emoji and a colour. People nearby see it next to your name.";
+"Pick an emoji and a colour. Friends you add see it next to your name." = "Pick an emoji and a colour. Friends you add see it next to your name.";
 "Use my initial" = "Use my initial";
 "Tap to change" = "Tap to change";
 "Couldn't use this picture" = "Couldn't use this picture";
@@ -318,7 +318,7 @@
 "Turn on Bluetooth" = "Turn on Bluetooth";
 "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on." = "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on.";
 "Your name on the radar" = "Your name on the radar";
-"People nearby see this name. No account, no phone number. You can change it any time on the You tab." = "People nearby see this name. No account, no phone number. You can change it any time on the You tab.";
+"Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number." = "Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number.";
 "Location is off for Nearsend Chat" = "Location is off for Nearsend Chat";
 "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it." = "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it.";
 "Not now" = "Not now";

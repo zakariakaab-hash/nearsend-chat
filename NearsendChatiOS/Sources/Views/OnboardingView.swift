@@ -72,7 +72,7 @@ struct OnboardingView: View {
                     .onChange(of: name) { _, v in if v.count > 24 { name = String(v.prefix(24)) } }
                     .onSubmit { nameFocused = false }
                     .padding(.vertical, 14).padding(.horizontal, 16).glass(radius: Theme.rField)
-                SkyPill { Text("People nearby see this name. No account, no phone number. You can change it any time on the You tab.").font(.body.weight(.medium)).multilineTextAlignment(.center) }
+                SkyPill { Text("Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number.").font(.body.weight(.medium)).multilineTextAlignment(.center) }
                 // Agreeing to the rules is part of starting (App Store guideline 1.2: no tolerance for abuse).
                 Text("By continuing, you agree to the community rules: no harassment, hate, threats, sexual content or anything illegal. Anyone can block and report you.")
                     .font(.footnote.weight(.medium)).foregroundStyle(.white).multilineTextAlignment(.center)

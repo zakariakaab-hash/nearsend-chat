@@ -206,7 +206,7 @@
     <string name="bat_title">バッテリーセーバー</string>
     <string name="bat_body">真っ黒の背景でアニメーションなし。OLED画面で電池を節約します。Bluetoothは引き続き電力を使います。</string>
     <string name="avatar_title">あなたの画像</string>
-    <string name="avatar_hint">絵文字と色を選んでください。近くの人に名前の横に表示されます。</string>
+    <string name="avatar_hint">絵文字と色を選んでください。追加した友だちには名前の横に表示されます。</string>
     <string name="avatar_initial">頭文字を使う</string>
     <string name="avatar_tap">タップして変更</string>
     <string name="photo_error">この画像は使用できません</string>
@@ -320,7 +320,7 @@
     <string name="bt_turn_on">Bluetooth をオンにしてください</string>
     <string name="bt_how_body">コントロールセンターを開き（右上隅から下にスワイプ）、Bluetooth アイコンをタップして青にします。設定 > Bluetooth に「新しい接続を許可」が表示されている場合はタップしてください。iPhone ではアプリが Bluetooth をオンにすることはできません。</string>
     <string name="pick_name">レーダーに表示される名前</string>
-    <string name="name_note">近くの人にはこの名前が表示されます。アカウントも電話番号も不要です。「自分」タブでいつでも変更できます。</string>
+    <string name="name_note">追加した友だちにはこの名前が表示されます。知らない人には「Nearsend user」と表示されます（自分 › プライバシーで変更できます）。アカウントも電話番号も不要です。</string>
     <string name="loc_off_title">Nearsend Chat の位置情報がオフです</string>
     <string name="loc_off_body">SOS に位置情報を添付するには、設定で Nearsend Chat に位置情報を許可してください。それまではアラームは位置情報なしで送信されます。</string>
     <string name="not_now">今はしない</string>

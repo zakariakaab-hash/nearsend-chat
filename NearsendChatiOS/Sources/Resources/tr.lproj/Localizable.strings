@@ -204,7 +204,7 @@
 "Battery saver" = "Pil tasarrufu";
 "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power." = "Tam siyah arka plan ve animasyon yok. OLED ekranlarda pil tasarrufu sağlar. Bluetooth yine de pil harcar.";
 "Your picture" = "Resmin";
-"Pick an emoji and a colour. People nearby see it next to your name." = "Bir emoji ve renk seç. Yakındaki kişiler adının yanında görür.";
+"Pick an emoji and a colour. Friends you add see it next to your name." = "Bir emoji ve renk seç. Eklediğin arkadaşlar bunu adının yanında görür.";
 "Use my initial" = "Baş harfimi kullan";
 "Tap to change" = "Değiştirmek için dokun";
 "Couldn't use this picture" = "Bu resim kullanılamadı";
@@ -318,7 +318,7 @@
 "Turn on Bluetooth" = "Bluetooth'u açın";
 "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on." = "Denetim Merkezi'ni açın (sağ üst köşeden aşağı kaydırın) ve Bluetooth simgesine mavi olana kadar dokunun. Ayarlar > Bluetooth'ta Yeni Bağlantılara İzin Ver görünüyorsa ona dokunun. iPhone, uygulamaların Bluetooth'u açmasına izin vermez.";
 "Your name on the radar" = "Radardaki adınız";
-"People nearby see this name. No account, no phone number. You can change it any time on the You tab." = "Yakındaki kişiler bu adı görür. Hesap yok, telefon numarası yok. İstediğiniz zaman Sen sekmesinden değiştirebilirsiniz.";
+"Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number." = "Eklediğin arkadaşların bu adı görür. Tanımadığın kişiler “Nearsend user” görür (Sen › Gizlilik bölümünden değiştir). Hesap yok, telefon numarası yok.";
 "Location is off for Nearsend Chat" = "Nearsend Chat için konum kapalı";
 "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it." = "SOS'a konumunuzu eklemek için Ayarlar'da Nearsend Chat'e konum izni verin. O zamana kadar alarm konumsuz gönderilir.";
 "Not now" = "Şimdi değil";

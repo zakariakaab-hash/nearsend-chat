@@ -204,7 +204,7 @@
 "Battery saver" = "Экономия заряда";
 "Pure black background and no animations. Saves battery on OLED screens. Bluetooth still uses power." = "Чисто чёрный фон и без анимаций. Экономит заряд на OLED-экранах. Bluetooth по-прежнему расходует энергию.";
 "Your picture" = "Ваша картинка";
-"Pick an emoji and a colour. People nearby see it next to your name." = "Выберите эмодзи и цвет. Люди рядом увидят его возле вашего имени.";
+"Pick an emoji and a colour. Friends you add see it next to your name." = "Выберите эмодзи и цвет. Друзья, которых вы добавите, увидят их рядом с вашим именем.";
 "Use my initial" = "Использовать мою букву";
 "Tap to change" = "Нажмите, чтобы изменить";
 "Couldn't use this picture" = "Не удалось использовать это изображение";
@@ -318,7 +318,7 @@
 "Turn on Bluetooth" = "Включите Bluetooth";
 "Open Control Center (swipe down from the top-right corner) and tap the Bluetooth icon so it turns blue. If Settings > Bluetooth shows Allow New Connections, tap it. iPhone does not let apps switch Bluetooth on." = "Откройте Пункт управления (смахните вниз от правого верхнего угла) и нажмите значок Bluetooth, чтобы он стал синим. Если в Настройках > Bluetooth есть кнопка «Разрешить новые подключения», нажмите её. iPhone не позволяет приложениям включать Bluetooth.";
 "Your name on the radar" = "Ваше имя на радаре";
-"People nearby see this name. No account, no phone number. You can change it any time on the You tab." = "Это имя видят люди рядом. Без аккаунта и номера телефона. Изменить его можно в любой момент на вкладке «Профиль».";
+"Friends you add see this name. People you don't know see “Nearsend user” (change it in You › Privacy). No account, no phone number." = "Друзья, которых вы добавите, видят это имя. Незнакомые люди видят «Nearsend user» (можно изменить в Профиль › Конфиденциальность). Без аккаунта и номера телефона.";
 "Location is off for Nearsend Chat" = "Геопозиция выключена для Nearsend Chat";
 "To attach your position to an SOS, allow location for Nearsend Chat in Settings. Until then the alarm is sent without it." = "Чтобы прикрепить своё местоположение к SOS, разрешите геопозицию для Nearsend Chat в Настройках. До этого сигнал отправляется без неё.";
 "Not now" = "Не сейчас";

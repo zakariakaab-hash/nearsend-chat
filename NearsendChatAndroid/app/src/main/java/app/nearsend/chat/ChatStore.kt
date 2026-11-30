@@ -433,7 +433,7 @@ class ChatStore private constructor(private val app: Application) {
 
     private fun receivePhoto(from: String, sentName: String, photo: String, bytes: ByteArray) {
         if (from in blocked) return
-        val name = peers.firstOrNull { it.id == from }?.name ?: sentName
+        val name = peers.firstOrNull { it.id == from }?.name ?: conversations.firstOrNull { it.id == from }?.peer?.name ?: sentName
         ensureConversation(peers.firstOrNull { it.id == from } ?: Peer(from, name, 1, -80))
         runCatching { photoDir.mkdirs(); photoFile(photo).writeBytes(bytes) }.onFailure { return }
         val m = Message("", System.currentTimeMillis(), false, id = photo, photo = photo)
@@ -485,7 +485,7 @@ class ChatStore private constructor(private val app: Application) {
 
     private fun receiveGroup(from: String, sentName: String, gid: String, gname: String, members: List<Pair<String, String>>, text: String, hops: Int, id: String) {
         if (from in blocked || gid in leftGroups || members.none { it.first == deviceId }) return
-        val name = peers.firstOrNull { it.id == from }?.name ?: sentName
+        val name = peers.firstOrNull { it.id == from }?.name ?: members.firstOrNull { it.first == from }?.second?.takeIf { it.isNotEmpty() } ?: sentName
         if (conversations.none { it.id == gid }) conversations = conversations + Conversation(gid, Peer(gid, gname, 1, -50), emptyList(), members = members)
         if (conversations.first { it.id == gid }.messages.any { it.id == id }) return
         val m = Message(text, System.currentTimeMillis(), false, id = id, hops = hops, sender = name)
@@ -535,7 +535,8 @@ class ChatStore private constructor(private val app: Application) {
 
     private fun receiveText(from: String, sentName: String, text: String, hops: Int, id: String) {
         if (from in blocked) return
-        val name = peers.firstOrNull { it.id == from }?.name ?: sentName
+        // Private packets no longer carry the name (PROTOCOL.md, Names): fall back to the name saved in our chat.
+        val name = peers.firstOrNull { it.id == from }?.name ?: conversations.firstOrNull { it.id == from }?.peer?.name ?: sentName
         ensureConversation(peers.firstOrNull { it.id == from } ?: Peer(from, name, hops, -80))
         if (conversations.firstOrNull { it.id == from }?.messages?.any { it.id == id } == true) return
         val m = Message(text, System.currentTimeMillis(), false, id = id, hops = hops)
