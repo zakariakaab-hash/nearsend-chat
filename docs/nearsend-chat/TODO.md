@@ -5,7 +5,7 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 
 ## Now: 1.0.1 (build 23) submitted for review on 30 Nov 2026
 
-- [ ] Wait for App Review of 1.0.1 (submitted 30 Nov 2026; released automatically when approved).
+- [x] App Review approved 1.0.1: "Ready for Distribution" in App Store Connect on 30 Nov 2026 (released automatically).
 - [x] YOU: tested build 23 on two iPhones, works (30 Nov 2026). Still to do: a third phone for relaying and "Crowds".
 - [x] Radar centring fix and Keychain safety fixes are in build 23.
 - [ ] ME: fix whatever the real-phone test finds, in the next version.
