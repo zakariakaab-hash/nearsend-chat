@@ -38,6 +38,12 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 
 ## Next version (after 1.0.1)
 
+- [x] Build 24 (1.0.2) uploaded to App Store Connect, 30 Nov 2026.
+- [ ] YOU: install build 24 from TestFlight on 2 phones: picture menu, Invite your crew, connection check, closed-app
+      notice (swipe the app away with notifications on), Hide me on a fresh install.
+- [ ] After 1.0.1 is released: create version 1.0.2 in App Store Connect, add build 24, What's New in 12 languages
+      (draft in WHATS_NEW_1.0.2.md), republish the website privacy page, submit.
+
 - [x] Picture menu in chats: Reply, Reply privately (groups and the Nearby channel), Forward, Copy, Save to Photos
       (add only permission). Done on iPhone, 30 Nov 2026, not in a build yet.
 - [x] Settings › Notifications: "Nearby channel" switch. Off: the channel is hidden in Chats, keeps no new messages

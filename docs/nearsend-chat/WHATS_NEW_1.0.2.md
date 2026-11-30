@@ -1,6 +1,6 @@
 # What's New in 1.0.2 (draft)
 
-Not built or submitted yet. Translate into the 12 languages before submitting (see WHATS_NEW_1.0.1.md for the pattern).
+Build 24 uploaded to App Store Connect on 30 Nov 2026 (TestFlight). Not submitted for review yet. Translate into the 12 languages before submitting (see WHATS_NEW_1.0.1.md for the pattern).
 
 ```
 • Long-press a picture in a chat to Reply, Reply privately, Forward, Copy or Save it to Photos
