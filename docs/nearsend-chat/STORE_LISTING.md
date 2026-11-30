@@ -127,7 +127,7 @@ the 1.0.1 description in App Store Connect (1.0 was submitted with the earlier t
 
 iOS 1.0.1: `WHATS_NEW_1.0.1.md` (12 languages). For later releases, write two or three lines for each upload. Example for 0.2.0: "Photos in chats, emoji pictures, announcements, optional Internet switch, privacy settings and a battery saver."
 
-## App Store 1.0.1: search-friendly version (proposed 30 Nov 2026, not entered yet)
+## App Store 1.0.1: search-friendly version (entered and submitted 30 Nov 2026)
 
 Apple's search reads only the name, subtitle and keywords (plus the category); the description is for people already on
 the page. Checked with a script: lengths, no word repeated between the three indexed fields, no spaces after commas, and

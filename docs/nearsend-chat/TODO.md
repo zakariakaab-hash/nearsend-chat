@@ -3,13 +3,15 @@
 Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; this file keeps the work that waits for later.
 **Who:** ME = Claude can do it, YOU = needs you (accounts, phones, decisions).
 
-## Now: ship 1.0.1 (build 21)
+## Now: 1.0.1 (build 23) submitted for review on 30 Nov 2026
 
 - [ ] YOU: install build 21 from TestFlight on two or more iPhones and run `REAL_PHONE_TEST_PLAN.md`, including "Crowds".
 - [ ] ME: fix whatever fails, then a new build. Build 22 must include the radar centring fix (e1431d8): with nobody
       around, the radar sat at the left of its card. Not in build 21.
-- [ ] YOU: in App Store Connect create version 1.0.1, pick the tested build, upload the 16 screenshots from
-      `screenshots/final-1.0.1/`, paste `WHATS_NEW_1.0.1.md` per language, submit.
+- [x] Version 1.0.1 created with build 23, new name "Nearsend: Offline Messenger", subtitle, keywords, description,
+      promotional text, What's New, and the 16 pictures from `screenshots/upload-1.0.1/`. Submitted 30 Nov 2026.
+- [ ] YOU: if you want "Zakab" as the developer name: register the company, get a D-U-N-S number, ask Apple to convert
+      the account to an organization. Individual accounts always show the legal name.
 
 ## Later: privacy
 
