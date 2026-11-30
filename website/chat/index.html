@@ -33,9 +33,10 @@
   <div class="bar">
     <a class="brand" href="/"><img src="/icon-v2.svg" alt="" width="34" height="34"><span>Nearsend Chat</span></a>
     <nav class="nav" aria-label="Main">
+      <a class="opt" href="#why">Where it helps</a>
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#screens">Screens</a>
-      <a class="opt" href="#limits">Limits</a>
+      <a href="/blog/">Blog</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
@@ -59,16 +60,57 @@
     <div class="phone"><span class="sweep" aria-hidden="true"></span><img src="/images/1-nearby-v2.jpg" width="598" height="1300" alt="The Nearby screen: a radar showing five people in range, and an announcement about free water at the info tent"></div>
   </div>
 
-  <section id="why" aria-labelledby="why-h">
-    <div class="section-head">
-      <h2 id="why-h" class="display">A chat that needs no tower.</h2>
-      <p>Ordinary messengers stop working when the network does. Nearsend Chat keeps going as long as phones are close.</p>
+  <div class="hop card" role="img" aria-label="Animation: a message hops from your phone through three phones nearby until it reaches Maja.">
+    <div class="hop-track" aria-hidden="true">
+      <div class="hop-node"><span class="hop-phone"></span><small>You</small></div>
+      <div class="hop-node"><span class="hop-phone"></span><small>Relay</small></div>
+      <div class="hop-node"><span class="hop-phone"></span><small>Relay</small></div>
+      <div class="hop-node"><span class="hop-phone"></span><small>Relay</small></div>
+      <div class="hop-node"><span class="hop-phone"></span><small>Maja</small></div>
+      <span class="hop-msg">Meet at the gate?</span>
+      <span class="hop-done">Delivered &#10003;</span>
     </div>
-    <div class="grid">
-      <div class="card"><span class="tag">Outages</span><h3>When the network is down</h3><p>Power cuts, storms or overloaded masts: people nearby can still talk.</p></div>
-      <div class="card"><span class="tag">Off-grid</span><h3>Out of coverage</h3><p>Hiking, camping, on a boat or on a remote road trip.</p></div>
-      <div class="card"><span class="tag">Crowds</span><h3>Festivals and stadiums</h3><p>When thousands of phones jam the network, Bluetooth still works.</p></div>
-      <div class="card"><span class="tag">Local</span><h3>Your building or campus</h3><p>A public Nearby channel for everyone in range, with no sign-up.</p></div>
+    <p class="hop-caption">No signal? Your message hops from phone to phone, up to 5 times, until it arrives.</p>
+  </div>
+
+  <section id="why" class="story" aria-labelledby="why-h">
+    <div class="section-head story-head">
+      <h2 id="why-h" class="display">Made for when the network isn’t.</h2>
+      <p>Ordinary messengers stop working when the network does. Nearsend Chat keeps going as long as phones are close.</p>
+      <span class="scroll-cue" aria-hidden="true">Scroll through six places &#8595;</span>
+    </div>
+    <div class="story-grid">
+      <div class="story-phone-col" aria-hidden="true"><div class="phone story-phone"><img class="shot on" data-for="festivals" src="/images/4-group-v2.jpg" width="598" height="1300" alt=""><img class="shot" data-for="stadiums" src="/images/2-chat-v2.jpg" width="598" height="1300" alt="" loading="lazy"><img class="shot" data-for="travel" src="/images/1-nearby-v2.jpg" width="598" height="1300" alt="" loading="lazy"><img class="shot" data-for="outdoors" src="/images/3-chats-v2.jpg" width="598" height="1300" alt="" loading="lazy"><img class="shot" data-for="outages" src="/images/5-sos-v2.jpg" width="598" height="1300" alt="" loading="lazy"><img class="shot" data-for="campus" src="/images/6-you-v2.jpg" width="598" height="1300" alt="" loading="lazy"></div></div>
+      <article class="stage" id="festivals" data-route="450,430 540,360 615,420 695,330 775,380" data-msg="Meet at the food trucks?">
+        <div class="stage-bg"><video class="stage-video" muted loop playsinline preload="none" poster="/images/scene-festival.jpg" aria-hidden="true" data-src="/videos/scene-festival.mp4"></video><img src="/images/scene-festival.jpg" width="960" height="717" loading="lazy" alt="Friends at a festival at sunset, one holding up a phone"></div>
+        <svg class="mesh" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="stage-card"><span class="tag">Festivals</span><h3 class="display">Lost your friends? Not your messages.</h3><p>When thousands of phones jam the mast, Nearsend Chat passes your message from phone to phone through the crowd until it reaches your group.</p></div>
+      </article>
+      <article class="stage" id="stadiums" data-route="460,250 545,330 625,265 705,345 785,285" data-msg="North gate at half-time?">
+        <div class="stage-bg"><img src="/images/scene-stadium.jpg" width="960" height="717" loading="lazy" alt="Two fans in a full stadium looking at a phone"></div>
+        <svg class="mesh" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="stage-card"><span class="tag">Stadiums and concerts</span><h3 class="display">Sold-out crowd. Messages still get through.</h3><p>Every fan with the app is a relay. Agree on the north gate at half-time, even when the mobile network gives up.</p></div>
+      </article>
+      <article class="stage" id="travel" data-route="470,520 560,440 610,350 690,280 770,200" data-msg="Row 31, come say hi">
+        <div class="stage-bg"><img src="/images/scene-plane.jpg" width="960" height="717" loading="lazy" alt="Passengers on a plane in flight, one typing on a phone"></div>
+        <svg class="mesh" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="stage-card"><span class="tag">Travel</span><h3 class="display">Airplane mode on. Chat still on.</h3><p>Bluetooth keeps working in airplane mode. Message the friend twelve rows back without paying for in-flight Wi-Fi.</p></div>
+      </article>
+      <article class="stage" id="outdoors" data-route="460,470 545,400 625,430 705,330 785,260" data-msg="Camp is past the ridge">
+        <div class="stage-bg"><img src="/images/scene-hiking.jpg" width="960" height="717" loading="lazy" alt="Two hikers on a mountain trail above a sea of clouds"></div>
+        <svg class="mesh" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="stage-card"><span class="tag">Hiking and camping</span><h3 class="display">No coverage up here. No problem.</h3><p>On the trail, at the campsite or on a boat, your group stays in touch within Bluetooth range. Messages wait up to 24 hours for anyone who wanders off.</p></div>
+      </article>
+      <article class="stage" id="outages" data-route="470,380 560,320 640,400 720,330 795,395" data-msg="Water at the school gym">
+        <div class="stage-bg"><img src="/images/scene-powercut.jpg" width="960" height="717" loading="lazy" alt="Neighbours outside on a dark street after a storm, lit by their phones"></div>
+        <svg class="mesh" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="stage-card"><span class="tag">Power cuts and storms</span><h3 class="display">The network goes dark. Neighbours don’t.</h3><p>Share news on the public Nearby channel and send an SOS alarm to phones nearby, with no power, Wi-Fi or mast. It does not call emergency services.</p></div>
+      </article>
+      <article class="stage" id="campus" data-route="450,360 540,420 630,350 720,410 800,340" data-msg="Study group in B2?">
+        <div class="stage-bg"><img src="/images/scene-campus.jpg" width="960" height="717" loading="lazy" alt="Students on a university lawn using their phones"></div>
+        <svg class="mesh" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="stage-card"><span class="tag">Campus and buildings</span><h3 class="display">Everyone in range. No sign-up.</h3><p>A public Nearby channel for your lecture hall, office or block of flats. No account and no phone number, just a name.</p></div>
+      </article>
     </div>
   </section>
 
@@ -176,16 +218,49 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <nav aria-label="Footer">
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-      <a href="mailto:support@nearsend.app">support@nearsend.app</a>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <nav aria-labelledby="foot-use">
+      <h2 id="foot-use">Use it at</h2>
+      <a href="/#festivals">Festivals</a>
+      <a href="/#stadiums">Stadiums and concerts</a>
+      <a href="/#travel">On a plane</a>
+      <a href="/#outdoors">Hiking and camping</a>
+      <a href="/#outages">Power cuts and storms</a>
+      <a href="/#campus">Campus and buildings</a>
     </nav>
-    <p>© 2026 Nearsend Chat</p>
+    <nav aria-labelledby="foot-app">
+      <h2 id="foot-app">The app</h2>
+      <a href="/#how">How it works</a>
+      <a href="/#screens">Screens</a>
+      <a href="/#privacy">Privacy and encryption</a>
+      <a href="/#sos">SOS alarms</a>
+      <a href="/#limits">Limits</a>
+      <a href="https://apps.apple.com/app/nearsend-chat/id6839386595">Download for iPhone</a>
+    </nav>
+    <nav aria-labelledby="foot-guides">
+      <h2 id="foot-guides">Guides</h2>
+      <a href="/blog/message-without-internet/">Message without internet</a>
+      <a href="/blog/festival-no-signal/">No signal at a festival</a>
+      <a href="/blog/text-on-a-plane-without-wifi/">Text on a plane without Wi-Fi</a>
+      <a class="more" href="/blog/">All articles &#8594;</a>
+    </nav>
+    <nav aria-labelledby="foot-res">
+      <h2 id="foot-res">Resources</h2>
+      <a href="/support/">Support and FAQ</a>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="mailto:support@nearsend.app">Contact</a>
+      <a href="https://nearsend.app/">Nearsend file sharing</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <a class="brand" href="/"><img src="/icon-v2.svg" alt="" width="28" height="28"><span>Nearsend Chat</span></a>
+    <span class="foot-tag">Messaging without internet</span>
+    <span>&#169; 2026</span>
+    <span class="foot-note"><span class="dot" aria-hidden="true"></span>No account, no servers, no tracking</span>
   </div>
 </footer>
 <script src="/carousel.js" defer></script>
+<script src="/story.js" defer></script>
 </body>
 </html>

@@ -11,8 +11,14 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/svg+xml" href="/icon-v2.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nearsend Chat">
 <meta property="og:title" content="Support · Nearsend Chat">
-<meta property="og:image" content="https://chat.nearsend.app/og.png">
+<meta property="og:description" content="Help with Nearsend Chat: getting started, common questions and how to reach us.">
+<meta property="og:url" content="https://chat.nearsend.app/support/">
+<meta property="og:image" content="https://chat.nearsend.app/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -21,8 +27,10 @@
   <div class="bar">
     <a class="brand" href="/"><img src="/icon-v2.svg" alt="" width="34" height="34"><span>Nearsend Chat</span></a>
     <nav class="nav" aria-label="Main">
+      <a class="opt" href="/#why">Where it helps</a>
       <a class="opt" href="/#how">How it works</a>
-      <a class="opt" href="/privacy/">Privacy</a>
+      <a class="opt" href="/#screens">Screens</a>
+      <a href="/blog/">Blog</a>
       <a href="/support/">Support</a>
     </nav>
   </div>
@@ -32,9 +40,9 @@
 <h1>Nearsend Chat — Support</h1>
 <p><strong>Contact:</strong> <a href="mailto:support@nearsend.app">support@nearsend.app</a></p>
 <p>Nearsend Chat lets you chat with people nearby over Bluetooth, with no internet, no account and no phone number.</p>
-<h2>Getting started</h2>
+<h2 id="getting-started">Getting started</h2>
 <ul><li>Install Nearsend Chat on two or more phones and open it. Allow Bluetooth when asked.</li><li>Phones find each other automatically and show up on the Nearby tab. Tap a person to chat.</li><li>Every extra phone with the app stretches the range: messages hop from phone to phone, up to 5 hops.</li></ul>
-<h2>Common questions</h2>
+<h2 id="common-questions">Common questions</h2>
 <p><strong>I can't see anyone nearby.</strong> Check that Bluetooth is on, that the other person has the app open or running in the background, and that you are within about 10 to 50 metres. Walls and crowds shorten the range. On iPhone, You → Bluetooth shows how many people are in range and through other phones.</p>
 <p><strong>Bluetooth is off.</strong> iPhone shows its own alert: tap <strong>Settings</strong> and switch Bluetooth on (or tap <strong>Allow New Connections</strong>). You can also open Control Center (swipe down from the top-right corner) and tap the Bluetooth button so it turns blue. Apps cannot turn Bluetooth on themselves.</p>
 <p><strong>What can I send?</strong> Text, photos (made small, about 20 KB), voice messages up to 12 seconds, documents up to 60 KB (a ticket or a short PDF) and your location. Photos, voice messages and documents go to private chats and groups; each group member gets them when they are close to you. The Nearby channel is text only.</p>
@@ -50,21 +58,53 @@
 <p><strong>How do I invite a friend?</strong> You → Invite a friend shows a QR code that opens Nearsend Chat on the App Store. Your friend needs internet once to download it; after that it works with no signal. Then add each other with My code.</p>
 <p><strong>Does it work when the screen is locked?</strong> Yes. The app keeps receiving and passing on messages in the background, a bit more slowly. On iPhone, if you swipe the app away in the app switcher, iOS stops it until you open it again. With low battery (20 % or less), Battery saver or Low Power Mode, the app looks for phones less often, so messages may take a little longer.</p>
 <p><strong>How do I delete my data?</strong> You → Account → "Erase everything". It deletes all messages, keys and settings on this phone. We never had a copy.</p>
-<h2>Report a person or content</h2>
+<h2 id="report-a-person-or-content">Report a person or content</h2>
 <p>Open the person's profile and tap <strong>Report</strong>: in a private chat tap (i) at the top; in a group, the Nearby channel or an announcement, tap their name or picture. Report opens an email to <a href="mailto:support@nearsend.app">support@nearsend.app</a> with the details. On the same profile you can <strong>Block</strong> the person: their messages are then hidden and ignored.</p>
 <p>Everyone agrees to the community rules when they start the app: no harassment, hate, threats, sexual content or anything illegal.</p>
-<h2>Privacy</h2>
+<h2 id="privacy">Privacy</h2>
 <p>Read the privacy policy: <a href="https://chat.nearsend.app/privacy/">https://chat.nearsend.app/privacy/</a></p>
 </div>
 </main>
-<footer>
-  <div class="wrap foot">
-    <nav aria-label="Footer">
-      <a href="/privacy/">Privacy</a>
-      <a href="/support/">Support</a>
-      <a href="mailto:support@nearsend.app">support@nearsend.app</a>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <nav aria-labelledby="foot-use">
+      <h2 id="foot-use">Use it at</h2>
+      <a href="/#festivals">Festivals</a>
+      <a href="/#stadiums">Stadiums and concerts</a>
+      <a href="/#travel">On a plane</a>
+      <a href="/#outdoors">Hiking and camping</a>
+      <a href="/#outages">Power cuts and storms</a>
+      <a href="/#campus">Campus and buildings</a>
     </nav>
-    <p>© 2026 Nearsend Chat</p>
+    <nav aria-labelledby="foot-app">
+      <h2 id="foot-app">The app</h2>
+      <a href="/#how">How it works</a>
+      <a href="/#screens">Screens</a>
+      <a href="/#privacy">Privacy and encryption</a>
+      <a href="/#sos">SOS alarms</a>
+      <a href="/#limits">Limits</a>
+      <a href="https://apps.apple.com/app/nearsend-chat/id6839386595">Download for iPhone</a>
+    </nav>
+    <nav aria-labelledby="foot-guides">
+      <h2 id="foot-guides">Guides</h2>
+      <a href="/blog/message-without-internet/">Message without internet</a>
+      <a href="/blog/festival-no-signal/">No signal at a festival</a>
+      <a href="/blog/text-on-a-plane-without-wifi/">Text on a plane without Wi-Fi</a>
+      <a class="more" href="/blog/">All articles &#8594;</a>
+    </nav>
+    <nav aria-labelledby="foot-res">
+      <h2 id="foot-res">Resources</h2>
+      <a href="/support/">Support and FAQ</a>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="mailto:support@nearsend.app">Contact</a>
+      <a href="https://nearsend.app/">Nearsend file sharing</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <a class="brand" href="/"><img src="/icon-v2.svg" alt="" width="28" height="28"><span>Nearsend Chat</span></a>
+    <span class="foot-tag">Messaging without internet</span>
+    <span>&#169; 2026</span>
+    <span class="foot-note"><span class="dot" aria-hidden="true"></span>No account, no servers, no tracking</span>
   </div>
 </footer>
 </body>

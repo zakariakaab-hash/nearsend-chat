@@ -52,10 +52,13 @@
       const a = Math.min(Math.abs(d), 2);
       if (Math.abs(d) < dist) { dist = Math.abs(d); best = i; }
       if (reduce) return;
-      const turn = Math.max(-1, Math.min(1, d)) * -22;
+      const turn = Math.max(-1, Math.min(1, d)) * -26;
       f.style.transform = 'perspective(1100px) rotateY(' + turn.toFixed(1) + 'deg) scale(' + (1 - a * 0.13).toFixed(3) + ')';
-      f.style.opacity = (1 - a * 0.28).toFixed(2);
+      f.style.opacity = (1 - a * 0.12).toFixed(2);
       f.style.zIndex = String(10 - Math.round(a * 4));
+      // Thickness: the outer side of a turned phone shows its metal edge; turned screens are a little darker.
+      f.style.setProperty('--ex', (Math.max(-1, Math.min(1, d)) * 7).toFixed(1) + 'px');
+      f.style.setProperty('--dim', (1 - Math.min(a, 1) * 0.1).toFixed(3));
       f.classList.toggle('is-centre', Math.abs(d) < 0.5);
     });
     return best;

@@ -81,3 +81,6 @@ build.log
 # Local configs
 Local.xcconfig
 *.profraw
+
+# Original Higgsfield renders (large); web copies live in website/chat/images and website/chat/videos
+website/scenes-src/
