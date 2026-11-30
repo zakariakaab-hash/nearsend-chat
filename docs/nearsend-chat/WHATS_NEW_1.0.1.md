@@ -88,7 +88,7 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Deine Chats bleiben auf deinem Handy: Sie sind nicht mehr in iCloud-Backups enthalten (nutze stattdessen „Auf ein anderes Handy umziehen“)
 • Neue warme Töne für Nachrichten und SOS, dazu leise Töne im geöffneten Chat
 • Der Energiesparmodus ist jetzt auf der Seite „Du“, und „In der Nähe“ schlägt ihn bei schwachem Akku vor
-• SOS-Alarme, Nachrichten im „Kanal in der Nähe“ und Aushänge zeigen ein Häkchen, wenn sie von jemandem kommen, den du verifiziert hast – so fällt eine Fälschung unter seinem Namen auf
+• SOS-Alarme, Nachrichten im „Kanal in der Nähe“ und Aushänge zeigen ein Häkchen, wenn sie von jemandem kommen, den du verifiziert hast. So fällt eine Fälschung unter seinem Namen auf
 • Funktioniert besser in großen Menschenmengen wie auf Festivals und in Stadien: Die Telefone senden viel weniger, so kommen Nachrichten leichter an
 • Kleine Fehlerbehebungen und Verbesserungen
 ```
@@ -178,7 +178,7 @@ Names in the app (You › Privacy, Move to another phone) match the app's own tr
 • Ваши чаты остаются на телефоне: они больше не попадают в резервные копии iCloud (используйте «Перенести на другой телефон»)
 • Новые тёплые звуки для сообщений и SOS, тихие звуки в открытом чате
 • Экономия заряда теперь в разделе «Профиль», а «Рядом» предлагает её при низком заряде
-• Сигналы SOS, сообщения в «Канале рядом» и объявления отмечаются галочкой, если пришли от подтверждённого вами человека, — так подделку от его имени легко заметить
+• Сигналы SOS, сообщения в «Канале рядом» и объявления отмечаются галочкой, если пришли от подтверждённого вами человека. Так подделку от его имени легко заметить
 • Лучше работает в большой толпе, например на фестивалях и стадионах: телефоны передают гораздо меньше, и сообщения доходят легче
 • Небольшие исправления и улучшения
 ```

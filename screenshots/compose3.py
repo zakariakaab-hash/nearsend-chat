@@ -45,9 +45,9 @@ def headline(img, lines, accent, W, top, color=INK, accent_color=BLUE, size=None
             d.text((x, y), t, font=f, fill=accent_color if a else color)
             if a:
                 tw = d.textlength(t.strip(), font=f)
-                d.arc((x, y + size * 0.95, x + tw, y + size * 1.25), 195, 345, fill=accent_color, width=max(3, size // 22))
+                d.arc((x + tw * 0.04, y + size * 1.12, x + tw * 0.96, y + size * 1.34), 200, 340, fill=accent_color, width=max(3, size // 26))
             x += d.textlength(t, font=f)
-        y += int(size * 1.12)
+        y += int(size * 1.18)
     return y
 
 
@@ -162,10 +162,10 @@ def hand(photo_path, raw, out, l1, l2, accent, quote=""):
     d = ImageDraw.Draw(base)
     f = ImageFont.truetype(SF, int(W * 0.04))
     d.text((int(W * 0.07), int(H * 0.045)), "Nearsend Chat", font=f, fill=(255, 255, 255, 235))
-    headline(base, [l1, l2], accent, W, int(H * 0.085), color=(255, 255, 255), accent_color=(255, 214, 120), size=int(W * 0.092))
-    if quote:
+    yq = headline(base, [l1, l2], accent, W, int(H * 0.085), color=(255, 255, 255), accent_color=(255, 214, 120), size=int(W * 0.092))
+    if quote:                                              # under the headline, never over the phone
         fq = ImageFont.truetype(SF, int(W * 0.036))
-        d.text((int(W * 0.07), int(H * 0.9)), quote, font=fq, fill=(255, 255, 255, 230))
+        d.text(((W - d.textlength(quote, font=fq)) / 2, yq + int(H * 0.012)), quote, font=fq, fill=(255, 255, 255, 235))
     base.convert("RGB").save(out, "PNG"); print("wrote", out)
 
 

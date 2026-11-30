@@ -126,3 +126,47 @@ the 1.0.1 description in App Store Connect (1.0 was submitted with the earlier t
 ## What's new (per release)
 
 iOS 1.0.1: `WHATS_NEW_1.0.1.md` (12 languages). For later releases, write two or three lines for each upload. Example for 0.2.0: "Photos in chats, emoji pictures, announcements, optional Internet switch, privacy settings and a battery saver."
+
+## App Store 1.0.1: search-friendly version (proposed 30 Nov 2026, not entered yet)
+
+Apple's search reads only the name, subtitle and keywords (plus the category); the description is for people already on
+the page. Checked with a script: lengths, no word repeated between the three indexed fields, no spaces after commas, and
+no dashes in the text except in "Wi-Fi".
+
+| Field | Now | Proposed |
+|---|---|---|
+| Name (30) | `Nearsend Chat` (13) | `Nearsend: Offline Messenger` (27) |
+| Subtitle (30) | `Bluetooth chat with no signal` (29) | `Chat with no internet, signal` (29) |
+| Keywords (100 bytes) | `offline,mesh,nearby,private,encrypted,messenger,festival,hiking,camping,sos,group,walkie talkie` (95) | `bluetooth,mesh,nearby,airplane mode,festival,hiking,camping,sos,walkie talkie,blackout,encrypted` (96) |
+| Promotional text (170) | (113 characters, see above) | `At a festival, in a stadium, on a plane or in a power cut, you can still message the people around you. No signal needed.` (121) |
+
+**Description (proposed):**
+
+```
+Your phone has no signal. Your friends are somewhere in the crowd. Nearsend Chat still gets your message to them.
+
+It sends messages straight from phone to phone over Bluetooth. If your friend is too far away, other phones with the app pass the message along until it arrives. You don't need internet, a SIM card, an account or a phone number.
+
+Where it helps
+• Festivals, concerts and full stadiums, when the mobile network gives up
+• Flights, in airplane mode, with friends on the same plane
+• Hiking, camping and sailing, far from any coverage
+• Power cuts and storms, when the masts go quiet
+
+What you can do
+• Private chats and group chats. They are encrypted end to end, so the phones passing them along can't read them.
+• Send photos, voice messages and small files like a ticket.
+• If someone is out of range, phones nearby keep your message for up to 24 hours and deliver it when they're back.
+• Post in the public Nearby channel or leave a notice for everyone around you.
+• Send an SOS to every phone nearby, with your location if you want. It does not call emergency services.
+• See who is close on the radar, add friends by scanning a QR code, and decide whether strangers can write to you.
+• Lock the app with Face ID, save battery, and use it in 12 languages.
+
+Private by design
+There are no ads, no accounts and no tracking. We don't run servers, so your chats stay on your phone.
+
+Good to know
+Both phones need Bluetooth on and the app open or running in the background. Each phone reaches about 10 to 50 metres, and every extra phone with the app helps. The app hasn't been independently security audited yet. In an emergency, call your local emergency number.
+
+Nearsend Chat is free. Install it before you need it.
+```

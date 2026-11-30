@@ -1,3 +1,4 @@
+import AVFoundation
 import Combine
 import CommonCrypto
 import CryptoKit
@@ -195,10 +196,24 @@ final class ChatStore: ObservableObject {
     // MARK: lifecycle
 
     /// Called once onboarding is done, so the Bluetooth permission prompt appears at a sensible moment.
+    private var keychainWait: NSObjectProtocol?
+
     func startIfNeeded() {
         guard !simulated, !started else { return }
+        let crypto: MeshCrypto
+        do { crypto = try KeyStore.loadOrCreate() } catch {
+            // Keychain not readable yet (e.g. relaunched in the background before the first unlock): never make a new
+            // identity here; start once the phone is unlocked.
+            NLog.i("app", "identity not readable yet (\((error as? KeyStore.Failure)?.status ?? 0)): waiting for unlock")
+            if keychainWait == nil {
+                keychainWait = NotificationCenter.default.addObserver(forName: UIApplication.protectedDataDidBecomeAvailableNotification,
+                                                                      object: nil, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.keychainWait = nil; self?.startIfNeeded() }
+                }
+            }
+            return
+        }
         started = true
-        let crypto = KeyStore.loadOrCreate()
         myFingerprint = crypto.fingerprint
         myPublicKey = crypto.publicKey
         let r = MeshRouter(id: deviceID, name: announcedName, crypto: crypto)
@@ -708,7 +723,7 @@ final class ChatStore: ObservableObject {
 
     /// Bytes of a stored photo (what went over Bluetooth), or nil when it is missing.
     func photoSize(_ id: String) -> Int? {
-        (try? FileManager.default.attributesOfItem(atPath: Self.photoURL(id).path))?[.size] as? Int
+        (try? Self.photoURL(id).resourceValues(forKeys: [.fileSizeKey]))?.fileSize   // size only: no file-timestamp API (privacy manifest)
     }
 
     func loadPhoto(_ id: String) -> UIImage? {
@@ -759,6 +774,37 @@ final class ChatStore: ObservableObject {
 
     /// Where a voice note's bytes are kept, for playing it.
     func mediaData(_ id: String) -> Data? { try? Data(contentsOf: Self.photoURL(id)) }
+
+    /// Demo data only: a 7-second voice note (a made-up voice-like sound, AAC in .m4a) for the store pictures, written
+    /// where received voice notes live. Debug builds; the App Store build never has demo data with it.
+    private static func demoVoice() -> Bool {
+        #if DEBUG
+        let url = photoURL("demo-voice")
+        if FileManager.default.fileExists(atPath: url.path) { return true }
+        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("demo-voice.m4a")
+        try? FileManager.default.removeItem(at: tmp)
+        let rate = 16_000.0, secs = 7.0
+        do {
+            guard let fmt = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1),
+                  let buf = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(rate * secs)) else { return false }
+            buf.frameLength = buf.frameCapacity
+            let p = buf.floatChannelData![0]
+            for i in 0..<Int(buf.frameLength) {          // syllables: a voice-like tone that swells and pauses
+                let t = Double(i) / rate
+                let env = max(0, sin(t * 2.6) * sin(t * 9.0 + 1)) * (0.6 + 0.4 * sin(t * 0.9))
+                p[i] = Float(env * (0.55 * sin(2 * .pi * 170 * t) + 0.25 * sin(2 * .pi * 340 * t) + 0.12 * Double.random(in: -1...1)))
+            }
+            let file = try AVAudioFile(forWriting: tmp, settings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: rate,
+                                                                   AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 24_000])
+            try file.write(from: buf)
+        } catch { return false }
+        guard let data = try? Data(contentsOf: tmp) else { return false }
+        try? FileManager.default.createDirectory(at: photosDir, withIntermediateDirectories: true)
+        return (try? data.write(to: url)) != nil
+        #else
+        return false
+        #endif
+    }
 
     private func addPhoto(_ bytes: Data?, in id: String, voice: Bool = false, file: String? = nil) {
         guard let i = index(id) else { return }
@@ -1162,7 +1208,9 @@ final class ChatStore: ObservableObject {
             Conversation(id: "a", peer: peers[0], messages: [
                 Message(text: "Are you at the north gate?", date: now.addingTimeInterval(-900), mine: false),
                 Message(text: "Yes, by the water stand", date: now.addingTimeInterval(-840), mine: true),
-                Message(text: "Coming now 👋", date: now.addingTimeInterval(-60), mine: false)], unread: 1),
+                Message(text: "Coming now 👋", date: now.addingTimeInterval(-60), mine: false)]
+                + (Self.demoVoice() ? [Message(id: "demo-voice", text: "", date: now.addingTimeInterval(-30), mine: false, photo: "demo-voice", voice: true)] : []),
+                unread: 1),
             Conversation(id: "c", peer: peers[2], messages: [
                 Message(text: "Relayed through Erik, nice range", date: now.addingTimeInterval(-7200), mine: false, hops: 2)]),
             Conversation(id: "g:demo", peer: Peer(id: "g:demo", name: "Festival crew", hops: 1, rssi: -50), messages: [
@@ -1238,20 +1286,22 @@ extension ChatStore {
     private static let transferAAD = Data("nearsend-transfer-v1".utf8)
     private static let transferRounds: UInt32 = 600_000
 
-    private static func transferKey(_ password: String, salt: Data, rounds: UInt32) -> SymmetricKey {
+    /// Throws if derivation fails, so a file is never sealed with an all-zero key.
+    private static func transferKey(_ password: String, salt: Data, rounds: UInt32) throws -> SymmetricKey {
         var out = [UInt8](repeating: 0, count: 32)
-        salt.withUnsafeBytes { s in
-            _ = CCKeyDerivationPBKDF(CCPBKDFAlgorithm(kCCPBKDF2), password, password.utf8.count,
-                                     s.bindMemory(to: UInt8.self).baseAddress, salt.count,
-                                     CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), rounds, &out, out.count)
+        let status = salt.withUnsafeBytes { s in
+            CCKeyDerivationPBKDF(CCPBKDFAlgorithm(kCCPBKDF2), password, password.utf8.count,
+                                 s.bindMemory(to: UInt8.self).baseAddress, salt.count,
+                                 CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), rounds, &out, out.count)
         }
+        guard status == kCCSuccess else { throw CryptoError.badKey }
         return SymmetricKey(data: out)
     }
 
     /// Writes the transfer file to a temporary folder and returns it, to be shared (AirDrop, Files…).
     func makeTransferFile(password: String, includePhotos: Bool) throws -> URL {
         saveNow()
-        if KeyStore.exportKey() == nil { _ = KeyStore.loadOrCreate() }   // the simulator (demo data) never made one
+        if KeyStore.exportKey() == nil { _ = try? KeyStore.loadOrCreate() }   // the simulator (demo data) never made one
         guard let key = KeyStore.exportKey() else { throw TransferError.noIdentity }
         var photos: [String: Data] = [:]
         if includePhotos, let files = try? FileManager.default.contentsOfDirectory(at: Self.photosDir, includingPropertiesForKeys: nil) {
@@ -1260,8 +1310,8 @@ extension ChatStore {
         let t = Transfer(deviceID: deviceID, nickname: nickname, avatar: myAvatar, key: key,
                          state: try? Data(contentsOf: Self.fileURL), photos: photos)
         var salt = Data(count: 16)
-        _ = salt.withUnsafeMutableBytes { SecRandomCopyBytes(kSecRandomDefault, 16, $0.baseAddress!) }
-        let box = try ChaChaPoly.seal(try JSONEncoder().encode(t), using: Self.transferKey(password, salt: salt, rounds: Self.transferRounds),
+        guard salt.withUnsafeMutableBytes({ SecRandomCopyBytes(kSecRandomDefault, 16, $0.baseAddress!) }) == errSecSuccess else { throw CryptoError.badData }
+        let box = try ChaChaPoly.seal(try JSONEncoder().encode(t), using: try Self.transferKey(password, salt: salt, rounds: Self.transferRounds),
                                       authenticating: Self.transferAAD)
         var rounds = Self.transferRounds.bigEndian
         let file = Self.transferMagic + salt + Data(bytes: &rounds, count: 4) + box.combined
@@ -1285,7 +1335,7 @@ extension ChatStore {
         let plain: Data
         do {
             plain = try ChaChaPoly.open(ChaChaPoly.SealedBox(combined: file.subdata(in: head + 20..<file.count)),
-                                        using: Self.transferKey(password, salt: salt, rounds: rounds), authenticating: Self.transferAAD)
+                                        using: try Self.transferKey(password, salt: salt, rounds: rounds), authenticating: Self.transferAAD)
         } catch { throw TransferError.wrongPassword }
         let t = try JSONDecoder().decode(Transfer.self, from: plain)
         try KeyStore.replace(with: t.key)

@@ -7,46 +7,65 @@ import UIKit
 import UserNotifications
 
 /// Stores the device's private key in the Keychain. Wiping it gives the phone a brand-new identity.
+/// A new identity is made only when there is no key at all (`errSecItemNotFound`). Any other Keychain error, such as a
+/// locked phone (`errSecInteractionNotAllowed`), throws, so the caller waits and retries instead of losing the identity.
 enum KeyStore {
+    struct Failure: Error { let status: OSStatus }
     private static let service = "app.nearsend.chat"
     private static let account = "identity-sk"
+    private static var identity: [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: account]
+    }
 
-    static func loadOrCreate() -> MeshCrypto {
-        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                                    kSecAttrAccount as String: account, kSecReturnData as String: true]
+    /// The stored key; nil when there is none. Throws on any other Keychain error.
+    private static func read() throws -> Data? {
+        var q = identity
+        q[kSecReturnData as String] = true
+        q[kSecMatchLimit as String] = kSecMatchLimitOne
         var out: AnyObject?
-        if SecItemCopyMatching(query as CFDictionary, &out) == errSecSuccess, let data = out as? Data, let c = try? MeshCrypto(privateKeyData: data) { return c }
+        switch SecItemCopyMatching(q as CFDictionary, &out) {
+        case errSecSuccess: return out as? Data
+        case errSecItemNotFound: return nil
+        case let status: throw Failure(status: status)
+        }
+    }
+
+    /// Add, or update the existing item (never delete-then-add, which loses the key if the add fails).
+    private static func save(_ key: Data) throws {
+        var add = identity
+        add[kSecValueData as String] = key
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        switch SecItemAdd(add as CFDictionary, nil) {
+        case errSecSuccess: return
+        case errSecDuplicateItem:
+            let status = SecItemUpdate(identity as CFDictionary, [kSecValueData as String: key] as CFDictionary)
+            guard status == errSecSuccess else { throw Failure(status: status) }
+        case let status: throw Failure(status: status)
+        }
+    }
+
+    static func loadOrCreate() throws -> MeshCrypto {
+        if let data = try read() {
+            if let c = try? MeshCrypto(privateKeyData: data) { return c }
+            NLog.i("app", "stored identity key is damaged: making a new one")
+        }
         let c = MeshCrypto()
-        wipe()
-        let add: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                                  kSecAttrAccount as String: account, kSecValueData as String: c.privateKeyData,
-                                  kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
-        SecItemAdd(add as CFDictionary, nil)
+        try save(c.privateKeyData)
         return c
     }
 
     static func wipe() {
-        SecItemDelete([kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                       kSecAttrAccount as String: account] as CFDictionary)
+        let status = SecItemDelete(identity as CFDictionary)
+        if status != errSecSuccess && status != errSecItemNotFound { NLog.i("app", "keychain delete failed: \(status)") }
     }
 
     /// For "Move to another phone": the private key goes into the password-encrypted transfer file.
-    static func exportKey() -> Data? {
-        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                                    kSecAttrAccount as String: account, kSecReturnData as String: true]
-        var out: AnyObject?
-        guard SecItemCopyMatching(query as CFDictionary, &out) == errSecSuccess else { return nil }
-        return out as? Data
-    }
+    static func exportKey() -> Data? { try? read() }
 
     /// Restoring a transfer file: this phone takes over the identity it carries.
     static func replace(with key: Data) throws {
         _ = try MeshCrypto(privateKeyData: key)   // refuse anything that is not a valid key
-        wipe()
-        let add: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
-                                  kSecAttrAccount as String: account, kSecValueData as String: key,
-                                  kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
-        guard SecItemAdd(add as CFDictionary, nil) == errSecSuccess else { throw CocoaError(.fileWriteUnknown) }
+        try save(key)
     }
 }
 
