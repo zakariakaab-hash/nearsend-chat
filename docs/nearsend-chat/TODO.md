@@ -6,7 +6,8 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 ## Now: ship 1.0.1 (build 21)
 
 - [ ] YOU: install build 21 from TestFlight on two or more iPhones and run `REAL_PHONE_TEST_PLAN.md`, including "Crowds".
-- [ ] ME: fix whatever fails, then a new build.
+- [ ] ME: fix whatever fails, then a new build. Build 22 must include the radar centring fix (e1431d8): with nobody
+      around, the radar sat at the left of its card. Not in build 21.
 - [ ] YOU: in App Store Connect create version 1.0.1, pick the tested build, upload the 16 screenshots from
       `screenshots/final-1.0.1/`, paste `WHATS_NEW_1.0.1.md` per language, submit.
 
@@ -18,6 +19,7 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
       Before merging: look at a fresh install in the simulator (Privacy switch on; Nearby and the channel show
       "Nearsend user" for people who have not swapped codes) and decide; then merge into `ios-app`, republish the website's
       privacy page (`PRIVACY.md` already describes it), and say it in the next "What's New".
+      Also change the onboarding name page: it says "People nearby see this name", untrue with the switch on.
 - [ ] **Privacy 1.1: a Bluetooth ID that changes over time** (about 2½–3½ weeks, its own release). Plan in
       `PRIVACY_PLAN_1.1.md`: rotating mesh id every 15 minutes, identity only inside an encrypted handshake (Noise XX),
       trial decryption for private messages, protocol v3 with one release of v2 compatibility. iPhone and Android, then
