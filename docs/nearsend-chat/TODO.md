@@ -5,9 +5,11 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 
 ## Now: 1.0.1 (build 23) submitted for review on 30 Nov 2026
 
-- [ ] YOU: install build 21 from TestFlight on two or more iPhones and run `REAL_PHONE_TEST_PLAN.md`, including "Crowds".
-- [ ] ME: fix whatever fails, then a new build. Build 22 must include the radar centring fix (e1431d8): with nobody
-      around, the radar sat at the left of its card. Not in build 21.
+- [ ] Wait for App Review of 1.0.1 (submitted 30 Nov 2026; released automatically when approved).
+- [ ] YOU: install build 23 from TestFlight on two or more iPhones and run `REAL_PHONE_TEST_PLAN.md`, including "Crowds"
+      and "Build 23 checks".
+- [x] Radar centring fix and Keychain safety fixes are in build 23.
+- [ ] ME: fix whatever the real-phone test finds, in the next version.
 - [x] Version 1.0.1 created with build 23, new name "Nearsend: Offline Messenger", subtitle, keywords, description,
       promotional text, What's New, and the 16 pictures from `screenshots/upload-1.0.1/`. Submitted 30 Nov 2026.
 - [ ] YOU: if you want "Zakab" as the developer name: register the company, get a D-U-N-S number, ask Apple to convert
@@ -47,3 +49,5 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 - [ ] Before April 2027: builds must use the iOS 27 SDK (Xcode 27); Apple's warning ITMS-90725 on build 21.
 - [ ] Website (optional): videos for the other 5 scenes (Higgsfield, 35 credits each, 175 in all).
 - [ ] Website: ask Google to index `/blog/bluetooth-mesh-messaging/` (the daily request limit was reached on 30 Nov).
+- [ ] Support page: when 1.0.1 is live, add a question about crowds ("Why do I see fewer people in a big crowd?") to
+      `SUPPORT.md` and rebuild the website.

@@ -36,3 +36,12 @@ Search demand for this app is "offline messaging" and "Bluetooth chat" shaped, n
 offline messenger, Bluetooth chat app, chat without internet, mesh messaging, festival / hiking / camping chat,
 walkie-talkie app. Keep the same words as the App Store keyword field in `STORE_LISTING.md`, so the site and the listing
 reinforce each other.
+
+## Status 30 Nov 2026
+
+- chat.nearsend.app has the App Store link, a blog with six guides (message without internet, festival, plane, power
+  outage, hiking, how Bluetooth mesh works) with FAQ and article structured data, and a sitemap.
+- The sitemap is submitted to Google Search Console and Bing Webmaster Tools; indexing was requested for the home page,
+  the blog and five articles (the sixth hit Google's daily limit).
+- App Store 1.0.1 metadata was rewritten for search (`STORE_LISTING.md`).
+- Still open from the list above: the nearsend.app side (a `/chat` page and links from nearsend.app to chat.nearsend.app).

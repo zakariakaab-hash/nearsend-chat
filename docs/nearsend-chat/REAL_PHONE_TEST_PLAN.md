@@ -1,10 +1,10 @@
 # Real-phone test plan
 
 Goal: find out what really works over Bluetooth. Fill in the **Result** column as you go and keep the numbers. Until a row
-says PASS on real devices, it is not verified. Updated 29 Nov 2026 for **iOS 1.0.1 build 20**.
+says PASS on real devices, it is not verified. Updated 30 Nov 2026 for **iOS 1.0.1 build 23**.
 
 ## Devices
-- A and B: two iPhones with build 20 from TestFlight (different names on the You tab).
+- A and B: two iPhones with build 23 from TestFlight (different names on the You tab).
 - Optional C: a third iPhone for the relay tests (A and C out of each other's range, B in the middle).
 - Optional D: the Android tablet (SM-T500) with a debug build, for the iPhone↔Android rows. Note: Android does not reassemble
   write fragments yet (`PROTOCOL.md` section 2), so photos and voice notes **from** an iPhone **to** Android are expected to fail. Android also does not
@@ -51,7 +51,7 @@ Simulators → Open Console (filter `app.nearsend.chat`).
 Put the table in a dated file. Fix only what failed, in this order: discovery, delivery (texts, then photos and voice),
 interoperability, then battery.
 
-## Crowds (build 21)
+## Crowds (build 21 and later)
 
 The crowd rules (PROTOCOL.md section 14) are proven in the simulator only for routing. The Bluetooth half needs phones.
 
@@ -65,3 +65,11 @@ The crowd rules (PROTOCOL.md section 14) are proven in the simulator only for ro
    messaged.
 5. **Smooth screens.** With 9 or more phones, scrolling chats and the radar stay smooth (Bluetooth still runs on the main
    thread; note any stutter).
+
+## Build 23 checks
+
+1. **Radar alone.** With no other phone around, the radar rings are centred in their card.
+2. **Identity survives a locked restart.** Note your fingerprint (You tab, My code). Restart the iPhone and do not unlock it for
+   a minute, then unlock and open the app: the fingerprint is the same and your chats are there.
+3. **Signed SOS.** Verify each other by QR, then send an SOS from B: A shows it with a check. From a phone not verified it
+   shows without the check.

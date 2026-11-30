@@ -12,7 +12,7 @@ What is still needed before real people can install the apps. Items marked **(yo
 1. Apple Developer Program (team `HW9XRXBJZA`): done. Xcode must be signed in (Xcode → Settings → Accounts); an upload that
    fails with "No Accounts with App Store Connect Access" means the sign-in expired. **(you)**
 2. Raise the build number in **both** `NearsendChatiOS/project.yml` (`CURRENT_PROJECT_VERSION`) and
-   `NearsendChat.xcodeproj/project.pbxproj` (two lines), because the project file is also edited by hand. The last upload was **build 20** (version 1.0.1).
+   `NearsendChat.xcodeproj/project.pbxproj` (two lines), because the project file is also edited by hand. The last upload was **build 23** (version 1.0.1, submitted for review 30 Nov 2026).
 3. Run the tests (they must print `ALL PASSED`, 106 checks):
    `swiftc -o /tmp/proto Sources/Models/Models.swift Sources/Mesh/MeshCrypto.swift Sources/Mesh/Framing.swift Sources/Mesh/NLog.swift Sources/Mesh/MeshRouter.swift Tests/main.swift && /tmp/proto`
 4. Archive and upload from `NearsendChatiOS/` (or Product → Archive → Distribute App in Xcode):
@@ -25,7 +25,8 @@ What is still needed before real people can install the apps. Items marked **(yo
    `upload.plist`: `method` = `app-store-connect`, `destination` = `upload`, `teamID` = `HW9XRXBJZA`, `signingStyle` = `automatic`,
    `manageAppVersionAndBuildNumber` = false. Apple processes the build in 15 to 30 minutes and sends an email.
 5. In App Store Connect, version page → Build: remove the old build (minus button), Add Build, pick the new one, Save.
-6. App Store listing: name, subtitle, description, privacy policy URL, age rating, screenshots (`screenshots/final/`, made with `screenshots/compose.py`: 1320×2868 iPhone and 2064×2752 iPad, Airplane Mode status bar), and "What's New" for updates (`docs/nearsend-chat/WHATS_NEW_1.0.1.md`).
+6. App Store listing: name, subtitle, description, privacy policy URL, age rating, screenshots (1.0.1: `screenshots/upload-1.0.1/`, 1206×2622 iPhone and 2064×2752 iPad JPGs made from
+   `screenshots/final-1.0.1-v2/` by `screenshots/compose3.py`; raw captures with the Airplane Mode status bar in `screenshots/raw/`), and "What's New" for updates (`docs/nearsend-chat/WHATS_NEW_1.0.1.md`).
 7. **App Review notes** (`APP_REVIEW_NOTES.md`): explain that the app needs two physical devices to demonstrate Bluetooth, and why it declares the `bluetooth-central` and `bluetooth-peripheral` background modes (receive messages while the screen is off). Provide a short demo video. State restoration (`bluetooth-central`/`bluetooth-peripheral` plus restore identifiers) is the reason for the background modes. Reviewers cannot test Bluetooth alone — expect questions.
 8. Privacy "nutrition label": *Data not collected*.
 

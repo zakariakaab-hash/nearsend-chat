@@ -3,16 +3,19 @@
 Started 18 Nov 2026, updated 30 Nov 2026. Work for later: `TODO.md`. Status words: **DONE**, **TODO-ME** (Claude can do it), **TODO-YOU** (needs your
 Apple account, a decision or real phones).
 
-## Where it stands (29 Nov 2026)
+## Where it stands (30 Nov 2026)
 
-- App Store Connect: app **Nearsend Chat** (Apple ID 6839386595, bundle id `app.nearsend.chat`).
+- App Store Connect: app **Nearsend Chat**, store name from 1.0.1 **Nearsend: Offline Messenger** (Apple ID 6839386595, bundle id `app.nearsend.chat`).
 - **Version 1.0, build 12: approved and live on the App Store (30 Nov 2026):**
   https://apps.apple.com/app/nearsend-chat/id6839386595
-- **Version 1.0.1, build 20: uploaded to TestFlight**, not yet a version in App Store Connect. It adds photos, voice
+- **Version 1.0.1, build 23: submitted for review on 30 Nov 2026** ("Waiting for Review", released automatically when
+  approved). Name, subtitle, keywords and description from `STORE_LISTING.md` ("search-friendly version"); 16 new pictures
+  from `screenshots/upload-1.0.1/` (iPhone in hand, clean pages, made by `screenshots/compose3.py`). It adds photos, voice
   messages and documents in groups, Camera and Document in the + sheet, the offensive-word filter, the community-rules
   line in onboarding, Report and Block on profiles, iOS-style permission alerts and iOS's own Bluetooth-off alert.
-  "What's New" in 12 languages: `WHATS_NEW_1.0.1.md`. New screenshots: `screenshots/final/` (8 iPhone, 8 iPad).
-- **Not yet done:** a test of build 20 on two real iPhones (`REAL_PHONE_TEST_PLAN.md`).
+  Build 21 to 23 add signed SOS and public messages, crowd handling, the radar centring fix and Keychain safety fixes.
+  "What's New" (English listing): `WHATS_NEW_1.0.1.md`.
+- **Not yet done:** a test of build 23 on two or more real iPhones (`REAL_PHONE_TEST_PLAN.md`).
 
 ## A. Accounts and tooling
 | Item | Status | Notes |
@@ -34,17 +37,16 @@ Apple account, a decision or real phones).
 | Privacy policy and support pages | DONE | https://chat.nearsend.app/privacy/ and /support/, built from `PRIVACY.md` / `SUPPORT.md` (`python3 scripts/build_chat_web_pages.py`), deployed to the Cloudflare Pages project "nearsend-chat" (`npx wrangler pages deploy website/chat --project-name nearsend-chat --branch main`). Re-uploaded 28 Nov 2026 |
 | Privacy label | DONE | Data not collected; `PrivacyInfo.xcprivacy` |
 | Export compliance | DONE | `ITSAppUsesNonExemptEncryption = false` (CryptoKit only), answered 25 Nov 2026 |
-| Real-phone test | **TODO-YOU** | `REAL_PHONE_TEST_PLAN.md`, with build 21 from TestFlight |
+| Real-phone test | **TODO-YOU** | `REAL_PHONE_TEST_PLAN.md`, with build 23 from TestFlight |
 | Demo video for the review notes | DONE | Attached to 1.0 in App Store Connect; script in `APP_REVIEW_NOTES.md` section 2 |
 | Support inbox | DONE | nearsend.app forwards mail (Spaceship email forwarding) |
 
 ## C. Order of work from here
 1. DONE: 1.0 approved and live (30 Nov 2026). Update the website's "Coming soon" to the App Store link.
-2. TODO-YOU: install build 21 from TestFlight on two iPhones and run `REAL_PHONE_TEST_PLAN.md`.
-3. TODO-ME: fix whatever fails and upload a new build.
-4. TODO-YOU: create version 1.0.1, pick the tested build, upload the screenshots from `screenshots/final-1.0.1/`, paste
-   "What's New" (`WHATS_NEW_1.0.1.md`) and the review notes (`APP_REVIEW_NOTES.md`), keep the demo video, Add for Review.
+2. DONE: version 1.0.1 with build 23 submitted for review (30 Nov 2026).
+3. TODO-YOU: install build 23 from TestFlight on two or more iPhones and run `REAL_PHONE_TEST_PLAN.md`.
+4. TODO-ME: fix whatever fails in the next version. Later work: `TODO.md`.
 
-Honest status: the tests pass (106 checks) and every screen has been checked in the simulator, but nothing after build 10
+Honest status: the tests pass (133 checks) and every screen has been checked in the simulator, but nothing after build 10
 has run on real phones, and the encryption has not been reviewed by a specialist. The next privacy step (a Bluetooth ID
 that changes over time) is planned in `PRIVACY_PLAN_1.1.md`.

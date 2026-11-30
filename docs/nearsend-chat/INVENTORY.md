@@ -6,7 +6,7 @@ two real phones yet, so no Bluetooth item can be called verified in the field.**
 
 ## Update 29 Nov 2026 (iOS)
 
-Version 1.0 (build 12) is in App Review; 1.0.1 (build 19) is on TestFlight. New on iPhone since build 10: photos, voice
+Version 1.0 (build 12) is live on the App Store; 1.0.1 (build 23) is submitted for review (30 Nov 2026). New on iPhone since build 10: photos, voice
 notes and documents in groups (B and E improved: one sealed copy per member, documents up to 60 KB), an on-device
 offensive-word filter, community rules in onboarding, Report and Block on every profile, chats kept out of backups.
 Android has not changed. Next privacy step: `PRIVACY_PLAN_1.1.md`.

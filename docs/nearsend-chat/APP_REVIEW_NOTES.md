@@ -1,6 +1,6 @@
 # Nearsend Chat — App Store Connect answers and App Review notes
 
-Written 21 Nov 2026 for the first iOS submission, updated 29 Nov 2026 for version 1.0.1 build 20 (bundle id `app.nearsend.chat`).
+Written 21 Nov 2026 for the first iOS submission, updated 30 Nov 2026: version 1.0.1 build 23 was submitted with these notes (bundle id `app.nearsend.chat`).
 Everything here is a draft for you to check; questions marked **YOU DECIDE** are yours to answer.
 
 ## 1. App Review notes (paste into "Notes" under App Review Information)
@@ -113,13 +113,13 @@ Chat with strangers usually leads to a teen rating rather than 4+.
   (secondary: Utilities). Keywords, promotional text and description: `STORE_LISTING.md`.
 - **Copyright:** 2026 Nearsend (changed 28 Nov 2026 so the copyright line does not show a personal name).
 - **Price:** Free.
-- **Screenshots:** 1.0 uses `NearsendChatiOS/appstore-screenshots/`. For 1.0.1 use `screenshots/final/` (8 iPhone 6.9-inch,
-  8 iPad 13-inch, Airplane Mode status bar). They show the app's demo data from the simulator; the people are sample names.
+- **Screenshots:** 1.0 used `NearsendChatiOS/appstore-screenshots/`. 1.0.1 uses `screenshots/upload-1.0.1/` (8 iPhone,
+  8 iPad 13-inch, Airplane Mode status bar; two iPhone pictures put the real app screen into a photo of a hand). They show the app's demo data from the simulator; the people are sample names.
 - **Sign-in required:** No (there are no accounts).
 
 ## 8. Known risks for review
 
 - **One-device testing** (guideline 2.1): if the reviewer cannot test with two devices they may reject or ask
   questions. The notes and video above are the answer; reply in App Store Connect if asked.
-- **Build 20 is not tested on real phones yet.** Texts worked between two iPhones on earlier builds; run `REAL_PHONE_TEST_PLAN.md` with build 20 before submitting.
+- **Build 23 is not tested on real phones yet.** Texts worked between two iPhones on earlier builds; run `REAL_PHONE_TEST_PLAN.md` with build 23.
 - **Bitchat fork:** the app is a GPL-3.0 fork. Keep the source public (it is) and do not use the Bitchat name or icon.

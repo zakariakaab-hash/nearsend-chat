@@ -1,6 +1,7 @@
-# What's New in version 1.0.1 (build 21)
+# What's New in version 1.0.1 (build 23)
 
-Paste each block into App Store Connect › 1.0.1 › the language › "What's New in This Version".
+Paste each block into App Store Connect › 1.0.1 › the language › "What's New in This Version". The listing has only English
+(U.S.) so far, so only the English block was entered (30 Nov 2026); the others are ready if more languages are added.
 Names in the app (You › Privacy, Move to another phone) match the app's own translations.
 
 ## English (en)
