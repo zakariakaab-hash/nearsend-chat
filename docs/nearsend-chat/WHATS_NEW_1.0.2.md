@@ -8,6 +8,8 @@ Not built or submitted yet. Translate into the 12 languages before submitting (s
 • New switch in You › Notifications to show or hide the Nearby channel
 • More private: your private messages no longer carry your name, and new installs show you to strangers as "Nearsend user" (change it in You › Privacy)
 • Nobody around yet? A new card helps you invite your crew with a QR code or a link
+• Not finding anyone? A new connection check shows what is working and what to try
+• If you swipe the app away, it tells you that messages will wait until you open it again
 • Pages fit better at the largest text sizes
 • Small fixes and improvements
 ```

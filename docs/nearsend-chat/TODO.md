@@ -52,6 +52,12 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 - [x] 1.0.2: rating prompt after the 3rd and 25th message that reaches a friend (iOS decides if it shows).
 - [x] 1.0.2: "Invite your crew" card under the radar when nobody is in range (design A), opens the QR and Share link.
 - [ ] Crashes: check Xcode Organizer after each release (no in-app reporting, no servers).
+- [x] 1.0.2 (from competitor reviews): Connection check sheet ("Not finding anyone?") with a live checklist and tips.
+- [x] 1.0.2 (from competitor reviews): "Nearsend is closed" notification when the app is swiped away (best effort;
+      iOS does not always give the app that moment). YOU: check it on a real phone with notifications on.
+- [ ] 1.1: Find my friend compass (most requested feature in competitor reviews); needs an outdoor test with 2 phones.
+- [ ] Store text: say plainly what competitors are criticised for and Nearsend avoids: no account, no ads, messages
+      kept 24 hours until delivered, Save pictures.
 
 ## Later: Android
 

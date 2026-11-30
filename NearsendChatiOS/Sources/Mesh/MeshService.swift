@@ -6,6 +6,7 @@ import CoreLocation
 import Foundation
 import SwiftUI
 import UIKit
+import UserNotifications
 
 private struct SavedState: Codable {
     var nickname: String
@@ -38,6 +39,14 @@ final class ChatStore: ObservableObject {
         }
     }
     @Published var bluetoothState = "starting"   // starting | ready | off | unauthorized | unsupported
+    /// For the connection check: is this phone advertising (visible) and scanning (looking)? The demo data says yes.
+    var radioVisible: Bool { simulated || transport?.advertising == true }
+    var radioLooking: Bool { simulated || transport?.scanning == true }
+    /// "Check again" in the connection check: stop and start Bluetooth, which also starts a fresh scan.
+    func restartRadio() {
+        guard !simulated, meshActive else { return }
+        transport?.stop(); transport?.start()
+    }
     @Published private(set) var myFingerprint = "A3F1 9C02 7BD4 E58A\n11C0 4F6E 92AB 3D77"
     @Published private(set) var verified: Set<String> = []
     @Published private(set) var blocked: Set<String> = []      // peer ids: everything new from them is dropped
@@ -184,6 +193,12 @@ final class ChatStore: ObservableObject {
         for name in [UIApplication.didEnterBackgroundNotification, UIApplication.willTerminateNotification] {
             NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in Task { @MainActor in self?.saveNow() } }
         }
+        // Swiped away: iOS stops the app and no messages arrive until it is opened again (the most common complaint
+        // about offline messengers). Say so once. iOS does not always give the app this moment, so it is best effort.
+        NotificationCenter.default.addObserver(forName: UIApplication.willTerminateNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.warnClosed() }
+        }
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ["closed"])   // open again: no longer true
     }
 
     /// Debug builds launched with `-storeScreenshots YES`: the simulator's demo data shows the labels a real phone would,
@@ -321,6 +336,19 @@ final class ChatStore: ObservableObject {
         // Bluetooth starts again only from the onboarding's last page (Continue on the name page), as on a first launch,
         // so iOS does not ask about Bluetooth while page 1 is showing.
         if simulated { seed() }
+    }
+
+    private func warnClosed() {
+        #if DEBUG
+        let demo = UserDefaults.standard.bool(forKey: "closedWarningDemo")   // simulator check: -closedWarningDemo YES
+        #else
+        let demo = false
+        #endif
+        guard !simulated || demo, meshActive, UserDefaults.standard.bool(forKey: "onboarded") else { return }
+        let c = UNMutableNotificationContent()
+        c.title = localized("Nearsend is closed")
+        c.body = localized("You won't get messages until you open it again. Leave it in the background instead of swiping it away.")
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "closed", content: c, trigger: nil))
     }
 
     // MARK: conversations

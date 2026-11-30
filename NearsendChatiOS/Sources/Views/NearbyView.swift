@@ -5,6 +5,7 @@ struct NearbyView: View {
     @State private var chat: Peer?
     @State private var newPost = false
     @State private var invite = false
+    @State private var checkConnection = false
     @State private var ask: PermissionAsk?
     @ObservedObject private var power = PowerMode.shared
     @State private var batteryPercent: Int?   // set when the battery is low and Battery saver is off
@@ -53,6 +54,7 @@ struct NearbyView: View {
                 batteryPercent = PowerMode.batteryLow ? PowerMode.batteryPercent : nil
             }
             .sheet(isPresented: $newPost) { NewPostSheet().environmentObject(store) }
+            .sheet(isPresented: $checkConnection) { ConnectionCheckSheet().environmentObject(store) }
             // Off: our sheet says how to switch it on in Control Center (iOS's own alert was confusing, and apps cannot
             // switch Bluetooth on). Not allowed: our page in Settings has the switch.
             .permissionDialog(item: $ask, onPrimary: { a in if a == .bluetoothDenied { SystemSettings.open() } })
@@ -185,6 +187,10 @@ struct NearbyView: View {
                 }.buttonStyle(.plain)
                 Text("People show up on the radar when they are about 10 to 50 metres away.")
                     .font(.caption).foregroundStyle(Theme.inkSecondary)
+                Button { checkConnection = true } label: {
+                    Label("Not finding anyone? Check the connection", systemImage: "stethoscope").font(.footnote.weight(.semibold))
+                        .foregroundStyle(Theme.link).frame(minHeight: 44)
+                }.buttonStyle(.plain)
             }.frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -349,4 +355,68 @@ struct RadarView: View {
     static let emptyRadar = false
     #endif
     private var sweeping: Bool { scenePhase == .active && !reduceMotion && !power.lowPower }
+}
+
+/// "Not finding anyone?": a live checklist of what has to be true for two phones to find each other, and what to try.
+/// The most common complaint about offline messengers is "it doesn't find my friend even side by side".
+struct ConnectionCheckSheet: View {
+    @EnvironmentObject var store: ChatStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var secs = 0
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                let on = store.simulated || store.bluetoothState == "ready"
+                let found = RadarView.emptyRadar ? 0 : store.peers.count
+                List {
+                    Section {
+                        check(on, on ? "Bluetooth is on" : "Bluetooth is off")
+                        check(on && store.radioVisible, "Your phone is visible to others")
+                        check(on && store.radioLooking, "Looking for phones")
+                        if found == 1 { check(true, "1 phone found") }
+                        else if found > 1 { check(true, "\(found) phones found") }
+                        else { check(false, "No Nearsend phone found yet (\(secs) s)") }
+                    }
+                    Section {
+                        tip("1.circle", "Open Nearsend on both phones and keep it on screen for a minute.")
+                        tip("2.circle", "Hold the phones about 1 metre apart.")
+                        tip("3.circle", "Airplane mode is fine, but keep Bluetooth on.")
+                        tip("4.circle", "Your friend needs Nearsend too. Other apps can't see you.")
+                    } header: { Text("Try this") }
+                    Section {
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            store.restartRadio(); secs = 0
+                        } label: { Label("Check again", systemImage: "arrow.clockwise") }
+                    }
+                }
+            }
+            // A plain one-second tick with no animation; each tick also reads the radio state again.
+            .task {
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(1))
+                    var t = Transaction(); t.disablesAnimations = true
+                    withTransaction(t) { secs += 1 }
+                }
+            }
+            .navigationTitle("Connection check")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+        .presentationDetents([.medium, .large])
+        .presentationBackground(Color(uiColor: .systemGroupedBackground))   // solid: the blue button behind must not show through
+    }
+
+    private func check(_ ok: Bool, _ title: LocalizedStringKey) -> some View {
+        Label { Text(title) } icon: {
+            Image(systemName: ok ? "checkmark.circle.fill" : "xmark.circle.fill").foregroundStyle(ok ? Theme.secure : Color.red)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(Text(LocalizedStringKey(ok ? "Done" : "Not yet")))
+    }
+
+    private func tip(_ icon: String, _ text: LocalizedStringKey) -> some View {
+        Label { Text(text) } icon: { Image(systemName: icon).foregroundStyle(Theme.actionBlue) }
+    }
 }

@@ -108,7 +108,8 @@ final class BLETransport: NSObject {
     private var saving: Bool {
         saver || ProcessInfo.processInfo.isLowPowerModeEnabled || MainActor.assumeIsolated { PowerMode.batteryLow }
     }
-    private var scanning = false
+    private(set) var scanning = false
+    private(set) var advertising = false   // the connection check shows "Your phone is visible to others"
 
     /// While saving and already connected to someone, scan 3 s out of every 9 s. With no one connected, scan all the
     /// time, so a phone that comes close is found as quickly as without the saver.
@@ -139,7 +140,7 @@ final class BLETransport: NSObject {
         for id in subscribers.keys { onLost?("in:\(id.uuidString)") }
         subscribers.removeAll(); notifySeq.removeAll(); inRx.removeAll()
         outgoing.forEach { $0.done(false) }; outgoing.removeAll()
-        peripheralManager?.stopAdvertising()
+        peripheralManager?.stopAdvertising(); advertising = false
         peripheralManager?.removeAllServices()
         central = nil; peripheralManager = nil; notifyCharacteristic = nil
     }
@@ -376,8 +377,8 @@ extension BLETransport: CBPeripheralManagerDelegate {
 
     func peripheralManagerDidUpdateState(_ pm: CBPeripheralManager) {
         NLog.i("ble", "peripheral state: \(pm.state == .poweredOn ? "ready" : "not ready")")
-        guard pm.state == .poweredOn else { return }
-        pm.stopAdvertising(); pm.removeAllServices()
+        guard pm.state == .poweredOn else { advertising = false; return }
+        pm.stopAdvertising(); advertising = false; pm.removeAllServices()
         addService()
     }
 
@@ -387,6 +388,7 @@ extension BLETransport: CBPeripheralManagerDelegate {
     }
 
     func peripheralManagerDidStartAdvertising(_ pm: CBPeripheralManager, error: Error?) {
+        advertising = error == nil
         if let error { NLog.i("ble", "advertising FAILED: \(error.localizedDescription)") } else { NLog.i("ble", "advertising started") }
     }
 
