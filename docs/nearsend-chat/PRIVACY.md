@@ -44,7 +44,8 @@ Bluetooth is a broadcast medium, so people near you can see some things:
 
 - That your phone runs Nearsend Chat, your **nickname**, your **picture** (an emoji and a colour you choose), your random device id and your **public key**.
   On iPhone, **Hide me from strangers** (You → Privacy) shows "Nearsend user" and no picture instead; people you already chat
-  with still see your name.
+  with still see your name. It is on by default for new installs. Your name is not attached to your private messages,
+  photos or voice notes.
 - **Photos, voice notes and documents** go only to the people in that chat (one contact, or each member of a group), each
   end-to-end encrypted, when that person is in direct Bluetooth range. In a group, each copy says which group it belongs to
   (a random group id). The app shrinks photos and removes camera metadata (including the GPS position) before sending.

@@ -114,10 +114,18 @@ final class ChatStore: ObservableObject {
     }
     /// On: the name and picture we announce to everyone nearby are replaced by `hiddenName`. People who already have
     /// a chat with us keep seeing the name they know (this build and later); a contact code still carries the real name.
-    @Published var hideFromStrangers = UserDefaults.standard.bool(forKey: "hideMe") {
+    @Published var hideFromStrangers = ChatStore.initialHideMe() {
         didSet { UserDefaults.standard.set(hideFromStrangers, forKey: "hideMe"); applyNickname() }
     }
     static let hiddenName = "Nearsend user"
+    /// New installs hide from strangers by default; people who already used the app keep the setting they had (off).
+    private static func initialHideMe() -> Bool {
+        let d = UserDefaults.standard
+        if let v = d.object(forKey: "hideMe") as? Bool { return v }
+        let v = !d.bool(forKey: "onboarded")
+        d.set(v, forKey: "hideMe")
+        return v
+    }
     private var announcedName: String { hideFromStrangers ? Self.hiddenName : nickname }
     /// A notification when someone we chat with comes back in range after 30 minutes away (at most every 2 hours each).
     @Published var friendNearbyAlerts: Bool = UserDefaults.standard.object(forKey: "friendNearby") as? Bool ?? true {
@@ -278,7 +286,7 @@ final class ChatStore: ObservableObject {
         let d = UserDefaults.standard
         ["nickname", "deviceID", "onboarded", "tab", "relay", "receipts", "hidePreviews", "autoDelete", "avatar", "announcements", "avatarChosen",
          "strangers", "hideMe", "friendNearby", "lastSeen", "appLock", "filterWords", "convTones"].forEach { d.removeObject(forKey: $0) }
-        strangers = .ask; hideFromStrangers = false; friendNearbyAlerts = true; lastSeen = [:]; friendAlertAt = [:]
+        strangers = .ask; hideFromStrangers = true; friendNearbyAlerts = true; lastSeen = [:]; friendAlertAt = [:]
         relayOthers = true; receipts = true; hidePreviews = false; autoDeleteDays = 0; myAvatar = nil; showAnnouncements = true; filterOffensive = true; conversationTones = true
         deviceID = UUID().uuidString; d.set(deviceID, forKey: "deviceID")
         verified = []; blocked = []; peers = []; conversations = []
@@ -561,9 +569,20 @@ final class ChatStore: ObservableObject {
         flushOutbox()
     }
 
-    private func receiveText(from: String, name: String, text: String, hops: Int, id: String) {
+    /// The sender's name: as announced nearby, else from the group's member list, else as saved in our chat with them.
+    /// Private packets no longer carry the name (PROTOCOL.md, "Names"), so `sent` is often "?".
+    private func senderName(_ from: String, sent: String, group: String? = nil, members: [Member]? = nil) -> String {
+        if let p = peers.first(where: { $0.id == from }) { return p.name }
+        if let m = members?.first(where: { $0.id == from }), !m.name.isEmpty { return m.name }
+        if let g = group, let i = index(g), let m = conversations[i].members?.first(where: { $0.id == from }) { return m.name }
+        if let i = index(from) { return conversations[i].peer.name }
+        return sent
+    }
+
+    private func receiveText(from: String, name sent: String, text: String, hops: Int, id: String) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), let request = strangerGate(from) else { return }
+        let name = senderName(from, sent: sent)
         let peer = peers.first { $0.id == from } ?? Peer(id: from, name: name, hops: hops, rssi: -80)
         ensureConversation(peer)
         guard let i = index(from), !conversations[i].messages.contains(where: { $0.id == id }) else { return }
@@ -847,7 +866,7 @@ final class ChatStore: ObservableObject {
            conversations[i].members?.contains(where: { $0.id == from }) == true {
             guard !conversations[i].messages.contains(where: { $0.id == photo }) else { return }
             guard (try? bytes.write(to: Self.photoURL(photo), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return }
-            let name = peers.first { $0.id == from }?.name ?? sent
+            let name = senderName(from, sent: sent, group: gid)
             var m = Message(id: photo, text: "", date: .now, mine: false, sender: name, photo: photo, senderID: from)
             if VoiceNote.looksLikeAudio(bytes) { m.voice = true } else if let doc = DocumentFile.unwrap(bytes) { m.file = doc.name }
             conversations[i].messages.append(m)
@@ -859,7 +878,7 @@ final class ChatStore: ObservableObject {
             return
         }
         guard let request = strangerGate(from) else { return }
-        let peer = peers.first { $0.id == from } ?? Peer(id: from, name: sent, hops: 1, rssi: -80)
+        let peer = peers.first { $0.id == from } ?? Peer(id: from, name: senderName(from, sent: sent), hops: 1, rssi: -80)
         ensureConversation(peer)
         guard let i = index(from), !conversations[i].messages.contains(where: { $0.id == photo }) else { return }
         if request { conversations[i].request = true }
@@ -1001,7 +1020,7 @@ final class ChatStore: ObservableObject {
     private func receiveGroup(from: String, name sent: String, group gid: String, groupName: String, members: [Member], text: String, hops: Int, id: String) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from), !leftGroups.contains(gid), members.contains(where: { $0.id == deviceID }) else { return }
-        let name = peers.first { $0.id == from }?.name ?? sent
+        let name = senderName(from, sent: sent, group: gid, members: members)
         if index(gid) == nil {
             // A new group from someone we have no chat with follows the strangers setting too.
             guard let request = strangerGate(from) else { return }

@@ -52,7 +52,7 @@ JSON object, optional fields omitted when absent.
 | `dst` | destination device id (`msg`, `ack`, `vfy`, `gm`); absent for broadcasts |
 | `ttl` | remaining hops; the sender starts at **5** |
 | `ts` | sender clock, ms since epoch (informational) |
-| `n` | sender nickname |
+| `n` | sender nickname: in `hi`, `ann`, `pub`, `post`, `sos`, `sosx` only. From build 22 (iPhone) and the matching Android version, `msg`, `gm`, `img` and `vfy` no longer carry it: receivers use the name from the sender's announcement, the group's member list or their saved chat. Older apps already fall back the same way. |
 | `pk` | `ann`: base64 public key |
 | `ct` | `msg`: base64 sealed text · `vfy`: base64 sealed one-time code (section 4) · `gm`: base64 sealed group JSON (section 5) |
 | `tx` | `pub`, `post`: plain text · `sos`: optional plain note |
@@ -266,6 +266,7 @@ A person's picture is an **emoji and a colour**, not an image: `"<emoji>|<colour
 - Phones that do not know `av` ignore it. Absent `av` means "no picture".
 - **Hide me from strangers (iPhone).** With this switch on, `ann`, `hi` and the identity characteristic carry the name
   `Nearsend user` and no `av`. Receivers that already have a chat with that id keep showing the name and picture they saved.
+  On by default for new installs from build 22; people who already used the app keep their setting.
   A contact code still carries the real name.
 
 
