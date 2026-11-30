@@ -22,7 +22,7 @@ struct NearbyView: View {
                         if showEmpty { emptyCard }
                         Card(padding: 12) {
                             VStack(spacing: 8) {
-                                RadarView(peers: store.peers).frame(height: 250)
+                                RadarView(peers: RadarView.emptyRadar ? [] : store.peers).frame(height: 250)
                                 legend
                                 Text("Rings show signal strength, not direction.")
                                     .font(.caption).foregroundStyle(Theme.inkSecondary).multilineTextAlignment(.center)
@@ -312,6 +312,9 @@ struct RadarView: View {
                     .animation(.easeInOut(duration: 0.6), value: item.peer.band)
                 }
             }
+            // Fill the whole space: a GeometryReader puts its content at the top left, so with nobody around (no
+            // `.position` markers to stretch it) the rings sat against the left edge of the card instead of the middle.
+            .frame(width: g.size.width, height: g.size.height)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Radar")
@@ -337,8 +340,11 @@ struct RadarView: View {
     /// Website picture (`-noSweep YES`, debug builds): the radar without its sweep, which the website animates itself.
     #if DEBUG
     private static let hideSweep = UserDefaults.standard.bool(forKey: "noSweep")
+    /// Simulator check (`-emptyRadar YES`, debug builds): the radar with nobody around.
+    static let emptyRadar = UserDefaults.standard.bool(forKey: "emptyRadar")
     #else
     private static let hideSweep = false
+    static let emptyRadar = false
     #endif
     private var sweeping: Bool { scenePhase == .active && !reduceMotion && !power.lowPower }
 }
