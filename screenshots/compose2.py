@@ -3,9 +3,10 @@
 buttons, glass sheen), a sky or night background with a network of phones, and an Anton headline with one highlighted
 word. Reuses airplane_mode() from compose.py for the status bar.
 
-usage: compose2.py <style: hero|tilt|night> <device: iphone|ipad> <raw.png> <out.png> <headline> <subline> [highlight] [callout]
+usage: compose2.py <style: hero|tilt|night> <device: iphone|ipad> <raw.png> <out.png> <headline> <subline> [highlight] [callout] [bubble_y]
   highlight: the word(s) of the headline drawn in the accent colour (default: the last word)
   callout:   short text for the floating bubble in the "tilt" style
+  bubble_y:  where the bubble sits, as a fraction of the device height (default 0.30)
 """
 import math
 import random
@@ -190,7 +191,7 @@ def bubble(text, W):
     return b
 
 
-def main(style, kind, raw, out, text, sub, highlight="", callout=""):
+def main(style, kind, raw, out, text, sub, highlight="", callout="", bubble_y="0.30"):
     W, H = SIZES[kind]
     canvas = background(style, W, H, seed=hash(raw) % 1000)
     top = headline(canvas, text, sub, highlight, W, H, kind, style) + int(H * 0.03)
@@ -207,7 +208,7 @@ def main(style, kind, raw, out, text, sub, highlight="", callout=""):
         canvas = shadowed(canvas, dev, x, top, int(W * 0.04))
         if callout:
             b = bubble(callout, W)
-            canvas.alpha_composite(b, (max(10, int(W * 0.05)), top + int(dev.height * 0.30)))
+            canvas.alpha_composite(b, (max(10, int(W * 0.05)), top + int(dev.height * float(bubble_y or 0.30))))
     else:  # night: straight device, fully visible, with a soft blue glow behind it
         sw = int(W * (0.72 if kind == "iphone" else 0.78))
         dev = device(shot, kind, sw)
