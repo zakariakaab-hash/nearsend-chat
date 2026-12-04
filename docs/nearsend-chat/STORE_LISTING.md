@@ -173,6 +173,8 @@ Nearsend Chat is free. Install it before you need it.
 
 ## App Store 1.0.2: proposal (30 Nov 2026, not entered yet)
 
+**Replaced on 4 Dec 2026** by `app-store-metadata.md`: the brand stays first ("Nearsend: Offline Messenger"), subtitle "Bluetooth chat, no internet".
+
 Data: Sonar, US App Store, 30 Nov 2026. "bluetooth chat" popularity 22, difficulty 11 (top result weak, top 3
 reachable); "offline messenger" 20 / 12; "walkie talkie" 58 / 59; "mesh chat" 8 / 34; "no internet chat" 5 / 5.
 Checked with a script: lengths, no word repeated across name, subtitle and keywords, no spaces after commas.
