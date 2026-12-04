@@ -39,6 +39,8 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 ## Next version (after 1.0.1)
 
 - [x] Build 24 (1.0.2) uploaded to App Store Connect, 30 Nov 2026.
+- [x] Build 25 (1.0.2) uploaded 4 Dec 2026: adds Sent/Delivered explanation, 3 missing translations, SOS pulse
+      respects Reduce Motion. Use build 25 for 1.0.2.
 - [ ] YOU: install build 24 from TestFlight on 2 phones: picture menu, Invite your crew, connection check, closed-app
       notice (swipe the app away with notifications on), Hide me on a fresh install.
 - [ ] After 1.0.1 is released: create version 1.0.2 in App Store Connect, add build 24, What's New in 12 languages
