@@ -49,3 +49,18 @@ Keine Werbung, keine Konten, kein Tracking und keine Server. Deine Chats bleiben
 
 Installiere die App, bevor du sie brauchst, und bitte deine Freunde, dasselbe zu tun.
 ```
+
+## What's New in 1.0.2 (974/4000)
+
+```
+• Halte ein Bild im Chat gedrückt, um zu Antworten, Privat zu antworten, Weiterzuleiten, zu Kopieren oder es in Fotos zu Sichern
+• Privat antworten: Antworte einer Person aus einer Gruppe oder dem Kanal in der Nähe in eurem privaten Chat
+• Neuer Schalter unter Du › Mitteilungen, um den Kanal in der Nähe ein- oder auszublenden
+• Mehr Privatsphäre: Deine privaten Nachrichten enthalten deinen Namen nicht mehr, und bei neuen Installationen sehen Fremde dich als „Nearsend user“ (änderbar unter Du › Privatsphäre)
+• Noch niemand da? Eine neue Karte hilft dir, deine Crew per QR-Code oder Link einzuladen
+• Niemand gefunden? Eine neue Verbindungsprüfung zeigt, was funktioniert und was du probieren kannst
+• Wischst du die App weg, sagt sie dir, dass Nachrichten warten, bis du sie wieder öffnest
+• Die Nachrichteninfo erklärt jetzt den Unterschied zwischen Gesendet und Zugestellt
+• Seiten passen besser bei den größten Textgrößen
+• Kleine Fehlerbehebungen und Verbesserungen
+```

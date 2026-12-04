@@ -515,6 +515,131 @@ Nearsend は Bluetooth でスマホからスマホへ直接メッセージを送
 
 必要になる前に入れておき、友だちにも入れてもらいましょう。""")
 
+# What's New for 1.0.2.
+WN = {
+"en-US": """• Long-press a picture in a chat to Reply, Reply privately, Forward, Copy or Save it to Photos
+• Reply privately: answer one person from a group or the Nearby channel in your private chat with them
+• New switch in You › Notifications to show or hide the Nearby channel
+• More private: your private messages no longer carry your name, and new installs show you to strangers as "Nearsend user" (change it in You › Privacy)
+• Nobody around yet? A new card helps you invite your crew with a QR code or a link
+• Not finding anyone? A new connection check shows what is working and what to try
+• If you swipe the app away, it tells you that messages will wait until you open it again
+• Message info now explains the difference between Sent and Delivered
+• Pages fit better at the largest text sizes
+• Small fixes and improvements""",
+"sv": """• Tryck länge på en bild i en chatt för att Svara, Svara privat, Vidarebefordra, Kopiera eller Spara den i Bilder
+• Svara privat: svara en person från en grupp eller Kanal i närheten i er privata chatt
+• Ny knapp under Du › Notiser för att visa eller dölja Kanal i närheten
+• Mer privat: dina privata meddelanden innehåller inte längre ditt namn, och nya installationer visar dig som "Nearsend user" för främlingar (ändra under Du › Integritet)
+• Ingen i närheten än? Ett nytt kort hjälper dig att bjuda in gänget med en QR-kod eller en länk
+• Hittar du ingen? En ny anslutningskontroll visar vad som fungerar och vad du kan prova
+• Om du sveper bort appen berättar den att meddelandena väntar tills du öppnar den igen
+• Meddelandeinfo förklarar nu skillnaden mellan Skickat och Levererat
+• Sidorna passar bättre med den största textstorleken
+• Små rättningar och förbättringar""",
+"es-ES": """• Mantén pulsada una imagen en un chat para Responder, Responder en privado, Reenviar, Copiar o Guardar en Fotos
+• Responder en privado: contesta a una persona de un grupo o del Canal cercano en vuestro chat privado
+• Nuevo interruptor en Tú › Notificaciones para mostrar u ocultar el Canal cercano
+• Más privado: tus mensajes privados ya no llevan tu nombre, y en instalaciones nuevas los desconocidos te ven como "Nearsend user" (cámbialo en Tú › Privacidad)
+• ¿Aún no hay nadie cerca? Una nueva tarjeta te ayuda a invitar a tu grupo con un código QR o un enlace
+• ¿No encuentras a nadie? Una nueva comprobación de conexión muestra qué funciona y qué probar
+• Si cierras la app deslizando, te avisa de que los mensajes esperarán hasta que la vuelvas a abrir
+• La información del mensaje explica ahora la diferencia entre Enviado y Entregado
+• Las pantallas se ven mejor con el tamaño de texto más grande
+• Pequeñas correcciones y mejoras""",
+"fr-FR": """• Appui long sur une image dans une discussion pour Répondre, Répondre en privé, Transférer, Copier ou l'Enregistrer dans Photos
+• Répondre en privé : répondez à une personne d'un groupe ou du Canal de proximité dans votre discussion privée
+• Nouvel interrupteur dans Moi › Notifications pour afficher ou masquer le Canal de proximité
+• Plus privé : vos messages privés ne contiennent plus votre nom, et les nouvelles installations vous montrent aux inconnus comme « Nearsend user » (modifiable dans Moi › Confidentialité)
+• Personne autour pour l'instant ? Une nouvelle carte vous aide à inviter votre bande avec un code QR ou un lien
+• Vous ne trouvez personne ? Une nouvelle vérification de connexion montre ce qui marche et quoi essayer
+• Si vous fermez l'app d'un geste, elle vous prévient que les messages attendront sa réouverture
+• Les infos du message expliquent maintenant la différence entre Envoyé et Remis
+• Les écrans s'adaptent mieux aux plus grandes tailles de texte
+• Petites corrections et améliorations""",
+"de-DE": """• Halte ein Bild im Chat gedrückt, um zu Antworten, Privat zu antworten, Weiterzuleiten, zu Kopieren oder es in Fotos zu Sichern
+• Privat antworten: Antworte einer Person aus einer Gruppe oder dem Kanal in der Nähe in eurem privaten Chat
+• Neuer Schalter unter Du › Mitteilungen, um den Kanal in der Nähe ein- oder auszublenden
+• Mehr Privatsphäre: Deine privaten Nachrichten enthalten deinen Namen nicht mehr, und bei neuen Installationen sehen Fremde dich als „Nearsend user“ (änderbar unter Du › Privatsphäre)
+• Noch niemand da? Eine neue Karte hilft dir, deine Crew per QR-Code oder Link einzuladen
+• Niemand gefunden? Eine neue Verbindungsprüfung zeigt, was funktioniert und was du probieren kannst
+• Wischst du die App weg, sagt sie dir, dass Nachrichten warten, bis du sie wieder öffnest
+• Die Nachrichteninfo erklärt jetzt den Unterschied zwischen Gesendet und Zugestellt
+• Seiten passen besser bei den größten Textgrößen
+• Kleine Fehlerbehebungen und Verbesserungen""",
+"pt-PT": """• Mantenha premida uma imagem numa conversa para Responder, Responder em privado, Reencaminhar, Copiar ou Guardar em Fotografias
+• Responder em privado: responda a uma pessoa de um grupo ou do Canal próximo na vossa conversa privada
+• Novo interruptor em Você › Notificações para mostrar ou ocultar o Canal próximo
+• Mais privado: as suas mensagens privadas já não levam o seu nome, e nas novas instalações os desconhecidos veem-no como "Nearsend user" (altere em Você › Privacidade)
+• Ainda ninguém por perto? Um novo cartão ajuda-o a convidar o seu grupo com um código QR ou uma ligação
+• Não encontra ninguém? Uma nova verificação da ligação mostra o que funciona e o que experimentar
+• Se fechar a app deslizando, ela avisa que as mensagens esperam até a voltar a abrir
+• As informações da mensagem explicam agora a diferença entre Enviado e Entregue
+• As páginas adaptam-se melhor aos maiores tamanhos de texto
+• Pequenas correções e melhorias""",
+"it": """• Tieni premuta un'immagine in una chat per Rispondere, Rispondere in privato, Inoltrarla, Copiarla o Salvarla in Foto
+• Rispondi in privato: rispondi a una persona di un gruppo o del Canale vicino nella vostra chat privata
+• Nuovo interruttore in Tu › Notifiche per mostrare o nascondere il Canale vicino
+• Più privacy: i tuoi messaggi privati non contengono più il tuo nome e nelle nuove installazioni gli sconosciuti ti vedono come "Nearsend user" (modificabile in Tu › Privacy)
+• Ancora nessuno intorno? Una nuova scheda ti aiuta a invitare il tuo gruppo con un codice QR o un link
+• Non trovi nessuno? Un nuovo controllo della connessione mostra cosa funziona e cosa provare
+• Se chiudi l'app con uno scorrimento, ti avvisa che i messaggi aspetteranno finché non la riapri
+• Le info del messaggio spiegano ora la differenza tra Inviato e Consegnato
+• Le schermate si adattano meglio alle dimensioni del testo più grandi
+• Piccole correzioni e miglioramenti""",
+"ar-SA": """• اضغط مطوّلًا على صورة في المحادثة للرد أو الرد بشكل خاص أو إعادة التوجيه أو النسخ أو حفظها في الصور
+• الرد بشكل خاص: أجب شخصًا من مجموعة أو من قناة القريبين في محادثتكما الخاصة
+• مفتاح جديد في أنت › الإشعارات لإظهار قناة القريبين أو إخفائها
+• خصوصية أكبر: لم تعد رسائلك الخاصة تحمل اسمك، وفي التثبيتات الجديدة يراك الغرباء باسم "Nearsend user" (غيّر ذلك من أنت › الخصوصية)
+• لا أحد بالقرب بعد؟ بطاقة جديدة تساعدك على دعوة مجموعتك برمز QR أو برابط
+• لا تجد أحدًا؟ فحص اتصال جديد يوضح ما يعمل وما يمكنك تجربته
+• إذا أغلقت التطبيق بالسحب، يخبرك أن الرسائل ستنتظر حتى تفتحه مجددًا
+• توضّح معلومات الرسالة الآن الفرق بين «تم الإرسال» و«تم التسليم»
+• تتلاءم الصفحات أفضل مع أكبر أحجام النص
+• إصلاحات وتحسينات صغيرة""",
+"tr": """• Bir sohbette resme uzun bas: Yanıtla, Özelden yanıtla, İlet, Kopyala ya da Fotoğraflar'a Kaydet
+• Özelden yanıtla: bir gruptan ya da Yakındaki kanaldan birine özel sohbetinizde yanıt ver
+• Yakındaki kanalı göstermek ya da gizlemek için Sen › Bildirimler'de yeni bir anahtar
+• Daha gizli: özel mesajların artık adını taşımıyor ve yeni kurulumlarda yabancılar seni "Nearsend user" olarak görüyor (Sen › Gizlilik'ten değiştir)
+• Henüz kimse yok mu? Yeni bir kart, ekibini QR kod ya da bağlantıyla davet etmene yardım ediyor
+• Kimseyi bulamıyor musun? Yeni bağlantı kontrolü neyin çalıştığını ve neyi deneyebileceğini gösteriyor
+• Uygulamayı kaydırıp kapatırsan, mesajların sen yeniden açana kadar bekleyeceğini söylüyor
+• Mesaj bilgisi artık Gönderildi ile Teslim edildi arasındaki farkı açıklıyor
+• Sayfalar en büyük yazı boyutlarına daha iyi uyuyor
+• Küçük düzeltmeler ve iyileştirmeler""",
+"ru": """• Долгое нажатие на фото в чате: Ответить, Ответить лично, Переслать, Копировать или Сохранить в Фото
+• Ответить лично: ответьте человеку из группы или Канала рядом в вашем личном чате
+• Новый переключатель в Профиль › Уведомления, чтобы показать или скрыть Канал рядом
+• Больше приватности: личные сообщения больше не содержат вашего имени, а после новой установки незнакомые видят вас как «Nearsend user» (меняется в Профиль › Конфиденциальность)
+• Рядом пока никого? Новая карточка поможет пригласить своих по QR-коду или ссылке
+• Никого не видно? Новая проверка соединения показывает, что работает и что попробовать
+• Если смахнуть приложение, оно предупредит, что сообщения подождут, пока вы его не откроете
+• В сведениях о сообщении теперь объяснена разница между «Отправлено» и «Доставлено»
+• Экраны лучше выглядят при самом крупном тексте
+• Небольшие исправления и улучшения""",
+"zh-Hans": """• 在聊天中长按图片，可以回复、私下回复、转发、复制或保存到照片
+• 私下回复：在你们的私聊中回复群组或附近频道里的某个人
+• 在“我的 › 通知”中新增开关，可显示或隐藏附近频道
+• 更加私密：私信不再附带你的名字，新安装时陌生人看到的是“Nearsend user”（可在“我的 › 隐私”中更改）
+• 附近还没有人？新的卡片帮你用二维码或链接邀请伙伴
+• 找不到任何人？新的连接检查会显示哪些正常、可以试试什么
+• 如果上滑关闭应用，它会提醒你消息会等到你再次打开时才收到
+• 消息信息现在会说明“已发送”和“已送达”的区别
+• 在最大字号下页面显示更好
+• 小修复和改进""",
+"ja": """• チャットの写真を長押しして、返信、個別に返信、転送、コピー、写真に保存ができます
+• 個別に返信：グループや近くのチャンネルの相手に、2人のチャットで返信できます
+• 自分 › 通知 に、近くのチャンネルを表示・非表示にするスイッチを追加
+• よりプライベートに：個別メッセージに名前が含まれなくなり、新しくインストールすると知らない人には「Nearsend user」と表示されます（自分 › プライバシーで変更可能）
+• まだ誰もいない？新しいカードから QR コードやリンクで仲間を招待できます
+• 誰も見つからない？新しい接続チェックで、動いているものと試すことを確認できます
+• アプリをスワイプで終了すると、次に開くまでメッセージは届かないことをお知らせします
+• メッセージ情報で「送信済み」と「配信済み」の違いを説明するようになりました
+• 最大の文字サイズでも画面が見やすくなりました
+• 細かな修正と改善""",
+}
+
+
 STOP = {"no", "with", "the", "a", "and", "of", "per", "via", "sin", "sans", "sem", "senza", "ohne", "utan", "ile", "без",
         "through", "через"}
 
@@ -535,6 +660,7 @@ def check(loc, m):
     if bad: errs.append(f"bad keyword tokens {bad}")
     if len(m["promo"]) > 170: errs.append(f"promo {len(m['promo'])} > 170")
     if len(m["desc"]) > 4000: errs.append(f"description {len(m['desc'])} > 4000")
+    if len(WN.get(loc, "")) == 0 or len(WN[loc]) > 4000: errs.append("What's New missing or over 4000")
     rep = (words(m["name"]) | words(m["subtitle"])) & set().union(*[words(t) for t in toks])
     rep -= {"nearsend"}
     if rep: errs.append(f"keyword repeats name or subtitle: {sorted(rep)}")
@@ -558,6 +684,7 @@ def main():
             f.write(f"| Name | {m['name']} | {len(m['name'])}/30 |\n| Subtitle | {m['subtitle']} | {len(m['subtitle'])}/30 |\n")
             f.write(f"| Keywords | `{m['keywords']}` | {kb}/100 bytes |\n| Promotional text | {m['promo']} | {len(m['promo'])}/170 |\n\n")
             f.write(f"## Description ({len(m['desc'])}/4000)\n\n```\n{m['desc']}\n```\n")
+            f.write(f"\n## What's New in 1.0.2 ({len(WN[loc])}/4000)\n\n```\n{WN[loc]}\n```\n")
     sys.exit(1 if failed else 0)
 
 

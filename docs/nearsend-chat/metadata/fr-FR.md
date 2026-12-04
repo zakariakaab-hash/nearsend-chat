@@ -49,3 +49,18 @@ Pas de publicité, pas de compte, pas de pistage, pas de serveur. Vos discussion
 
 Installez-la avant d'en avoir besoin, et demandez à vos amis d'en faire autant.
 ```
+
+## What's New in 1.0.2 (1021/4000)
+
+```
+• Appui long sur une image dans une discussion pour Répondre, Répondre en privé, Transférer, Copier ou l'Enregistrer dans Photos
+• Répondre en privé : répondez à une personne d'un groupe ou du Canal de proximité dans votre discussion privée
+• Nouvel interrupteur dans Moi › Notifications pour afficher ou masquer le Canal de proximité
+• Plus privé : vos messages privés ne contiennent plus votre nom, et les nouvelles installations vous montrent aux inconnus comme « Nearsend user » (modifiable dans Moi › Confidentialité)
+• Personne autour pour l'instant ? Une nouvelle carte vous aide à inviter votre bande avec un code QR ou un lien
+• Vous ne trouvez personne ? Une nouvelle vérification de connexion montre ce qui marche et quoi essayer
+• Si vous fermez l'app d'un geste, elle vous prévient que les messages attendront sa réouverture
+• Les infos du message expliquent maintenant la différence entre Envoyé et Remis
+• Les écrans s'adaptent mieux aux plus grandes tailles de texte
+• Petites corrections et améliorations
+```

@@ -49,3 +49,18 @@ Sin anuncios, sin cuentas, sin rastreo y sin servidores. Tus chats se quedan en 
 
 Instálala antes de necesitarla y pide a tus amigos que hagan lo mismo.
 ```
+
+## What's New in 1.0.2 (939/4000)
+
+```
+• Mantén pulsada una imagen en un chat para Responder, Responder en privado, Reenviar, Copiar o Guardar en Fotos
+• Responder en privado: contesta a una persona de un grupo o del Canal cercano en vuestro chat privado
+• Nuevo interruptor en Tú › Notificaciones para mostrar u ocultar el Canal cercano
+• Más privado: tus mensajes privados ya no llevan tu nombre, y en instalaciones nuevas los desconocidos te ven como "Nearsend user" (cámbialo en Tú › Privacidad)
+• ¿Aún no hay nadie cerca? Una nueva tarjeta te ayuda a invitar a tu grupo con un código QR o un enlace
+• ¿No encuentras a nadie? Una nueva comprobación de conexión muestra qué funciona y qué probar
+• Si cierras la app deslizando, te avisa de que los mensajes esperarán hasta que la vuelvas a abrir
+• La información del mensaje explica ahora la diferencia entre Enviado y Entregado
+• Las pantallas se ven mejor con el tamaño de texto más grande
+• Pequeñas correcciones y mejoras
+```

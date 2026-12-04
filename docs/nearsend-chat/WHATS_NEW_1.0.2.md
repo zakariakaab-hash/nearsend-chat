@@ -1,6 +1,6 @@
 # What's New in 1.0.2 (draft)
 
-Build 25 uploaded to App Store Connect on 4 Dec 2026 (TestFlight; build 24 on 30 Nov). Not submitted for review yet. Translate into the 12 languages before submitting (see WHATS_NEW_1.0.1.md for the pattern).
+Build 25 uploaded to App Store Connect on 4 Dec 2026 (TestFlight; build 24 on 30 Nov). Not submitted for review yet. All 12 languages: `metadata/<locale>.md` (from `scripts/store_metadata.py`).
 
 ```
 • Long-press a picture in a chat to Reply, Reply privately, Forward, Copy or Save it to Photos
@@ -10,6 +10,7 @@ Build 25 uploaded to App Store Connect on 4 Dec 2026 (TestFlight; build 24 on 30
 • Nobody around yet? A new card helps you invite your crew with a QR code or a link
 • Not finding anyone? A new connection check shows what is working and what to try
 • If you swipe the app away, it tells you that messages will wait until you open it again
+• Message info now explains the difference between Sent and Delivered
 • Pages fit better at the largest text sizes
 • Small fixes and improvements
 ```

@@ -49,3 +49,18 @@ Ingen reklam, inga konton, ingen spårning och inga servrar. Dina chattar stanna
 
 Installera den innan du behöver den, och be dina vänner göra detsamma.
 ```
+
+## What's New in 1.0.2 (877/4000)
+
+```
+• Tryck länge på en bild i en chatt för att Svara, Svara privat, Vidarebefordra, Kopiera eller Spara den i Bilder
+• Svara privat: svara en person från en grupp eller Kanal i närheten i er privata chatt
+• Ny knapp under Du › Notiser för att visa eller dölja Kanal i närheten
+• Mer privat: dina privata meddelanden innehåller inte längre ditt namn, och nya installationer visar dig som "Nearsend user" för främlingar (ändra under Du › Integritet)
+• Ingen i närheten än? Ett nytt kort hjälper dig att bjuda in gänget med en QR-kod eller en länk
+• Hittar du ingen? En ny anslutningskontroll visar vad som fungerar och vad du kan prova
+• Om du sveper bort appen berättar den att meddelandena väntar tills du öppnar den igen
+• Meddelandeinfo förklarar nu skillnaden mellan Skickat och Levererat
+• Sidorna passar bättre med den största textstorleken
+• Små rättningar och förbättringar
+```

@@ -49,3 +49,18 @@ Reklam yok, hesap yok, takip yok, sunucu yok. Sohbetlerin telefonunda kalır. Ne
 
 İhtiyacın olmadan önce yükle, arkadaşlarından da aynısını yapmalarını iste.
 ```
+
+## What's New in 1.0.2 (887/4000)
+
+```
+• Bir sohbette resme uzun bas: Yanıtla, Özelden yanıtla, İlet, Kopyala ya da Fotoğraflar'a Kaydet
+• Özelden yanıtla: bir gruptan ya da Yakındaki kanaldan birine özel sohbetinizde yanıt ver
+• Yakındaki kanalı göstermek ya da gizlemek için Sen › Bildirimler'de yeni bir anahtar
+• Daha gizli: özel mesajların artık adını taşımıyor ve yeni kurulumlarda yabancılar seni "Nearsend user" olarak görüyor (Sen › Gizlilik'ten değiştir)
+• Henüz kimse yok mu? Yeni bir kart, ekibini QR kod ya da bağlantıyla davet etmene yardım ediyor
+• Kimseyi bulamıyor musun? Yeni bağlantı kontrolü neyin çalıştığını ve neyi deneyebileceğini gösteriyor
+• Uygulamayı kaydırıp kapatırsan, mesajların sen yeniden açana kadar bekleyeceğini söylüyor
+• Mesaj bilgisi artık Gönderildi ile Teslim edildi arasındaki farkı açıklıyor
+• Sayfalar en büyük yazı boyutlarına daha iyi uyuyor
+• Küçük düzeltmeler ve iyileştirmeler
+```
