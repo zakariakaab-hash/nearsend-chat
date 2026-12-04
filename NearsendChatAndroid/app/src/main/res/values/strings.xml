@@ -97,6 +97,9 @@
     <string name="add_verify_hint">Show this code to the person next to you, or scan theirs.</string>
     <string name="share_text">Share as text</string>
     <string name="paste_code">Paste a code</string>
+    <string name="my_code">My code</string>
+    <string name="scan_short">Scan</string>
+    <string name="or_paste_code">Or paste a code</string>
     <string name="text_code_note">A code sent as text doesn\'t verify: the contact stays unverified until you scan each other\'s QR codes in person.</string>
     <string name="share_message">Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code.</string>
     <string name="contact_added">Contact added</string>

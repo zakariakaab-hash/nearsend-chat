@@ -94,6 +94,9 @@
 "Show this code to the person next to you, or scan theirs." = "把这个码给身边的人看，或扫描对方的码。";
 "Share as text" = "以文本分享";
 "Paste a code" = "粘贴代码";
+"My code" = "我的代码";
+"Scan" = "扫描";
+"Or paste a code" = "或粘贴代码";
 "A code sent as text doesn't verify: the contact stays unverified until you scan each other's QR codes in person." = "以文本发送的代码不能验证：在你们当面互扫二维码之前，联系人保持未验证。";
 "Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code." = "在 Nearsend Chat 加我：复制整条消息，然后在聊天中点 添加或验证 › 粘贴代码。";
 "Contact added" = "已添加联系人";

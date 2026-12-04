@@ -96,6 +96,9 @@
     <string name="add_verify_hint">Покажите этот код человеку рядом или отсканируйте его код.</string>
     <string name="share_text">Отправить текстом</string>
     <string name="paste_code">Вставить код</string>
+    <string name="my_code">Мой код</string>
+    <string name="scan_short">Сканировать</string>
+    <string name="or_paste_code">Или вставьте код</string>
     <string name="text_code_note">Код, отправленный текстом, не подтверждает: контакт остаётся неподтверждённым, пока вы не отсканируете QR-коды друг друга лично.</string>
     <string name="share_message">Добавь меня в Nearsend Chat: скопируй всё сообщение, затем в Чатах нажми Добавить или подтвердить › Вставить код.</string>
     <string name="contact_added">Контакт добавлен</string>

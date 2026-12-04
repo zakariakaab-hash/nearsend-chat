@@ -96,6 +96,9 @@
     <string name="add_verify_hint">把这个码给身边的人看，或扫描对方的码。</string>
     <string name="share_text">以文本分享</string>
     <string name="paste_code">粘贴代码</string>
+    <string name="my_code">我的代码</string>
+    <string name="scan_short">扫描</string>
+    <string name="or_paste_code">或粘贴代码</string>
     <string name="text_code_note">以文本发送的代码不能验证：在你们当面互扫二维码之前，联系人保持未验证。</string>
     <string name="share_message">在 Nearsend Chat 加我：复制整条消息，然后在聊天中点 添加或验证 › 粘贴代码。</string>
     <string name="contact_added">已添加联系人</string>

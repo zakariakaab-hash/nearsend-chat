@@ -96,6 +96,9 @@
     <string name="add_verify_hint">Visa koden för personen bredvid dig, eller skanna deras.</string>
     <string name="share_text">Dela som text</string>
     <string name="paste_code">Klistra in en kod</string>
+    <string name="my_code">Min kod</string>
+    <string name="scan_short">Skanna</string>
+    <string name="or_paste_code">Eller klistra in en kod</string>
     <string name="text_code_note">En kod som skickas som text verifierar inte: kontakten förblir overifierad tills ni skannar varandras QR-koder på plats.</string>
     <string name="share_message">Lägg till mig i Nearsend Chat: kopiera hela meddelandet och tryck sedan på Lägg till eller verifiera › Klistra in en kod i Chattar.</string>
     <string name="contact_added">Kontakt tillagd</string>

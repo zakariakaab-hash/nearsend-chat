@@ -96,6 +96,9 @@
     <string name="add_verify_hint">このコードを隣の人に見せるか、相手のコードをスキャンしてください。</string>
     <string name="share_text">テキストで共有</string>
     <string name="paste_code">コードを貼り付け</string>
+    <string name="my_code">自分のコード</string>
+    <string name="scan_short">スキャン</string>
+    <string name="or_paste_code">またはコードを貼り付け</string>
     <string name="text_code_note">テキストで送ったコードでは確認されません。会って互いの QR コードをスキャンするまで未確認のままです。</string>
     <string name="share_message">Nearsend Chat で追加してね：このメッセージ全体をコピーし、チャットで 追加・確認 › コードを貼り付け をタップ。</string>
     <string name="contact_added">連絡先を追加しました</string>

@@ -94,6 +94,9 @@
 "Show this code to the person next to you, or scan theirs." = "اعرض هذا الرمز على الشخص بجانبك أو امسح رمزه.";
 "Share as text" = "مشاركة كنص";
 "Paste a code" = "لصق رمز";
+"My code" = "رمزي";
+"Scan" = "مسح";
+"Or paste a code" = "أو الصق رمزًا";
 "A code sent as text doesn't verify: the contact stays unverified until you scan each other's QR codes in person." = "الرمز المرسل كنص لا يتحقق: تبقى جهة الاتصال غير موثقة حتى تمسحا رمزي QR وجهًا لوجه.";
 "Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code." = "أضفني في Nearsend Chat: انسخ هذه الرسالة كاملة، ثم في الدردشات اضغط إضافة أو تحقق › لصق رمز.";
 "Contact added" = "تمت إضافة جهة الاتصال";

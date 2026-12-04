@@ -94,6 +94,9 @@
 "Show this code to the person next to you, or scan theirs." = "Show this code to the person next to you, or scan theirs.";
 "Share as text" = "Share as text";
 "Paste a code" = "Paste a code";
+"My code" = "My code";
+"Scan" = "Scan";
+"Or paste a code" = "Or paste a code";
 "A code sent as text doesn't verify: the contact stays unverified until you scan each other's QR codes in person." = "A code sent as text doesn't verify: the contact stays unverified until you scan each other's QR codes in person.";
 "Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code." = "Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code.";
 "Contact added" = "Contact added";

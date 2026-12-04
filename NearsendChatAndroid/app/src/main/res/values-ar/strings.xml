@@ -96,6 +96,9 @@
     <string name="add_verify_hint">اعرض هذا الرمز على الشخص بجانبك أو امسح رمزه.</string>
     <string name="share_text">مشاركة كنص</string>
     <string name="paste_code">لصق رمز</string>
+    <string name="my_code">رمزي</string>
+    <string name="scan_short">مسح</string>
+    <string name="or_paste_code">أو الصق رمزًا</string>
     <string name="text_code_note">الرمز المرسل كنص لا يتحقق: تبقى جهة الاتصال غير موثقة حتى تمسحا رمزي QR وجهًا لوجه.</string>
     <string name="share_message">أضفني في Nearsend Chat: انسخ هذه الرسالة كاملة، ثم في الدردشات اضغط إضافة أو تحقق › لصق رمز.</string>
     <string name="contact_added">تمت إضافة جهة الاتصال</string>

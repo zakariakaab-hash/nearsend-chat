@@ -94,6 +94,9 @@
 "Show this code to the person next to you, or scan theirs." = "Montrez ce code à la personne à côté de vous, ou scannez le sien.";
 "Share as text" = "Partager en texte";
 "Paste a code" = "Coller un code";
+"My code" = "Mon code";
+"Scan" = "Scanner";
+"Or paste a code" = "Ou collez un code";
 "A code sent as text doesn't verify: the contact stays unverified until you scan each other's QR codes in person." = "Un code envoyé en texte ne vérifie pas : le contact reste non vérifié jusqu'à ce que vous scanniez vos codes QR en personne.";
 "Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code." = "Ajoute-moi sur Nearsend Chat : copie tout ce message, puis dans Discussions touche Ajouter ou vérifier › Coller un code.";
 "Contact added" = "Contact ajouté";

@@ -96,6 +96,9 @@
     <string name="add_verify_hint">Bu kodu yanındaki kişiye göster ya da onunkini tara.</string>
     <string name="share_text">Metin olarak paylaş</string>
     <string name="paste_code">Kod yapıştır</string>
+    <string name="my_code">Kodum</string>
+    <string name="scan_short">Tara</string>
+    <string name="or_paste_code">Ya da kod yapıştır</string>
     <string name="text_code_note">Metin olarak gönderilen kod doğrulamaz: QR kodlarınızı yüz yüze tarayana kadar kişi doğrulanmamış kalır.</string>
     <string name="share_message">Beni Nearsend Chat\'e ekle: bu mesajın tamamını kopyala, sonra Sohbetler\'de Ekle veya doğrula › Kod yapıştır\'a dokun.</string>
     <string name="contact_added">Kişi eklendi</string>

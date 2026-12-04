@@ -94,6 +94,9 @@
 "Show this code to the person next to you, or scan theirs." = "このコードを隣の人に見せるか、相手のコードをスキャンしてください。";
 "Share as text" = "テキストで共有";
 "Paste a code" = "コードを貼り付け";
+"My code" = "自分のコード";
+"Scan" = "スキャン";
+"Or paste a code" = "またはコードを貼り付け";
 "A code sent as text doesn't verify: the contact stays unverified until you scan each other's QR codes in person." = "テキストで送ったコードでは確認されません。会って互いの QR コードをスキャンするまで未確認のままです。";
 "Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code." = "Nearsend Chat で追加してね：このメッセージ全体をコピーし、チャットで 追加・確認 › コードを貼り付け をタップ。";
 "Contact added" = "連絡先を追加しました";

@@ -94,6 +94,9 @@
 "Show this code to the person next to you, or scan theirs." = "Bu kodu yanındaki kişiye göster ya da onunkini tara.";
 "Share as text" = "Metin olarak paylaş";
 "Paste a code" = "Kod yapıştır";
+"My code" = "Kodum";
+"Scan" = "Tara";
+"Or paste a code" = "Ya da kod yapıştır";
 "A code sent as text doesn't verify: the contact stays unverified until you scan each other's QR codes in person." = "Metin olarak gönderilen kod doğrulamaz: QR kodlarınızı yüz yüze tarayana kadar kişi doğrulanmamış kalır.";
 "Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code." = "Beni Nearsend Chat'e ekle: bu mesajın tamamını kopyala, sonra Sohbetler'de Ekle veya doğrula › Kod yapıştır'a dokun.";
 "Contact added" = "Kişi eklendi";

@@ -94,6 +94,9 @@
 "Show this code to the person next to you, or scan theirs." = "Покажите этот код человеку рядом или отсканируйте его код.";
 "Share as text" = "Отправить текстом";
 "Paste a code" = "Вставить код";
+"My code" = "Мой код";
+"Scan" = "Сканировать";
+"Or paste a code" = "Или вставьте код";
 "A code sent as text doesn't verify: the contact stays unverified until you scan each other's QR codes in person." = "Код, отправленный текстом, не подтверждает: контакт остаётся неподтверждённым, пока вы не отсканируете QR-коды друг друга лично.";
 "Add me on Nearsend Chat: copy this whole message, then in Chats tap Add or verify › Paste a code." = "Добавь меня в Nearsend Chat: скопируй всё сообщение, затем в Чатах нажми Добавить или подтвердить › Вставить код.";
 "Contact added" = "Контакт добавлен";

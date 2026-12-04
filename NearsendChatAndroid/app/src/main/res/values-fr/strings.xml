@@ -96,6 +96,9 @@
     <string name="add_verify_hint">Montrez ce code à la personne à côté de vous, ou scannez le sien.</string>
     <string name="share_text">Partager en texte</string>
     <string name="paste_code">Coller un code</string>
+    <string name="my_code">Mon code</string>
+    <string name="scan_short">Scanner</string>
+    <string name="or_paste_code">Ou collez un code</string>
     <string name="text_code_note">Un code envoyé en texte ne vérifie pas : le contact reste non vérifié jusqu\'à ce que vous scanniez vos codes QR en personne.</string>
     <string name="share_message">Ajoute-moi sur Nearsend Chat : copie tout ce message, puis dans Discussions touche Ajouter ou vérifier › Coller un code.</string>
     <string name="contact_added">Contact ajouté</string>

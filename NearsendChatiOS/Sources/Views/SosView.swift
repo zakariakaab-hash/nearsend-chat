@@ -177,6 +177,7 @@ private struct SosButton: View {
     let onTrigger: () -> Void
     @State private var progress: CGFloat = 0
     @State private var pulse = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -203,7 +204,8 @@ private struct SosButton: View {
         })
         .onChange(of: active) { _, on in
             progress = 0
-            if on { withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulse = true } } else { pulse = false }
+            // Reduce Motion: the active SOS stays visible without the pulsing ring.
+            if on && !reduceMotion { withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulse = true } } else { pulse = false }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "SOS"))
