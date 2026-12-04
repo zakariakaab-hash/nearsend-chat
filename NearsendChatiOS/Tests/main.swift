@@ -541,5 +541,34 @@ do { // Names: private packets don't repeat the sender's name (PROTOCOL.md, Name
     check(b.texts.last?.text == "hi B", "a message without a name still arrives")
 }
 
+// 15. App helpers that saved chats and the screens depend on (Models.swift).
+do {
+    // Replies: a quote line, then the answer; photos and voice notes are quoted by an icon; long quotes are cut.
+    let original = Message(text: "Meet at the food trucks at 8?", date: Date(), mine: false)
+    let reply = Reply.compose(quoting: original, from: "Maja", text: "Yes!")
+    let split = Reply.split(reply)
+    check(split?.quote == "Maja: Meet at the food trucks at 8?" && split?.body == "Yes!", "a reply keeps its quote and its answer apart")
+    var photo = Message(text: "", date: Date(), mine: false); photo.photo = "p1"
+    check(Reply.split(Reply.compose(quoting: photo, from: "Erik", text: "Nice"))?.quote == "Erik: \u{1F4F7}", "a reply to a picture quotes a camera icon")
+    let long = Message(text: String(repeating: "a", count: 100), date: Date(), mine: false)
+    check(Reply.split(Reply.compose(quoting: long, from: "N", text: "ok"))?.quote.count == 3 + 60 + 1, "a long quote is cut to 60 characters")
+    check(Reply.split("plain text") == nil, "plain text is not taken for a reply")
+
+    // Documents: name and bytes survive, empty and oversized files are refused.
+    let doc = DocumentFile.wrap(name: "ticket.pdf", bytes: Data(repeating: 7, count: 1000))
+    check(doc.flatMap(DocumentFile.unwrap)?.name == "ticket.pdf", "a document keeps its name")
+    check(DocumentFile.wrap(name: "x", bytes: Data()) == nil, "an empty document is refused")
+    check(DocumentFile.wrap(name: "x", bytes: Data(count: DocumentFile.maxBytes + 1)) == nil, "a document over the limit is refused")
+
+    // Shared locations: valid links open as a map; impossible positions and extra lines do not.
+    check(SharedLocation.parse(SharedLocation.prefix + "mlat=59.33&mlon=18.07") != nil, "a shared location is read")
+    check(SharedLocation.parse(SharedLocation.prefix + "mlat=95&mlon=18") == nil, "an impossible latitude is refused")
+    check(SharedLocation.parse(SharedLocation.prefix + "mlat=59&mlon=18\nhello") == nil, "a location with extra text is shown as text")
+
+    // Saved chats store message states by name: renaming one would break chats saved by older versions.
+    check(["sending", "sent", "relayed", "delivered", "read", "failed"].allSatisfy { DeliveryState(rawValue: $0) != nil },
+          "saved message states still load")
+}
+
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)
