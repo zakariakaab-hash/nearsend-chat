@@ -51,6 +51,7 @@
     <string name="state_sent">已发送</string>
     <string name="state_relayed">已中继</string>
     <string name="state_delivered">已送达</string>
+    <string name="status_explained">“已发送”表示消息已通过蓝牙离开你的手机。“已送达”表示对方手机已确认收到。</string>
     <string name="state_failed">失败</string>
     <string name="their_fp">对方的指纹</string>
     <string name="their_fp_hint">请对方读出“我的”标签页中的数字。若一致，则没有人冒充对方。</string>

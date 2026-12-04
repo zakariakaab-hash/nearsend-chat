@@ -49,6 +49,7 @@
 "Sent" = "تم الإرسال";
 "Relayed" = "تم التمرير";
 "Delivered" = "تم التسليم";
+"Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it." = "«تم الإرسال» تعني أنها غادرت هاتفك عبر البلوتوث. «تم التسليم» تعني أن هاتفهم أكّد استلامها.";
 "Failed" = "فشل";
 "Their fingerprint" = "بصمتهم";
 "Ask them to read the digits on their You tab. If they match, nobody is impersonating them." = "اطلب منهم قراءة الأرقام في تبويب «أنت». إذا تطابقت فلا أحد ينتحل هويتهم.";

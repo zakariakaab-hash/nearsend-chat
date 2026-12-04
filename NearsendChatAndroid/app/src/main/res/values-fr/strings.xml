@@ -51,6 +51,7 @@
     <string name="state_sent">Envoyé</string>
     <string name="state_relayed">Relayé</string>
     <string name="state_delivered">Remis</string>
+    <string name="status_explained">Envoyé signifie qu\'il a quitté votre téléphone par Bluetooth. Remis signifie que son téléphone l\'a confirmé.</string>
     <string name="state_failed">Échec</string>
     <string name="their_fp">Son empreinte</string>
     <string name="their_fp_hint">Demandez-leur de lire les chiffres de leur onglet Moi. S\'ils correspondent, personne ne les usurpe.</string>

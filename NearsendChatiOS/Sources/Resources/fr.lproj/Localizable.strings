@@ -49,6 +49,7 @@
 "Sent" = "Envoyé";
 "Relayed" = "Relayé";
 "Delivered" = "Remis";
+"Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it." = "Envoyé signifie qu'il a quitté votre téléphone par Bluetooth. Remis signifie que son téléphone l'a confirmé.";
 "Failed" = "Échec";
 "Their fingerprint" = "Son empreinte";
 "Ask them to read the digits on their You tab. If they match, nobody is impersonating them." = "Demandez-leur de lire les chiffres de leur onglet Moi. S'ils correspondent, personne ne les usurpe.";

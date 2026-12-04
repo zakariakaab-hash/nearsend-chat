@@ -51,6 +51,7 @@
     <string name="state_sent">Отправлено</string>
     <string name="state_relayed">Передано</string>
     <string name="state_delivered">Доставлено</string>
+    <string name="status_explained">«Отправлено» значит, что сообщение ушло с вашего телефона по Bluetooth. «Доставлено» значит, что их телефон это подтвердил.</string>
     <string name="state_failed">Не удалось</string>
     <string name="their_fp">Их отпечаток</string>
     <string name="their_fp_hint">Попросите зачитать цифры на вкладке «Профиль». Если они совпадают, никто не выдаёт себя за этого человека.</string>

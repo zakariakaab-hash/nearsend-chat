@@ -183,7 +183,10 @@ struct ThreadView: View {
         .bottomConfirm(isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                        title: "Delete message?", message: "Only on this phone. The other person keeps their copy.",
                        action: "Delete for me") { if let m = deleting { store.deleteMessage(m.id, in: conversationID) } }
-        .sheet(item: $infoFor) { m in MessageInfoSheet(message: m, chatName: members != nil ? livePeer.name : nil) }
+        .sheet(item: $infoFor) { m in
+            MessageInfoSheet(message: m, chatName: members != nil ? livePeer.name : nil)
+                .presentationBackground(Color(uiColor: .systemGroupedBackground))   // solid: the chat behind must not show through
+        }
         .sheet(item: $forwarding) { m in
             ForwardSheet(text: Reply.split(m.text)?.body ?? m.text, photo: m.photo, from: conversationID).environmentObject(store)
         }
@@ -713,7 +716,11 @@ struct MessageInfoSheet: View {
                         Label("Not sent. Tap the message to try again.", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
                     }
                 } footer: {
-                    Text(chatName != nil ? "Delivered means every member's phone received it." : "Read appears when they open the chat, if both of you have Delivery receipts on.")
+                    // Sent is local (it left this phone), Delivered is confirmed by the other phone: never mixed up.
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it.")
+                        Text(chatName != nil ? "Delivered means every member's phone received it." : "Read appears when they open the chat, if both of you have Delivery receipts on.")
+                    }
                 }
             }
             .navigationTitle("Message info")

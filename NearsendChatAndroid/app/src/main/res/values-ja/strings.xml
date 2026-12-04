@@ -51,6 +51,7 @@
     <string name="state_sent">送信済み</string>
     <string name="state_relayed">中継済み</string>
     <string name="state_delivered">配信済み</string>
+    <string name="status_explained">「送信済み」は Bluetooth でこのスマホから送られたこと、「配信済み」は相手のスマホが受信を確認したことを意味します。</string>
     <string name="state_failed">失敗</string>
     <string name="their_fp">相手のフィンガープリント</string>
     <string name="their_fp_hint">相手の「自分」タブにある数字を読み上げてもらい、一致すればなりすましではありません。</string>

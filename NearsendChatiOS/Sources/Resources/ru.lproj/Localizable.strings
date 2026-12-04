@@ -49,6 +49,7 @@
 "Sent" = "Отправлено";
 "Relayed" = "Передано";
 "Delivered" = "Доставлено";
+"Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it." = "«Отправлено» значит, что сообщение ушло с вашего телефона по Bluetooth. «Доставлено» значит, что их телефон это подтвердил.";
 "Failed" = "Не удалось";
 "Their fingerprint" = "Их отпечаток";
 "Ask them to read the digits on their You tab. If they match, nobody is impersonating them." = "Попросите зачитать цифры на вкладке «Профиль». Если они совпадают, никто не выдаёт себя за этого человека.";

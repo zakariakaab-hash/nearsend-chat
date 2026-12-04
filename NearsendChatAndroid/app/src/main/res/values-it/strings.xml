@@ -51,6 +51,7 @@
     <string name="state_sent">Inviato</string>
     <string name="state_relayed">Ritrasmesso</string>
     <string name="state_delivered">Consegnato</string>
+    <string name="status_explained">Inviato significa che ha lasciato il tuo telefono via Bluetooth. Consegnato significa che il suo telefono lo ha confermato.</string>
     <string name="state_failed">Non riuscito</string>
     <string name="their_fp">La loro impronta</string>
     <string name="their_fp_hint">Chiedi di leggere le cifre nella loro scheda Tu. Se coincidono, nessuno si sta spacciando per loro.</string>

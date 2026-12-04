@@ -49,6 +49,7 @@
 "Sent" = "送信済み";
 "Relayed" = "中継済み";
 "Delivered" = "配信済み";
+"Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it." = "「送信済み」は Bluetooth でこのスマホから送られたこと、「配信済み」は相手のスマホが受信を確認したことを意味します。";
 "Failed" = "失敗";
 "Their fingerprint" = "相手のフィンガープリント";
 "Ask them to read the digits on their You tab. If they match, nobody is impersonating them." = "相手の「自分」タブにある数字を読み上げてもらい、一致すればなりすましではありません。";

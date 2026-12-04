@@ -51,6 +51,7 @@
     <string name="state_sent">Gönderildi</string>
     <string name="state_relayed">Aktarıldı</string>
     <string name="state_delivered">Teslim edildi</string>
+    <string name="status_explained">Gönderildi, mesajın telefonundan Bluetooth ile çıktığı anlamına gelir. Teslim edildi, onların telefonunun bunu onayladığı anlamına gelir.</string>
     <string name="state_failed">Başarısız</string>
     <string name="their_fp">Onların parmak izi</string>
     <string name="their_fp_hint">Onlardan \"Sen\" sekmesindeki rakamları okumalarını isteyin. Eşleşirse kimse onların kimliğine bürünmüyordur.</string>

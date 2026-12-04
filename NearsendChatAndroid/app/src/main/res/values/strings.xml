@@ -52,6 +52,7 @@
     <string name="state_sent">Sent</string>
     <string name="state_relayed">Relayed</string>
     <string name="state_delivered">Delivered</string>
+    <string name="status_explained">Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it.</string>
     <string name="state_failed">Failed</string>
     <string name="their_fp">Their fingerprint</string>
     <string name="their_fp_hint">Ask them to read the digits on their You tab. If they match, nobody is impersonating them.</string>

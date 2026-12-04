@@ -49,6 +49,7 @@
 "Sent" = "Sent";
 "Relayed" = "Relayed";
 "Delivered" = "Delivered";
+"Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it." = "Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it.";
 "Failed" = "Failed";
 "Their fingerprint" = "Their fingerprint";
 "Ask them to read the digits on their You tab. If they match, nobody is impersonating them." = "Ask them to read the digits on their You tab. If they match, nobody is impersonating them.";

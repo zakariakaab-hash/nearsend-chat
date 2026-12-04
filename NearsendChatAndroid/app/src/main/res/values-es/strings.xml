@@ -51,6 +51,7 @@
     <string name="state_sent">Enviado</string>
     <string name="state_relayed">Retransmitido</string>
     <string name="state_delivered">Entregado</string>
+    <string name="status_explained">Enviado significa que salió de tu teléfono por Bluetooth. Entregado significa que su teléfono lo confirmó.</string>
     <string name="state_failed">Error</string>
     <string name="their_fp">Su huella digital</string>
     <string name="their_fp_hint">Pídeles que lean los dígitos de su pestaña Tú. Si coinciden, nadie los está suplantando.</string>

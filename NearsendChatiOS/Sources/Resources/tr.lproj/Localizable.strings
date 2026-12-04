@@ -49,6 +49,7 @@
 "Sent" = "Gönderildi";
 "Relayed" = "Aktarıldı";
 "Delivered" = "Teslim edildi";
+"Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it." = "Gönderildi, mesajın telefonundan Bluetooth ile çıktığı anlamına gelir. Teslim edildi, onların telefonunun bunu onayladığı anlamına gelir.";
 "Failed" = "Başarısız";
 "Their fingerprint" = "Onların parmak izi";
 "Ask them to read the digits on their You tab. If they match, nobody is impersonating them." = "Onlardan \"Sen\" sekmesindeki rakamları okumalarını isteyin. Eşleşirse kimse onların kimliğine bürünmüyordur.";

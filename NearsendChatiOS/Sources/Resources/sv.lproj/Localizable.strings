@@ -49,6 +49,7 @@
 "Sent" = "Skickat";
 "Relayed" = "Vidarebefordrat";
 "Delivered" = "Levererat";
+"Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it." = "Skickat betyder att det lämnade din telefon via Bluetooth. Levererat betyder att deras telefon bekräftade det.";
 "Failed" = "Misslyckades";
 "Their fingerprint" = "Deras fingeravtryck";
 "Ask them to read the digits on their You tab. If they match, nobody is impersonating them." = "Be dem läsa upp siffrorna under fliken Du. Om de stämmer är det ingen som utger sig för att vara dem.";

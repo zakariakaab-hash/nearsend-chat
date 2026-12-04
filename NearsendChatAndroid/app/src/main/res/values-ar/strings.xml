@@ -51,6 +51,7 @@
     <string name="state_sent">تم الإرسال</string>
     <string name="state_relayed">تم التمرير</string>
     <string name="state_delivered">تم التسليم</string>
+    <string name="status_explained">«تم الإرسال» تعني أنها غادرت هاتفك عبر البلوتوث. «تم التسليم» تعني أن هاتفهم أكّد استلامها.</string>
     <string name="state_failed">فشل</string>
     <string name="their_fp">بصمتهم</string>
     <string name="their_fp_hint">اطلب منهم قراءة الأرقام في تبويب «أنت». إذا تطابقت فلا أحد ينتحل هويتهم.</string>

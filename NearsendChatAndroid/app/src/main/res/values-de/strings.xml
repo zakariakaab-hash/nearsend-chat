@@ -51,6 +51,7 @@
     <string name="state_sent">Gesendet</string>
     <string name="state_relayed">Weitergeleitet</string>
     <string name="state_delivered">Zugestellt</string>
+    <string name="status_explained">Gesendet heißt, dass die Nachricht dein Telefon über Bluetooth verlassen hat. Zugestellt heißt, dass ihr Telefon es bestätigt hat.</string>
     <string name="state_failed">Fehlgeschlagen</string>
     <string name="their_fp">Ihr Fingerabdruck</string>
     <string name="their_fp_hint">Bitte sie, die Ziffern auf ihrem Tab „Du“ vorzulesen. Stimmen sie überein, gibt sich niemand als sie aus.</string>

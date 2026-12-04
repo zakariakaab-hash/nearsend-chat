@@ -49,6 +49,7 @@
 "Sent" = "Gesendet";
 "Relayed" = "Weitergeleitet";
 "Delivered" = "Zugestellt";
+"Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it." = "Gesendet heißt, dass die Nachricht dein Telefon über Bluetooth verlassen hat. Zugestellt heißt, dass ihr Telefon es bestätigt hat.";
 "Failed" = "Fehlgeschlagen";
 "Their fingerprint" = "Ihr Fingerabdruck";
 "Ask them to read the digits on their You tab. If they match, nobody is impersonating them." = "Bitte sie, die Ziffern auf ihrem Tab „Du“ vorzulesen. Stimmen sie überein, gibt sich niemand als sie aus.";

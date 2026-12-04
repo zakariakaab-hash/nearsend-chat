@@ -51,6 +51,7 @@
     <string name="state_sent">Enviado</string>
     <string name="state_relayed">Retransmitido</string>
     <string name="state_delivered">Entregue</string>
+    <string name="status_explained">Enviado significa que saiu do seu telefone por Bluetooth. Entregue significa que o telefone da pessoa o confirmou.</string>
     <string name="state_failed">Falhou</string>
     <string name="their_fp">Impressão digital deles</string>
     <string name="their_fp_hint">Peça que leiam os dígitos na aba Você. Se coincidirem, ninguém está se passando por eles.</string>

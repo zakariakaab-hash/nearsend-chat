@@ -51,6 +51,7 @@
     <string name="state_sent">Skickat</string>
     <string name="state_relayed">Vidarebefordrat</string>
     <string name="state_delivered">Levererat</string>
+    <string name="status_explained">Skickat betyder att det lämnade din telefon via Bluetooth. Levererat betyder att deras telefon bekräftade det.</string>
     <string name="state_failed">Misslyckades</string>
     <string name="their_fp">Deras fingeravtryck</string>
     <string name="their_fp_hint">Be dem läsa upp siffrorna under fliken Du. Om de stämmer är det ingen som utger sig för att vara dem.</string>
