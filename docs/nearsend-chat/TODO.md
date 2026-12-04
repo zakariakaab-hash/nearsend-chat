@@ -39,6 +39,9 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
 ## Next version (after 1.0.1)
 
 - [x] Build 24 (1.0.2) uploaded to App Store Connect, 30 Nov 2026.
+- [x] Screenshots: the live iPhone page showed the old 1.0 set because the 1.0.1 pictures went into the 6.3-inch slot
+      only and the 6.9-inch slot kept the old ones. Version 1.0.2 created 4 Dec 2026; its 6.9-inch slot now holds the
+      8 new pictures (`screenshots/upload-1.0.2/iphone-6.9/`, 1320x2868). Goes live when 1.0.2 is approved.
 - [x] Build 25 (1.0.2) uploaded 4 Dec 2026: adds Sent/Delivered explanation, 3 missing translations, SOS pulse
       respects Reduce Motion. Use build 25 for 1.0.2.
 - [ ] YOU: install build 24 from TestFlight on 2 phones: picture menu, Invite your crew, connection check, closed-app
