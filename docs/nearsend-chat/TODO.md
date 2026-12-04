@@ -50,8 +50,12 @@ Started 30 Nov 2026. Shipping steps for each release live in `IOS_LAUNCH.md`; th
       respects Reduce Motion. Use build 25 for 1.0.2.
 - [ ] YOU: install build 24 from TestFlight on 2 phones: picture menu, Invite your crew, connection check, closed-app
       notice (swipe the app away with notifications on), Hide me on a fresh install.
-- [ ] After 1.0.1 is released: create version 1.0.2 in App Store Connect, add build 24, What's New in 12 languages
-      (draft in WHATS_NEW_1.0.2.md), republish the website privacy page, submit.
+- [x] Version 1.0.2 prepared in App Store Connect (5 Dec 2026): build 25 attached; 12 languages (English, Swedish,
+      Spanish, French, German, Portuguese, Italian, Arabic, Turkish, Russian, Chinese, Japanese) with name, subtitle,
+      promotional text, description, keywords and What's New from `metadata/all-1.0.2.json`, each checked after a reload;
+      privacy link copied to every language; brand blue pictures for iPhone and iPad.
+- [ ] YOU: test build 25 on TestFlight, then give the go-ahead to submit 1.0.2 (Add for Review).
+- [ ] With the release: republish the website privacy page (closed-app notice) and SECURITY.md.
 
 - [x] Picture menu in chats: Reply, Reply privately (groups and the Nearby channel), Forward, Copy, Save to Photos
       (add only permission). Done on iPhone, 30 Nov 2026, not in a build yet.
