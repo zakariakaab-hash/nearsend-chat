@@ -524,4 +524,23 @@
     <string name="bat_low_body">Pil tasarrufu Nearsend\'in daha uzun çalışmasını sağlar: siyah ekran, daha loş, daha az animasyon.</string>
     <string name="sig_unconfirmed">Bunu kimin gönderdiği doğrulanamadı</string>
     <string name="sig_verified">Doğrulanmış gönderen</string>
+    <string name="live_row">Canlı konum</string>
+    <string name="live_row_sub">Seni pusulayla bulsunlar diye</string>
+    <string name="live_friend">%1$s canlı konumunu paylaşıyor</string>
+    <string name="live_min_left">%1$d dk kaldı</string>
+    <string name="live_you">Canlı konumunu paylaşıyorsun</string>
+    <string name="live_find">%1$s kişisini bul</string>
+    <string name="live_share_title">Canlı konumunu %1$s ile paylaş</string>
+    <string name="live_15">15 dakika boyunca</string>
+    <string name="live_30">30 dakika boyunca</string>
+    <string name="live_60">1 saat boyunca</string>
+    <string name="live_share_msg">Yalnızca %1$s görür, şifreli. Uygulama arka plandayken de sürer ve kendiliğinden durur.</string>
+    <string name="live_finding">Konumun bulunuyor…</string>
+    <string name="live_stopped">%1$s konum paylaşımını durdurdu.</string>
+    <string name="live_direction">%1$s yönü</string>
+    <string name="live_updated">%1$d sn önce güncellendi</string>
+    <string name="live_no_compass">Bu cihazda pusula yok: ok, kuzey yukarıda olacak şekilde haritadaki gibi gösterir.</string>
+    <string name="live_accuracy">Doğruluk yaklaşık %1$d m. Telefonunu düz tut.</string>
+    <string name="live_share_back">Benimkini de 30 dakika paylaş</string>
+    <string name="live_notif">Canlı konumunu seninle paylaşıyor</string>
 </resources>

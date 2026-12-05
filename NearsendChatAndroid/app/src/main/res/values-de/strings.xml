@@ -524,4 +524,23 @@
     <string name="bat_low_body">Der Energiesparmodus hält Nearsend länger am Laufen: schwarzer Bildschirm, dunkler, weniger Animationen.</string>
     <string name="sig_unconfirmed">Absender konnte nicht bestätigt werden</string>
     <string name="sig_verified">Bestätigter Absender</string>
+    <string name="live_row">Live-Standort</string>
+    <string name="live_row_sub">Damit man dich per Kompass findet</string>
+    <string name="live_friend">%1$s teilt den Live-Standort</string>
+    <string name="live_min_left">noch %1$d Min.</string>
+    <string name="live_you">Du teilst deinen Live-Standort</string>
+    <string name="live_find">%1$s finden</string>
+    <string name="live_share_title">Live-Standort mit %1$s teilen</string>
+    <string name="live_15">Für 15 Minuten</string>
+    <string name="live_30">Für 30 Minuten</string>
+    <string name="live_60">Für 1 Stunde</string>
+    <string name="live_share_msg">Nur %1$s sieht ihn, verschlüsselt. Er läuft auch mit der App im Hintergrund weiter und endet von selbst.</string>
+    <string name="live_finding">Dein Standort wird gesucht …</string>
+    <string name="live_stopped">%1$s teilt den Standort nicht mehr.</string>
+    <string name="live_direction">Richtung zu %1$s</string>
+    <string name="live_updated">vor %1$d s aktualisiert</string>
+    <string name="live_no_compass">Dieses Gerät hat keinen Kompass: Der Pfeil zeigt wie auf einer Karte, mit Norden oben.</string>
+    <string name="live_accuracy">Genauigkeit etwa %1$d m. Halte dein Telefon flach.</string>
+    <string name="live_share_back">Meinen 30 Minuten zurückteilen</string>
+    <string name="live_notif">Teilt den Live-Standort mit dir</string>
 </resources>

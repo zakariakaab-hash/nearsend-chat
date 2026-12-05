@@ -188,7 +188,8 @@ final class ChatStore: ObservableObject {
         }
         ensurePublicChannel()
         locationStatus = location.status
-        location.onUpdate = { [weak self] l in Task { @MainActor in self?.myLocation = l } }
+        location.onUpdate = { [weak self] l in Task { @MainActor in self?.myLocation = l; self?.pushLive() } }
+        location.onHeading = { [weak self] h in Task { @MainActor in self?.myHeading = h } }
         location.onStatus = { [weak self] s in Task { @MainActor in self?.locationChanged(s) } }
         for name in [UIApplication.didEnterBackgroundNotification, UIApplication.willTerminateNotification] {
             NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in Task { @MainActor in self?.saveNow() } }
@@ -253,6 +254,7 @@ final class ChatStore: ObservableObject {
         r.onPeers = { [weak self] p in Task { @MainActor in self?.setPeers(p) } }
         r.onRepeat = { [weak self] from, id in Task { @MainActor in self?.resendRead(from: from, id: id) } }
         r.onText = { [weak self] from, name, text, hops, id in Task { @MainActor in self?.receiveText(from: from, name: name, text: text, hops: hops, id: id) } }
+        r.onLiveLocation = { [weak self] from, payload in Task { @MainActor in self?.receiveLive(from: from, payload: payload) } }
         r.onPublic = { [weak self] from, name, text, id, signed in Task { @MainActor in self?.receivePublic(from: from, name: name, text: text, id: id, signed: signed) } }
         r.onDelivered = { [weak self] id in Task { @MainActor in self?.markDelivered(id) } }
         r.onGroup = { [weak self] from, name, g, gn, ms, text, hops, id in
@@ -313,6 +315,8 @@ final class ChatStore: ObservableObject {
     /// Panic wipe: forget every message, key and setting. The phone gets a brand-new identity.
     func wipeAll() {
         stopSos()
+        for id in Array(sharingUntil.keys) { stopSharing(with: id, notify: false) }
+        friendLocations = [:]
         leftGroups = []; groupPending = [:]; groupAcks = [:]; alerts = []
         keyBook.replace([:]); signBook.replace([:]); handed = []; posts = []; photoSentAt = [:]; photoTries = [:]; photoProgress = [:]
         try? FileManager.default.removeItem(at: Self.photosDir); photoCache.removeAllObjects()
@@ -1180,6 +1184,75 @@ final class ChatStore: ObservableObject {
     }
 
     /// The SOS screen (for distances) and an active alarm each hold a "use"; GPS runs only while someone needs it.
+    // MARK: Find my friend (live location for one contact, PROTOCOL.md section 15)
+
+    struct FriendLocation: Equatable { var live: LiveLocation; var at: Date }
+    /// Contacts sharing their live position with us, until their sharing ends.
+    @Published var friendLocations: [String: FriendLocation] = [:]
+    /// Contacts we share our live position with, and until when.
+    @Published var sharingUntil: [String: Date] = [:]
+    @Published var myHeading: Double?
+    private var lastLiveSent: [String: (at: Date, loc: CLLocation)] = [:]
+    private var liveTimer: Timer?
+    private var headingUsers = 0
+
+    func startSharing(with id: String, minutes: Int) {
+        guard id != publicChannelID, !id.hasPrefix("g:"), hasLocationPermission else { return }
+        if sharingUntil.isEmpty { useLocation(true); if !simulated { location.keepInBackground(true) } }
+        sharingUntil[id] = Date().addingTimeInterval(Double(min(max(minutes, 1), 120)) * 60)
+        lastLiveSent[id] = nil
+        ensureLiveTimer()
+        pushLive()
+    }
+
+    func stopSharing(with id: String, notify: Bool = true) {
+        guard sharingUntil[id] != nil else { return }
+        sharingUntil[id] = nil; lastLiveSent[id] = nil
+        if notify { router?.sendLiveLocation(LiveLocation.stop, to: id) }
+        if sharingUntil.isEmpty { if !simulated { location.keepInBackground(false) }; useLocation(false) }
+    }
+
+    /// The compass screen: the phone's heading only while it is open.
+    func useHeading(_ on: Bool) {
+        headingUsers = max(0, headingUsers + (on ? 1 : -1))
+        if headingUsers > 0 { location.startHeading(); useLocation(true) } else { location.stopHeading(); useLocation(false) }
+    }
+
+    private func ensureLiveTimer() {
+        guard liveTimer == nil else { return }
+        liveTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.pushLive() } }
+    }
+
+    /// Sends our position to everyone we share with when we moved about 10 m (at most every 10 s) or every 30 s, ends
+    /// sharing that ran out, and forgets friends whose sharing ended.
+    func pushLive() {
+        let now = Date()
+        for (id, until) in Array(sharingUntil) {
+            if until <= now { stopSharing(with: id); continue }
+            guard let l = myLocation, now.timeIntervalSince(l.timestamp) < 120, l.horizontalAccuracy >= 0 else { continue }
+            let last = lastLiveSent[id]
+            let moved = last.map { l.distance(from: $0.loc) } ?? .infinity
+            let age = last.map { now.timeIntervalSince($0.at) } ?? .infinity
+            guard (moved >= 10 && age >= 10) || age >= 30 else { continue }
+            let live = LiveLocation(lat: l.coordinate.latitude, lon: l.coordinate.longitude, accuracy: l.horizontalAccuracy, until: until)
+            if simulated || router?.sendLiveLocation(live.payload, to: id) == true { lastLiveSent[id] = (now, l) }
+        }
+        for (id, f) in Array(friendLocations) where f.live.until <= now { friendLocations[id] = nil }
+        if sharingUntil.isEmpty && friendLocations.isEmpty { liveTimer?.invalidate(); liveTimer = nil }
+    }
+
+    private func receiveLive(from: String, payload: String) {
+        guard !simulated, !blocked.contains(from), let i = index(from), !conversations[i].isGroup else { return }
+        if payload == LiveLocation.stop { friendLocations[from] = nil; return }
+        guard let live = LiveLocation.parse(payload) else { return }
+        let isNew = friendLocations[from] == nil
+        friendLocations[from] = FriendLocation(live: live, at: Date())
+        ensureLiveTimer()
+        if isNew && activeConversation != from {
+            alert(from, title: conversations[i].peer.name, body: localized("Shared their live location with you"))
+        }
+    }
+
     func useLocation(_ on: Bool) {
         locationUsers = max(0, locationUsers + (on ? 1 : -1))
         if locationUsers > 0 && hasLocationPermission { location.start() } else { location.stop() }
@@ -1306,6 +1379,14 @@ final class ChatStore: ObservableObject {
         // Near the simulator's default position (Apple Park), so the SOS tab shows a distance and direction.
         myLocation = CLLocation(coordinate: CLLocationCoordinate2D(latitude: 37.3349, longitude: -122.0090), altitude: 0,
                                 horizontalAccuracy: 6, verticalAccuracy: 10, timestamp: now)
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "liveDemo") {   // simulator check: Maja shares her position, about 85 m north-east
+            friendLocations["a"] = FriendLocation(live: LiveLocation(lat: 37.33544, lon: -122.00830, accuracy: 8,
+                                                                      until: now.addingTimeInterval(24 * 60)), at: now.addingTimeInterval(-12))
+            myHeading = 0
+            if UserDefaults.standard.bool(forKey: "liveShareDemo") { sharingUntil["a"] = now.addingTimeInterval(18 * 60) }
+        }
+        #endif
         posts = [
             Post(id: "demo-p1", from: "e", name: "Sofia", text: "Free water refills at the info tent until 18:00", exp: now.addingTimeInterval(5 * 3600), mine: false, hops: 2,
                  signed: true),

@@ -126,11 +126,12 @@ enum Notifier {
     static func peerHaptic() { UIImpactFeedbackGenerator(style: .soft).impactOccurred() }
 }
 
-/// Location for SOS only. Updates arrive on the main thread.
+/// Location for SOS, location pins and Find my friend. Updates arrive on the main thread.
 final class LocationFeed: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     var onUpdate: ((CLLocation) -> Void)?
     var onStatus: ((CLAuthorizationStatus) -> Void)?
+    var onHeading: ((Double) -> Void)?       // degrees from north, for the Find my friend compass
 
     override init() {
         super.init()
@@ -142,6 +143,22 @@ final class LocationFeed: NSObject, CLLocationManagerDelegate {
     func request() { manager.requestWhenInUseAuthorization() }
     func start() { manager.startUpdatingLocation() }
     func stop() { manager.stopUpdatingLocation() }
+
+    /// The compass: only while the Find my friend screen is open.
+    func startHeading() { guard CLLocationManager.headingAvailable() else { return }; manager.headingFilter = 2; manager.startUpdatingHeading() }
+    func stopHeading() { manager.stopUpdatingHeading() }
+
+    /// While you share your live location the position keeps coming with the app in the background, and iOS shows its
+    /// blue location indicator so you always know (needs the "location" background mode; When In Use is enough).
+    func keepInBackground(_ on: Bool) {
+        manager.allowsBackgroundLocationUpdates = on
+        manager.showsBackgroundLocationIndicator = on
+        manager.pausesLocationUpdatesAutomatically = !on
+    }
+
+    func locationManager(_ m: CLLocationManager, didUpdateHeading h: CLHeading) {
+        onHeading?(h.trueHeading >= 0 ? h.trueHeading : h.magneticHeading)
+    }
 
     func locationManager(_ m: CLLocationManager, didUpdateLocations locations: [CLLocation]) { if let l = locations.last { onUpdate?(l) } }
     func locationManagerDidChangeAuthorization(_ m: CLLocationManager) { onStatus?(m.authorizationStatus) }

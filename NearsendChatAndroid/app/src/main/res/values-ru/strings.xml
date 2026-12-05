@@ -524,4 +524,23 @@
     <string name="bat_low_body">Экономия заряда продлевает работу Nearsend: чёрный экран, тусклее, меньше анимаций.</string>
     <string name="sig_unconfirmed">Не удалось подтвердить отправителя</string>
     <string name="sig_verified">Подтверждённый отправитель</string>
+    <string name="live_row">Геопозиция в реальном времени</string>
+    <string name="live_row_sub">Чтобы вас нашли по компасу</string>
+    <string name="live_friend">%1$s делится геопозицией</string>
+    <string name="live_min_left">осталось %1$d мин</string>
+    <string name="live_you">Вы делитесь геопозицией</string>
+    <string name="live_find">Найти: %1$s</string>
+    <string name="live_share_title">Поделиться геопозицией: %1$s</string>
+    <string name="live_15">На 15 минут</string>
+    <string name="live_30">На 30 минут</string>
+    <string name="live_60">На 1 час</string>
+    <string name="live_share_msg">Видит только %1$s, в зашифрованном виде. Работает и в фоне, а потом выключается сам.</string>
+    <string name="live_finding">Определяем ваше местоположение…</string>
+    <string name="live_stopped">%1$s больше не делится геопозицией.</string>
+    <string name="live_direction">Направление к: %1$s</string>
+    <string name="live_updated">обновлено %1$d с назад</string>
+    <string name="live_no_compass">На этом устройстве нет компаса: стрелка показывает как на карте, север сверху.</string>
+    <string name="live_accuracy">Точность около %1$d м. Держите телефон горизонтально.</string>
+    <string name="live_share_back">Поделиться своей на 30 минут</string>
+    <string name="live_notif">Делится с вами геопозицией</string>
 </resources>

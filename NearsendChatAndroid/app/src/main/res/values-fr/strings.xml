@@ -524,4 +524,23 @@
     <string name="bat_low_body">L\'économie de batterie fait durer Nearsend plus longtemps : écran noir, moins lumineux, moins d\'animations.</string>
     <string name="sig_unconfirmed">Impossible de confirmer qui a envoyé ceci</string>
     <string name="sig_verified">Expéditeur vérifié</string>
+    <string name="live_row">Position en direct</string>
+    <string name="live_row_sub">Pour qu\'on vous trouve avec une boussole</string>
+    <string name="live_friend">%1$s partage sa position en direct</string>
+    <string name="live_min_left">encore %1$d min</string>
+    <string name="live_you">Vous partagez votre position en direct</string>
+    <string name="live_find">Trouver %1$s</string>
+    <string name="live_share_title">Partager votre position en direct avec %1$s</string>
+    <string name="live_15">Pendant 15 minutes</string>
+    <string name="live_30">Pendant 30 minutes</string>
+    <string name="live_60">Pendant 1 heure</string>
+    <string name="live_share_msg">Seul(e) %1$s la voit, chiffrée. Elle continue avec l\'app en arrière-plan et s\'arrête toute seule.</string>
+    <string name="live_finding">Recherche de votre position…</string>
+    <string name="live_stopped">%1$s a arrêté de partager sa position.</string>
+    <string name="live_direction">Direction vers %1$s</string>
+    <string name="live_updated">mise à jour il y a %1$d s</string>
+    <string name="live_no_compass">Cet appareil n\'a pas de boussole : la flèche pointe comme sur une carte, nord en haut.</string>
+    <string name="live_accuracy">Précision d\'environ %1$d m. Tenez votre téléphone à plat.</string>
+    <string name="live_share_back">Partager la mienne 30 minutes</string>
+    <string name="live_notif">Partage sa position en direct avec vous</string>
 </resources>

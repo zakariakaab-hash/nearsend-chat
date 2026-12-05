@@ -32,6 +32,14 @@ struct ThreadView: View {
     @State private var previewDoc: URL?
     @State private var docProblem: ChatStore.DocumentProblem?
     @State private var sendLocationWhenAllowed = false   // asked iOS from the attach sheet: send once allowed
+    @State private var chooseLive = false                 // Find my friend: how long to share
+    @State private var liveMinutesWhenAllowed: Int?       // asked iOS for location first: start sharing once allowed
+    @State private var showCompass = Self.compassDemo
+    #if DEBUG
+    private static let compassDemo = UserDefaults.standard.bool(forKey: "compassDemo")   // screenshots only
+    #else
+    private static let compassDemo = false
+    #endif
     private static var offeredNotifications = false
     @State private var blockTarget: String?
     @State private var profileOf: Peer?
@@ -94,6 +102,8 @@ struct ThreadView: View {
             startedReply = true; replyTo = startReply; focused = true
         }
         .modifier(PhotoActions(privateChat: $privateChat, privateQuote: privateQuote, savedToast: savedToast, saveFailed: $saveFailed))
+        .modifier(LiveActions(peerID: conversationID, name: livePeer.name, chooseLive: $chooseLive, showCompass: $showCompass,
+                              start: { startLive($0) }))
         .onDisappear { if store.activeConversation == conversationID { store.activeConversation = nil } }
         .onChange(of: messages.count) { _, _ in readIfVisible() }
         .navigationBarTitleDisplayMode(.inline)
@@ -144,6 +154,7 @@ struct ThreadView: View {
                     if store.locationStatus == .notDetermined { afterAttach = { sendLocationWhenAllowed = true; store.requestLocation() } }
                     else if let a = Permissions.locationCard(store.locationStatus) { afterAttach = { locationAsk = a } }
                     else { store.sendLocation(in: conversationID) { ok in if !ok { noPosition = true } } }
+                case .live: afterAttach = { chooseLive = true }
                 }
                 showAttach = false
             }
@@ -167,6 +178,10 @@ struct ThreadView: View {
         }
         // The first time, iOS asks; once allowed, the pin goes out without tapping Location again.
         .onChange(of: store.locationStatus) { _, s in
+            if let m = liveMinutesWhenAllowed, s != .notDetermined {
+                liveMinutesWhenAllowed = nil
+                if store.hasLocationPermission { store.startSharing(with: conversationID, minutes: m) }
+            }
             guard sendLocationWhenAllowed, s != .notDetermined else { return }
             sendLocationWhenAllowed = false
             if store.hasLocationPermission { store.sendLocation(in: conversationID) { ok in if !ok { noPosition = true } } }
@@ -235,6 +250,7 @@ struct ThreadView: View {
 
     private var composer: some View {
         VStack(spacing: 6) {
+        LiveBars(peerID: conversationID, name: livePeer.name, showCompass: $showCompass)
         if let r = replyTo {
             HStack(spacing: 10) {
                 Rectangle().fill(Theme.actionBlue).frame(width: 3).clipShape(Capsule())
@@ -395,6 +411,13 @@ struct ThreadView: View {
     }
 
     private func replyName(_ m: Message) -> String { m.mine ? store.nickname : (m.sender ?? livePeer.name) }
+
+    /// Find my friend: share for the chosen time, asking iOS for location first if needed.
+    private func startLive(_ minutes: Int) {
+        if store.hasLocationPermission { store.startSharing(with: conversationID, minutes: minutes) }
+        else if store.locationStatus == .notDetermined { liveMinutesWhenAllowed = minutes; store.requestLocation() }
+        else if let a = Permissions.locationCard(store.locationStatus) { locationAsk = a }
+    }
 
     /// Save: adds the picture to Photos (iOS asks once for "add only" access; nothing in the library is read).
     private func savePhoto(_ pid: String) {
@@ -1116,10 +1139,11 @@ struct VoiceBubble: View {
 
 /// The + menu: "Send to <name>" and one row per kind of attachment, saying how it fits Bluetooth.
 private struct AttachSheet: View {
-    enum Choice { case photo, camera, document, location }
+    enum Choice { case photo, camera, document, location, live }
     let name: String
     let allowsMedia: Bool   // private chats and groups (not the open Nearby channel)
     var isGroup = false
+    private var allowsLive: Bool { allowsMedia && !isGroup }   // Find my friend: private chats only
     let hasCamera: Bool
     let pick: (Choice) -> Void
     var body: some View {
@@ -1136,6 +1160,10 @@ private struct AttachSheet: View {
                     Divider().padding(.leading, 70)
                 }
                 row("Location", "Your position as a map pin", "mappin.and.ellipse", .location)
+                if allowsLive {
+                    Divider().padding(.leading, 70)
+                    row("Live location", "So they can find you with a compass", "location.north.circle", .live)
+                }
             }.glass(radius: 16)
             if allowsMedia {
                 Label("For a voice message, hold the microphone button in the chat.", systemImage: "mic")
@@ -1148,7 +1176,7 @@ private struct AttachSheet: View {
         }
         .padding(.horizontal, 16).padding(.top, 22).padding(.bottom, 8)
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(allowsMedia ? 420 + (isGroup ? 44 : 0) : 170)])
+        .presentationDetents([.height(allowsMedia ? 420 + (isGroup ? 44 : 64) : 170)])
         .presentationDragIndicator(.visible)
     }
     private func row(_ title: LocalizedStringKey, _ sub: LocalizedStringKey, _ icon: String, _ c: Choice) -> some View {
@@ -1232,5 +1260,147 @@ enum PhotoSaver {
             try await PHPhotoLibrary.shared().performChanges { PHAssetChangeRequest.creationRequestForAsset(from: image) }
             return true
         } catch { return false }
+    }
+}
+
+/// Find my friend in the chat: a notice when the friend shares their live location (with "Find"), and one while we share ours.
+private struct LiveBars: View {
+    @EnvironmentObject var store: ChatStore
+    let peerID: String
+    let name: String
+    @Binding var showCompass: Bool
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 15)) { ctx in
+            VStack(spacing: 6) {
+                if let f = store.friendLocations[peerID] {
+                    bar(icon: "location.north.circle.fill",
+                        text: Text("\(name) is sharing their live location"), detail: Text("\(minutesLeft(f.live.until, ctx.date)) min left"),
+                        button: Text("Find \(name)")) { showCompass = true }
+                }
+                if let until = store.sharingUntil[peerID] {
+                    bar(icon: "location.fill", text: Text("You're sharing your live location"), detail: Text("\(minutesLeft(until, ctx.date)) min left"),
+                        button: Text("Stop"), destructive: true) { store.stopSharing(with: peerID) }
+                }
+            }
+        }
+    }
+    private func minutesLeft(_ until: Date, _ now: Date) -> Int { max(1, Int((until.timeIntervalSince(now) / 60).rounded(.up))) }
+    private func bar(icon: String, text: Text, detail: Text, button: Text, destructive: Bool = false, action: @escaping () -> Void) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon).font(.title3).foregroundStyle(Theme.actionBlue).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                text.font(.footnote).foregroundStyle(Theme.ink)
+                detail.font(.caption).foregroundStyle(Theme.inkSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            Button(action: action) {
+                button.font(.footnote.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 36)
+                    .foregroundStyle(destructive ? Color.red : .white)
+                    .background(destructive ? Color.red.opacity(0.12) : Theme.actionBlue, in: Capsule())
+            }.buttonStyle(.plain)
+        }
+        .padding(.horizontal, 14).padding(.vertical, 8).glass(radius: Theme.rField)
+        .padding(.horizontal, 12).padding(.top, 6)
+    }
+}
+
+/// The duration picker and the compass sheet, kept apart from the chat body so it type-checks quickly.
+private struct LiveActions: ViewModifier {
+    let peerID: String
+    let name: String
+    @Binding var chooseLive: Bool
+    @Binding var showCompass: Bool
+    let start: (Int) -> Void
+    func body(content: Content) -> some View {
+        content
+            .confirmationDialog(Text("Share your live location with \(name)"), isPresented: $chooseLive, titleVisibility: .visible) {
+                Button("For 15 minutes") { start(15) }
+                Button("For 30 minutes") { start(30) }
+                Button("For 1 hour") { start(60) }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Only \(name) sees it, encrypted. It keeps going with the app in the background and stops by itself.")
+            }
+            .sheet(isPresented: $showCompass) { CompassSheet(peerID: peerID, name: name) }
+    }
+}
+
+/// Find my friend: an arrow towards the friend, the distance and how fresh the position is.
+struct CompassSheet: View {
+    @EnvironmentObject var store: ChatStore
+    @Environment(\.dismiss) private var dismiss
+    let peerID: String
+    let name: String
+
+    var body: some View {
+        NavigationStack {
+            TimelineView(.periodic(from: .now, by: 1)) { ctx in
+                VStack(spacing: 18) {
+                    if let f = store.friendLocations[peerID] {
+                        if let me = store.myLocation {
+                            found(f, me, ctx.date)
+                        } else {
+                            Spacer()
+                            ProgressView()
+                            Text("Finding your position…").foregroundStyle(Theme.inkSecondary)
+                            Spacer()
+                        }
+                    } else {
+                        Spacer()
+                        Image(systemName: "location.slash").font(.largeTitle).foregroundStyle(Theme.inkSecondary).accessibilityHidden(true)
+                        Text("\(name) stopped sharing their location.").multilineTextAlignment(.center)
+                        Spacer()
+                    }
+                }
+                .padding(24)
+            }
+            .navigationTitle(Text("Find \(name)"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+        .presentationBackground(Color(uiColor: .systemGroupedBackground))
+        .onAppear { store.useHeading(true) }
+        .onDisappear { store.useHeading(false) }
+    }
+
+    @ViewBuilder private func found(_ f: ChatStore.FriendLocation, _ me: CLLocation, _ now: Date) -> some View {
+        let db = LiveLocation.distanceAndBearing(fromLat: me.coordinate.latitude, fromLon: me.coordinate.longitude,
+                                                 toLat: f.live.lat, toLon: f.live.lon)
+        let heading = store.myHeading
+        let ago = max(0, Int(now.timeIntervalSince(f.at)))
+        let accuracy = Int(max(f.live.accuracy, me.horizontalAccuracy).rounded())
+        Spacer(minLength: 0)
+        ZStack {
+            Circle().stroke(Theme.actionBlue.opacity(0.25), lineWidth: 2)
+            Circle().fill(Theme.actionBlue.opacity(0.08)).padding(30)
+            Image(systemName: "location.north.fill").font(.system(size: 72, weight: .semibold)).foregroundStyle(Theme.actionBlue)
+                .rotationEffect(.degrees(db.bearing - (heading ?? 0)))
+                .animation(.easeOut(duration: 0.3), value: heading)
+        }
+        .frame(width: 240, height: 240)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Direction to \(name)"))
+        .accessibilityValue(Text(verbatim: point(db.bearing)))
+        Text(verbatim: distance(db.metres)).font(.system(size: 44, weight: .bold, design: .rounded)).foregroundStyle(Theme.ink)
+        (Text(verbatim: point(db.bearing) + " · ") + Text("updated \(ago) s ago")).font(.subheadline).foregroundStyle(Theme.inkSecondary)
+        Text(heading == nil ? "This device has no compass: the arrow points as on a map, with north up."
+                            : "Accuracy about \(accuracy) m. Hold your phone flat.")
+            .font(.footnote).foregroundStyle(Theme.inkSecondary).multilineTextAlignment(.center)
+        Spacer(minLength: 0)
+        if store.sharingUntil[peerID] == nil {
+            Button { store.startSharing(with: peerID, minutes: 30) } label: {
+                Label("Share mine back for 30 minutes", systemImage: "location.fill").font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 52).foregroundStyle(.white).background(Theme.actionBlue, in: Capsule())
+            }.disabled(!store.hasLocationPermission)
+        }
+    }
+
+    private func distance(_ m: Double) -> String {
+        Measurement(value: m, unit: UnitLength.meters).formatted(.measurement(width: .abbreviated, usage: .road))
+    }
+    private func point(_ bearing: Double) -> String {
+        let points = localized("N,NE,E,SE,S,SW,W,NW").split(separator: ",").map(String.init)
+        return points.count == 8 ? points[Int((bearing + 22.5) / 45) % 8] : ""
     }
 }

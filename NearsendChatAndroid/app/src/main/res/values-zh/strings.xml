@@ -524,4 +524,23 @@
     <string name="bat_low_body">省电模式让 Nearsend 运行更久：黑色屏幕、更暗、更少动画。</string>
     <string name="sig_unconfirmed">无法确认发送者</string>
     <string name="sig_verified">已验证的发送者</string>
+    <string name="live_row">实时位置</string>
+    <string name="live_row_sub">让对方用指南针找到你</string>
+    <string name="live_friend">%1$s 正在共享实时位置</string>
+    <string name="live_min_left">剩余 %1$d 分钟</string>
+    <string name="live_you">你正在共享实时位置</string>
+    <string name="live_find">找到 %1$s</string>
+    <string name="live_share_title">与 %1$s 共享实时位置</string>
+    <string name="live_15">15 分钟</string>
+    <string name="live_30">30 分钟</string>
+    <string name="live_60">1 小时</string>
+    <string name="live_share_msg">只有 %1$s 能看到，且已加密。应用在后台时也会继续，到时自动停止。</string>
+    <string name="live_finding">正在获取你的位置…</string>
+    <string name="live_stopped">%1$s 已停止共享位置。</string>
+    <string name="live_direction">%1$s 的方向</string>
+    <string name="live_updated">%1$d 秒前更新</string>
+    <string name="live_no_compass">此设备没有指南针：箭头按地图方向显示，北方朝上。</string>
+    <string name="live_accuracy">精度约 %1$d 米。请将手机放平。</string>
+    <string name="live_share_back">也共享我的位置 30 分钟</string>
+    <string name="live_notif">正在与你共享实时位置</string>
 </resources>

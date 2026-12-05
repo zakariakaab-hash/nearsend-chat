@@ -541,6 +541,31 @@ do { // Names: private packets don't repeat the sender's name (PROTOCOL.md, Name
     check(b.texts.last?.text == "hi B", "a message without a name still arrives")
 }
 
+// 16. Find my friend (PROTOCOL.md section 15): a live position reaches the friend through a relay that cannot read it.
+do {
+    let net = Net(); let a = net.add("A"), b = net.add("B"), c = net.add("C")
+    net.connect("A", "B"); net.connect("B", "C"); net.settle(); net.settle()
+    var gotC: [String] = [], gotB: [String] = []
+    c.router.onLiveLocation = { from, payload in if from == "A" { gotC.append(payload) } }
+    b.router.onLiveLocation = { _, payload in gotB.append(payload) }
+    var seenAtB: [Packet] = []
+    let origB = b.router.transmit
+    b.router.transmit = { l, d, done in if let p = try? JSONDecoder().decode(Packet.self, from: d), p.t == "loc" { seenAtB.append(p) }; origB?(l, d, done) }
+    let live = LiveLocation(lat: 59.3293, lon: 18.0686, accuracy: 8, until: Date().addingTimeInterval(1800))
+    check(a.router.sendLiveLocation(live.payload, to: "C"), "a live position is sent to a friend two hops away")
+    check(gotC.count == 1 && LiveLocation.parse(gotC[0]).map { abs($0.lat - 59.3293) < 0.00001 && $0.accuracy == 8 } == true,
+          "the friend gets the position")
+    check(gotB.isEmpty && seenAtB.first.map { $0.ct != nil && !($0.ct ?? "").contains("59.3") } == true,
+          "the phone in between passes it on but cannot read it")
+    check(!a.router.sendLiveLocation(live.payload, to: "Z"), "nothing is sent, or carried, for someone out of reach")
+    check(LiveLocation.parse(LiveLocation.stop) == nil && LiveLocation.parse("v1;95;18;8;9999999999") == nil
+          && LiveLocation.parse("v1;59;18;8;1") == nil, "stop, impossible and expired positions are not shown")
+    let far = LiveLocation.parse(String(format: "v1;59;18;8;%.0f", Date().timeIntervalSince1970 + 86_400))
+    check(far.map { $0.until.timeIntervalSinceNow < 2 * 3600 + 5 } == true, "sharing never lasts more than 2 hours")
+    let db = LiveLocation.distanceAndBearing(fromLat: 59.3293, fromLon: 18.0686, toLat: 59.3302, toLon: 18.0686)
+    check(abs(db.metres - 100) < 2 && (db.bearing < 1 || db.bearing > 359), "100 m due north is 100 m at 0 degrees")
+}
+
 // 15. App helpers that saved chats and the screens depend on (Models.swift).
 do {
     // Replies: a quote line, then the answer; photos and voice notes are quoted by an icon; long quotes are cut.

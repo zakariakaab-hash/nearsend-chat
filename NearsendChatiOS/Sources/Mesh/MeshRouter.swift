@@ -87,6 +87,8 @@ final class MeshRouter {
     var onDelivered: ((_ msgID: String) -> Void)?
     /// A private message we already had arrived again: the sender did not get our receipt. The app re-sends a read receipt.
     var onRepeat: ((_ from: String, _ msgID: String) -> Void)?
+    /// A live-location update (or "v1;stop") sealed for us by a contact (PROTOCOL.md section 15).
+    var onLiveLocation: ((_ from: String, _ payload: String) -> Void)?
     /// QR verification arrived: `from` proved it holds the key we know for it (`fingerprint`) and echoed `code`.
     var onVerify: ((_ from: String, _ fingerprint: String, _ code: String) -> Void)?
     var onGroup: ((_ from: String, _ name: String, _ group: String, _ groupName: String, _ members: [(id: String, name: String)],
@@ -374,6 +376,20 @@ final class MeshRouter {
         sendOrCarry(p, completion: completion)
     }
 
+    /// "Find my friend": one live-location update for a contact. Sealed like a message, sent only when the contact is
+    /// reachable (an old position is worthless), never carried for later and never acknowledged, to keep the mesh quiet.
+    @discardableResult
+    func sendLiveLocation(_ payload: String, to dst: String) -> Bool {
+        guard peers[dst] != nil, let pk = keyOf(dst) else { return false }
+        let id = UUID().uuidString
+        guard let ct = try? crypto.seal(payload, peerPK: pk, myID: myID, peerID: dst, aad: id) else { return false }
+        var p = Packet(t: "loc", id: id, src: myID, dst: dst, ttl: Self.startTTL, ts: ms())
+        p.ct = ct.base64EncodedString()
+        remember(id)
+        route(p, except: nil, completion: nil)
+        return true
+    }
+
     private func sendOrCarry(_ p: Packet, completion: @escaping (SendOutcome) -> Void) {
         // A message sent again (no receipt yet) is flooded: the path we aimed it at the first time may be gone.
         let retry = seen.contains(p.id)
@@ -553,6 +569,12 @@ final class MeshRouter {
                 onText?(p.src, p.n ?? peers[p.src]?.name ?? "?", text, hops, p.id)
                 ack(p)
             } else { passOn(p, from: link) }
+        case "loc":                      // live location for one contact: opened by them, passed on (never held) by others
+            if p.dst == myID {
+                guard let pk = keyOf(p.src), let s = p.ct, let ct = Data(base64Encoded: s),
+                      let payload = try? crypto.open(ct, peerPK: pk, myID: myID, peerID: p.src, aad: p.id) else { return }
+                onLiveLocation?(p.src, payload)
+            } else { forward(p, from: link) }
         case "img":
             if p.dst == myID { receiveImg(p) }      // photos only ever go to one neighbour: never forwarded
         case "post":

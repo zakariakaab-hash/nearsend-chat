@@ -93,7 +93,9 @@ relay.damus.io, nos.lol, relay.primal.net and offchain.pub. They are run by othe
 - **Foreground service / run in the background** — optional; keeps Bluetooth running while the app is closed, with a
   notification. You can switch it off on the You tab. The app can also start again after the phone restarts.
 - **Location** — optional. Used only to attach your position to an SOS alarm, to share a position in a chat when you
-  choose "Location", and to show how far away an alarm is. Your position is processed on your phone and is sent only to
+  choose "Location", to share your live location with one friend for a time you choose (15 minutes to 1 hour, also with
+  the app in the background, shown by the blue indicator), and to show how far away an alarm is or a friend who shares
+  with you. Your position is processed on your phone and is sent only to
   the people you send it to (encrypted in a private chat; **not encrypted** in an SOS alarm). On Android 11 and older,
   Android also requires the location permission for Bluetooth scanning; the app does not read your position for that.
 - **Camera** — when you scan a QR code to add or verify a contact (images are not saved or sent), and on iPhone when you

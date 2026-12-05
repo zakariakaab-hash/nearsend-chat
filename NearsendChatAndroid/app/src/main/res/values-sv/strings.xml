@@ -524,4 +524,23 @@
     <string name="bat_low_body">Batterisparläget håller Nearsend igång längre: svart skärm, dämpad, färre animationer.</string>
     <string name="sig_unconfirmed">Det gick inte att bekräfta vem som skickade detta</string>
     <string name="sig_verified">Verifierad avsändare</string>
+    <string name="live_row">Liveplats</string>
+    <string name="live_row_sub">Så att de hittar dig med en kompass</string>
+    <string name="live_friend">%1$s delar sin liveplats</string>
+    <string name="live_min_left">%1$d min kvar</string>
+    <string name="live_you">Du delar din liveplats</string>
+    <string name="live_find">Hitta %1$s</string>
+    <string name="live_share_title">Dela din liveplats med %1$s</string>
+    <string name="live_15">I 15 minuter</string>
+    <string name="live_30">I 30 minuter</string>
+    <string name="live_60">I 1 timme</string>
+    <string name="live_share_msg">Bara %1$s ser den, krypterad. Den fortsätter med appen i bakgrunden och slutar av sig själv.</string>
+    <string name="live_finding">Hittar din position …</string>
+    <string name="live_stopped">%1$s slutade dela sin plats.</string>
+    <string name="live_direction">Riktning till %1$s</string>
+    <string name="live_updated">uppdaterad för %1$d s sedan</string>
+    <string name="live_no_compass">Den här enheten har ingen kompass: pilen pekar som på en karta, med norr uppåt.</string>
+    <string name="live_accuracy">Noggrannhet cirka %1$d m. Håll telefonen plant.</string>
+    <string name="live_share_back">Dela min tillbaka i 30 minuter</string>
+    <string name="live_notif">Delar sin liveplats med dig</string>
 </resources>

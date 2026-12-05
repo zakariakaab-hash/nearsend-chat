@@ -524,4 +524,23 @@
     <string name="bat_low_body">توفير البطارية يُبقي Nearsend يعمل لفترة أطول: شاشة سوداء، إضاءة أقل، حركات أقل.</string>
     <string name="sig_unconfirmed">تعذّر التأكد من المُرسِل</string>
     <string name="sig_verified">مُرسِل موثَّق</string>
+    <string name="live_row">الموقع المباشر</string>
+    <string name="live_row_sub">ليجدك بالبوصلة</string>
+    <string name="live_friend">يشارك %1$s موقعه المباشر</string>
+    <string name="live_min_left">متبقٍ %1$d د</string>
+    <string name="live_you">أنت تشارك موقعك المباشر</string>
+    <string name="live_find">اعثر على %1$s</string>
+    <string name="live_share_title">شارك موقعك المباشر مع %1$s</string>
+    <string name="live_15">لمدة 15 دقيقة</string>
+    <string name="live_30">لمدة 30 دقيقة</string>
+    <string name="live_60">لمدة ساعة</string>
+    <string name="live_share_msg">لا يراه إلا %1$s، مشفّرًا. يستمر والتطبيق في الخلفية ويتوقف تلقائيًا.</string>
+    <string name="live_finding">جارٍ تحديد موقعك…</string>
+    <string name="live_stopped">توقف %1$s عن مشاركة موقعه.</string>
+    <string name="live_direction">الاتجاه نحو %1$s</string>
+    <string name="live_updated">حُدّث قبل %1$d ث</string>
+    <string name="live_no_compass">لا يحتوي هذا الجهاز على بوصلة: يشير السهم كما في الخريطة، والشمال للأعلى.</string>
+    <string name="live_accuracy">الدقة نحو %1$d م. أمسك هاتفك بشكل مسطح.</string>
+    <string name="live_share_back">شارك موقعي أيضًا لمدة 30 دقيقة</string>
+    <string name="live_notif">يشارك موقعه المباشر معك</string>
 </resources>

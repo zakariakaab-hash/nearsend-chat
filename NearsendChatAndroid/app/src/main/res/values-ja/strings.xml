@@ -524,4 +524,23 @@
     <string name="bat_low_body">バッテリー節約で Nearsend がより長く動きます：黒い画面、暗め、アニメーション少なめ。</string>
     <string name="sig_unconfirmed">送信者を確認できませんでした</string>
     <string name="sig_verified">確認済みの送信者</string>
+    <string name="live_row">リアルタイムの位置</string>
+    <string name="live_row_sub">コンパスであなたを見つけてもらえます</string>
+    <string name="live_friend">%1$s がリアルタイムの位置を共有中</string>
+    <string name="live_min_left">残り%1$d分</string>
+    <string name="live_you">リアルタイムの位置を共有中</string>
+    <string name="live_find">%1$s を探す</string>
+    <string name="live_share_title">%1$s とリアルタイムの位置を共有</string>
+    <string name="live_15">15分間</string>
+    <string name="live_30">30分間</string>
+    <string name="live_60">1時間</string>
+    <string name="live_share_msg">%1$s だけが見られ、暗号化されています。アプリがバックグラウンドでも続き、時間になると自動で止まります。</string>
+    <string name="live_finding">現在地を取得中…</string>
+    <string name="live_stopped">%1$s は位置の共有を終了しました。</string>
+    <string name="live_direction">%1$s の方向</string>
+    <string name="live_updated">%1$d秒前に更新</string>
+    <string name="live_no_compass">この端末にはコンパスがありません。矢印は北が上の地図と同じ向きです。</string>
+    <string name="live_accuracy">精度は約%1$d m。スマホを水平に持ってください。</string>
+    <string name="live_share_back">自分の位置も30分間共有</string>
+    <string name="live_notif">あなたとリアルタイムの位置を共有しています</string>
 </resources>

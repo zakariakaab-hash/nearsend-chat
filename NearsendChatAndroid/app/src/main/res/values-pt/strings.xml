@@ -524,4 +524,23 @@
     <string name="bat_low_body">A economia de bateria mantém o Nearsend a funcionar mais tempo: ecrã preto, menos brilho, menos animações.</string>
     <string name="sig_unconfirmed">Não foi possível confirmar quem enviou isto</string>
     <string name="sig_verified">Remetente verificado</string>
+    <string name="live_row">Localização em direto</string>
+    <string name="live_row_sub">Para que o encontrem com uma bússola</string>
+    <string name="live_friend">%1$s está a partilhar a localização em direto</string>
+    <string name="live_min_left">faltam %1$d min</string>
+    <string name="live_you">Está a partilhar a sua localização em direto</string>
+    <string name="live_find">Encontrar %1$s</string>
+    <string name="live_share_title">Partilhar a sua localização em direto com %1$s</string>
+    <string name="live_15">Durante 15 minutos</string>
+    <string name="live_30">Durante 30 minutos</string>
+    <string name="live_60">Durante 1 hora</string>
+    <string name="live_share_msg">Só %1$s a vê, encriptada. Continua com a app em segundo plano e para sozinha.</string>
+    <string name="live_finding">A procurar a sua posição…</string>
+    <string name="live_stopped">%1$s deixou de partilhar a localização.</string>
+    <string name="live_direction">Direção para %1$s</string>
+    <string name="live_updated">atualizada há %1$d s</string>
+    <string name="live_no_compass">Este dispositivo não tem bússola: a seta aponta como num mapa, com o norte em cima.</string>
+    <string name="live_accuracy">Precisão de cerca de %1$d m. Segure o telefone na horizontal.</string>
+    <string name="live_share_back">Partilhar a minha durante 30 minutos</string>
+    <string name="live_notif">Está a partilhar a localização em direto consigo</string>
 </resources>

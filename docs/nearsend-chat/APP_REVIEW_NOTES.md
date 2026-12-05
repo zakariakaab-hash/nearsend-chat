@@ -24,9 +24,11 @@ OTHER FEATURES
 - Move to another phone (You tab): makes a password-encrypted file that the user shares themselves (AirDrop or Files). Nothing is uploaded.
 - Invite a friend (You tab): shows a QR code of this app's App Store page.
 - Attachments (+ in a chat): photo, camera, document (up to 60 KB) and location. They go only to the people in that chat.
+- Live location (+ in a private chat, version 1.0.3 and later): the user picks 15 minutes, 30 minutes or 1 hour. The friend sees "Find" and a compass arrow with the distance. Encrypted for that one friend, sent only while the friend's phone is in Bluetooth reach, and it stops by itself.
 
 BACKGROUND MODES
-bluetooth-central and bluetooth-peripheral keep messages arriving, and being passed on to others, while the screen is locked (Core Bluetooth state restoration). No background location.
+bluetooth-central and bluetooth-peripheral keep messages arriving, and being passed on to others, while the screen is locked (Core Bluetooth state restoration).
+location (version 1.0.3 and later): used only while the user is sharing their live location with a friend, which the user starts by hand for 15, 30 or 60 minutes. The blue location indicator shows the whole time, the chat shows a "Stop" button, and background updates are switched off when the time ends or the user stops. Location permission stays "While Using the App"; the app never asks for "Always".
 
 USER SAFETY (Guideline 1.2)
 - Message requests: a stranger cannot start a chat until the user accepts. Strangers can also be blocked entirely in You > Privacy.

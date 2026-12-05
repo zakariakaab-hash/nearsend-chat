@@ -324,3 +324,34 @@ enum NotificationOffer {
         status == .notAsked && hasSentMessage && !offeredThisLaunch
     }
 }
+
+/// "Find my friend": a live position shared with one contact for a limited time (PROTOCOL.md section 15).
+/// Sealed for that contact like a private message; the payload is "v1;lat;lon;accuracy;until" or "v1;stop".
+struct LiveLocation: Equatable {
+    var lat: Double, lon: Double, accuracy: Double
+    var until: Date                         // when the sharing ends; the receiver forgets it then
+    static let stop = "v1;stop"
+
+    var payload: String {
+        String(format: "v1;%.6f;%.6f;%.0f;%.0f", locale: Locale(identifier: "en_US_POSIX"), lat, lon, accuracy, until.timeIntervalSince1970)
+    }
+
+    /// nil for a stop, a damaged payload or impossible values. Sharing is capped at 2 hours from `now`.
+    static func parse(_ s: String, now: Date = Date()) -> LiveLocation? {
+        let f = s.split(separator: ";").map(String.init)
+        guard f.count == 5, f[0] == "v1", let lat = Double(f[1]), let lon = Double(f[2]), let acc = Double(f[3]),
+              let t = Double(f[4]), (-90...90).contains(lat), (-180...180).contains(lon), acc >= 0, acc < 10_000 else { return nil }
+        let until = min(Date(timeIntervalSince1970: t), now.addingTimeInterval(2 * 3600))
+        guard until > now else { return nil }
+        return LiveLocation(lat: lat, lon: lon, accuracy: acc, until: until)
+    }
+
+    /// Metres between two points (haversine), and the direction from the first to the second in degrees from north.
+    static func distanceAndBearing(fromLat a: Double, fromLon b: Double, toLat c: Double, toLon d: Double) -> (metres: Double, bearing: Double) {
+        let r = 6_371_000.0, p1 = a * .pi / 180, p2 = c * .pi / 180, dp = (c - a) * .pi / 180, dl = (d - b) * .pi / 180
+        let h = sin(dp / 2) * sin(dp / 2) + cos(p1) * cos(p2) * sin(dl / 2) * sin(dl / 2)
+        let dist = 2 * r * atan2(sqrt(h), sqrt(1 - h))
+        let brg = (atan2(sin(dl) * cos(p2), cos(p1) * sin(p2) - sin(p1) * cos(p2) * cos(dl)) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
+        return (dist, brg)
+    }
+}

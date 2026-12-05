@@ -525,4 +525,23 @@
     <string name="bat_low_body">Battery saver keeps Nearsend running longer: black screen, dimmer, fewer animations.</string>
     <string name="sig_unconfirmed">Couldn\'t confirm who sent this</string>
     <string name="sig_verified">Verified sender</string>
+    <string name="live_row">Live location</string>
+    <string name="live_row_sub">So they can find you with a compass</string>
+    <string name="live_friend">%1$s is sharing their live location</string>
+    <string name="live_min_left">%1$d min left</string>
+    <string name="live_you">You\'re sharing your live location</string>
+    <string name="live_find">Find %1$s</string>
+    <string name="live_share_title">Share your live location with %1$s</string>
+    <string name="live_15">For 15 minutes</string>
+    <string name="live_30">For 30 minutes</string>
+    <string name="live_60">For 1 hour</string>
+    <string name="live_share_msg">Only %1$s sees it, encrypted. It keeps going with the app in the background and stops by itself.</string>
+    <string name="live_finding">Finding your position…</string>
+    <string name="live_stopped">%1$s stopped sharing their location.</string>
+    <string name="live_direction">Direction to %1$s</string>
+    <string name="live_updated">updated %1$d s ago</string>
+    <string name="live_no_compass">This device has no compass: the arrow points as on a map, with north up.</string>
+    <string name="live_accuracy">Accuracy about %1$d m. Hold your phone flat.</string>
+    <string name="live_share_back">Share mine back for 30 minutes</string>
+    <string name="live_notif">Shared their live location with you</string>
 </resources>
