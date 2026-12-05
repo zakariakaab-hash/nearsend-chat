@@ -644,6 +644,71 @@ STOP = {"no", "with", "the", "a", "and", "of", "per", "via", "sin", "sans", "sem
         "through", "через"}
 
 
+# What's New in 1.0.3 (compass, longer messages, faster photos, iPad layout).
+WN103 = {
+"en-US": """• Live location: share where you are with one friend for 15 minutes to 1 hour, and they follow a compass arrow to you. Encrypted, and it stops by itself
+• Longer messages: up to 2,000 characters in private chats and groups
+• Photos and voice messages are sent faster between phones with this version
+• On iPad, your chat list stays beside the open chat, and Nearby shows the radar beside the people
+• Small fixes and improvements""",
+"sv": """• Liveplats: dela var du är med en vän i 15 minuter till 1 timme, så följer de en kompasspil till dig. Krypterad, och den slutar av sig själv
+• Längre meddelanden: upp till 2 000 tecken i privata chattar och grupper
+• Bilder och röstmeddelanden skickas snabbare mellan telefoner med den här versionen
+• På iPad ligger chattlistan bredvid den öppna chatten, och I närheten visar radarn bredvid personerna
+• Små rättningar och förbättringar""",
+"es-ES": """• Ubicación en directo: comparte dónde estás con un amigo de 15 minutos a 1 hora, y te encontrará siguiendo una flecha de brújula. Cifrada, y se detiene sola
+• Mensajes más largos: hasta 2000 caracteres en chats privados y grupos
+• Las fotos y los mensajes de voz se envían más rápido entre teléfonos con esta versión
+• En el iPad, la lista de chats queda al lado del chat abierto, y Cerca muestra el radar junto a las personas
+• Pequeñas correcciones y mejoras""",
+"fr-FR": """• Position en direct : partagez où vous êtes avec un ami de 15 minutes à 1 heure, il vous rejoint en suivant une flèche de boussole. Chiffrée, et elle s'arrête toute seule
+• Messages plus longs : jusqu'à 2 000 caractères dans les discussions privées et les groupes
+• Les photos et les messages vocaux partent plus vite entre téléphones avec cette version
+• Sur iPad, la liste des discussions reste à côté de la discussion ouverte, et À proximité affiche le radar à côté des personnes
+• Petites corrections et améliorations""",
+"de-DE": """• Live-Standort: Teile 15 Minuten bis 1 Stunde lang mit einem Freund, wo du bist, und er folgt einem Kompasspfeil zu dir. Verschlüsselt, und er endet von selbst
+• Längere Nachrichten: bis zu 2.000 Zeichen in privaten Chats und Gruppen
+• Fotos und Sprachnachrichten werden mit dieser Version schneller zwischen Telefonen gesendet
+• Auf dem iPad bleibt die Chatliste neben dem offenen Chat, und In der Nähe zeigt das Radar neben den Personen
+• Kleine Korrekturen und Verbesserungen""",
+"pt-PT": """• Localização em direto: partilhe onde está com um amigo durante 15 minutos a 1 hora, e ele segue uma seta de bússola até si. Encriptada, e para sozinha
+• Mensagens mais longas: até 2000 caracteres em conversas privadas e grupos
+• Fotos e mensagens de voz são enviadas mais depressa entre telefones com esta versão
+• No iPad, a lista de conversas fica ao lado da conversa aberta, e Por perto mostra o radar ao lado das pessoas
+• Pequenas correções e melhorias""",
+"it": """• Posizione in tempo reale: condividi dove sei con un amico da 15 minuti a 1 ora, e lui ti raggiunge seguendo una freccia della bussola. Crittografata, e si ferma da sola
+• Messaggi più lunghi: fino a 2.000 caratteri nelle chat private e nei gruppi
+• Foto e messaggi vocali vengono inviati più velocemente tra telefoni con questa versione
+• Su iPad l'elenco delle chat resta accanto alla chat aperta, e Vicino mostra il radar accanto alle persone
+• Piccole correzioni e miglioramenti""",
+"ar-SA": """• الموقع المباشر: شارك مكانك مع صديق واحد من 15 دقيقة إلى ساعة، ليصل إليك باتباع سهم البوصلة. مشفّر، ويتوقف تلقائيًا
+• رسائل أطول: حتى 2000 حرف في المحادثات الخاصة والمجموعات
+• تُرسل الصور والرسائل الصوتية أسرع بين الهواتف بهذا الإصدار
+• على iPad تبقى قائمة المحادثات بجانب المحادثة المفتوحة، ويعرض «بالقرب مني» الرادار بجانب الأشخاص
+• إصلاحات وتحسينات صغيرة""",
+"tr": """• Canlı konum: Bulunduğun yeri 15 dakikadan 1 saate kadar bir arkadaşınla paylaş, o da pusula okunu izleyerek sana gelsin. Şifreli ve kendiliğinden durur
+• Daha uzun mesajlar: Özel sohbetlerde ve gruplarda 2.000 karaktere kadar
+• Bu sürümle fotoğraflar ve sesli mesajlar telefonlar arasında daha hızlı gönderilir
+• iPad'de sohbet listesi açık sohbetin yanında kalır, Yakınlar da radarı kişilerin yanında gösterir
+• Küçük düzeltmeler ve iyileştirmeler""",
+"ru": """• Геопозиция в реальном времени: поделитесь местом с другом на время от 15 минут до 1 часа, и он найдёт вас по стрелке компаса. Зашифровано и выключается само
+• Длинные сообщения: до 2000 символов в личных чатах и группах
+• Фото и голосовые сообщения передаются между телефонами быстрее с этой версией
+• На iPad список чатов остаётся рядом с открытым чатом, а «Рядом» показывает радар рядом со списком людей
+• Небольшие исправления и улучшения""",
+"zh-Hans": """• 实时位置：与一位朋友共享你的位置 15 分钟到 1 小时，对方跟着指南针箭头就能找到你。全程加密，到时自动停止
+• 更长的消息：私聊和群组中最多 2000 个字符
+• 使用此版本的手机之间，照片和语音消息发送得更快
+• 在 iPad 上，聊天列表会留在打开的聊天旁边，“附近”页面的雷达与人员列表并排显示
+• 小修复和改进""",
+"ja": """• リアルタイムの位置：15分から1時間、1人の友達と居場所を共有すると、相手はコンパスの矢印をたどってあなたを見つけられます。暗号化され、時間になると自動で止まります
+• 長いメッセージ：個別チャットとグループで最大2,000文字
+• このバージョン同士なら、写真とボイスメッセージがより速く届きます
+• iPadではチャットリストが開いているチャットの横に表示され、「近く」ではレーダーと人のリストが並びます
+• 細かな修正と改善""",
+}
+
+
 def words(t):
     return {w for w in re.findall(r"\w+", t.lower()) if w not in STOP and len(w) > 2}
 
@@ -685,6 +750,7 @@ def main():
             f.write(f"| Keywords | `{m['keywords']}` | {kb}/100 bytes |\n| Promotional text | {m['promo']} | {len(m['promo'])}/170 |\n\n")
             f.write(f"## Description ({len(m['desc'])}/4000)\n\n```\n{m['desc']}\n```\n")
             f.write(f"\n## What's New in 1.0.2 ({len(WN[loc])}/4000)\n\n```\n{WN[loc]}\n```\n")
+            f.write(f"\n## What's New in 1.0.3 ({len(WN103[loc])}/4000)\n\n```\n{WN103[loc]}\n```\n")
     sys.exit(1 if failed else 0)
 
 

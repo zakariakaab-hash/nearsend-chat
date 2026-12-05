@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Nearsend Chat</title>
+<meta name="description" content="How Nearsend Chat protects your messages: what stays on your phone, what is sent and who can read it.">
+<link rel="canonical" href="https://chat.nearsend.app/security/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#356CB5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#040B1F">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/icon-v2.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nearsend Chat">
+<meta property="og:title" content="Security · Nearsend Chat">
+<meta property="og:description" content="How Nearsend Chat protects your messages: what stays on your phone, what is sent and who can read it.">
+<meta property="og:url" content="https://chat.nearsend.app/security/">
+<meta property="og:image" content="https://chat.nearsend.app/og.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/icon-v2.svg" alt="" width="34" height="34"><span>Nearsend Chat</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="opt" href="/#why">Where it helps</a>
+      <a class="opt" href="/#how">How it works</a>
+      <a class="opt" href="/#screens">Screens</a>
+      <a href="/blog/">Blog</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap doc">
+<div class="card">
+<h1>How Nearsend protects your messages</h1>
+<p>Last updated 5 December 2026. The technical details are in the <a href="https://github.com/zakariakaab-hash/nearsend-chat/blob/ios-app/docs/nearsend-chat/security-architecture.md">security architecture</a>.</p>
+<h2 id="what-stays-on-your-phone">What stays on your phone</h2>
+<p>Your chats, photos, voice notes, contacts and settings. Nearsend has no servers and no accounts. Chats are not included in iCloud backups. Your secret key is kept in the iPhone Keychain and never leaves the phone, except inside the password-protected file you make with "Move to another phone".</p>
+<h2 id="what-is-sent-and-who-can-read-it">What is sent, and who can read it</h2>
+<ul><li><strong>Private chats and groups:</strong> encrypted on your phone so only the people in the chat can read them. Phones that pass a message along cannot read it.</li><li><strong>Nearby channel, announcements and SOS:</strong> not encrypted, so everyone nearby can read them. They are signed, so a fake under the name of someone you verified stands out.</li></ul>
+<h2 id="what-people-nearby-can-see">What people nearby can see</h2>
+<p>That your phone runs Nearsend, a random id for your phone, and your nickname and picture unless "Hide me from strangers" is on (it is on by default for new installs). For private messages they can see which ids are talking and when, but not what is said.</p>
+<h2 id="how-keys-work">How keys work</h2>
+<p>Each phone makes its own key pair the first time it opens. You can check that you are talking to the right person by scanning each other's code in person, or comparing the fingerprint on the profile.</p>
+<h2 id="known-limits">Known limits</h2>
+<ul><li>Nearsend has <strong>not</strong> been independently security audited yet.</li><li>There is no forward secrecy yet: if someone steals your phone and your key, they could read recorded past messages between you and your contacts. This is planned for a later version.</li><li>Your phone's id does not change yet, so a scanner could notice the same phone in different places. Rotating ids are planned.</li><li>Nothing arrives while the app is swiped away.</li><li>SOS only reaches phones with Nearsend nearby. It does not call emergency services. In an emergency, call your local emergency number.</li></ul>
+<p>Questions or a security report: <a href="mailto:support@nearsend.app">support@nearsend.app</a></p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <nav aria-labelledby="foot-use">
+      <h2 id="foot-use">Use it at</h2>
+      <a href="/#festivals">Festivals</a>
+      <a href="/#stadiums">Stadiums and concerts</a>
+      <a href="/#travel">On a plane</a>
+      <a href="/#outdoors">Hiking and camping</a>
+      <a href="/#outages">Power cuts and storms</a>
+      <a href="/#campus">Campus and buildings</a>
+    </nav>
+    <nav aria-labelledby="foot-app">
+      <h2 id="foot-app">The app</h2>
+      <a href="/#how">How it works</a>
+      <a href="/#screens">Screens</a>
+      <a href="/#privacy">Privacy and encryption</a>
+      <a href="/#sos">SOS alarms</a>
+      <a href="/#limits">Limits</a>
+      <a href="https://apps.apple.com/app/nearsend-chat/id6839386595">Download for iPhone</a>
+    </nav>
+    <nav aria-labelledby="foot-guides">
+      <h2 id="foot-guides">Guides</h2>
+      <a href="/blog/message-without-internet/">Message without internet</a>
+      <a href="/blog/festival-no-signal/">No signal at a festival</a>
+      <a href="/blog/text-on-a-plane-without-wifi/">Text on a plane without Wi-Fi</a>
+      <a href="/blog/power-outage-communication/">Power outages</a>
+      <a href="/blog/hiking-without-signal/">Hiking without signal</a>
+      <a href="/blog/bluetooth-mesh-messaging/">How mesh messaging works</a>
+      <a class="more" href="/blog/">All articles &#8594;</a>
+    </nav>
+    <nav aria-labelledby="foot-res">
+      <h2 id="foot-res">Resources</h2>
+      <a href="/support/">Support and FAQ</a>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/security/">Security</a>
+      <a href="mailto:support@nearsend.app">Contact</a>
+      <a href="https://nearsend.app/">Nearsend file sharing</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <a class="brand" href="/"><img src="/icon-v2.svg" alt="" width="28" height="28"><span>Nearsend Chat</span></a>
+    <span class="foot-tag">Messaging without internet</span>
+    <span>&#169; 2026</span>
+    <span class="foot-note"><span class="dot" aria-hidden="true"></span>No account, no servers, no tracking</span>
+  </div>
+</footer>
+</body>
+</html>

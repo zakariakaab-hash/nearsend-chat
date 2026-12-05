@@ -27,7 +27,8 @@ BLOG_SRC = os.path.join(DOCS, "blog")
 SITE = os.path.join(ROOT, "website", "chat")
 APP_STORE = "https://apps.apple.com/app/nearsend-chat/id6839386595"
 PAGES = [("PRIVACY.md", "privacy", "Privacy policy · Nearsend Chat", "How Nearsend Chat handles data: no accounts, no servers of our own, no tracking."),
-         ("SUPPORT.md", "support", "Support · Nearsend Chat", "Help with Nearsend Chat: getting started, common questions and how to reach us.")]
+         ("SUPPORT.md", "support", "Support · Nearsend Chat", "Help with Nearsend Chat: getting started, common questions and how to reach us."),
+         ("SECURITY.md", "security", "Security · Nearsend Chat", "How Nearsend Chat protects your messages: what stays on your phone, what is sent and who can read it.")]
 
 
 def inline(text):

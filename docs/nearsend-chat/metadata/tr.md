@@ -64,3 +64,13 @@ Reklam yok, hesap yok, takip yok, sunucu yok. Sohbetlerin telefonunda kalır. Ne
 • Sayfalar en büyük yazı boyutlarına daha iyi uyuyor
 • Küçük düzeltmeler ve iyileştirmeler
 ```
+
+## What's New in 1.0.3 (450/4000)
+
+```
+• Canlı konum: Bulunduğun yeri 15 dakikadan 1 saate kadar bir arkadaşınla paylaş, o da pusula okunu izleyerek sana gelsin. Şifreli ve kendiliğinden durur
+• Daha uzun mesajlar: Özel sohbetlerde ve gruplarda 2.000 karaktere kadar
+• Bu sürümle fotoğraflar ve sesli mesajlar telefonlar arasında daha hızlı gönderilir
+• iPad'de sohbet listesi açık sohbetin yanında kalır, Yakınlar da radarı kişilerin yanında gösterir
+• Küçük düzeltmeler ve iyileştirmeler
+```

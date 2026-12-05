@@ -64,3 +64,13 @@ Instálala antes de necesitarla y pide a tus amigos que hagan lo mismo.
 • Las pantallas se ven mejor con el tamaño de texto más grande
 • Pequeñas correcciones y mejoras
 ```
+
+## What's New in 1.0.3 (461/4000)
+
+```
+• Ubicación en directo: comparte dónde estás con un amigo de 15 minutos a 1 hora, y te encontrará siguiendo una flecha de brújula. Cifrada, y se detiene sola
+• Mensajes más largos: hasta 2000 caracteres en chats privados y grupos
+• Las fotos y los mensajes de voz se envían más rápido entre teléfonos con esta versión
+• En el iPad, la lista de chats queda al lado del chat abierto, y Cerca muestra el radar junto a las personas
+• Pequeñas correcciones y mejoras
+```

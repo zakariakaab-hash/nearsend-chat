@@ -64,3 +64,13 @@ Install it before you need it, and ask your friends to do the same.
 • Pages fit better at the largest text sizes
 • Small fixes and improvements
 ```
+
+## What's New in 1.0.3 (429/4000)
+
+```
+• Live location: share where you are with one friend for 15 minutes to 1 hour, and they follow a compass arrow to you. Encrypted, and it stops by itself
+• Longer messages: up to 2,000 characters in private chats and groups
+• Photos and voice messages are sent faster between phones with this version
+• On iPad, your chat list stays beside the open chat, and Nearby shows the radar beside the people
+• Small fixes and improvements
+```

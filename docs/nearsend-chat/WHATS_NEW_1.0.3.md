@@ -1,0 +1,29 @@
+# What's New in 1.0.3 (draft)
+
+Build 27 uploaded to App Store Connect on 5 Dec 2026 (build 26 earlier the same day). Not submitted. 1.0.2 (build 25) must
+be released first. All 12 languages: `metadata/<locale>.md` (from `scripts/store_metadata.py`, `WN103`).
+
+```
+• Live location: share where you are with one friend for 15 minutes to 1 hour, and they follow a compass arrow to you. Encrypted, and it stops by itself
+• Longer messages: up to 2,000 characters in private chats and groups
+• Photos and voice messages are sent faster between phones with this version
+• On iPad, your chat list stays beside the open chat, and Nearby shows the radar beside the people
+• Small fixes and improvements
+```
+
+## App Review notes to add for 1.0.3
+
+Paste after the existing notes (`APP_REVIEW_NOTES.md`, section 1):
+
+```
+NEW IN 1.0.3
+Live location (+ in a private chat > Live location): the user picks 15 minutes, 30 minutes or 1 hour. The friend sees a notice with "Find" and a compass arrow with the distance. It is encrypted for that one friend and only sent while the friend's phone is in Bluetooth reach.
+Background location: used only while the user is sharing their live location, which they start by hand. The blue location indicator shows the whole time, the chat shows a Stop button, and updates end when the time is up. Permission stays "While Using the App"; the app never asks for "Always". In the simulator or with one device, the notice and compass can't be shown live; the attached video shows them.
+Longer messages (up to 2,000 characters) and faster photo sending need no setup.
+iPad: the chat list stays beside the open chat in full screen.
+```
+
+## Before submitting
+
+- Record a short screen video on two phones showing Live location and the compass, for App Review (background location is checked closely).
+- Optional: new iPad screenshots showing the list beside the chat.

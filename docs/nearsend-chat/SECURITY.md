@@ -1,6 +1,6 @@
 # How Nearsend protects your messages
 
-Plain-language version for the website. Technical details: `security-architecture.md`. Last updated 4 Dec 2026.
+Last updated 5 December 2026. The technical details are in the [security architecture](https://github.com/zakariakaab-hash/nearsend-chat/blob/ios-app/docs/nearsend-chat/security-architecture.md).
 
 ## What stays on your phone
 

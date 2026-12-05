@@ -64,3 +64,13 @@ Installez-la avant d'en avoir besoin, et demandez à vos amis d'en faire autant.
 • Les écrans s'adaptent mieux aux plus grandes tailles de texte
 • Petites corrections et améliorations
 ```
+
+## What's New in 1.0.3 (522/4000)
+
+```
+• Position en direct : partagez où vous êtes avec un ami de 15 minutes à 1 heure, il vous rejoint en suivant une flèche de boussole. Chiffrée, et elle s'arrête toute seule
+• Messages plus longs : jusqu'à 2 000 caractères dans les discussions privées et les groupes
+• Les photos et les messages vocaux partent plus vite entre téléphones avec cette version
+• Sur iPad, la liste des discussions reste à côté de la discussion ouverte, et À proximité affiche le radar à côté des personnes
+• Petites corrections et améliorations
+```

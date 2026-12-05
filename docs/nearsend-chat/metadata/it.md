@@ -64,3 +64,13 @@ Installala prima che ti serva e chiedi ai tuoi amici di fare lo stesso.
 • Le schermate si adattano meglio alle dimensioni del testo più grandi
 • Piccole correzioni e miglioramenti
 ```
+
+## What's New in 1.0.3 (483/4000)
+
+```
+• Posizione in tempo reale: condividi dove sei con un amico da 15 minuti a 1 ora, e lui ti raggiunge seguendo una freccia della bussola. Crittografata, e si ferma da sola
+• Messaggi più lunghi: fino a 2.000 caratteri nelle chat private e nei gruppi
+• Foto e messaggi vocali vengono inviati più velocemente tra telefoni con questa versione
+• Su iPad l'elenco delle chat resta accanto alla chat aperta, e Vicino mostra il radar accanto alle persone
+• Piccole correzioni e miglioramenti
+```

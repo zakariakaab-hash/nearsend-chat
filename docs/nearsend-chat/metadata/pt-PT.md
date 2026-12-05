@@ -64,3 +64,13 @@ Instale-o antes de precisar e peça aos seus amigos que façam o mesmo.
 • As páginas adaptam-se melhor aos maiores tamanhos de texto
 • Pequenas correções e melhorias
 ```
+
+## What's New in 1.0.3 (459/4000)
+
+```
+• Localização em direto: partilhe onde está com um amigo durante 15 minutos a 1 hora, e ele segue uma seta de bússola até si. Encriptada, e para sozinha
+• Mensagens mais longas: até 2000 caracteres em conversas privadas e grupos
+• Fotos e mensagens de voz são enviadas mais depressa entre telefones com esta versão
+• No iPad, a lista de conversas fica ao lado da conversa aberta, e Por perto mostra o radar ao lado das pessoas
+• Pequenas correções e melhorias
+```

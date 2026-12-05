@@ -64,3 +64,13 @@ Installiere die App, bevor du sie brauchst, und bitte deine Freunde, dasselbe zu
 • Seiten passen besser bei den größten Textgrößen
 • Kleine Fehlerbehebungen und Verbesserungen
 ```
+
+## What's New in 1.0.3 (479/4000)
+
+```
+• Live-Standort: Teile 15 Minuten bis 1 Stunde lang mit einem Freund, wo du bist, und er folgt einem Kompasspfeil zu dir. Verschlüsselt, und er endet von selbst
+• Längere Nachrichten: bis zu 2.000 Zeichen in privaten Chats und Gruppen
+• Fotos und Sprachnachrichten werden mit dieser Version schneller zwischen Telefonen gesendet
+• Auf dem iPad bleibt die Chatliste neben dem offenen Chat, und In der Nähe zeigt das Radar neben den Personen
+• Kleine Korrekturen und Verbesserungen
+```

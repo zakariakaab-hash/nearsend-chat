@@ -64,3 +64,13 @@ Installera den innan du behöver den, och be dina vänner göra detsamma.
 • Sidorna passar bättre med den största textstorleken
 • Små rättningar och förbättringar
 ```
+
+## What's New in 1.0.3 (438/4000)
+
+```
+• Liveplats: dela var du är med en vän i 15 minuter till 1 timme, så följer de en kompasspil till dig. Krypterad, och den slutar av sig själv
+• Längre meddelanden: upp till 2 000 tecken i privata chattar och grupper
+• Bilder och röstmeddelanden skickas snabbare mellan telefoner med den här versionen
+• På iPad ligger chattlistan bredvid den öppna chatten, och I närheten visar radarn bredvid personerna
+• Små rättningar och förbättringar
+```
