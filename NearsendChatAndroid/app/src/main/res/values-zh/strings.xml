@@ -543,4 +543,5 @@
     <string name="live_accuracy">精度约 %1$d 米。请将手机放平。</string>
     <string name="live_share_back">也共享我的位置 30 分钟</string>
     <string name="live_notif">正在与你共享实时位置</string>
+    <string name="choose_chat">选择一个聊天在此阅读</string>
 </resources>

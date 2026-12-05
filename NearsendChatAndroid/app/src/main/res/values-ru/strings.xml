@@ -543,4 +543,5 @@
     <string name="live_accuracy">Точность около %1$d м. Держите телефон горизонтально.</string>
     <string name="live_share_back">Поделиться своей на 30 минут</string>
     <string name="live_notif">Делится с вами геопозицией</string>
+    <string name="choose_chat">Выберите чат, чтобы читать его здесь</string>
 </resources>

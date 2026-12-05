@@ -543,4 +543,5 @@
     <string name="live_accuracy">Précision d\'environ %1$d m. Tenez votre téléphone à plat.</string>
     <string name="live_share_back">Partager la mienne 30 minutes</string>
     <string name="live_notif">Partage sa position en direct avec vous</string>
+    <string name="choose_chat">Choisissez une discussion pour la lire ici</string>
 </resources>

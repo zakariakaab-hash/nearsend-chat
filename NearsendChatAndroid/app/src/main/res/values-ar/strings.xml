@@ -543,4 +543,5 @@
     <string name="live_accuracy">الدقة نحو %1$d م. أمسك هاتفك بشكل مسطح.</string>
     <string name="live_share_back">شارك موقعي أيضًا لمدة 30 دقيقة</string>
     <string name="live_notif">يشارك موقعه المباشر معك</string>
+    <string name="choose_chat">اختر محادثة لقراءتها هنا</string>
 </resources>

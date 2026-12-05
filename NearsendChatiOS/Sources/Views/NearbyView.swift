@@ -12,27 +12,47 @@ struct NearbyView: View {
     private static var toldThisLaunch = Set<String>()
     private static var batteryHintDismissed = false
 
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    @ViewBuilder private func radarColumn(height: CGFloat) -> some View {
+        PageTitle(text: "Nearby").padding(.top, 8)
+        header
+        if let p = batteryPercent, !power.saver, !Self.batteryHintDismissed { batteryHint(p) }
+        Card(padding: 12) {
+            VStack(spacing: 8) {
+                RadarView(peers: RadarView.emptyRadar ? [] : store.peers).frame(height: height)
+                legend
+                Text("Rings show signal strength, not direction.")
+                    .font(.caption).foregroundStyle(Theme.inkSecondary).multilineTextAlignment(.center)
+            }
+        }
+        if showEmpty { emptyCard }
+    }
+
     var body: some View {
         NavigationStack {
             ZStack {
                 SkyBackground()
                 ScrollView {
-                    VStack(spacing: 16) {
-                        PageTitle(text: "Nearby").padding(.top, 8)
-                        header
-                        if let p = batteryPercent, !power.saver, !Self.batteryHintDismissed { batteryHint(p) }
-                        Card(padding: 12) {
-                            VStack(spacing: 8) {
-                                RadarView(peers: RadarView.emptyRadar ? [] : store.peers).frame(height: 250)
-                                legend
-                                Text("Rings show signal strength, not direction.")
-                                    .font(.caption).foregroundStyle(Theme.inkSecondary).multilineTextAlignment(.center)
+                    if sizeClass == .regular {
+                        // iPad: the radar on the left, the people and announcements beside it.
+                        HStack(alignment: .top, spacing: 24) {
+                            VStack(spacing: 16) { radarColumn(height: 340) }.frame(maxWidth: 520)
+                            VStack(spacing: 16) {
+                                if !RadarView.emptyRadar { peerList }
+                                if store.showAnnouncements { announcements }
                             }
+                            .padding(.top, 72)
+                            .frame(maxWidth: 560)
                         }
-                        if showEmpty { emptyCard }
-                        if !RadarView.emptyRadar { peerList }
-                        if store.showAnnouncements { announcements }
-                    }.padding(.horizontal, 20).padding(.bottom, 24).readableWidth()
+                        .padding(.horizontal, 28).padding(.bottom, 24).frame(maxWidth: .infinity)
+                    } else {
+                        VStack(spacing: 16) {
+                            radarColumn(height: 250)
+                            if !RadarView.emptyRadar { peerList }
+                            if store.showAnnouncements { announcements }
+                        }.padding(.horizontal, 20).padding(.bottom, 24).readableWidth()
+                    }
                 }
             }
             .toolbar(.hidden, for: .navigationBar)

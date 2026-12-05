@@ -543,4 +543,5 @@
     <string name="live_accuracy">精度は約%1$d m。スマホを水平に持ってください。</string>
     <string name="live_share_back">自分の位置も30分間共有</string>
     <string name="live_notif">あなたとリアルタイムの位置を共有しています</string>
+    <string name="choose_chat">ここで読むチャットを選んでください</string>
 </resources>

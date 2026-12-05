@@ -544,4 +544,5 @@
     <string name="live_accuracy">Accuracy about %1$d m. Hold your phone flat.</string>
     <string name="live_share_back">Share mine back for 30 minutes</string>
     <string name="live_notif">Shared their live location with you</string>
+    <string name="choose_chat">Choose a chat to read it here</string>
 </resources>

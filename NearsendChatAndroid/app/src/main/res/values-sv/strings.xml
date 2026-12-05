@@ -543,4 +543,5 @@
     <string name="live_accuracy">Noggrannhet cirka %1$d m. Håll telefonen plant.</string>
     <string name="live_share_back">Dela min tillbaka i 30 minuter</string>
     <string name="live_notif">Delar sin liveplats med dig</string>
+    <string name="choose_chat">Välj en chatt för att läsa den här</string>
 </resources>

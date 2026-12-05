@@ -543,4 +543,5 @@
     <string name="live_accuracy">Doğruluk yaklaşık %1$d m. Telefonunu düz tut.</string>
     <string name="live_share_back">Benimkini de 30 dakika paylaş</string>
     <string name="live_notif">Canlı konumunu seninle paylaşıyor</string>
+    <string name="choose_chat">Burada okumak için bir sohbet seç</string>
 </resources>

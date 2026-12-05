@@ -17,6 +17,7 @@ struct ThreadView: View {
     @State private var showInfo = UserDefaults.standard.bool(forKey: "showInfo")   // `-showInfo YES` launch argument (screenshots)
     @FocusState private var focused: Bool
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.splitDetail) private var splitDetail
     @StateObject private var recorder = VoiceRecorder()
     /// Voice notes go to one contact, like photos (not to groups or the Nearby channel).
     private var canRecord: Bool { !isPublic }   // private chats and groups; the open Nearby channel stays text only
@@ -109,7 +110,7 @@ struct ThreadView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.ultraThinMaterial, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)   // otherwise the bar is clear until you scroll and Back/info vanish into the blue sky
-        .toolbar(.hidden, for: .tabBar)                     // full-height conversation, like Android
+        .toolbar(splitDetail ? .automatic : .hidden, for: .tabBar)   // full height on iPhone, like Android; beside the list on iPad
         .toolbar {
             // WhatsApp-style header: picture, then name and status; tapping it opens contact or group info.
             ToolbarItem(placement: .principal) {

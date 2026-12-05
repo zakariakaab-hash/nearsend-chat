@@ -5,6 +5,7 @@ import SwiftUI
 struct ChatsView: View {
     @EnvironmentObject var store: ChatStore
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("tab") private var tab = 1
     @State private var path: [String] = UserDefaults.standard.bool(forKey: "openThread") ? [UserDefaults.standard.string(forKey: "threadID") ?? "a"] : []
     @State private var newGroup = false
@@ -39,8 +40,41 @@ struct ChatsView: View {
             }
     }
 
+    /// iPad (regular width): the list stays on the left and the open chat sits beside it. iPhone, and iPad in a narrow
+    /// window, keep the single screen that pushes the chat.
+    private var split: Bool { sizeClass == .regular }
+
     var body: some View {
-        NavigationStack(path: $path) {
+        if split {
+            HStack(spacing: 0) {
+                list(.constant([])).frame(width: 400)
+                Rectangle().fill(Color.white.opacity(0.5)).frame(width: 1).ignoresSafeArea(edges: .top)
+                NavigationStack {
+                    if let id = path.last, let c = store.conversations.first(where: { $0.id == id }) {
+                        ThreadView(conversationID: c.id, peer: c.peer).environment(\.splitDetail, true)
+                    } else {
+                        ZStack {
+                            SkyBackground()
+                            VStack(spacing: 10) {
+                                Image(systemName: "bubble.left.and.bubble.right").font(.system(size: 44)).foregroundStyle(.white.opacity(0.9))
+                                Text("Choose a chat to read it here").font(.headline).foregroundStyle(.white)
+                            }
+                        }
+                        .toolbar(.hidden, for: .navigationBar)
+                    }
+                }
+                .id(path.last)
+                .frame(maxWidth: .infinity)
+            }
+        } else {
+            list($path)
+        }
+    }
+
+    private func open(_ id: String) { if split { path = [id] } else { path.append(id) } }
+
+    private func list(_ stackPath: Binding<[String]>) -> some View {
+        NavigationStack(path: stackPath) {
             ZStack {
                 SkyBackground()
                 List {
@@ -57,7 +91,7 @@ struct ChatsView: View {
                     ForEach(sorted) { c in
                         Button {
                             if selecting { if selected.contains(c.id) { selected.remove(c.id) } else { selected.insert(c.id) } }
-                            else { path.append(c.id) }
+                            else { open(c.id) }
                         } label: {
                             HStack(spacing: 10) {
                                 if selecting {
@@ -66,6 +100,11 @@ struct ChatsView: View {
                                         .accessibilityLabel(selected.contains(c.id) ? "Selected" : "Not selected")
                                 }
                                 row(c)
+                                    .overlay {
+                                        if split && path.last == c.id {
+                                            RoundedRectangle(cornerRadius: Theme.rCard).strokeBorder(Theme.actionBlue, lineWidth: 3)
+                                        }
+                                    }
                             }
                         }
                             .buttonStyle(.plain)
@@ -400,3 +439,9 @@ struct AddContactSheet: View {
         }
     }
 }
+
+extension EnvironmentValues {
+    /// True for a chat shown beside the chat list on iPad: it keeps the tab bar (the list needs it).
+    @Entry var splitDetail = false
+}
+

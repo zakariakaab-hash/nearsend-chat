@@ -543,4 +543,5 @@
     <string name="live_accuracy">Genauigkeit etwa %1$d m. Halte dein Telefon flach.</string>
     <string name="live_share_back">Meinen 30 Minuten zurückteilen</string>
     <string name="live_notif">Teilt den Live-Standort mit dir</string>
+    <string name="choose_chat">Wähle einen Chat, um ihn hier zu lesen</string>
 </resources>
