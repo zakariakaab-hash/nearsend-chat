@@ -32,6 +32,9 @@ final class BLETransport: NSObject {
         var notifyReady = false
         var announced = false
         var writes: [(Bool) -> Void] = []
+        // Big packets (photo and voice chunks) go as writes without response when the other phone allows it: Bluetooth
+        // then sends several per connection event instead of waiting for a reply to each one. iOS paces them for us.
+        var fast: [(pieces: [Data], done: (Bool) -> Void)] = []
         var writeSeq: UInt8 = 0
         let since = Date()                                   // when we started connecting
         var rx = Reassembler()
@@ -156,9 +159,19 @@ final class BLETransport: NSObject {
         if link.hasPrefix("out:"), let uuid = UUID(uuidString: String(link.dropFirst(4))),
            let l = links[uuid], let ch = l.messageChar, l.peripheral.state == .connected {
             // One write holds at most 512 bytes: bigger packets (photo and voice chunks) go as fragments.
-            let pieces = WriteFraming.writes(data, seq: l.writeSeq, max: l.peripheral.maximumWriteValueLength(for: .withResponse))
+            // Texts and receipts (one write) keep waiting for a reply; packets that need fragments go fast when the phone
+            // allows it (versions before 1.0.3 do not), cut to the size a write without response can carry.
+            let fast = ch.properties.contains(.writeWithoutResponse)
+                && data.count > l.peripheral.maximumWriteValueLength(for: .withResponse)
+            let maxLen = l.peripheral.maximumWriteValueLength(for: fast ? .withoutResponse : .withResponse)
+            let pieces = WriteFraming.writes(data, seq: l.writeSeq, max: maxLen)
             guard !pieces.isEmpty else { done(false); return }
             if pieces.count > 1 { l.writeSeq = WriteFraming.next(l.writeSeq) }
+            if fast, pieces.count > 1 {
+                l.fast.append((pieces, done))
+                pumpFast(l)
+                return
+            }
             final class Once { var reported = false }
             let once = Once()
             for (i, piece) in pieces.enumerated() {
@@ -196,7 +209,7 @@ final class BLETransport: NSObject {
 
     private func addService() {
         let idChar = CBMutableCharacteristic(type: Self.identityChar, properties: [.read], value: try? JSONEncoder().encode(identity), permissions: [.readable])
-        let msgChar = CBMutableCharacteristic(type: Self.messageChar, properties: [.write], value: nil, permissions: [.writeable])
+        let msgChar = CBMutableCharacteristic(type: Self.messageChar, properties: [.write, .writeWithoutResponse], value: nil, permissions: [.writeable])
         let nChar = CBMutableCharacteristic(type: Self.notifyChar, properties: [.notify], value: nil, permissions: [.readable])
         notifyCharacteristic = nChar
         let svc = CBMutableService(type: Self.service, primary: true)
@@ -302,10 +315,22 @@ extension BLETransport: CBCentralManagerDelegate {
         drop(p)
     }
 
+    /// Writes queued fast pieces while iOS has room; a packet is reported sent once its last piece is handed over.
+    private func pumpFast(_ l: Link) {
+        guard let ch = l.messageChar else { return }
+        while let first = l.fast.first, l.peripheral.state == .connected {
+            guard l.peripheral.canSendWriteWithoutResponse else { return }   // peripheralIsReady(...) calls us again
+            l.peripheral.writeValue(first.pieces[0], for: ch, type: .withoutResponse)
+            if first.pieces.count == 1 { l.fast.removeFirst(); first.done(true) }
+            else { l.fast[0].pieces.removeFirst() }
+        }
+    }
+
     private func drop(_ p: CBPeripheral) {
         guard let l = links.removeValue(forKey: p.identifier) else { return }
         linkRSSI.removeValue(forKey: p.identifier)
         l.writes.forEach { $0(false) }
+        l.fast.forEach { $0.done(false) }
         if l.announced { onLost?("out:\(p.identifier.uuidString)") }
         // Re-report the phone if it comes back into range.
         central?.stopScan(); startScan()
@@ -351,6 +376,10 @@ extension BLETransport: CBPeripheralDelegate {
         guard error == nil, links[p.identifier]?.announced == true else { return }
         linkRSSI[p.identifier] = RSSI.intValue
         onRSSI?("out:\(p.identifier.uuidString)", RSSI.intValue)
+    }
+
+    func peripheralIsReady(toSendWriteWithoutResponse p: CBPeripheral) {
+        if let l = links[p.identifier] { pumpFast(l) }
     }
 
     func peripheral(_ p: CBPeripheral, didWriteValueFor ch: CBCharacteristic, error: Error?) {

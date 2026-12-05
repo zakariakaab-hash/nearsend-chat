@@ -21,8 +21,8 @@ struct Packet: Codable {
     var loc: String? = nil   // sos: "lat,lon,accuracyMeters"
     var exp: Int64? = nil    // post: expiry, ms since epoch
     var av: String? = nil    // ann: avatar "<emoji>|<colour index>"
-    var ix: Int? = nil       // img: index of this chunk
-    var cnt: Int? = nil      // img: number of chunks in the photo
+    var ix: Int? = nil       // img: index of this chunk; msg / gm: index of this piece of a long message
+    var cnt: Int? = nil      // img: number of chunks in the photo; msg / gm: number of pieces (ref = the message id)
     var g: String? = nil     // img: group id when the photo or voice note belongs to a group chat (each member gets their own sealed copy)
     var sk: String? = nil    // ann / hi: base64 Ed25519 signing public key (section 12)
     var sg: String? = nil    // pub / post / sos / sosx: base64 Ed25519 signature over `signedBytes` (section 12)
@@ -43,7 +43,9 @@ struct GroupBody: Codable {
 /// carried (up to 24 hours) and handed over when that person comes into range.
 final class MeshRouter {
     static let startTTL = 5
-    static let maxTextBytes = 180
+    static let maxTextBytes = 180                      // one piece: fits one Bluetooth write, so every version reads it
+    static let maxLongChars = 2000                     // a private or group message, sent as pieces (PROTOCOL.md section 16)
+    static let maxPieces = 50                          // 2,000 characters of 4-byte emoji need 45
     static let peerTimeout: TimeInterval = 40
     static let holdTime: TimeInterval = 24 * 3600      // carried packets and announcements live at most a day
     static let maxHeld = 200
@@ -128,11 +130,37 @@ final class MeshRouter {
     private var ticks = 0
     private var annRelayedAt: [String: Date] = [:]                    // peer id -> when we last passed on its announcement
     private var reAckedAt: [String: Date] = [:]                       // message id -> when we last confirmed a repeat of it
+    // Long messages (PROTOCOL.md section 16). Sent: delivery key -> pieces without a receipt yet; piece packet id -> (key, index).
+    private var outPieces: [String: (left: Set<Int>, at: Date)] = [:]
+    private var pieceOf: [String: (key: String, ix: Int)] = [:]
+    // Received: "<sender>|<message id>" -> pieces so far; finished messages are remembered so a late repeat is not shown twice.
+    private var inPieces: [String: (cnt: Int, parts: [Int: String], at: Date)] = [:]
+    private var joined: [String: Date] = [:]
     private var budget: [String: (tokens: Double, at: Date)] = [:]    // sender id -> relay allowance left
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
     init(id: String, name: String, crypto: MeshCrypto) { myID = id; myName = name; self.crypto = crypto }
+
+    /// A long message cut into pieces of at most `maxTextBytes`, preferably after a space or line break, so that older
+    /// versions, which show each piece as its own message, still show readable pieces. Joined again by plain concatenation.
+    static func pieces(_ text: String) -> [String] {
+        let all = Array(String(text.prefix(maxLongChars)))
+        var out: [String] = []; var cur: [Character] = []; var n = 0
+        for ch in all {
+            let c = ch.utf8.count
+            if n + c > maxTextBytes, !cur.isEmpty {
+                // Cut after the last space in the final quarter of the piece, if there is one.
+                if let sp = cur.lastIndex(where: { $0 == " " || $0 == "\n" }), sp >= cur.count * 3 / 4, sp < cur.count - 1 {
+                    out.append(String(cur[...sp])); cur = Array(cur[(sp + 1)...])
+                } else { out.append(String(cur)); cur = [] }
+                n = cur.reduce(0) { $0 + $1.utf8.count }
+            }
+            cur.append(ch); n += c
+        }
+        if !cur.isEmpty || out.isEmpty { out.append(String(cur)) }
+        return Array(out.prefix(maxPieces))
+    }
 
     static func clip(_ s: String) -> String {
         var out = ""; var n = 0
@@ -310,6 +338,10 @@ final class MeshRouter {
         incoming = incoming.filter { t.timeIntervalSince($0.value.last) <= 120 }
         annRelayedAt = annRelayedAt.filter { t.timeIntervalSince($0.value) < 60 }
         reAckedAt = reAckedAt.filter { t.timeIntervalSince($0.value) < 60 }
+        inPieces = inPieces.filter { t.timeIntervalSince($0.value.at) < Self.holdTime }
+        joined = joined.filter { t.timeIntervalSince($0.value) < Self.holdTime }
+        outPieces = outPieces.filter { t.timeIntervalSince($0.value.at) < Self.holdTime }
+        pieceOf = pieceOf.filter { outPieces[$0.value.key] != nil }
         budget = budget.filter { t.timeIntervalSince($0.value.at) < 120 }
         // In a crowd, announce every other tick: with hundreds of phones the announcements alone would fill the air.
         if !crowd || ticks % 2 == 1 { sendAnnounce(to: allBestLinks(except: nil)) }
@@ -370,10 +402,74 @@ final class MeshRouter {
     /// `.carried` when a phone nearby took a copy, `.held` when nobody is around yet. `.unreachable` only without a key.
     func sendText(_ text: String, to dst: String, msgID: String, completion: @escaping (SendOutcome) -> Void) {
         guard let pk = keyOf(dst) else { completion(.unreachable); return }
-        guard let ct = try? crypto.seal(Self.clip(text), peerPK: pk, myID: myID, peerID: dst, aad: msgID) else { completion(.failed); return }
-        var p = Packet(t: "msg", id: msgID, src: myID, dst: dst, ttl: Self.startTTL, ts: ms())
-        p.ct = ct.base64EncodedString()               // no name: private packets don't repeat it (PROTOCOL.md, Names)
-        sendOrCarry(p, completion: completion)
+        let parts = Self.pieces(text)
+        if parts.count == 1 {
+            guard let ct = try? crypto.seal(parts[0], peerPK: pk, myID: myID, peerID: dst, aad: msgID) else { completion(.failed); return }
+            var p = Packet(t: "msg", id: msgID, src: myID, dst: dst, ttl: Self.startTTL, ts: ms())
+            p.ct = ct.base64EncodedString()               // no name: private packets don't repeat it (PROTOCOL.md, Names)
+            sendOrCarry(p, completion: completion)
+            return
+        }
+        sendPieces(parts, key: msgID, msgID: msgID, completion: completion) { i, part in
+            let id = "\(msgID)#\(i)"
+            guard let ct = try? self.crypto.seal(part, peerPK: pk, myID: self.myID, peerID: dst, aad: id) else { return nil }
+            var p = Packet(t: "msg", id: id, src: self.myID, dst: dst, ttl: Self.startTTL, ts: self.ms())
+            p.ct = ct.base64EncodedString()
+            return p
+        }
+    }
+
+    /// Sends the pieces of a long message that have no receipt yet (all of them the first time). `key` is what
+    /// `onDelivered` reports once every piece is confirmed: the message id, or "<message id>.<member>" for a group copy.
+    private func sendPieces(_ parts: [String], key: String, msgID: String, completion: @escaping (SendOutcome) -> Void,
+                            make: (Int, String) -> Packet?) {
+        let left = outPieces[key]?.left ?? Set(parts.indices)
+        outPieces[key] = (left, now())
+        var packets: [Packet] = []
+        for i in parts.indices where left.contains(i) {
+            guard var p = make(i, parts[i]) else { completion(.failed); return }
+            p.ix = i; p.cnt = parts.count; p.ref = msgID
+            pieceOf[p.id] = (key, i)
+            packets.append(p)
+        }
+        guard !packets.isEmpty else { completion(.sent); return }
+        // One outcome for the whole message: the least good of its pieces.
+        let rank: [SendOutcome] = [.sent, .carried, .held, .unreachable, .failed]
+        var worst = SendOutcome.sent; var pending = packets.count
+        for p in packets {
+            sendOrCarry(p) { r in
+                if (rank.firstIndex(of: r) ?? 4) > (rank.firstIndex(of: worst) ?? 0) { worst = r }
+                pending -= 1
+                if pending == 0 { completion(worst) }
+            }
+        }
+    }
+
+    /// A receipt for one piece; the whole message counts as delivered once every piece has one.
+    private func delivered(_ ref: String) {
+        guard let (key, ix) = pieceOf[ref] else { onDelivered?(ref); return }
+        pieceOf[ref] = nil
+        guard var o = outPieces[key] else { return }
+        o.left.remove(ix)
+        if o.left.isEmpty { outPieces[key] = nil; onDelivered?(key) } else { outPieces[key] = o }
+    }
+
+    /// Keeps a received piece; returns the whole text once every piece is there (exactly once per message).
+    private func collect(_ p: Packet, text: String) -> (msgID: String, text: String)? {
+        guard let ref = p.ref, !ref.isEmpty, !ref.contains("#"), let ix = p.ix, let cnt = p.cnt,
+              (2...Self.maxPieces).contains(cnt), (0..<cnt).contains(ix),
+              p.id == "\(ref)#\(ix)" || p.id.hasPrefix("\(ref)#\(ix).") else { return nil }
+        let k = p.src + "|" + ref
+        guard joined[k] == nil else { return nil }
+        var e = inPieces[k] ?? (cnt, [:], now())
+        guard e.cnt == cnt else { return nil }
+        e.parts[ix] = text; e.at = now()
+        if e.parts.count == cnt {
+            inPieces[k] = nil; joined[k] = now()
+            return (ref, (0..<cnt).map { e.parts[$0] ?? "" }.joined())
+        }
+        inPieces[k] = e
+        return nil
     }
 
     /// "Find my friend": one live-location update for a contact. Sealed like a message, sent only when the contact is
@@ -442,7 +538,20 @@ final class MeshRouter {
                    msgID: String, completion: @escaping (SendOutcome) -> Void) {
         guard let pk = keyOf(dst) else { completion(.unreachable); return }
         let id = "\(msgID).\(dst)"
-        let body = GroupBody(g: group, gn: groupName, m: members.map { GroupBody.Member(id: $0.id, n: $0.name) }, tx: Self.clip(text))
+        let parts = Self.pieces(text)
+        if parts.count > 1 {
+            sendPieces(parts, key: id, msgID: msgID, completion: completion) { i, part in
+                let pid = "\(msgID)#\(i).\(dst)"
+                let body = GroupBody(g: group, gn: groupName, m: members.map { GroupBody.Member(id: $0.id, n: $0.name) }, tx: part)
+                guard let json = try? self.encoder.encode(body), let str = String(data: json, encoding: .utf8),
+                      let ct = try? self.crypto.seal(str, peerPK: pk, myID: self.myID, peerID: dst, aad: pid) else { return nil }
+                var p = Packet(t: "gm", id: pid, src: self.myID, dst: dst, ttl: Self.startTTL, ts: self.ms())
+                p.ct = ct.base64EncodedString()
+                return p
+            }
+            return
+        }
+        let body = GroupBody(g: group, gn: groupName, m: members.map { GroupBody.Member(id: $0.id, n: $0.name) }, tx: parts[0])
         guard let json = try? encoder.encode(body), let str = String(data: json, encoding: .utf8),
               let ct = try? crypto.seal(str, peerPK: pk, myID: myID, peerID: dst, aad: id) else { completion(.failed); return }
         var p = Packet(t: "gm", id: id, src: myID, dst: dst, ttl: Self.startTTL, ts: ms())
@@ -566,8 +675,12 @@ final class MeshRouter {
                       let text = try? crypto.open(ct, peerPK: pk, myID: myID, peerID: p.src, aad: p.id) else {
                     NLog.i("mesh", "msg \(NLog.s(p.id)) from \(NLog.s(p.src)) dropped: no key, wrong key or damaged"); return
                 }
-                onText?(p.src, p.n ?? peers[p.src]?.name ?? "?", text, hops, p.id)
                 ack(p)
+                if p.cnt != nil {                          // a piece of a long message: shown once all pieces are here
+                    if let whole = collect(p, text: text) { onText?(p.src, p.n ?? peers[p.src]?.name ?? "?", whole.text, hops, whole.msgID) }
+                    return
+                }
+                onText?(p.src, p.n ?? peers[p.src]?.name ?? "?", text, hops, p.id)
             } else { passOn(p, from: link) }
         case "loc":                      // live location for one contact: opened by them, passed on (never held) by others
             if p.dst == myID {
@@ -599,8 +712,12 @@ final class MeshRouter {
                 }
                 let members = (body.m ?? []).filter { !$0.id.isEmpty }.map { (id: $0.id, name: $0.n) }
                 let gn = body.gn.flatMap { $0.isEmpty ? nil : $0 } ?? "?"
-                onGroup?(p.src, p.n ?? peers[p.src]?.name ?? "?", body.g, gn, members, body.tx, hops, String(p.id.split(separator: ".").first ?? ""))
                 ack(p)
+                if p.cnt != nil {
+                    if let whole = collect(p, text: body.tx) { onGroup?(p.src, p.n ?? peers[p.src]?.name ?? "?", body.g, gn, members, whole.text, hops, whole.msgID) }
+                    return
+                }
+                onGroup?(p.src, p.n ?? peers[p.src]?.name ?? "?", body.g, gn, members, body.tx, hops, String(p.id.split(separator: ".").first ?? ""))
             } else { passOn(p, from: link) }
         case "pub", "sos", "sosx":
             // Forged (we know the sender's signing key and the signature fails) or stale: not shown, not passed on.
@@ -615,7 +732,7 @@ final class MeshRouter {
             forward(p, from: link)
         case "ack":
             if let ref = p.ref { dropHeld(ref) }            // delivered: carriers drop their copy as the ack passes
-            if p.dst == myID, let ref = p.ref { onDelivered?(ref) } else { passOn(p, from: link) }
+            if p.dst == myID, let ref = p.ref { delivered(ref) } else { passOn(p, from: link) }
         case "vfy":
             if p.dst == myID {
                 guard let info = peers[p.src], let s = p.ct, let ct = Data(base64Encoded: s),

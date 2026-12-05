@@ -62,7 +62,8 @@ JSON object, optional fields omitted when absent.
 | `loc` | `sos`: `"lat,lon,accuracyMetres"` (decimal degrees, WGS84) when the sender shares a position; absent otherwise |
 | `exp` | `post`: expiry, ms since epoch; receivers cap it at their own clock + 24 h |
 
-Text is limited to **180 UTF-8 bytes** (cut on a character boundary).
+Text in one packet is limited to **180 UTF-8 bytes** (cut on a character boundary). Private and group messages up to
+2,000 characters are sent as several such packets (section 16); `pub`, `post` and `sos` texts stay at 180 bytes.
 
 ### Notification fragments
 Each notification is `[seq][index][count][chunk…]` (one byte each; `seq` increments per packet per subscriber; chunk size is
@@ -78,6 +79,12 @@ Android app keep working for texts. Bigger packets (photo and voice chunks are a
 packet is JSON and starts with `{` (`0x7B`), so the receiver tells a fragment from a whole packet by its first byte, and
 reassembles fragments per sending phone. **Android does not reassemble write fragments yet**, so photos and voice notes from a
 new iPhone to Android over an `out:` link fail until it does.
+
+From 1.0.3 the message characteristic also allows writes without response. When the other phone's characteristic has that
+property and a packet needs fragments, the iPhone sends the fragments without response (cut to the maximum write length
+without response, paced by `canSendWriteWithoutResponse`), several per connection event instead of one reply per write.
+Single-write packets (texts, receipts, announcements) still wait for a reply. A lost fragment drops that packet; photos and
+voice notes are sent again when no receipt comes.
 
 ## 3. Relaying
 
@@ -425,4 +432,21 @@ A private chat only. The sender chooses 15, 30 or 60 minutes; the receiver gets 
   along the whole path.
 
 Tests: `Tests/main.swift`, section 16 (7 checks).
+
+## 16. Long messages (`msg`, `gm` with `ix` / `cnt`, iPhone 1.0.3 and later)
+
+A private or group message of up to 2,000 characters is cut into pieces of at most 180 UTF-8 bytes (preferably after a
+space or line break in the last quarter of the piece). A message that fits in one piece is sent exactly as before.
+
+- **Pieces.** Each piece is an ordinary `msg` or `gm` packet, sealed on its own, with `ref` = the message id, `ix` = its
+  index from 0 and `cnt` = the number of pieces (2 to 50). Its id is `<message id>#<ix>` (group copy:
+  `<message id>#<ix>.<member>`), and `aad` is that id, as for any packet.
+- **Receiver.** Keeps pieces per sender and message id (in memory, for up to 24 hours), acknowledges each piece as usual and
+  shows the message once, under the message id, when all pieces are there. A piece whose id does not match its `ref` and
+  `ix` is ignored.
+- **Sender.** The message counts as delivered when every piece has a receipt. When it sends the message again, only the
+  pieces without a receipt go out.
+- **Older versions** show each piece as its own message, in order, with whole words. They relay pieces like any `msg`.
+
+Tests: `Tests/main.swift`, section 17 (11 checks).
 

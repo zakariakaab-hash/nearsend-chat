@@ -566,6 +566,53 @@ do {
     check(abs(db.metres - 100) < 2 && (db.bearing < 1 || db.bearing > 359), "100 m due north is 100 m at 0 degrees")
 }
 
+// 17. Long messages (PROTOCOL.md section 16): sent as pieces that each fit one write, joined again on arrival.
+do {
+    let latin = (0..<300).map { "word\($0)" }.joined(separator: " ")            // about 2,100 characters
+    let parts = MeshRouter.pieces(latin)
+    check(parts.allSatisfy { $0.utf8.count <= MeshRouter.maxTextBytes } && parts.joined() == String(latin.prefix(MeshRouter.maxLongChars)),
+          "a long message is cut into pieces of at most 180 bytes that join back exactly, up to 2,000 characters")
+    check(parts.dropLast().allSatisfy { $0.hasSuffix(" ") }, "pieces end after a space, so older versions show whole words")
+    let cjk = String(repeating: "你好世界", count: 500)
+    let cp = MeshRouter.pieces(cjk)
+    check(cp.allSatisfy { $0.utf8.count <= MeshRouter.maxTextBytes } && cp.joined() == cjk && cp.count <= MeshRouter.maxPieces,
+          "2,000 Chinese characters fit, cut between characters")
+    check(MeshRouter.pieces("Hi").count == 1, "a short message stays one piece, as before")
+
+    let net = Net(); let a = net.add("A"), b = net.add("B"), c = net.add("C")
+    net.connect("A", "B"); net.connect("B", "C"); net.settle(); net.settle()
+    var got: [(String, String)] = [], delivered: [String] = [], readByB: [String] = []
+    c.router.onText = { _, _, text, _, id in got.append((text, id)) }
+    b.router.onText = { _, _, text, _, _ in readByB.append(text) }
+    a.router.onDelivered = { delivered.append($0) }
+    // The first time, the third piece is lost on the way out of A.
+    var dropped = false, sent: [String] = []
+    let origA = a.router.transmit
+    a.router.transmit = { l, d, done in
+        if let p = try? JSONDecoder().decode(Packet.self, from: d), p.t == "msg" {
+            sent.append(p.id)
+            if p.ix == 2, !dropped { dropped = true; done(true); return }
+        }
+        origA?(l, d, done)
+    }
+    let text = String(latin.prefix(700))
+    a.router.sendText(text, to: "C", msgID: "m1") { _ in }
+    check(got.isEmpty && delivered.isEmpty, "with a piece missing, nothing is shown and nothing counts as delivered")
+    let first = Set(sent); sent.removeAll()
+    a.router.sendText(text, to: "C", msgID: "m1") { _ in }
+    check(Set(sent) == ["m1#2"] && first.count == MeshRouter.pieces(text).count, "sent again, only the missing piece goes out")
+    check(got.count == 1 && got[0].0 == text && got[0].1 == "m1", "the friend gets the whole message once, under its own id")
+    check(delivered == ["m1"], "the sender sees it delivered once, when every piece is confirmed")
+    check(readByB.isEmpty, "the phone in between cannot read the pieces")
+
+    var groupGot: [(String, String)] = []; var groupDelivered: [String] = []
+    c.router.onGroup = { _, _, _, _, _, text, _, id in groupGot.append((text, id)) }
+    a.router.onDelivered = { groupDelivered.append($0) }
+    a.router.sendGroup(text, group: "g:t", groupName: "Trip", members: [("A", "A"), ("C", "C")], to: "C", msgID: "m2") { _ in }
+    check(groupGot.count == 1 && groupGot[0].0 == text && groupGot[0].1 == "m2" && groupDelivered == ["m2.C"],
+          "a long group message arrives whole and is confirmed for that member")
+}
+
 // 15. App helpers that saved chats and the screens depend on (Models.swift).
 do {
     // Replies: a quote line, then the answer; photos and voice notes are quoted by an icon; long quotes are cut.

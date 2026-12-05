@@ -273,10 +273,11 @@ struct ThreadView: View {
                 .lineLimit(1...5).focused($focused).foregroundStyle(Theme.ink)
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .glass(radius: Theme.rField)
-                // Bluetooth fits 180 bytes per message: count down near the end so nothing is cut off by surprise.
+                // #nearby fits 180 bytes; a private or group message 2,000 characters (sent as pieces). Count down near
+                // the end so nothing is cut off by surprise.
                 .overlay(alignment: .bottomTrailing) {
-                    let left = MeshRouter.maxTextBytes - draft.utf8.count
-                    if left <= 30 {
+                    let left = isPublic ? MeshRouter.maxTextBytes - draft.utf8.count : MeshRouter.maxLongChars - draft.count
+                    if left <= (isPublic ? 30 : 100) {
                         Text(verbatim: "\(left)").font(.caption2.weight(.semibold).monospacedDigit())
                             .foregroundStyle(left < 0 ? Color.red : Theme.inkSecondary).padding(.trailing, 12).padding(.bottom, 6)
                             .accessibilityLabel(Text("\(max(left, 0)) characters left"))

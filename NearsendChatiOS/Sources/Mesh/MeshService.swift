@@ -521,6 +521,8 @@ final class ChatStore: ObservableObject {
 
     func send(_ text: String, in id: String) {
         guard let i = index(id) else { return }
+        // Private and group messages go as pieces up to 2,000 characters; #nearby stays one piece (PROTOCOL.md section 16).
+        let text = id == publicChannelID ? MeshRouter.clip(text) : String(text.prefix(MeshRouter.maxLongChars))
         let m = Message(text: text, date: .now, mine: true, state: .sending)
         conversations[i].messages.append(m)
         Notifier.sent(tones: conversationTones)
