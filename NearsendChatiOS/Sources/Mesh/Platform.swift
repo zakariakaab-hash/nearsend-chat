@@ -154,6 +154,9 @@ final class LocationFeed: NSObject, CLLocationManagerDelegate {
         manager.allowsBackgroundLocationUpdates = on
         manager.showsBackgroundLocationIndicator = on
         manager.pausesLocationUpdatesAutomatically = !on
+        // While sharing: the finest position iOS gives (GPS with the motion sensors, about 5 m outdoors).
+        manager.desiredAccuracy = on ? kCLLocationAccuracyBestForNavigation : kCLLocationAccuracyBest
+        manager.activityType = on ? .otherNavigation : .other
     }
 
     func locationManager(_ m: CLLocationManager, didUpdateHeading h: CLHeading) {

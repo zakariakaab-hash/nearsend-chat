@@ -1223,7 +1223,7 @@ final class ChatStore: ObservableObject {
         liveTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.pushLive() } }
     }
 
-    /// Sends our position to everyone we share with when we moved about 10 m (at most every 10 s) or every 30 s, ends
+    /// Sends our position to everyone we share with when we moved about 5 m (at most every 10 s) or every 30 s, ends
     /// sharing that ran out, and forgets friends whose sharing ended.
     func pushLive() {
         let now = Date()
@@ -1233,7 +1233,7 @@ final class ChatStore: ObservableObject {
             let last = lastLiveSent[id]
             let moved = last.map { l.distance(from: $0.loc) } ?? .infinity
             let age = last.map { now.timeIntervalSince($0.at) } ?? .infinity
-            guard (moved >= 10 && age >= 10) || age >= 30 else { continue }
+            guard (moved >= 5 && age >= 10) || age >= 30 else { continue }
             let live = LiveLocation(lat: l.coordinate.latitude, lon: l.coordinate.longitude, accuracy: l.horizontalAccuracy, until: until)
             if simulated || router?.sendLiveLocation(live.payload, to: id) == true { lastLiveSent[id] = (now, l) }
         }
@@ -1381,7 +1381,7 @@ final class ChatStore: ObservableObject {
                                 horizontalAccuracy: 6, verticalAccuracy: 10, timestamp: now)
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "liveDemo") {   // simulator check: Maja shares her position, about 85 m north-east
-            friendLocations["a"] = FriendLocation(live: LiveLocation(lat: 37.33544, lon: -122.00830, accuracy: 8,
+            friendLocations["a"] = FriendLocation(live: LiveLocation(lat: 37.33544, lon: -122.00830, accuracy: 5,
                                                                       until: now.addingTimeInterval(24 * 60)), at: now.addingTimeInterval(-12))
             myHeading = 0
             if UserDefaults.standard.bool(forKey: "liveShareDemo") { sharingUntil["a"] = now.addingTimeInterval(18 * 60) }

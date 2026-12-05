@@ -418,7 +418,7 @@ A private chat only. The sender chooses 15, 30 or 60 minutes; the receiver gets 
   in the past; `until` is capped at 2 hours from now.
 - **When.** Sent only while the friend is in reach (direct or through phones heard recently). It is never kept for later,
   never sent again and never acknowledged: an old position has no value. While sharing, the phone sends when it has moved
-  10 m and 10 s have passed, and at least every 30 s.
+  5 m and 10 s have passed, and at least every 30 s.
 - **Receiver.** Accepted only from a contact with a private chat who is not blocked. The position is kept in memory only,
   never saved, and forgotten when it expires, on "stop", or on Erase everything.
 - **Older versions.** They do not know `loc` and do not pass it on, so live location needs phones on 1.0.3 or later
