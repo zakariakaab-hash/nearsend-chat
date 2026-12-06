@@ -343,7 +343,7 @@ def render(lang, raw_path, lines, sub, crop, drawn):
     centre = (sx + (cx0 + cx1) / 2 * k, sy + (cy0 + cy1) / 2 * k)
     part = raw.convert("RGB").crop(crop)
     part = tighten(part)
-    zoom = 1.3 if (phone and (raw_path.endswith("04_group.png") or raw_path.endswith("05_media.png"))) else 1.0   # lift the group message larger
+    zoom = 1.3 if (phone and raw_path.endswith("04_group.png")) else (0.9 if (phone and raw_path.endswith("05_media.png")) else 1.0)   # lift the group message larger
     scale = min((1.38 if phone else 1.9) * k * zoom, (W - 120) / part.width)
     part = c.rounded(part.resize((int(part.width * scale), int(part.height * scale)), Image.LANCZOS), int(76 * scale / k))
     px = int(min(max(centre[0] - part.width / 2, 60), W - 60 - part.width))
@@ -352,17 +352,15 @@ def render(lang, raw_path, lines, sub, crop, drawn):
     if raw_path.endswith(GLASS):
         part = glass(img, part, (px, py))
     img.alpha_composite(part, (px, py))
-    if phone and raw_path.endswith("05_media.png"):   # also lift the photo, below the voice card and to the right
+    if phone and raw_path.endswith("05_media.png"):   # also lift the photo, stacked under the voice card
         x0, y0, x1, y1 = (44, 1500, 772, 1965)
         if lang == "ar":
             x0, x1 = raw.width - x1, raw.width - x0
         photo = tighten(raw.convert("RGB").crop((x0, y0, x1, y1)))
-        s2 = 1.38 * k * 0.92
+        s2 = 1.15 * k                                     # a clean stack: same left edge as the voice card, even gap
         photo = c.rounded(photo.resize((int(photo.width * s2), int(photo.height * s2)), Image.LANCZOS), int(76 * s2 / k))
-        photo = photo.rotate(3 if lang != "ar" else -3, resample=Image.BICUBIC, expand=True)
-        cx, cy = sx + (x0 + x1) / 2 * k, sy + (y0 + y1) / 2 * k      # over its own place in the chat
-        qx = int(min(max(cx - photo.width / 2 + (40 if lang != "ar" else -40), 50), W - 50 - photo.width))
-        qy = int(min(max(cy - photo.height / 2, py + part.height + 40), H - 120 - photo.height))
+        qx = px if lang != "ar" else px + part.width - photo.width
+        qy = min(py + part.height + 36, H - 120 - photo.height)
         img = c.drop_shadow(img, photo, (qx, qy), 34, 150)
         img.alpha_composite(photo, (qx, qy))
     return img.convert("RGB")
