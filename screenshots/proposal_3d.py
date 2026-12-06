@@ -118,7 +118,7 @@ def stat(img, x, y):
 
 
 def tick(d, x, y, r=30):
-    d.ellipse((x, y, x + 2 * r, y + 2 * r), fill=GREEN)
+    d.ellipse((x, y, x + 2 * r, y + 2 * r), fill=BLUE)
     d.line((x + r * 0.55, y + r * 1.02, x + r * 0.88, y + r * 1.36, x + r * 1.5, y + r * 0.66), fill="white", width=9, joint="curve")
 
 
