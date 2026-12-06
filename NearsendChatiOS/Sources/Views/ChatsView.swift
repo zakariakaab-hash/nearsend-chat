@@ -294,7 +294,8 @@ struct ChatsView: View {
         let header = big ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 6))
         return Card(padding: 12) {
             layout {
-                Avatar(name: isPublic ? "#" : c.peer.name, size: 52, online: !isPublic && !c.isGroup && c.peer.hops == 1, avatar: c.peer.shownAvatar).accessibilityHidden(true)
+                // Green dot only while the contact is in range right now (the live list), not from the copy saved with the chat.
+                Avatar(name: isPublic ? "#" : c.peer.name, size: 52, online: !isPublic && !c.isGroup && store.peers.contains { $0.id == c.id && $0.hops == 1 }, avatar: c.peer.shownAvatar).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     header {
                         HStack(spacing: 6) {
