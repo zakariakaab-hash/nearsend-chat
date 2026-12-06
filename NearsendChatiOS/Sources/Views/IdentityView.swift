@@ -390,6 +390,7 @@ struct TermsView: View {
 /// What the Bluetooth link is doing, in plain words: on or off, who is reachable, and why it may be slower; plus the
 /// switches that change how it works.
 struct ConnectionView: View {
+    @State private var bluetoothTip = false
     @EnvironmentObject var store: ChatStore
     @ObservedObject private var power = PowerMode.shared
     @State private var batteryLow = false
@@ -409,7 +410,8 @@ struct ConnectionView: View {
             if !store.simulated && ["off", "unauthorized"].contains(store.bluetoothState) {
                 Section {
                     if store.bluetoothState == "off" {
-                        Button { BluetoothPowerAlert.show() } label: { Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right") }
+                        Button { bluetoothTip = true } label: { Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right") }
+                            .bluetoothTip($bluetoothTip)
                     } else {
                         Button { SystemSettings.open() } label: { Label("Open Settings", systemImage: "gear") }
                     }

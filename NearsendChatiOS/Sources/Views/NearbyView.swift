@@ -7,6 +7,7 @@ struct NearbyView: View {
     @State private var invite = false
     @State private var checkConnection = false
     @State private var ask: PermissionAsk?
+    @State private var bluetoothTip = false
     @ObservedObject private var power = PowerMode.shared
     @State private var batteryPercent: Int?   // set when the battery is low and Battery saver is off
     private static var toldThisLaunch = Set<String>()
@@ -141,11 +142,12 @@ struct NearbyView: View {
                     if needsSettings && store.bluetoothState == "unauthorized" {
                         Button("Open Settings") { SystemSettings.open() }.font(.footnote.weight(.semibold)).foregroundStyle(Theme.link)
                     } else if needsSettings {
-                        Button { BluetoothPowerAlert.show() } label: {
+                        Button { bluetoothTip = true } label: {
                             Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right").font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 14).frame(minHeight: 40)
                                 .foregroundStyle(.white).background(Theme.actionBlue, in: Capsule())
                         }.padding(.top, 4)
+                        .bluetoothTip($bluetoothTip)
                     }
                 }
                 Spacer()
@@ -449,5 +451,17 @@ struct ConnectionCheckSheet: View {
 
     private func tip(_ icon: String, _ text: LocalizedStringKey) -> some View {
         Label { Text(text) } icon: { Image(systemName: icon).foregroundStyle(Theme.actionBlue) }
+    }
+}
+
+
+/// How to switch Bluetooth on, shown in the app. Apps cannot switch it on themselves; Control Center is the quickest way.
+extension View {
+    func bluetoothTip(_ shown: Binding<Bool>) -> some View {
+        alert("Turn on Bluetooth", isPresented: shown) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on.")
+        }
     }
 }

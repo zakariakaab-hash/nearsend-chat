@@ -167,16 +167,6 @@ final class LocationFeed: NSObject, CLLocationManagerDelegate {
     func locationManagerDidChangeAuthorization(_ m: CLLocationManager) { onStatus?(m.authorizationStatus) }
 }
 
-/// Shows iOS's own Bluetooth alert again on request ("Turn on Bluetooth" buttons): a short-lived manager that asks for it.
-/// Its Settings button is the only way into Settings › Bluetooth: apps cannot open that page or switch Bluetooth on.
-enum BluetoothPowerAlert {
-    private static var manager: CBCentralManager?
-    static func show() {
-        manager = CBCentralManager(delegate: nil, queue: .main, options: [CBCentralManagerOptionShowPowerAlertKey: true])
-        DispatchQueue.main.asyncAfter(deadline: .now() + 30) { manager = nil }
-    }
-}
-
 /// iOS's own "Turn On Location Services" alert, shown on request: asking for a position while Location Services is off
 /// makes iOS show it, and its Settings button leads to Settings › Privacy & Security › Location Services.
 enum LocationServicesAlert {
