@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Proposal for pictures 1 and 2 (English iPhone): one wide scene with a phone in 3D perspective across the join,
-the radar with its sweep on its screen, a second phone cut off at the top of picture 2, a checklist with green ticks
-and "A simple concept" in three bold words.
+"""Pictures 1 and 2 (English iPhone), chosen 6 Dec 2026: one wide scene with a phone in 3D perspective across the
+join, the radar with its sweep on its screen, a "0 bars" fact with a no-bars icon, a glass "Not needed" card and
+"A simple concept" in three bold words. compose5.py uses build() for English.
 
 Run: python3 screenshots/proposal_3d.py
 Writes previews/pano3d-en-1.png, pano3d-en-2.png and pano3d-en.png (both side by side).
@@ -163,7 +163,78 @@ def concept(img, right, y):
         yy += 196
 
 
-def main():
+def glass_card(img, x, y, w, h, r):
+    """A frosted glass card at (x, y) with a soft shadow; returns the image and the card, to draw on."""
+    from compose5 import glass
+    k = 3
+    card = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, w * k - 1, h * k - 1), r * k, fill=(232, 241, 255, 255))
+    card = card.resize((w, h), Image.LANCZOS)
+    img = c.drop_shadow(img, card, (x, y), 34, 90)
+    return img, glass(img, card, (x, y))
+
+
+def check_dot(d, x, y, r=26, fill=BLUE, tick="white"):
+    d.ellipse((x, y, x + 2 * r, y + 2 * r), fill=fill)
+    d.line((x + r * 0.55, y + r * 1.02, x + r * 0.88, y + r * 1.36, x + r * 1.5, y + r * 0.66), fill=tick, width=8, joint="curve")
+
+
+def features_pills(img, x, y):
+    """A: frosted pills, two per row, the rows staggered."""
+    rows = [("No signal", "No SIM"), ("No account", "No servers"), ("Encrypted", "Free")]
+    f = c.sf(40, "Semibold"); h = 96
+    meas = lambda t: 22 + 48 + 16 + int(ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(t, font=f)) + 30
+    for r, row in enumerate(rows):
+        total = sum(meas(t) for t in row) + 16
+        xx = x if r % 2 == 0 else W + 1230 - total     # rows alternate: left edge, then right edge
+        for t in row:
+            w = meas(t)
+            img, card = glass_card(img, xx, y + r * 124, w, h, h // 2)
+            d = ImageDraw.Draw(card)
+            check_dot(d, 22, (h - 48) // 2, 24)
+            d.text((22 + 48 + 16, h / 2), t, font=f, fill=INK, anchor="lm")
+            img.alpha_composite(card, (xx, y + r * 124))
+            xx += w + 16
+    return img
+
+
+def features_bento(img, x, y):
+    """B: one glass card, 'Not needed' with struck-through words, and a blue strip for what you get."""
+    w, h = 690, 600
+    img, card = glass_card(img, x, y, w, h, 56)
+    d = ImageDraw.Draw(card)
+    d.text((48, 52), "NOT NEEDED", font=c.sf(34, "Bold"), fill=SUB)
+    f = c.sf(56, "Semibold")
+    for i, t in enumerate(("Signal", "SIM card", "Account", "Servers")):
+        cx, cy = 48 + (i % 2) * 310, 130 + (i // 2) * 120
+        d.text((cx, cy), t, font=f, fill=(120, 132, 158))
+        tw = d.textlength(t, font=f)
+        d.line((cx - 4, cy + 36, cx + tw + 4, cy + 36), fill=BLUE, width=7)
+    d.rounded_rectangle((32, 400, w - 32, h - 32), 36, fill=BLUE)
+    fb = c.sf(50, "Semibold")
+    check_dot(d, 66, 400 + (h - 432 - 56) // 2, 28, fill=(255, 255, 255), tick=BLUE)
+    d.text((66 + 56 + 22, 400 + (h - 432) / 2), "Encrypted and free", font=fb, fill="white", anchor="lm")
+    img.alpha_composite(card, (x, y))
+    return img
+
+
+def features_strike(img, right, y):
+    """C: big words struck through in blue, right aligned: what Nearsend does without."""
+    d = ImageDraw.Draw(img)
+    d.text((right - d.textlength("Works without", font=c.sf(50, "Medium")), y), "Works without", font=c.sf(50, "Medium"), fill=SUB)
+    f = anton(112); yy = y + 80
+    for t in ("SIGNAL", "SIM", "ACCOUNTS", "SERVERS"):
+        tw = d.textlength(t, font=f); x = right - tw
+        d.text((x, yy), t, font=f, fill=(150, 162, 188))
+        bb = f.getbbox(t); mid = yy + (bb[1] + bb[3]) // 2
+        d.line((x - 10, mid, right + 10, mid), fill=BLUE, width=12)
+        yy += 132
+    return img
+
+
+def build(style=None):
+    """The whole two-picture scene; returns (picture 1, picture 2) as RGB."""
+    style = style or os.environ.get("CHECK", "bento")   # glass card chosen 6 Dec 2026
     g = Image.new("RGB", (1, H))
     for yy in range(H):
         t = yy / H
@@ -174,22 +245,31 @@ def main():
     img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(260)))
 
     nearby = Image.open(os.path.join(RAW, "01_nearby.png"))
-    chat = Image.open(os.path.join(RAW, "05_media.png"))
-    # main phone across the join: leaning back, the right edge further away
+    # one phone across the join: leaning back, the right edge further away
     img = phone3d(img, nearby, [(820, 780), (1830, 990), (1660, 3060), (560, 2860)])
 
     headline(img, 110, 190)
     bars_icon(img, 110, 2080)
     stat(img, 110, 2250)
-    checklist(img, W + 560, 1000, colw=360)
+    if style == "pills":
+        img = features_pills(img, W + 540, 980)
+    elif style == "bento":
+        img = features_bento(img, W + 560, 900)
+    elif style == "strike":
+        img = features_strike(img, PW - 110, 840)
+    else:
+        checklist(img, W + 560, 1000, colw=360)
     concept(img, PW - 110, 1960)
-
-    os.makedirs(OUT, exist_ok=True)
     img = img.convert("RGB")
-    img.crop((0, 0, W, H)).save(os.path.join(OUT, "pano3d-en-1.png"))
-    img.crop((W, 0, PW, H)).save(os.path.join(OUT, "pano3d-en-2.png"))
+    return img.crop((0, 0, W, H)), img.crop((W, 0, PW, H))
+
+
+def main():
+    a, b = build()
+    os.makedirs(OUT, exist_ok=True)
+    a.save(os.path.join(OUT, "pano3d-en-1.png")); b.save(os.path.join(OUT, "pano3d-en-2.png"))
     sheet = Image.new("RGB", (PW + 40, H), "white")
-    sheet.paste(img.crop((0, 0, W, H)), (0, 0)); sheet.paste(img.crop((W, 0, PW, H)), (W + 40, 0))
+    sheet.paste(a, (0, 0)); sheet.paste(b, (W + 40, 0))
     sheet.resize(((PW + 40) // 3, H // 3), Image.LANCZOS).save(os.path.join(OUT, "pano3d-en.png"))
     print("ok")
 

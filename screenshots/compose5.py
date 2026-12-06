@@ -396,7 +396,12 @@ def main():
         pics = []
         slides = SLIDES[KIND]
         if KIND == "iphone":
-            for (name, _, _), im in zip(slides[:2], panorama(lang, tx, drawn)):
+            if lang == "en":   # English uses the 3D phone scene (proposal_3d.py), text drawn into the picture
+                import proposal_3d
+                pair = proposal_3d.build()
+            else:
+                pair = panorama(lang, tx, drawn)
+            for (name, _, _), im in zip(slides[:2], pair):
                 im.save(os.path.join(out, name + ".png")); pics.append(im)
             slides = slides[2:]
         for name, raw, crop in slides:
