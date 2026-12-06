@@ -43,7 +43,7 @@ SLIDES = {
         ("04_group", "04_group", (40, 700, 850, 870)),
         ("05_adventures", "06_announcements", (60, 1840, 1260, 2160)),
         ("06_private", "07_privacy", (60, 450, 1260, 910)),
-        ("07_more_than_text", "05_photo", (44, 1250, 772, 1708)),
+        ("07_more_than_text", "05_media", (40, 1245, 690, 1452)),
         ("08_ready", "04_sos", (60, 890, 1260, 1150)),
     ],
     "ipad": [
@@ -314,7 +314,7 @@ def render(lang, raw_path, lines, sub, crop, drawn):
     centre = (sx + (cx0 + cx1) / 2 * k, sy + (cy0 + cy1) / 2 * k)
     part = raw.convert("RGB").crop(crop)
     part = tighten(part)
-    zoom = 1.3 if (phone and raw_path.endswith("04_group.png")) else 1.0   # lift the group message larger
+    zoom = 1.3 if (phone and (raw_path.endswith("04_group.png") or raw_path.endswith("05_media.png"))) else 1.0   # lift the group message larger
     scale = min((1.38 if phone else 1.9) * k * zoom, (W - 120) / part.width)
     part = c.rounded(part.resize((int(part.width * scale), int(part.height * scale)), Image.LANCZOS), int(76 * scale / k))
     px = int(min(max(centre[0] - part.width / 2, 60), W - 60 - part.width))
