@@ -10,7 +10,7 @@ Run: python3 screenshots/compose5.py [iphone|ipad] [lang ...]   (no languages: a
 Writes final-1.0.3/<kind>/<lang>/NN_name.png and previews/store-1.0.3-<kind>-<lang>.png.
 """
 import csv, json, os, subprocess, sys, tempfile
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -266,6 +266,35 @@ def panorama(lang, tx, drawn):
     return (right, left) if rtl else (left, right)
 
 
+GLASS = ("07_privacy.png",)   # slides whose lifted card is drawn as frosted glass
+
+
+def glass(img, part, xy):
+    """Frosted glass card: the scene behind it blurred and whitened, the card's content on top, a light rim."""
+    w, h = part.size
+    mask = part.getchannel("A")
+    back = img.crop((xy[0], xy[1], xy[0] + w, xy[1] + h)).convert("RGB").filter(ImageFilter.GaussianBlur(26))
+    back = Image.blend(back, Image.new("RGB", (w, h), (236, 244, 255)), 0.62)
+    face = part.convert("RGB")
+    # keep the card's text and controls, let its flat background turn into glass
+    bg = face.getpixel((w // 2, 6))
+    diff = ImageChops.difference(face, Image.new("RGB", (w, h), bg)).convert("L").point(lambda v: 255 if v > 22 else int(v * 9))
+    out = Image.composite(face, Image.blend(back, face, 0.25), diff.filter(ImageFilter.GaussianBlur(1)))
+    # bright top sheen and a thin white rim
+    sheen = Image.new("L", (w, h), 0)
+    sd = ImageDraw.Draw(sheen)
+    for y in range(h // 2):
+        sd.line((0, y, w, y), fill=int(70 * (1 - y / (h / 2))))
+    out = Image.composite(Image.new("RGB", (w, h), (255, 255, 255)), out, sheen)
+    res = out.convert("RGBA"); res.putalpha(mask)
+    rim = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    r = int(min(w, h) * 0.08)
+    ImageDraw.Draw(rim).rounded_rectangle((1, 1, w - 2, h - 2), radius=r, outline=(255, 255, 255, 200), width=3)
+    rim.putalpha(ImageChops.multiply(rim.getchannel("A"), mask))
+    res.alpha_composite(rim)
+    return res
+
+
 def render(lang, raw_path, lines, sub, crop, drawn):
     img = with_glow(c.sky(), W // 2, 1600, 650)
     d = ImageDraw.Draw(img)
@@ -320,6 +349,8 @@ def render(lang, raw_path, lines, sub, crop, drawn):
     px = int(min(max(centre[0] - part.width / 2, 60), W - 60 - part.width))
     py = int(min(max(centre[1] - part.height / 2, top + 120), H - 140 - part.height))
     img = c.drop_shadow(img, part, (px, py), 30, 140)
+    if raw_path.endswith(GLASS):
+        part = glass(img, part, (px, py))
     img.alpha_composite(part, (px, py))
     return img.convert("RGB")
 
