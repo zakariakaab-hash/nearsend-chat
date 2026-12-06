@@ -1,0 +1,38 @@
+{
+ "silence": "silence.wav",
+ "font": "../../NearsendChatiOS/Sources/Resources/Anton-Regular.ttf",
+ "clips": [
+  {
+   "file": "clips/1_radar.mov",
+   "start": 0.2,
+   "duration": 5.5,
+   "line1": "NO SIGNAL.",
+   "line2": "STILL TOGETHER.",
+   "caption": "clips/caption0.png"
+  },
+  {
+   "file": "clips/2_chat.mov",
+   "start": 0.3,
+   "duration": 5.2,
+   "line1": "CHAT WITHOUT",
+   "line2": "INTERNET",
+   "caption": "clips/caption1.png"
+  },
+  {
+   "file": "clips/3_group.mov",
+   "start": 0.3,
+   "duration": 5.2,
+   "line1": "NEVER LOSE",
+   "line2": "YOUR CREW",
+   "caption": "clips/caption2.png"
+  },
+  {
+   "file": "clips/4_sos.mov",
+   "start": 0.3,
+   "duration": 5.2,
+   "line1": "GET IT BEFORE",
+   "line2": "YOU NEED IT",
+   "caption": "clips/caption3.png"
+  }
+ ]
+}
