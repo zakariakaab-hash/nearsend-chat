@@ -84,6 +84,30 @@ def headline(img, x, y, size=176):
     d.text((x, y2 + int(size * 1.13) + 110), "No signal or SIM needed.", font=c.sf(54), fill=SUB)
 
 
+def no_signal(img, x, y):
+    """White pill under the subline: empty signal bars with a red slash, and the words 'No signal'."""
+    s = 3; h, dot = 120, 84
+    f = c.sf(50, "Semibold"); t = "No signal"
+    tw = int(ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(t, font=f))
+    pw = 22 + dot + 26 + tw + 44
+    pl = Image.new("RGBA", (pw * s, h * s), (0, 0, 0, 0)); d = ImageDraw.Draw(pl)
+    d.rounded_rectangle((0, 0, pw * s - 1, h * s - 1), h * s // 2, fill=(255, 255, 255, 255))
+    cx0, cy0 = 22 * s, (h - dot) // 2 * s
+    d.ellipse((cx0, cy0, cx0 + dot * s, cy0 + dot * s), fill=(229, 57, 53))
+    bw, gap, base = 9 * s, 5 * s, cy0 + 60 * s           # four bars, rising, drawn hollow-white
+    bx = cx0 + 17 * s
+    for i in range(4):
+        top = base - (12 + i * 9) * s
+        d.rounded_rectangle((bx, top, bx + bw, base), 2 * s, fill=(255, 255, 255, 110 if i else 255))
+        bx += bw + gap
+    d.line((cx0 + 18 * s, cy0 + 18 * s, cx0 + 66 * s, cy0 + 66 * s), fill="white", width=7 * s)
+    pl = pl.resize((pw, h), Image.LANCZOS)
+    ImageDraw.Draw(pl).text((22 + dot + 26, h / 2), t, font=f, fill=INK, anchor="lm")
+    img2 = c.drop_shadow(img, pl, (x, y), 24, 70)
+    img2.alpha_composite(pl, (x, y))
+    return img2
+
+
 def stat(img, x, y):
     """Bottom left of picture 1: one honest fact in place of a rating (the app has no ratings yet)."""
     d = ImageDraw.Draw(img)
@@ -142,6 +166,7 @@ def main():
     img = phone3d(img, nearby, [(820, 780), (1830, 990), (1660, 3060), (560, 2860)])
 
     headline(img, 110, 190)
+    img = no_signal(img, 110, 830)
     stat(img, 110, 2250)
     checklist(img, W + 560, 1420, colw=360)
     concept(img, PW - 110, 1960)
