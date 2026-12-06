@@ -141,10 +141,12 @@ def tighten(part):
     return part.crop((cols[0] + 2, rows[0] + 2, cols[-1] - 1, rows[-1] - 1))
 
 
-def place(img, layer, xy, angle=0):
+def place(img, layer, xy, angle=0, frosted=False):
     if angle:
         layer = layer.rotate(angle, resample=Image.BICUBIC, expand=True)
     img = c.drop_shadow(img, layer, xy, 40, 120)
+    if frosted:
+        layer = glass(img, layer, xy)
     img.alpha_composite(layer, xy)
     return img
 
@@ -241,13 +243,13 @@ def panorama(lang, tx, drawn):
     a = card(nearby, (50, 440, 1270, 780), 0.95)
     radar = card(nearby, (60, 815, 1260, 1768), 0.82)   # the radar with the 2 people in direct range, lifted out whole
     if rtl:
-        img = place(img, radar, (PW - 70 - radar.width - 60, 1560), angle=-5)
+        img = place(img, radar, (PW - 70 - radar.width - 60, 1560), angle=-5, frosted=True)
     else:
-        img = place(img, radar, (70, 1560), angle=5)
+        img = place(img, radar, (70, 1560), angle=5, frosted=True)
     if rtl:
-        img = place(img, a, (PW - 90 - a.width - 60, 1060), angle=-6)
+        img = place(img, a, (PW - 90 - a.width - 60, 1060), angle=-6, frosted=True)
     else:
-        img = place(img, a, (90, 1060), angle=6)
+        img = place(img, a, (90, 1060), angle=6, frosted=True)
     (l1, s1), (l2, s2) = tx[lang]["01"], tx[lang]["02"]
     if rtl:
         text_block(img, lang, l1, s1, drawn, PW - 110, 190, "right")
@@ -266,7 +268,7 @@ def panorama(lang, tx, drawn):
     return (right, left) if rtl else (left, right)
 
 
-GLASS = ("07_privacy.png",)   # slides whose lifted card is drawn as frosted glass
+GLASS = (".png",)   # every lifted card is drawn as frosted glass (the photo on picture 7 stays a photo)
 
 
 def glass(img, part, xy):
@@ -277,7 +279,13 @@ def glass(img, part, xy):
     back = Image.blend(back, Image.new("RGB", (w, h), (236, 244, 255)), 0.62)
     face = part.convert("RGB")
     # keep the card's text and controls, let its flat background turn into glass
-    bg = face.getpixel((w // 2, 6))
+    small = face.resize((max(1, w // 8), max(1, h // 8)))
+    alpha = mask.resize(small.size)
+    counts = {}
+    for px_, a_ in zip(small.getdata(), alpha.getdata()):
+        if a_ > 250:
+            q = tuple(v // 6 * 6 for v in px_); counts[q] = counts.get(q, 0) + 1
+    bg = max(counts, key=counts.get) if counts else face.getpixel((w // 2, h // 2))
     diff = ImageChops.difference(face, Image.new("RGB", (w, h), bg)).convert("L").point(lambda v: 255 if v > 22 else int(v * 9))
     out = Image.composite(face, Image.blend(back, face, 0.25), diff.filter(ImageFilter.GaussianBlur(1)))
     # bright top sheen and a thin white rim
@@ -287,10 +295,8 @@ def glass(img, part, xy):
         sd.line((0, y, w, y), fill=int(70 * (1 - y / (h / 2))))
     out = Image.composite(Image.new("RGB", (w, h), (255, 255, 255)), out, sheen)
     res = out.convert("RGBA"); res.putalpha(mask)
-    rim = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    r = int(min(w, h) * 0.08)
-    ImageDraw.Draw(rim).rounded_rectangle((1, 1, w - 2, h - 2), radius=r, outline=(255, 255, 255, 200), width=3)
-    rim.putalpha(ImageChops.multiply(rim.getchannel("A"), mask))
+    edge = ImageChops.subtract(mask, mask.filter(ImageFilter.MinFilter(7)))   # a thin white rim that follows the card's shape
+    rim = Image.new("RGBA", (w, h), (255, 255, 255, 0)); rim.putalpha(edge.point(lambda v: int(v * 0.8)))
     res.alpha_composite(rim)
     return res
 
