@@ -1373,7 +1373,7 @@ final class ChatStore: ObservableObject {
             Conversation(id: "c", peer: peers[2], messages: [
                 Message(text: DemoText.t("Relayed through Erik, nice range"), date: now.addingTimeInterval(-7200), mine: false, hops: 2)]),
             Conversation(id: "g:demo", peer: Peer(id: "g:demo", name: DemoText.t("Festival crew"), hops: 1, rssi: -50), messages: [
-                Message(text: DemoText.t("Meet at the food trucks at 8?"), date: now.addingTimeInterval(-1500), mine: false, sender: "Maja", senderID: "a"),
+                Message(text: DemoText.t("Meet at the waterfall at 8?"), date: now.addingTimeInterval(-1500), mine: false, sender: "Maja", senderID: "a"),
                 Message(text: DemoText.t("Works for me"), date: now.addingTimeInterval(-1400), mine: false, hops: 2, sender: "Erik", senderID: "b"),
                 Message(text: DemoText.t("See you there"), date: now.addingTimeInterval(-1300), mine: true)]
                 + (Self.demoPhoto() ? [Message(id: "demo-photo", text: "", date: now.addingTimeInterval(-1200), mine: false, sender: "Maja",
@@ -1558,10 +1558,10 @@ enum DemoText {
             "Дошло через Эрика, отличная дальность", "经 Erik 转发，距离不错", "Erik経由で届いた、いい距離"],
         "Festival crew": ["Festivalgänget", "Grupo del festival", "La bande du festival", "Festival-Crew", "Malta do festival",
             "Gruppo festival", "رفاق المهرجان", "Festival ekibi", "Фестивальная компания", "音乐节小队", "フェス仲間"],
-        "Meet at the food trucks at 8?": ["Ses vid matbilarna kl. 8?", "¿Nos vemos en los food trucks a las 8?",
-            "On se retrouve aux food trucks à 20 h ?", "Treffen um 8 an den Foodtrucks?", "Encontramo-nos nas roulottes às 8?",
-            "Ci vediamo ai food truck alle 8?", "نلتقي عند عربات الطعام الساعة 8؟", "8'de yemek kamyonlarında buluşalım mı?",
-            "Встречаемся у фудтраков в 8?", "8 点在餐车那儿见？", "8時にキッチンカーの前で集合？"],
+        "Meet at the waterfall at 8?": ["Ses vid vattenfallet kl. 8?", "¿Nos vemos en la cascada a las 8?",
+            "On se retrouve à la cascade à 20 h ?", "Treffen um 8 am Wasserfall?", "Encontramo-nos na cascata às 8?",
+            "Ci vediamo alla cascata alle 8?", "نلتقي عند الشلال الساعة 8؟", "8'de şelalede buluşalım mı?",
+            "Встречаемся у водопада в 8?", "8 点在瀑布那儿见？", "8時に滝の前で集合？"],
         "Works for me": ["Funkar för mig", "Me va bien", "Ça me va", "Passt mir", "Por mim, ótimo", "Per me va bene", "مناسب لي",
             "Bana uyar", "Мне подходит", "我可以", "大丈夫"],
         "See you there": ["Vi ses där", "Nos vemos allí", "À tout à l'heure", "Bis dann", "Até já", "Ci vediamo lì", "أراكم هناك",
