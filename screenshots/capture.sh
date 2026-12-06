@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Captures the raw app screens for the store pictures, in the given languages, on one simulator.
 # Usage: capture.sh iphone|ipad <app path> [lang ...]   (no languages: all 12)
+# ONLY=07_privacy capture.sh ...   retakes just the named shots (space separated).
 # Writes raw-i18n/<kind>/<lang>/<name>.png. The app's demo data (-storeScreenshots YES) fills every screen.
 KIND=$1; APP=$2; shift 2
 LANGS=($@); (( $#LANGS )) || LANGS=(en sv es fr de pt it ar tr ru zh-Hans ja)
@@ -33,6 +34,7 @@ for L in $LANGS; do
   mkdir -p "$PH"; cp $HERE/demo-photo.jpg "$PH/demo-photo.img"
   for spec in $SPECS; do
     n=${spec%%:*}; a=${spec#*:}
+    [[ -n $ONLY && " $ONLY " != *" $n "* ]] && continue
     # Checked by capture_check.py (blank, or Privacy not open or scrolled): up to 4 tries, waiting longer each time.
     for t in 1 2 3 4; do
       xcrun simctl terminate $D app.nearsend.chat 2>/dev/null

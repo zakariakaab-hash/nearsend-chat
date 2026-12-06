@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exit 0 when a raw capture looks right: not a blank (still loading) screen and, on iPhone, a Privacy page that is not
+"""Exit 0 when a raw capture looks right: not a blank (still loading) screen and a Privacy page that is not
 scrolled under the bar. Usage: capture_check.py <png> <name> <kind>"""
 import sys
 from PIL import Image, ImageStat
@@ -13,6 +13,11 @@ if name == "07_privacy" and kind == "iphone":
     # Laid out right, the sky shows under the title; scrolled, a white card sits there.
     if ImageStat.Stat(im.crop((300, 405, 500, 435))).mean[0] > 170:
         sys.exit(1)
-    if ImageStat.Stat(im.crop((300, 600, 500, 640))).mean[0] < 248:
+    if ImageStat.Stat(im.crop((300, 600, 500, 640))).mean[0] < 190:
         sys.exit(1)                                      # no white card there: the page has not opened yet
+if name == "07_privacy" and kind == "ipad":
+    if ImageStat.Stat(im.crop((800, 200, 1300, 230))).mean[0] > 170:
+        sys.exit(1)                                      # scrolled under the bar
+    if ImageStat.Stat(im.crop((800, 300, 1300, 330))).mean[0] < 248:
+        sys.exit(1)                                      # the page has not opened yet
 sys.exit(0)

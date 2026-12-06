@@ -47,13 +47,14 @@ SLIDES = {
         ("08_ready", "04_sos", (60, 890, 1260, 1150)),
     ],
     "ipad": [
-        ("01_still_together", "01_nearby", (430, 205, 1632, 432)),
-        ("02_no_internet", "02_chat_voice", (1185, 520, 1700, 660)),
-        ("03_travel_further", "03_chats", (40, 960, 2024, 1100)),
-        ("04_group", "04_group", (380, 380, 1010, 535)),
-        ("05_adventures", "01_nearby", (430, 2145, 1632, 2328)),
+        # iPad shows the chat list and the open chat side by side; boxes measured on the 6 Dec 2026 captures.
+        ("01_still_together", "01_nearby", (56, 232, 1006, 456)),
+        ("02_no_internet", "02_chat_voice", (1240, 520, 2040, 650)),
+        ("03_travel_further", "03_chats", (36, 956, 764, 1116)),
+        ("04_group", "04_group", (900, 396, 1700, 548)),
+        ("05_adventures", "01_nearby", (1056, 1196, 2010, 1380)),
         ("06_private", "07_privacy", (40, 244, 2024, 482)),
-        ("07_more_than_text", "05_photo", (1158, 760, 1660, 1130)),
+        ("07_more_than_text", "05_photo", (830, 776, 1318, 1084)),
         ("08_ready", "04_sos", (434, 488, 1634, 672)),
     ],
 }
@@ -122,9 +123,10 @@ def fit(im, maxw):
     return im.resize((maxw, int(im.height * maxw / im.width)), Image.LANCZOS)
 
 
-def tighten(part):
+def tighten(part, rel=False):
     """Cut the lifted card to the card itself: drop the rows and columns that are mostly the app's blue background,
-    so no blue shows around the rounded corners."""
+    so no blue shows around the rounded corners. rel: measure against the fullest row and column instead of the whole
+    box, for a bubble that fills only part of a wide box (iPad, where translations change the bubble's width)."""
     rgb = part.convert("RGB"); w, h = rgb.size; src = rgb.load()
     g = Image.new("L", (w, h)); px = g.load()
     for y in range(0, h):
@@ -134,8 +136,11 @@ def tighten(part):
             px[x, y] = v
             if x + 1 < w:
                 px[x + 1, y] = v
-    rows = [y for y in range(h) if sum(px[x, y] for x in range(0, w, 4)) / 255 > 0.5 * (w / 4)]
-    cols = [x for x in range(w) if sum(px[x, y] for y in range(0, h, 4)) / 255 > 0.5 * (h / 4)]
+    rsum = [sum(px[x, y] for x in range(0, w, 4)) / 255 for y in range(h)]
+    csum = [sum(px[x, y] for y in range(0, h, 4)) / 255 for x in range(w)]
+    rlim, clim = (0.5 * max(rsum), 0.5 * max(csum)) if rel else (0.5 * (w / 4), 0.5 * (h / 4))
+    rows = [y for y in range(h) if rsum[y] > rlim]
+    cols = [x for x in range(w) if csum[x] > clim]
     if not rows or not cols:
         return part
     return part.crop((cols[0] + 2, rows[0] + 2, cols[-1] - 1, rows[-1] - 1))
@@ -338,6 +343,15 @@ def render(lang, raw_path, lines, sub, crop, drawn):
     if lang == "ar":                                    # right to left: the same part sits mirrored
         x0, y0, x1, y1 = crop
         crop = (raw.width - x1, y0, raw.width - x0, y1)
+    sent = KIND == "ipad" and raw_path.endswith("02_chat_voice.png")
+    if sent:   # your own bubble is blue, which tighten() reads as sky: find it by its stronger blue, its width follows the language
+        x0, y0, x1, y1 = crop
+        rgb = raw.convert("RGB")
+        hit = [x for x in range(x0, x1) if (lambda p: p[2] - p[0] > 170 and p[2] > 200)(rgb.getpixel((x, 568)))]
+        if hit:
+            mx = (hit[0] + hit[-1]) // 2
+            vhit = [y for y in range(y0, y1) if (lambda p: p[2] - p[0] > 170 and p[2] > 200)(rgb.getpixel((mx, y)))]
+            crop = (hit[0], vhit[0], hit[-1] + 1, vhit[-1] + 1)   # the bubble alone, its rounded ends kept by rounded()
     shot = airplane_mode(raw, KIND)
     sw = int(W * c.PHONE_W)
     dev = device(shot, KIND, sw)
@@ -351,14 +365,15 @@ def render(lang, raw_path, lines, sub, crop, drawn):
     cx0, cy0, cx1, cy1 = crop
     centre = (sx + (cx0 + cx1) / 2 * k, sy + (cy0 + cy1) / 2 * k)
     part = raw.convert("RGB").crop(crop)
-    part = tighten(part)
+    if not sent:
+        part = tighten(part, rel=not phone)
     zoom = 1.3 if (phone and raw_path.endswith("04_group.png")) else (0.9 if (phone and raw_path.endswith("05_media.png")) else 1.0)   # lift the group message larger
     scale = min((1.38 if phone else 1.9) * k * zoom, (W - 120) / part.width)
     part = c.rounded(part.resize((int(part.width * scale), int(part.height * scale)), Image.LANCZOS), int(76 * scale / k))
     px = int(min(max(centre[0] - part.width / 2, 60), W - 60 - part.width))
     py = int(min(max(centre[1] - part.height / 2, top + 120), H - 140 - part.height))
     img = c.drop_shadow(img, part, (px, py), 30, 140)
-    if raw_path.endswith(GLASS):
+    if raw_path.endswith(GLASS) and not raw_path.endswith("05_photo.png") and not sent:   # a photo stays a photo, your blue bubble stays blue
         part = glass(img, part, (px, py))
     img.alpha_composite(part, (px, py))
     if phone and raw_path.endswith("05_media.png"):   # also lift the photo, stacked under the voice card
