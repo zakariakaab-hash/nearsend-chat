@@ -408,7 +408,17 @@ def main():
             crop = tuple(crops.get(KIND, {}).get(lang, {}).get(name) or crops.get(KIND, {}).get("all", {}).get(name) or crop)
             lines, sub = tx[lang][name[:2]]
             im = render(lang, os.path.join(RAW, lang, raw + ".png"), lines, sub, crop, drawn)
-            im.save(os.path.join(out, name + ".png")); pics.append(im)
+            path = os.path.join(out, name + ".png"); im.save(path)
+            if lang == "en" and KIND == "iphone":   # English extras chosen 6 Dec 2026 (extras.py): hop card, trail photo, trust badges
+                import extras
+                if name.startswith("03"):
+                    im = extras.hop_card(path)
+                elif name.startswith("05"):
+                    im = extras.lifestyle(NOTEXT)
+                elif name.startswith("06") and not NOTEXT:   # on the canvas the badges are live text
+                    im = extras.badges(path)
+                im.save(path)
+            pics.append(im)
         th = 900; tw = int(W * th / H)
         sheet = Image.new("RGB", (len(pics) * (tw + 20) - 20, th), "white")
         for i, p in enumerate(pics):
