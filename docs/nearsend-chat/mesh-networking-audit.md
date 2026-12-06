@@ -42,7 +42,7 @@ Written 4 Dec 2026 from the code on `ios-app` (version 1.0.2, build 24). Every n
 | Sent | Written over Bluetooth toward the recipient: to them directly, or to the next phone on a known path | Left your phone. Not proof of delivery |
 | Carried by a phone nearby | The recipient is unknown, a nearby phone took it | Someone is carrying it for up to 24 h |
 | Delivered | The recipient's phone sent its confirmation | Confirmed, end to end |
-| Read | They opened the chat (only if both have Delivery receipts on) | Confirmed |
+| Read | They opened the chat (only if both have Read receipts on) | Confirmed |
 | Failed | Nobody took it in 10 min, or nobody delivered it in 24 h | Tap to retry |
 
 Delivered is never shown without a confirmation from the other phone. Version 1.0.2 adds a line to Message info:

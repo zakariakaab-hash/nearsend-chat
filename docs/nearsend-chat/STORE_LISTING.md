@@ -26,7 +26,7 @@ WHAT YOU CAN DO
 • SOS: hold a button to alert every phone nearby, with your position if you choose. It does NOT call emergency services.
 • Emoji and colour profile pictures, a radar view and a network view of who is nearby and how they connect.
 • Verify a contact by scanning their QR code or comparing fingerprints in person.
-• Privacy switches: stop passing on others' messages, turn off delivery receipts, hide message text in notifications, delete messages automatically.
+• Privacy switches: stop passing on others' messages, turn off read receipts, hide message text in notifications, delete messages automatically.
 • Battery saver with a pure black screen. "Erase everything" wipes the phone in one tap.
 • 12 languages: English, Svenska, Español, Français, Deutsch, Português, Italiano, العربية, Türkçe, Русский, 简体中文, 日本語.
 
@@ -79,7 +79,7 @@ WHAT YOU CAN DO
 • Message requests: strangers can't start a chat until you accept. Or hide your name from strangers.
 • App lock with Face ID, and Move to another phone with a password-protected file.
 • Block and report on every profile; offensive words in others' messages stay hidden until you tap them.
-• Privacy switches: stop passing on others' messages, turn off delivery receipts, hide message text in notifications, delete messages automatically.
+• Privacy switches: stop passing on others' messages, turn off read receipts, hide message text in notifications, delete messages automatically.
 • Battery saver, and "Erase everything" wipes the phone in one tap.
 • 12 languages: English, Svenska, Español, Français, Deutsch, Português, Italiano, العربية, Türkçe, Русский, 简体中文, 日本語.
 

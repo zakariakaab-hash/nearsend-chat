@@ -1,6 +1,9 @@
 # What's New in 1.0.3 (draft)
 
-Build 27 uploaded to App Store Connect on 5 Dec 2026 (build 26 earlier the same day). Not submitted. 1.0.2 (build 25) must
+Build 27 uploaded to App Store Connect on 5 Dec 2026 (build 26 earlier the same day). Build 28 (6 Dec 2026) adds: delivery
+receipts always sent, so a message no longer stays on "Waiting for a phone nearby" when the other phone has the switch off
+(the switch is now Read receipts); an in-app Bluetooth tip instead of iOS's Settings alert; the green dot in Chats only while
+the contact is in range. Not submitted. 1.0.2 (build 25) must
 be released first. All 12 languages: `metadata/<locale>.md` (from `scripts/store_metadata.py`, `WN103`).
 
 ```
