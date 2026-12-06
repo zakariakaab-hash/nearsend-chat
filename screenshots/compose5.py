@@ -271,8 +271,10 @@ def render(lang, raw_path, lines, sub, crop, drawn):
     d = ImageDraw.Draw(img)
     y = 170
     head_font, _, sub_font = FONTS.get(lang, (None, 1, None))
-    for n, line in enumerate(lines if not NOTEXT else []):
-        if head_font:
+    for n, line in enumerate(lines):
+        if NOTEXT:
+            pass
+        elif head_font:
             t = fit(drawn[(n, line)], W - 120)
             img.alpha_composite(t, ((W - t.width) // 2, y + (c.LINE - t.height) // 2 - 10))
         else:
