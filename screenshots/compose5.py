@@ -352,6 +352,19 @@ def render(lang, raw_path, lines, sub, crop, drawn):
     if raw_path.endswith(GLASS):
         part = glass(img, part, (px, py))
     img.alpha_composite(part, (px, py))
+    if phone and raw_path.endswith("05_media.png"):   # also lift the photo, below the voice card and to the right
+        x0, y0, x1, y1 = (44, 1500, 772, 1965)
+        if lang == "ar":
+            x0, x1 = raw.width - x1, raw.width - x0
+        photo = tighten(raw.convert("RGB").crop((x0, y0, x1, y1)))
+        s2 = 1.38 * k * 0.92
+        photo = c.rounded(photo.resize((int(photo.width * s2), int(photo.height * s2)), Image.LANCZOS), int(76 * s2 / k))
+        photo = photo.rotate(3 if lang != "ar" else -3, resample=Image.BICUBIC, expand=True)
+        cx, cy = sx + (x0 + x1) / 2 * k, sy + (y0 + y1) / 2 * k      # over its own place in the chat
+        qx = int(min(max(cx - photo.width / 2 + (40 if lang != "ar" else -40), 50), W - 50 - photo.width))
+        qy = int(min(max(cy - photo.height / 2, py + part.height + 40), H - 120 - photo.height))
+        img = c.drop_shadow(img, photo, (qx, qy), 34, 150)
+        img.alpha_composite(photo, (qx, qy))
     return img.convert("RGB")
 
 
