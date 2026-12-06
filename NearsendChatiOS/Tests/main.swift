@@ -98,6 +98,14 @@ do { // ONE-DIRECTIONAL discovery: only A discovered B (e.g. B is an iPhone in t
     check(n[1].texts.map { $0.text } == ["A to B"] && n[0].texts.map { $0.text } == ["B to A"], "messages flow both ways over a one-sided link")
     check(n[0].delivered == ["ab"] && n[1].delivered == ["ba"], "acks flow both ways")
 }
+do { // Read receipts off: delivery is still confirmed (else the sender waits for good), but no read receipt is sent
+    let net = Net(); let n = ["A", "B"].map { net.add($0) }
+    net.connect("A", "B"); net.settle()
+    n[1].router.sendAcks = false
+    n[0].router.sendText("hi", to: "B", msgID: "rr") { _ in }
+    n[1].router.sendRead(to: "A", ref: "rr")
+    check(n[0].delivered == ["rr"], "with Read receipts off the sender still gets the delivery receipt, and no read receipt")
+}
 do { // B discovered nobody; A and C both discovered B. A can still reach C through B.
     let net = Net(); let n = ["A", "B", "C"].map { net.add($0) }
     net.connectOneWay("A", "B"); net.connectOneWay("C", "B"); net.settle()

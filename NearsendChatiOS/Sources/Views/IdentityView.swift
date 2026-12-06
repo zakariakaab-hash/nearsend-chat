@@ -234,7 +234,7 @@ struct PrivacySettingsView: View {
             }
             Section {
                 Toggle(isOn: Binding(get: { appLock }, set: { setAppLock($0) })) { Label("App lock", systemImage: "faceid") }
-                settingToggle("Delivery receipts", "Let senders see when their message reached you.", icon: "checkmark.circle", $store.receipts)
+                settingToggle("Read receipts", "Let senders see when you have read their message.", icon: "checkmark.circle", $store.receipts)
                 Picker(selection: $store.autoDeleteDays) {
                     Text("Never").tag(0); Text("1 day").tag(1); Text("\(7) days").tag(7); Text("\(30) days").tag(30)
                 } label: { Label("Delete messages after", systemImage: "timer") }

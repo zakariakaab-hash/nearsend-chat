@@ -430,8 +430,8 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
 
     // ---- internals
 
+    /** Delivery receipts are always sent (see MeshRouter.swift, ack): the Read receipts setting covers only read receipts. */
     private fun ack(p: Packet) {
-        if (!sendAcks) return
         val ack = Packet("ack", UUID.randomUUID().toString(), myId, p.src, START_TTL, now(), ref = p.id)
         remember(ack.id)
         sendOrCarry(ack) { }

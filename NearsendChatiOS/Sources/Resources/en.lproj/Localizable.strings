@@ -179,8 +179,8 @@
 "Privacy" = "Privacy";
 "Pass on messages for others" = "Pass on messages for others";
 "Helps messages travel further and reach people who are away. Uses some battery." = "Helps messages travel further and reach people who are away. Uses some battery.";
-"Delivery receipts" = "Delivery receipts";
-"Let senders see when their message reached you." = "Let senders see when their message reached you.";
+"Read receipts" = "Read receipts";
+"Let senders see when you have read their message." = "Let senders see when you have read their message.";
 "Hide text in notifications" = "Hide text in notifications";
 "Notifications show who wrote, not what." = "Notifications show who wrote, not what.";
 "New message" = "New message";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "Delivered means every member's phone received it.";
 "Delivered means their phone received it. Read receipts are not available yet." = "Delivered means their phone received it. Read receipts are not available yet.";
 "Waiting" = "Waiting";
-"Read appears when they open the chat, if both of you have Delivery receipts on." = "Read appears when they open the chat, if both of you have Delivery receipts on.";
+"Read appears when they open the chat, if both of you have Read receipts on." = "Read appears when they open the chat, if both of you have Read receipts on.";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services.";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services.";
 "Also dims the screen, and looks for phones less often while you are connected." = "Also dims the screen, and looks for phones less often while you are connected.";

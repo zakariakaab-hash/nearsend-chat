@@ -179,8 +179,8 @@
 "Privacy" = "隐私";
 "Pass on messages for others" = "为他人转发消息";
 "Helps messages travel further and reach people who are away. Uses some battery." = "帮助消息传得更远，并送达不在附近的人。会消耗一些电量。";
-"Delivery receipts" = "送达回执";
-"Let senders see when their message reached you." = "让发送者看到消息已送达给你。";
+"Read receipts" = "已读回执";
+"Let senders see when you have read their message." = "让发送者看到你已读他们的消息。";
 "Hide text in notifications" = "在通知中隐藏内容";
 "Notifications show who wrote, not what." = "通知只显示是谁发的，不显示内容。";
 "New message" = "新消息";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "已送达表示每位成员的手机都已收到。";
 "Delivered means their phone received it. Read receipts are not available yet." = "已送达表示对方手机已收到。暂不支持已读回执。";
 "Waiting" = "等待中";
-"Read appears when they open the chat, if both of you have Delivery receipts on." = "对方打开聊天时显示\"已读\"，前提是双方都开启了送达回执。";
+"Read appears when they open the chat, if both of you have Read receipts on." = "对方打开聊天时显示\"已读\"，前提是双方都开启了已读回执。";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "此 iPhone 的定位服务已关闭。请前往\"设置 › 隐私与安全性 › 定位服务\"开启。";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "屏幕使用时间阻止了定位。请在\"设置 › 屏幕使用时间 › 内容和隐私访问限制 › 定位服务\"中允许。";
 "Also dims the screen, and looks for phones less often while you are connected." = "还会调暗屏幕，并在已连接时降低搜索手机的频率。";

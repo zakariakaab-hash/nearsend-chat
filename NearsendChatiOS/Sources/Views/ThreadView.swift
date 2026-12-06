@@ -744,7 +744,7 @@ struct MessageInfoSheet: View {
                     // Sent is local (it left this phone), Delivered is confirmed by the other phone: never mixed up.
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Sent means it left your phone over Bluetooth. Delivered means their phone confirmed it.")
-                        Text(chatName != nil ? "Delivered means every member's phone received it." : "Read appears when they open the chat, if both of you have Delivery receipts on.")
+                        Text(chatName != nil ? "Delivered means every member's phone received it." : "Read appears when they open the chat, if both of you have Read receipts on.")
                     }
                 }
             }

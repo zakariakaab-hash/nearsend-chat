@@ -116,11 +116,14 @@ voice notes are sent again when no receipt comes.
 ### Settings that change relaying
 - **Pass on messages for others** off: the phone neither forwards nor holds other people's packets (it still sends,
   receives and carries its own). Other phones cannot tell.
-- **Delivery receipts** off: the phone sends no `ack` for `msg` or `gm`. Senders keep showing "sent"/"relayed".
+- **Delivery receipts** are always sent (iOS from 1.0.3, Android from its next version). Before, a "Delivery receipts" switch
+  could turn off the `ack` for `msg` and `gm`; senders then waited for good and carriers never dropped their copies. Phones
+  on older versions with that switch off still send none. The switch is now called **Read receipts** and covers only the
+  read receipts below.
 - **Read receipts** (iOS from 1.0 build 2): when a private chat is open and unlocked on screen, the phone sends an `ack` whose
   `ref` is `r:` followed by the message id, once per received `msg`. It is an ordinary `ack`, so every phone carries and
   forwards it; a phone without read receipts finds no message with id `r:…` and ignores it. On receipt the sender shows the
-  message as read. Not sent for groups, the public channel, or when Delivery receipts are off.
+  message as read. Not sent for groups, the public channel, or when Read receipts are off.
 
 ## 4. Direct-message encryption
 

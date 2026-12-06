@@ -108,7 +108,7 @@ final class MeshRouter {
     /// Signing keys (section 12): saved ones for people met before, and a callback when a new one is learnt.
     var savedSigningKey: ((_ id: String) -> Data?)?
     var onSigningKey: ((_ id: String, _ key: Data) -> Void)?
-    /// Privacy settings: pass on and carry other people's packets; confirm messages we receive.
+    /// Privacy settings: pass on and carry other people's packets; send read receipts (`sendAcks`, the Read receipts switch).
     var relay = true
     /// Random numbers for thinning public floods in a crowd; tests replace it to get the same result every run.
     var random: () -> Double = { Double.random(in: 0..<1) }
@@ -745,8 +745,9 @@ final class MeshRouter {
 
     // MARK: internals
 
+    /// Delivery receipts are always sent: without one the sender shows "Waiting for a phone nearby" for good, keeps
+    /// sending again, and phones carrying a copy never drop it. The Read receipts setting (`sendAcks`) covers only `sendRead`.
     private func ack(_ p: Packet) {
-        guard sendAcks else { return }
         sendAck(to: p.src, ref: p.id)
     }
 

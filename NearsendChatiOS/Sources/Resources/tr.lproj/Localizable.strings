@@ -179,8 +179,8 @@
 "Privacy" = "Gizlilik";
 "Pass on messages for others" = "Başkalarının mesajlarını ilet";
 "Helps messages travel further and reach people who are away. Uses some battery." = "Mesajların daha uzağa ve uzaktaki kişilere ulaşmasına yardım eder. Biraz pil kullanır.";
-"Delivery receipts" = "Teslim bildirimleri";
-"Let senders see when their message reached you." = "Gönderenler mesajlarının sana ulaştığını görür.";
+"Read receipts" = "Okundu bilgisi";
+"Let senders see when you have read their message." = "Gönderenler mesajlarını ne zaman okuduğunu görür.";
 "Hide text in notifications" = "Bildirimlerde metni gizle";
 "Notifications show who wrote, not what." = "Bildirimler kimin yazdığını gösterir, ne yazdığını değil.";
 "New message" = "Yeni mesaj";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "Teslim edildi, her üyenin telefonunun aldığı anlamına gelir.";
 "Delivered means their phone received it. Read receipts are not available yet." = "Teslim edildi, telefonunun aldığı anlamına gelir. Okundu bilgisi henüz yok.";
 "Waiting" = "Bekleniyor";
-"Read appears when they open the chat, if both of you have Delivery receipts on." = "Sohbeti açtıklarında, ikinizde de teslim bilgisi açıksa Okundu görünür.";
+"Read appears when they open the chat, if both of you have Read receipts on." = "Sohbeti açtıklarında, ikinizde de okundu bilgisi açıksa Okundu görünür.";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "Bu iPhone'da Konum Servisleri kapalı. Ayarlar › Gizlilik ve Güvenlik › Konum Servisleri'nden açın.";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "Ekran Süresi konumu engelliyor. Ayarlar › Ekran Süresi › İçerik ve Gizlilik Sınırlamaları › Konum Servisleri'nden izin verin.";
 "Also dims the screen, and looks for phones less often while you are connected." = "Ayrıca ekranı karartır ve bağlıyken telefonları daha seyrek arar.";
