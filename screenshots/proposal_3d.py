@@ -108,6 +108,21 @@ def no_signal(img, x, y):
     return img2
 
 
+def bars_icon(img, x, y, size=130):
+    """No-bars icon in app blue: four signal bars, faded, with a slash across."""
+    k = 4; S = size * k
+    ic = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(ic)
+    bw = S * 0.16; gap = S * 0.08; x0 = S * 0.06; base = S * 0.92
+    for i in range(4):
+        top = base - S * (0.28 + i * 0.2)
+        d.rounded_rectangle((x0, top, x0 + bw, base), int(bw * 0.3), fill=BLUE + (70,))
+        x0 += bw + gap
+    d.line((S * 0.08, S * 0.08, S * 0.94, S * 0.94), fill=(244, 247, 253, 255), width=int(S * 0.15))   # gap around the slash
+    d.line((S * 0.08, S * 0.08, S * 0.94, S * 0.94), fill=BLUE + (255,), width=int(S * 0.08))
+    ic = ic.resize((size, size), Image.LANCZOS)
+    img.alpha_composite(ic, (x, y))
+
+
 def stat(img, x, y):
     """Bottom left of picture 1: one honest fact in place of a rating (the app has no ratings yet)."""
     d = ImageDraw.Draw(img)
@@ -160,15 +175,13 @@ def main():
 
     nearby = Image.open(os.path.join(RAW, "01_nearby.png"))
     chat = Image.open(os.path.join(RAW, "05_media.png"))
-    # second phone first (it sits behind), cut off by the top edge of picture 2, showing the lower part of a chat
-    img = phone3d(img, chat, [(W + 560, -980), (W + 1420, -800), (W + 1240, 1130), (W + 380, 970)], depth=(-22, 12), steps=18)
     # main phone across the join: leaning back, the right edge further away
     img = phone3d(img, nearby, [(820, 780), (1830, 990), (1660, 3060), (560, 2860)])
 
     headline(img, 110, 190)
-    img = no_signal(img, 110, 830)
+    bars_icon(img, 110, 2080)
     stat(img, 110, 2250)
-    checklist(img, W + 560, 1420, colw=360)
+    checklist(img, W + 560, 1000, colw=360)
     concept(img, PW - 110, 1960)
 
     os.makedirs(OUT, exist_ok=True)
