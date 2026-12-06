@@ -384,11 +384,12 @@ def main():
         if lang not in FONTS:
             continue
         hf, factor, sf_ = FONTS[lang]
+        rlm = "\u200f" if lang == "ar" else ""   # right-to-left mark: a line that starts with "SOS" still reads right to left
         for lines, sub in tx[lang].values():
             for n, line in enumerate(lines):
-                jobs.append(((lang, n, line), line, hf, c.HEAD * factor * 1.0, HEADC[n]))
+                jobs.append(((lang, n, line), rlm + line, hf, c.HEAD * factor * 1.0, HEADC[n]))
             if sf_:
-                jobs.append(((lang, "sub", sub), sub, sf_, c.SUBSIZE * 0.95, SUBC))
+                jobs.append(((lang, "sub", sub), rlm + sub, sf_, c.SUBSIZE * 0.95, SUBC))
     drawn_all = core_text(jobs)
     for lang in langs:
         drawn = {k[1:]: v for k, v in drawn_all.items() if k[0] == lang}
@@ -396,11 +397,8 @@ def main():
         pics = []
         slides = SLIDES[KIND]
         if KIND == "iphone":
-            if lang == "en":   # English uses the 3D phone scene (proposal_3d.py), text drawn into the picture
-                import proposal_3d
-                pair = proposal_3d.build()
-            else:
-                pair = panorama(lang, tx, drawn)
+            import proposal_3d   # the 3D phone scene chosen 6 Dec 2026, text drawn into the picture, every language
+            pair = proposal_3d.build_lang(lang, os.path.join(RAW, lang))
             for (name, _, _), im in zip(slides[:2], pair):
                 im.save(os.path.join(out, name + ".png")); pics.append(im)
             slides = slides[2:]
@@ -409,14 +407,14 @@ def main():
             lines, sub = tx[lang][name[:2]]
             im = render(lang, os.path.join(RAW, lang, raw + ".png"), lines, sub, crop, drawn)
             path = os.path.join(out, name + ".png"); im.save(path)
-            if lang == "en" and KIND == "iphone":   # English extras chosen 6 Dec 2026 (extras.py): hop card, trail photo, trust badges
+            if KIND == "iphone":   # extras chosen 6 Dec 2026 (extras.py): hop card, trail photo, trust badges
                 import extras
                 if name.startswith("03"):
-                    im = extras.hop_card(path)
+                    im = extras.hop_card(path, lang)
                 elif name.startswith("05"):
-                    im = extras.lifestyle(NOTEXT)
+                    im = extras.lifestyle(NOTEXT, lang, drawn, crop)
                 elif name.startswith("06") and not NOTEXT:   # on the canvas the badges are live text
-                    im = extras.badges(path)
+                    im = extras.badges(path, lang=lang)
                 im.save(path)
             pics.append(im)
         th = 900; tw = int(W * th / H)

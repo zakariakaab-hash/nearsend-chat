@@ -13,6 +13,7 @@ import compose4 as c  # noqa: E402
 from compose import airplane_mode  # noqa: E402
 from compose2 import device  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
+import i18n_pics as i18n  # noqa: E402
 
 W, H = 1320, 2868
 PW = 2 * W
@@ -46,13 +47,13 @@ def warp(im, quad, size):
     return big.transform(size, Image.PERSPECTIVE, k2, Image.BICUBIC)
 
 
-def phone3d(img, shot, quad, depth=(-26, 14), steps=22):
+def phone3d(img, shot, quad, depth=(-26, 14), steps=22, shadow_dx=70):
     """A phone warped onto quad, with a metal side edge for thickness and a soft shadow on the background."""
     dev = device(airplane_mode(shot, "iphone"), "iphone", 1000)
     face = warp(dev, quad, img.size)
     a = face.getchannel("A")
     sh = Image.new("RGBA", img.size, (6, 22, 60, 0)); sh.putalpha(a.point(lambda v: 95 if v else 0))
-    sh = sh.transform(img.size, Image.AFFINE, (1, 0, 70, 0, 1, -90)).filter(ImageFilter.GaussianBlur(60))
+    sh = sh.transform(img.size, Image.AFFINE, (1, 0, shadow_dx, 0, 1, -90)).filter(ImageFilter.GaussianBlur(60))
     img = Image.alpha_composite(img, sh)
     for i in range(steps, 0, -1):                          # the side of the phone: the outline repeated behind the face
         t = i / steps
@@ -264,7 +265,161 @@ def build(style=None):
     return img.crop((0, 0, W, H)), img.crop((W, 0, PW, H))
 
 
+class Scene:
+    """Places text images on the wide picture; for Arabic every position is mirrored (the store reads right to left)."""
+    def __init__(self, img, rtl):
+        self.img, self.rtl = img, rtl
+
+    def x(self, x, w):
+        return PW - x - w if self.rtl else x
+
+    def put(self, im, x, y):
+        """im's line box top-left at (x, y) in reading order; returns the real left edge."""
+        X = int(self.x(x, im.width - 16) - 8)
+        self.img.alpha_composite(im, (X, int(y - 8)))
+        return X
+
+    def mark(self, im, X, y, pad=(18, 22), r=22):
+        """A blue box behind the drawn part of a text image placed at left edge X (from put)."""
+        l, t, rr, b = i18n.ink(im)
+        ImageDraw.Draw(self.img).rounded_rectangle((X + l - pad[0], y - 8 + t - pad[1], X + rr + pad[0], y - 8 + b + pad[1]), r, fill=BLUE)
+
+
+def scene_texts(lang):
+    T = i18n.S3D[lang]
+    jobs = [("h1", T["h1"], "display", 176, INK), ("h2b", T["h2b"], "display", 176, (255, 255, 255)),
+            ("sub1", T["sub1"], "semibold", 54, SUB), ("sub2", T["sub2"], "semibold", 54, SUB),
+            ("bars", T["bars"], "display", 150, BLUE), ("bars1", T["bars1"], "semibold", 50, INK),
+            ("bars2", T["bars2"], "regular", 42, SUB), ("bars3", T["bars3"], "regular", 42, SUB),
+            ("nn", T["nn"], "bold", 34, SUB), ("good", T["good"], "semibold", 50, (255, 255, 255)),
+            ("ct", T["ct"], "medium", 54, SUB)]
+    if T["h2a"]:
+        jobs.append(("h2a", T["h2a"], "display", 176, INK))
+    jobs += [(f"item{i}", t, "semibold", 56, (120, 132, 158)) for i, t in enumerate(T["items"])]
+    jobs += [(f"w{i}", t, "display", 170, (255, 255, 255) if i == 1 else INK) for i, t in enumerate(T["words"])]
+    return i18n.render(lang, jobs)
+
+
+def scene_headline(sc, tx, x, y, maxw=W - 220):
+    """Two headline lines, the end of the second on a blue box, and two sublines. Both lines shrink together to fit."""
+    gap = int(tx["h2b"].height * 0.16) if "h2a" in tx else 0
+    w1 = tx["h1"].width - 16
+    w2 = (tx["h2a"].width - 16 + gap if "h2a" in tx else 0) + tx["h2b"].width - 16
+    k = min(1, maxw / w1, maxw / w2)
+    if k < 1:
+        for key in ("h1", "h2a", "h2b"):
+            if key in tx:
+                im = tx[key]; tx[key] = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+        gap = int(gap * k)
+    line = int(176 * 1.13 * k)
+    sc.put(tx["h1"], x, y)
+    y2 = y + line
+    xb = x
+    if "h2a" in tx:
+        sc.put(tx["h2a"], x, y2)
+        xb = x + tx["h2a"].width - 16 + gap
+    hb = tx["h2b"]
+    Xb = sc.x(xb, hb.width - 16) - 8
+    sc.mark(hb, Xb, y2)
+    sc.img.alpha_composite(hb, (int(Xb), int(y2 - 8)))
+    sub = lambda key: i18n.fit(tx[key], maxw + 16)
+    sc.put(sub("sub1"), x, y2 + line + 40)
+    sc.put(sub("sub2"), x, y2 + line + 110)
+
+
+def scene_stat(sc, tx, x, y, maxw=430):
+    sc.put(i18n.fit(tx["bars"], maxw + 16), x, y)
+    sc.put(i18n.fit(tx["bars1"], maxw + 16), x, y + 190)
+    sc.put(i18n.fit(tx["bars2"], maxw + 16), x, y + 256)
+    sc.put(i18n.fit(tx["bars3"], maxw + 16), x, y + 310)
+
+
+def scene_bento(sc, tx, x, y):
+    """The glass 'Not needed' card, laid out right to left in Arabic."""
+    w, h = 690, 600
+    X = sc.x(x, w)
+    img, card = glass_card(sc.img, X, y, w, h, 56)
+    sc.img = img
+    d = ImageDraw.Draw(card)
+    cx = lambda left, width: w - left - width if sc.rtl else left
+    nn = i18n.fit(tx["nn"], w - 96 + 16)
+    card.alpha_composite(nn, (int(cx(48, nn.width - 16) - 8), 52 - 8))
+    for i in range(4):
+        it = i18n.fit(tx[f"item{i}"], 270 + 16)
+        lx, ty = 48 + (i % 2) * 310, 130 + (i // 2) * 120
+        px = int(cx(lx, it.width - 16) - 8)
+        card.alpha_composite(it, (px, ty - 8))
+        l, t, r, b = i18n.ink(it)
+        mid = ty - 8 + (t + b) // 2 + 3
+        d.line((px + l - 4, mid, px + r + 4, mid), fill=BLUE, width=7)
+    d.rounded_rectangle((32, 400, w - 32, h - 32), 36, fill=BLUE)
+    dot = 56; strip_mid = 400 + (h - 432) / 2
+    dx = cx(66, dot)
+    check_dot(d, dx, int(strip_mid - dot / 2), 28, fill=(255, 255, 255), tick=BLUE)
+    good = i18n.fit(tx["good"], w - 32 - 66 - dot - 22 - 40 + 16)
+    gl = cx(66 + dot + 22, good.width - 16) - 8
+    card.alpha_composite(good, (int(gl), int(strip_mid - good.height / 2)))
+    sc.img.alpha_composite(card, (X, y))
+
+
+def scene_concept(sc, tx, right, y, maxw=760):
+    """'A simple concept' and three words, right aligned (left aligned on the left picture in Arabic)."""
+    ct = i18n.fit(tx["ct"], maxw + 16)
+    sc.put(ct, right - (ct.width - 16), y)
+    yy = y + 90
+    for i in range(3):
+        wd = i18n.fit(tx[f"w{i}"], maxw + 16)
+        X = sc.put(wd, right - (wd.width - 16), yy) if i != 1 else None
+        if i == 1:
+            X = int(sc.x(right - (wd.width - 16), wd.width - 16) - 8)
+            sc.mark(wd, X, yy, pad=(20, 22), r=24)
+            sc.img.alpha_composite(wd, (X, int(yy - 8)))
+        yy += 196
+
+
+QUAD = [(820, 780), (1830, 990), (1660, 3060), (560, 2860)]
+
+
+def build_lang(lang, raw_dir=None):
+    """Pictures 1 and 2 in any language; returns (picture 1, picture 2) as RGB."""
+    rtl = lang == "ar"
+    g = Image.new("RGB", (1, H))
+    for yy in range(H):
+        t = yy / H
+        g.putpixel((0, yy), tuple(int(a + (b - a) * t) for a, b in zip((244, 247, 253), (222, 231, 250))))
+    img = g.resize((PW, H)).convert("RGBA")
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse((W - 900, 1000, W + 900, 2800), fill=(120, 170, 255, 90))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(260)))
+    nearby = Image.open(os.path.join(raw_dir or os.path.join(HERE, "raw-i18n", "iphone", lang), "01_nearby.png"))
+    if rtl:   # mirror the phone's place, not its screen: TL<-TR, TR<-TL, BR<-BL, BL<-BR
+        m = [(PW - x, y) for x, y in QUAD]
+        img = phone3d(img, nearby, [m[1], m[0], m[3], m[2]], depth=(26, 14), shadow_dx=-70)
+    else:
+        img = phone3d(img, nearby, QUAD)
+    tx = scene_texts(lang)
+    sc = Scene(img, rtl)
+    scene_headline(sc, tx, 110, 190)
+    bars_icon(sc.img, int(sc.x(110, 130)), 2080)
+    scene_stat(sc, tx, 110, 2250)
+    scene_bento(sc, tx, W + 560, 900)
+    scene_concept(sc, tx, PW - 110, 1960)
+    img = sc.img.convert("RGB")
+    left, right = img.crop((0, 0, W, H)), img.crop((W, 0, PW, H))
+    return (right, left) if rtl else (left, right)
+
+
 def main():
+    if len(sys.argv) > 2 or os.environ.get("LANGS"):
+        langs = os.environ.get("LANGS", "").split() or sys.argv[2:]
+        os.makedirs(OUT, exist_ok=True)
+        for lang in langs:
+            a, b = build_lang(lang)
+            sheet = Image.new("RGB", (PW + 40, H), "white")
+            sheet.paste(a, (0, 0)); sheet.paste(b, (W + 40, 0))
+            sheet.resize(((PW + 40) // 3, H // 3), Image.LANCZOS).save(os.path.join(OUT, f"pano3d-{lang}.png"))
+            print("wrote", lang)
+        return
     a, b = build()
     os.makedirs(OUT, exist_ok=True)
     a.save(os.path.join(OUT, "pano3d-en-1.png")); b.save(os.path.join(OUT, "pano3d-en-2.png"))

@@ -13,6 +13,7 @@ import compose4 as c  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
 import compose5 as c5  # noqa: E402
 from compose5 import glass  # noqa: E402
+import i18n_pics as i18n  # noqa: E402
 
 W, H = 1320, 2868
 EMOJI = "/System/Library/Fonts/Apple Color Emoji.ttc"
@@ -41,15 +42,29 @@ def avatar(size, fill, inner=None, letter=None):
     return im
 
 
-def dashed(d, x0, x1, y, col, dash=22, gap=14, w=7):
+def dashed(d, x0, x1, y, col, dash=22, gap=14, w=7, left=False):
+    """A dashed arrow from x0 to x1 (pointing right), or from x1 to x0 when left."""
     x = x0
     while x < x1:
         d.line((x, y, min(x + dash, x1), y), fill=col, width=w); x += dash + gap
-    d.polygon([(x1 + 4, y), (x1 - 22, y - 16), (x1 - 22, y + 16)], fill=col)
+    if left:
+        d.polygon([(x0 - 4, y), (x0 + 22, y - 16), (x0 + 22, y + 16)], fill=col)
+    else:
+        d.polygon([(x1 + 4, y), (x1 - 22, y - 16), (x1 - 22, y + 16)], fill=col)
 
 
-def hop_card(src):
+def centred(card, im, cx, cy):
+    card.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
+
+
+def hop_card(src, lang="en"):
     img = Image.open(src).convert("RGBA")
+    rtl = lang == "ar"
+    title, names, notes = i18n.HOP[lang]
+    jobs = [("title", title, "bold", 46, INK)]
+    jobs += [(f"n{i}", t, "semibold", 40, INK) for i, t in enumerate(names)]
+    jobs += [(f"o{i}", t, "medium", 32, SUB) for i, t in enumerate(notes)]
+    tx = i18n.render(lang, jobs)
     cw, ch = 1140, 470
     cx, cy = (W - cw) // 2, 2355
     s = 3                                                   # draw large, then shrink, for crisp edges
@@ -59,52 +74,60 @@ def hop_card(src):
     img = c.drop_shadow(img, card, (cx, cy), 34, 150)
     card = glass(img, card, (cx, cy))
     d = ImageDraw.Draw(card)
-    title = c.sf(46, "Bold")
-    d.text((cw / 2, 62), "Noor is out of your range", font=title, fill=INK, anchor="mm")
+    centred(card, i18n.fit(tx["title"], cw - 100), cw / 2, 62)
     a = 160
     xs = [150, cw // 2, cw - 150]
+    if rtl:
+        xs = xs[::-1]                                       # You on the right, the message travels left
     ay = 205
-    nodes = [avatar(a, BLUE, letter="A"), avatar(a, (46, 160, 90), inner="⚽"), avatar(a, (245, 176, 40), inner="🌻")]
+    nodes = [avatar(a, BLUE, letter="A"),                  # A for Alex, the name in every picture
+             avatar(a, (46, 160, 90), inner="⚽"), avatar(a, (245, 176, 40), inner="🌻")]
     for x, n in zip(xs, nodes):
         card.alpha_composite(n, (x - a // 2, ay - a // 2))
-    dashed(d, xs[0] + a // 2 + 24, xs[1] - a // 2 - 24, ay, BLUE)
-    dashed(d, xs[1] + a // 2 + 24, xs[2] - a // 2 - 24, ay, BLUE)
-    lab = c.sf(40, "Semibold"); small = c.sf(32, "Medium")
-    for x, name, note in zip(xs, ["You", "Erik", "Noor"], ["sends", "passes it on", "receives"]):
-        d.text((x, ay + a // 2 + 38), name, font=lab, fill=INK, anchor="mm")
-        d.text((x, ay + a // 2 + 82), note, font=small, fill=SUB, anchor="mm")
+    lo, hi = sorted(xs[:2]), sorted(xs[1:])
+    dashed(d, lo[0] + a // 2 + 24, lo[1] - a // 2 - 24, ay, BLUE, left=rtl)
+    dashed(d, hi[0] + a // 2 + 24, hi[1] - a // 2 - 24, ay, BLUE, left=rtl)
+    for i, x in enumerate(xs):
+        centred(card, i18n.fit(tx[f"n{i}"], 340), x, ay + a // 2 + 38)
+        centred(card, i18n.fit(tx[f"o{i}"], 340), x, ay + a // 2 + 82)
     img.alpha_composite(card, (cx, cy))
     return img.convert("RGB")
 
 
-def chip(text, size=40):
-    f = c.sf(size, "Semibold")
-    tw = ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(text, font=f)
+def chip(text_im, rtl=False):
+    """A white pill with a blue tick and a text image (from i18n.render)."""
+    tw, th = text_im.width - 16, text_im.height
     dot = 22; pad = 22; h = 72
     w = int(pad + dot + 12 + tw + pad)
     s = 3
     im = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, w * s - 1, h * s - 1), h * s // 2, fill=(255, 255, 255, 235), outline=(37, 99, 235, 60), width=2 * s)
-    cx0 = pad * s; cyy = h * s // 2
+    cx0 = (w - pad - dot if rtl else pad) * s; cyy = h * s // 2
     d.ellipse((cx0, cyy - dot * s // 2, cx0 + dot * s, cyy + dot * s // 2), fill=BLUE)
     d.line((cx0 + 6 * s, cyy, cx0 + 10 * s, cyy + 4 * s, cx0 + 16 * s, cyy - 4 * s), fill="white", width=3 * s, joint="curve")
     im = im.resize((w, h), Image.LANCZOS)
-    ImageDraw.Draw(im).text((pad + dot + 12, h / 2), text, font=f, fill=INK, anchor="lm")
+    tx = pad if rtl else pad + dot + 12
+    im.alpha_composite(text_im, (tx - 8, int(h / 2 - th / 2)))
     return im
 
 
-def badges(src, y=700):
+def badges(src, y=700, lang="en"):
+    """One row of trust badges under the subline; two rows when they do not fit."""
     img = Image.open(src).convert("RGBA")
-    rows = [["No phone number", "No ads", "No tracking", "Data not collected"]]
+    rtl = lang == "ar"
+    tx = i18n.render(lang, [(i, t, "semibold", 31, INK) for i, t in enumerate(i18n.BADGES[lang])])
+    cs = [chip(tx[i], rtl) for i in range(4)]
     gap = 14
+    rows = [cs] if sum(x.width for x in cs) + gap * 3 <= W - 80 else [cs[:2], cs[2:]]
     for r, row in enumerate(rows):
-        cs = [chip(t, 31) for t in row]
-        total = sum(x.width for x in cs) + gap * (len(cs) - 1)
+        if rtl:
+            row = row[::-1]
+        total = sum(x.width for x in row) + gap * (len(row) - 1)
         x = (W - total) // 2
-        for ch_ in cs:
-            img = c.drop_shadow(img, ch_, (x, y + r * 108), 14, 50)
-            img.alpha_composite(ch_, (x, y + r * 108)); x += ch_.width + gap
+        for ch_ in row:
+            img = c.drop_shadow(img, ch_, (x, y + r * 92), 14, 50)
+            img.alpha_composite(ch_, (x, y + r * 92)); x += ch_.width + gap
     return img.convert("RGB")
 
 
@@ -124,12 +147,12 @@ def trail_bg():
     return ph.convert("RGBA")
 
 
-def lifestyle(notext):
+def lifestyle(notext, lang="en", drawn=None, crop=None):
     c5.NOTEXT = notext
     c5.BG["06_announcements.png"] = trail_bg
-    lines, sub = c5.texts()["en"]["05"]
-    crop = next(cr for n, r, cr in c5.SLIDES["iphone"] if n == "05_adventures")
-    return c5.render("en", os.path.join(HERE, "raw-i18n", "iphone", "en", "06_announcements.png"), lines, sub, crop, {})
+    lines, sub = c5.texts()[lang]["05"]
+    crop = crop or next(cr for n, r, cr in c5.SLIDES["iphone"] if n == "05_adventures")
+    return c5.render(lang, os.path.join(HERE, "raw-i18n", "iphone", lang, "06_announcements.png"), lines, sub, crop, drawn or {})
 
 
 if __name__ == "__main__":

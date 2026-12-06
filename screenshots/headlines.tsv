@@ -1,89 +1,89 @@
 lang	slide	line1	line2	sub
-sv	01	INGEN TÄCKNING.	ÄNDÅ TILLSAMMANS.	Skriv till vänner i närheten via Bluetooth
-sv	02	CHATTA UTAN	INTERNET	Ingen täckning, inget SIM, inget konto
-sv	03	DINA MEDDELANDEN	NÅR LÄNGRE	Andra telefoner med appen skickar dem vidare
-sv	04	HÅLL KONTAKTEN	MED GÄNGET	Gruppchattar, krypterade för varje medlem
-sv	05	BYGGD FÖR DINA	ÄVENTYR	Festivaler, vandringar, kryssningar och strömavbrott
-sv	06	PRIVATA	SAMTAL	Krypterat hela vägen. Inget konto, inga servrar
-sv	07	DELA MER	ÄN TEXT	Bilder, röstmeddelanden och små filer
-sv	08	REDO NÄR NÄTET	SVIKTAR	Skicka SOS till telefoner i närheten
-es	01	SIN COBERTURA.	SIEMPRE JUNTOS.	Escribe a amigos cercanos por Bluetooth
-es	02	CHATEA SIN	INTERNET	Sin cobertura, sin SIM, sin cuenta
-es	03	TUS MENSAJES	LLEGAN MÁS LEJOS	Otros móviles con la app los reenvían
-es	04	CONECTADO	CON TU GRUPO	Chats de grupo, cifrados para cada miembro
-es	05	HECHA PARA TUS	AVENTURAS	Festivales, rutas, cruceros y apagones
-es	06	CONVERSACIONES	PRIVADAS	Cifrado de extremo a extremo. Sin cuenta ni servidores
-es	07	COMPARTE MÁS	QUE TEXTO	Fotos, notas de voz y archivos pequeños
-es	08	LISTA CUANDO LA	RED FALLA	Envía un SOS a los móviles cercanos
-fr	01	PAS DE RÉSEAU.	TOUJOURS ENSEMBLE.	Écrivez à vos amis proches via Bluetooth
-fr	02	DISCUTEZ SANS	INTERNET	Sans réseau, sans SIM, sans compte
-fr	03	VOS MESSAGES	VONT PLUS LOIN	Les téléphones avec l'app les relaient
-fr	04	RESTEZ EN LIEN	AVEC VOTRE GROUPE	Discussions de groupe, chiffrées pour chacun
-fr	05	FAITE POUR VOS	AVENTURES	Festivals, randonnées, croisières et coupures de courant
-fr	06	CONVERSATIONS	PRIVÉES	Chiffrement de bout en bout. Sans compte ni serveur
-fr	07	PARTAGEZ PLUS	QUE DU TEXTE	Photos, messages vocaux et petits fichiers
-fr	08	PRÊTE QUAND LE	RÉSEAU LÂCHE	Envoyez un SOS aux téléphones proches
-de	01	KEIN NETZ.	TROTZDEM VERBUNDEN.	Schreib Freunden in der Nähe per Bluetooth
-de	02	CHATTEN OHNE	INTERNET	Kein Netz, keine SIM, kein Konto
-de	03	DEINE NACHRICHTEN	KOMMEN WEITER	Andere Telefone mit der App leiten sie weiter
-de	04	BLEIB IN KONTAKT	MIT DEINER GRUPPE	Gruppenchats, für jedes Mitglied verschlüsselt
-de	05	GEMACHT FÜR DEINE	ABENTEUER	Festivals, Wanderungen, Kreuzfahrten und Stromausfälle
-de	06	PRIVATE	GESPRÄCHE	Ende-zu-Ende-verschlüsselt. Kein Konto, keine Server
-de	07	TEILE MEHR	ALS TEXT	Fotos, Sprachnachrichten und kleine Dateien
-de	08	BEREIT, WENN DAS	NETZ FEHLT	Sende ein SOS an Telefone in der Nähe
-pt	01	SEM REDE.	SEMPRE JUNTOS.	Fale com amigos por perto via Bluetooth
-pt	02	CONVERSE SEM	INTERNET	Sem rede, sem SIM, sem conta
-pt	03	AS SUAS MENSAGENS	VÃO MAIS LONGE	Outros telemóveis com a app passam-nas adiante
-pt	04	LIGADO	AO SEU GRUPO	Conversas de grupo, encriptadas para cada membro
-pt	05	FEITA PARA AS	SUAS AVENTURAS	Festivais, caminhadas, cruzeiros e cortes de luz
-pt	06	CONVERSAS	PRIVADAS	Encriptação ponto a ponto. Sem conta, sem servidores
-pt	07	PARTILHE MAIS	DO QUE TEXTO	Fotos, mensagens de voz e ficheiros pequenos
-pt	08	PRONTA QUANDO A	REDE FALHA	Envie um SOS aos telemóveis por perto
-it	01	NESSUN SEGNALE.	SEMPRE INSIEME.	Scrivi agli amici vicini via Bluetooth
-it	02	CHATTA SENZA	INTERNET	Niente segnale, niente SIM, niente account
-it	03	I TUOI MESSAGGI	VANNO PIÙ LONTANO	Altri telefoni con l'app li inoltrano
-it	04	RESTA IN CONTATTO	CON IL TUO GRUPPO	Chat di gruppo, crittografate per ogni membro
-it	05	FATTA PER LE	TUE AVVENTURE	Festival, escursioni, crociere e blackout
-it	06	CONVERSAZIONI	PRIVATE	Crittografia end-to-end. Niente account, niente server
-it	07	CONDIVIDI PIÙ	DEL TESTO	Foto, messaggi vocali e piccoli file
-it	08	PRONTA QUANDO LA	RETE NON C'È	Invia un SOS ai telefoni vicini
-ar	01	لا إشارة.	ومع ذلك معًا.	راسل أصدقاءك القريبين عبر البلوتوث
-ar	02	دردش بدون	إنترنت	بلا إشارة، بلا شريحة، بلا حساب
-ar	03	رسائلك	تصل أبعد	الهواتف الأخرى التي فيها التطبيق تمرّرها
-ar	04	ابقَ على تواصل	مع مجموعتك	محادثات جماعية مشفّرة لكل عضو
-ar	05	مصمَّم	لمغامراتك	مهرجانات ورحلات مشي ورحلات بحرية وانقطاع الكهرباء
-ar	06	محادثات	خاصة	تشفير تام بين الطرفين. بلا حساب ولا خوادم
-ar	07	شارك أكثر	من النص	صور ورسائل صوتية وملفات صغيرة
-ar	08	جاهز حين	تغيب الشبكة	أرسل نداء SOS إلى الهواتف القريبة
-tr	01	SİNYAL YOK.	YİNE DE BİRLİKTE.	Yakındaki arkadaşlarına Bluetooth ile yaz
-tr	02	İNTERNETSİZ	SOHBET	Sinyal yok, SIM yok, hesap yok
-tr	03	MESAJLARIN	DAHA UZAĞA GİDER	Uygulamayı kullanan diğer telefonlar onları iletir
-tr	04	GRUBUNLA	BAĞLANTIDA KAL	Grup sohbetleri, her üye için şifreli
-tr	05	MACERALARIN	İÇİN YAPILDI	Festivaller, yürüyüşler, gemi turları ve elektrik kesintileri
-tr	06	GİZLİ	SOHBETLER	Uçtan uca şifreli. Hesap yok, sunucu yok
-tr	07	METİNDEN	FAZLASINI PAYLAŞ	Fotoğraflar, sesli mesajlar ve küçük dosyalar
-tr	08	ŞEBEKE YOKKEN	HAZIR	Yakındaki telefonlara SOS gönder
-ru	01	НЕТ СЕТИ.	И ВСЁ ЖЕ ВМЕСТЕ.	Пишите друзьям рядом через Bluetooth
-ru	02	ЧАТ БЕЗ	ИНТЕРНЕТА	Без сети, без SIM, без аккаунта
-ru	03	СООБЩЕНИЯ	ИДУТ ДАЛЬШЕ	Другие телефоны с приложением передают их дальше
-ru	04	НА СВЯЗИ	СО СВОЕЙ ГРУППОЙ	Групповые чаты, зашифрованные для каждого
-ru	05	СОЗДАНО ДЛЯ	ПРИКЛЮЧЕНИЙ	Фестивали, походы, круизы и отключения света
-ru	06	ЛИЧНЫЕ	РАЗГОВОРЫ	Сквозное шифрование. Без аккаунта и серверов
-ru	07	НЕ ТОЛЬКО	ТЕКСТ	Фото, голосовые и небольшие файлы
-ru	08	НАГОТОВЕ, КОГДА	СЕТИ НЕТ	Отправьте SOS на телефоны рядом
-zh-Hans	01	没有信号，	依然相连。	通过蓝牙给附近的朋友发消息
-zh-Hans	02	无需网络	也能聊天	无信号、无 SIM 卡、无需账号
-zh-Hans	03	你的消息	传得更远	装有此应用的其他手机会帮你转发
-zh-Hans	04	与你的小队	保持联系	群聊，为每位成员单独加密
-zh-Hans	05	为你的冒险	而生	音乐节、徒步、游轮和停电时
-zh-Hans	06	私密	对话	端到端加密，无需账号，没有服务器
-zh-Hans	07	不止	文字	照片、语音消息和小文件
-zh-Hans	08	网络断了，	它还在	向附近的手机发送 SOS
-ja	01	圏外でも、	つながる。	近くの友だちとBluetoothでメッセージ
-ja	02	ネットなしで	チャット	電波なし、SIMなし、アカウントなし
-ja	03	メッセージが	もっと遠くへ	アプリを入れた他のスマホが中継します
-ja	04	グループと	つながり続ける	メンバーごとに暗号化されるグループチャット
-ja	05	あなたの冒険の	ために	フェス、ハイキング、クルーズ、停電にも
-ja	06	プライベートな	会話	エンドツーエンド暗号化。アカウントもサーバーもなし
-ja	07	テキスト以上を	シェア	写真、ボイスメッセージ、小さなファイル
-ja	08	圏外のときこそ	頼れる	近くのスマホにSOSを送信
+sv	01	INGEN TÄCKNING.	ÄNDÅ TILLSAMMANS.	Chatta med vänner i närheten. Ingen täckning eller SIM behövs
+sv	02	CHATTA UTAN	INTERNET	Inget SIM, inget konto, ingen registrering
+sv	03	DITT MEDDELANDE	HITTAR FRAM	Varje telefon med appen skickar det vidare
+sv	04	TAPPA ALDRIG	GÄNGET	Gruppchattar, krypterade för varje medlem
+sv	05	GJORD FÖR	LIVET OFF-GRID	Festivaler, vandringar, kryssningar och strömavbrott
+sv	06	PRIVAT	FRÅN GRUNDEN	Krypterat hela vägen. Inget konto, inga servrar
+sv	07	MER ÄN	ORD	Skicka bilder och röstmeddelanden offline
+sv	08	SKAFFA DEN	I TID	SOS till telefoner i närheten när nätet ligger nere
+es	01	SIN SEÑAL.	SIEMPRE JUNTOS.	Chatea con amigos cercanos. Sin señal ni SIM
+es	02	CHATEA SIN	INTERNET	Sin SIM, sin cuenta, sin registro
+es	03	TU MENSAJE	LLEGA IGUAL	Cada teléfono con la app lo pasa al siguiente
+es	04	NO PIERDAS	A TU GRUPO	Chats de grupo, cifrados para cada miembro
+es	05	HECHA PARA	IR SIN COBERTURA	Festivales, rutas, cruceros y apagones
+es	06	PRIVADA	POR DISEÑO	Cifrado de extremo a extremo. Sin cuenta ni servidores
+es	07	MÁS QUE	PALABRAS	Envía fotos y mensajes de voz sin conexión
+es	08	TENLA ANTES DE	NECESITARLA	SOS a teléfonos cercanos cuando cae la red
+fr	01	PAS DE RÉSEAU.	TOUJOURS ENSEMBLE.	Discutez avec vos amis à proximité. Sans réseau ni SIM
+fr	02	DISCUTEZ SANS	INTERNET	Sans SIM, sans compte, sans inscription
+fr	03	VOTRE MESSAGE	TROUVE SON CHEMIN	Chaque téléphone avec l'app le fait suivre
+fr	04	NE PERDEZ PLUS	VOTRE GROUPE	Discussions de groupe, chiffrées pour chaque membre
+fr	05	FAITE POUR	LES ZONES BLANCHES	Festivals, randos, croisières et coupures de courant
+fr	06	PRIVÉE	PAR CONCEPTION	Chiffré de bout en bout. Sans compte, sans serveurs
+fr	07	PLUS QUE	DES MOTS	Envoyez photos et messages vocaux hors ligne
+fr	08	AYEZ-LA AVANT	D'EN AVOIR BESOIN	SOS aux téléphones proches quand le réseau tombe
+de	01	KEIN NETZ.	TROTZDEM ZUSAMMEN.	Chatte mit Freunden in der Nähe. Ohne Netz oder SIM
+de	02	CHATTEN OHNE	INTERNET	Keine SIM, kein Konto, keine Anmeldung
+de	03	DEINE NACHRICHT	FINDET IHREN WEG	Jedes Telefon mit der App gibt sie weiter
+de	04	VERLIER NIE	DEINE LEUTE	Gruppenchats, für jedes Mitglied verschlüsselt
+de	05	GEMACHT FÜR	FUNKLÖCHER	Festivals, Wanderungen, Kreuzfahrten und Stromausfälle
+de	06	PRIVAT	AUS PRINZIP	Ende-zu-Ende-verschlüsselt. Kein Konto, keine Server
+de	07	MEHR ALS	WORTE	Fotos und Sprachnachrichten offline senden
+de	08	HOL SIE DIR,	BEVOR DU SIE BRAUCHST	SOS an Telefone in der Nähe, wenn das Netz ausfällt
+pt	01	SEM SINAL.	AINDA JUNTOS.	Converse com amigos por perto. Sem sinal nem chip
+pt	02	CONVERSE SEM	INTERNET	Sem chip, sem conta, sem cadastro
+pt	03	SUA MENSAGEM	SEMPRE CHEGA	Cada telefone com o app passa ela adiante
+pt	04	NUNCA PERCA	SUA TURMA	Grupos criptografados para cada membro
+pt	05	FEITO PARA	LUGARES SEM SINAL	Festivais, trilhas, cruzeiros e apagões
+pt	06	PRIVADO	POR NATUREZA	Criptografia de ponta a ponta. Sem conta, sem servidores
+pt	07	MAIS QUE	PALAVRAS	Envie fotos e mensagens de voz offline
+pt	08	BAIXE ANTES	DE PRECISAR	SOS para telefones por perto quando a rede cai
+it	01	NESSUN SEGNALE.	SEMPRE INSIEME.	Chatta con gli amici vicini. Senza segnale né SIM
+it	02	CHATTA SENZA	INTERNET	Niente SIM, niente account, niente registrazione
+it	03	IL TUO MESSAGGIO	TROVA LA STRADA	Ogni telefono con l'app lo passa avanti
+it	04	NON PERDERE MAI	IL TUO GRUPPO	Chat di gruppo, cifrate per ogni membro
+it	05	FATTA PER	STARE OFFLINE	Festival, escursioni, crociere e blackout
+it	06	PRIVATA	PER SCELTA	Cifratura end-to-end. Niente account, niente server
+it	07	PIÙ CHE	PAROLE	Invia foto e messaggi vocali offline
+it	08	SCARICALA PRIMA	CHE SERVA	SOS ai telefoni vicini quando la rete non c'è
+ar	01	لا إشارة.	ومع ذلك معًا.	تحدّث مع أصدقائك القريبين. دون إشارة أو شريحة SIM
+ar	02	دردش دون	إنترنت	دون شريحة SIM أو حساب أو تسجيل
+ar	03	رسالتك	تجد طريقها	كل هاتف عليه التطبيق ينقلها إلى التالي
+ar	04	لا تفقد	مجموعتك أبدًا	محادثات جماعية مشفّرة لكل عضو
+ar	05	مصمَّم	للأماكن النائية	المهرجانات والمشي في الطبيعة والرحلات البحرية وانقطاع الكهرباء
+ar	06	خاص	بطبيعته	تشفير تام بين الطرفين. دون حساب أو خوادم
+ar	07	أكثر من	مجرد كلمات	أرسل الصور والرسائل الصوتية دون اتصال
+ar	08	ثبّته قبل	أن تحتاجه	SOS إلى الهواتف القريبة عند انقطاع الشبكة
+tr	01	SİNYAL YOK.	YİNE DE BİRLİKTE.	Yakındaki arkadaşlarınla sohbet et. Sinyal ya da SIM gerekmez
+tr	02	İNTERNETSİZ	SOHBET	SIM yok, hesap yok, kayıt yok
+tr	03	MESAJIN	YOLUNU BULUR	Uygulamayı kullanan her telefon onu iletir
+tr	04	EKİBİNİ	HİÇ KAYBETME	Grup sohbetleri, her üye için şifreli
+tr	05	ŞEBEKE DIŞI	İÇİN TASARLANDI	Festivaller, yürüyüşler, gemi turları ve elektrik kesintileri
+tr	06	TASARIMIYLA	GİZLİ	Uçtan uca şifreli. Hesap yok, sunucu yok
+tr	07	KELİMELERDEN	FAZLASI	Fotoğraf ve sesli mesajları çevrimdışı gönder
+tr	08	İHTİYACIN OLMADAN	ÖNCE İNDİR	Şebeke çöktüğünde yakındaki telefonlara SOS
+ru	01	НЕТ СЕТИ.	ВСЁ РАВНО ВМЕСТЕ.	Общайтесь с друзьями рядом. Без сети и SIM-карты
+ru	02	ЧАТ БЕЗ	ИНТЕРНЕТА	Без SIM-карты, аккаунта и регистрации
+ru	03	СООБЩЕНИЕ	НАЙДЁТ ПУТЬ	Каждый телефон с приложением передаёт его дальше
+ru	04	НЕ ТЕРЯЙТЕ	СВОИХ	Групповые чаты, зашифрованные для каждого
+ru	05	СОЗДАНО ДЛЯ	ЖИЗНИ БЕЗ СЕТИ	Фестивали, походы, круизы и отключения света
+ru	06	ПРИВАТНО	ПО УМОЛЧАНИЮ	Сквозное шифрование. Без аккаунта и серверов
+ru	07	БОЛЬШЕ,	ЧЕМ СЛОВА	Фото и голосовые сообщения без интернета
+ru	08	УСТАНОВИТЕ	ЗАРАНЕЕ	SOS телефонам рядом, когда сеть не работает
+zh-Hans	01	没有信号，	依然相连。	和附近的朋友聊天。无需信号或 SIM 卡
+zh-Hans	02	无需网络	也能聊天	无需 SIM 卡、账号或注册
+zh-Hans	03	消息总能	找到出路	每部装有本应用的手机都会帮忙传递
+zh-Hans	04	和伙伴们	永不失联	群聊，为每位成员单独加密
+zh-Hans	05	专为无信号	地带打造	音乐节、徒步、邮轮和停电时
+zh-Hans	06	隐私	从设计开始	端到端加密。无需账号，没有服务器
+zh-Hans	07	不止	文字	离线发送照片和语音消息
+zh-Hans	08	有备	无患	网络中断时向附近手机发送 SOS
+ja	01	圏外でも、	つながる。	近くの友だちとチャット。電波もSIMも不要
+ja	02	ネットなしで	チャット	SIMもアカウントも登録も不要
+ja	03	メッセージは	必ず届く	アプリを入れた各スマホが次へ届けます
+ja	04	仲間と	はぐれない	グループチャットはメンバーごとに暗号化
+ja	05	圏外のための	アプリ	フェス、登山、クルーズ、停電に
+ja	06	プライバシーを	第一に	エンドツーエンド暗号化。アカウントもサーバーも不要
+ja	07	言葉より	もっと	写真やボイスメッセージもオフラインで
+ja	08	必要になる	前に	圏外のとき、近くのスマホにSOS
