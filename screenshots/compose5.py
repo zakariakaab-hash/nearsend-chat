@@ -301,8 +301,11 @@ def glass(img, part, xy):
     return res
 
 
+BG = {}   # raw file name -> function returning a background picture, set by extras.py for previews
+
+
 def render(lang, raw_path, lines, sub, crop, drawn):
-    img = with_glow(c.sky(), W // 2, 1600, 650)
+    img = BG[os.path.basename(raw_path)]() if os.path.basename(raw_path) in BG else with_glow(c.sky(), W // 2, 1600, 650)
     d = ImageDraw.Draw(img)
     y = 170
     head_font, _, sub_font = FONTS.get(lang, (None, 1, None))

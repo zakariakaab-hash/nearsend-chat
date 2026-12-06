@@ -3,6 +3,7 @@
 Run: python3 screenshots/extras.py
 Writes final-1.0.3[-notext]/iphone/en-preview/03_hops.png and 06_badges.png.
   03_hops:   a glass card showing a message hop from phone to phone (You, Erik, Noor out of range).
+  05_trail:  picture 5 on a mountain trail photo (backgrounds/trail.png, made with Higgsfield).
   06_badges: a row of trust badges under the subline (No phone number, No ads, No tracking, Data not collected).
 """
 import os, sys
@@ -10,6 +11,7 @@ sys.argv = sys.argv[:1] + ["iphone"]
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import compose4 as c  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
+import compose5 as c5  # noqa: E402
 from compose5 import glass  # noqa: E402
 
 W, H = 1320, 2868
@@ -106,11 +108,36 @@ def badges(src, y=700):
     return img.convert("RGB")
 
 
+def trail_bg():
+    """The trail photo filling the picture, softened, with a light veil at the top so the headline reads clearly."""
+    ph = Image.open(os.path.join(HERE, "backgrounds", "trail.png")).convert("RGB")
+    k = H / ph.height
+    ph = ph.resize((int(ph.width * k), H), Image.LANCZOS)
+    x = (ph.width - W) // 2
+    ph = ph.crop((x, 0, x + W, H)).filter(ImageFilter.GaussianBlur(5))
+    veil = Image.new("L", (1, H))
+    for y in range(H):
+        t = y / H
+        veil.putpixel((0, y), int(225 * max(0.0, 1 - t / 0.36) ** 1.2 + 40))
+    veil = veil.resize((W, H))
+    ph = Image.composite(Image.new("RGB", (W, H), (244, 247, 253)), ph, veil)
+    return ph.convert("RGBA")
+
+
+def lifestyle(notext):
+    c5.NOTEXT = notext
+    c5.BG["06_announcements.png"] = trail_bg
+    lines, sub = c5.texts()["en"]["05"]
+    crop = next(cr for n, r, cr in c5.SLIDES["iphone"] if n == "05_adventures")
+    return c5.render("en", os.path.join(HERE, "raw-i18n", "iphone", "en", "06_announcements.png"), lines, sub, crop, {})
+
+
 if __name__ == "__main__":
     for base in ("final-1.0.3", "final-1.0.3-notext"):
         src = os.path.join(HERE, base, "iphone", "en")
         out = os.path.join(src + "-preview"); os.makedirs(out, exist_ok=True)
         hop_card(os.path.join(src, "03_travel_further.png")).save(os.path.join(out, "03_hops.png"))
+        lifestyle(base.endswith("notext")).save(os.path.join(out, "05_trail.png"))
         if base == "final-1.0.3":                           # on the canvas the badges are live text, so only the finished picture gets them drawn in
             badges(os.path.join(src, "06_private.png")).save(os.path.join(out, "06_badges.png"))
     print("ok")
