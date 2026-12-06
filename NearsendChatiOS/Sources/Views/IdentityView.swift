@@ -15,6 +15,8 @@ struct IdentityView: View {
     @AppStorage("language") private var language = "system"
     @State private var showMyCode = false
     @State private var scanResult: String?      // the verified person's name, or "" when the code matched nobody
+    /// Debug: `-openPage privacy` opens the Privacy page at launch, for the store pictures.
+    @State private var openPrivacy = UserDefaults.standard.string(forKey: "openPage") == "privacy"
 
     private var languagePicker: some View {
         Picker("Language", selection: $language) {
@@ -120,6 +122,7 @@ struct IdentityView: View {
                     }.padding(.horizontal, 20).padding(.bottom, 24).readableWidth()
                 }
             }
+            .navigationDestination(isPresented: $openPrivacy) { PrivacySettingsView() }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $pickAvatar) { AvatarPickerSheet().environmentObject(store) }
             .permissionDialog(item: $cameraAsk, onPrimary: { a in

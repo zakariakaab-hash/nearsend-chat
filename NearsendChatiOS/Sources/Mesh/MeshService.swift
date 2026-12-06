@@ -858,6 +858,7 @@ final class ChatStore: ObservableObject {
     /// Debug only: a picture in the demo group when one was copied into the photos folder (`demo-photo.img`), for previews.
     private static func demoPhoto() -> Bool {
         #if DEBUG
+        if ["voice", "none"].contains(UserDefaults.standard.string(forKey: "demoMedia")) { return false }   // store pictures
         return FileManager.default.fileExists(atPath: photoURL("demo-photo").path)
         #else
         return false
@@ -866,6 +867,7 @@ final class ChatStore: ObservableObject {
 
     private static func demoVoice() -> Bool {
         #if DEBUG
+        if ["photo", "none"].contains(UserDefaults.standard.string(forKey: "demoMedia")) { return false }   // store pictures
         let url = photoURL("demo-voice")
         if FileManager.default.fileExists(atPath: url.path) { return true }
         let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("demo-voice.m4a")
@@ -1359,23 +1361,25 @@ final class ChatStore: ObservableObject {
         let now = Date()
         conversations = [
             Conversation(id: publicChannelID, peer: Peer(id: publicChannelID, name: "Nearby", hops: 1, rssi: -50), messages: [
-                Message(text: "Anyone near the main stage?", date: now.addingTimeInterval(-300), mine: false, sender: "Luca", senderID: "d"),
-                Message(text: "Yes, by the left speaker", date: now.addingTimeInterval(-240), mine: true, state: .sent)], unread: 0),
+                Message(text: DemoText.t("Anyone near the main stage?"), date: now.addingTimeInterval(-300), mine: false, sender: "Luca", senderID: "d"),
+                Message(text: DemoText.t("Yes, by the left speaker"), date: now.addingTimeInterval(-240), mine: true, state: .sent)], unread: 0),
             Conversation(id: "a", peer: peers[0], messages: [
-                Message(text: "Are you at the north gate?", date: now.addingTimeInterval(-900), mine: false),
-                Message(text: "Yes, by the water stand", date: now.addingTimeInterval(-840), mine: true),
-                Message(text: "Coming now 👋", date: now.addingTimeInterval(-60), mine: false)]
+                Message(text: DemoText.t("Are you at the north gate?"), date: now.addingTimeInterval(-900), mine: false),
+                Message(text: DemoText.t("Yes, by the water stand"), date: now.addingTimeInterval(-840), mine: true),
+                Message(text: DemoText.t("Coming now 👋"), date: now.addingTimeInterval(-60), mine: false)]
                 + (Self.demoVoice() ? [Message(id: "demo-voice", text: "", date: now.addingTimeInterval(-30), mine: false, photo: "demo-voice", voice: true)] : [])
                 + (Self.demoPhoto() ? [Message(id: "demo-photo-a", text: "", date: now.addingTimeInterval(-20), mine: false, photo: "demo-photo")] : []),
                 unread: 1),
             Conversation(id: "c", peer: peers[2], messages: [
-                Message(text: "Relayed through Erik, nice range", date: now.addingTimeInterval(-7200), mine: false, hops: 2)]),
-            Conversation(id: "g:demo", peer: Peer(id: "g:demo", name: "Festival crew", hops: 1, rssi: -50), messages: [
-                Message(text: "Meet at the food trucks at 8?", date: now.addingTimeInterval(-1500), mine: false, sender: "Maja", senderID: "a"),
-                Message(text: "Works for me", date: now.addingTimeInterval(-1400), mine: false, hops: 2, sender: "Erik", senderID: "b"),
-                Message(text: "See you there", date: now.addingTimeInterval(-1300), mine: true)]
+                Message(text: DemoText.t("Relayed through Erik, nice range"), date: now.addingTimeInterval(-7200), mine: false, hops: 2)]),
+            Conversation(id: "g:demo", peer: Peer(id: "g:demo", name: DemoText.t("Festival crew"), hops: 1, rssi: -50), messages: [
+                Message(text: DemoText.t("Meet at the food trucks at 8?"), date: now.addingTimeInterval(-1500), mine: false, sender: "Maja", senderID: "a"),
+                Message(text: DemoText.t("Works for me"), date: now.addingTimeInterval(-1400), mine: false, hops: 2, sender: "Erik", senderID: "b"),
+                Message(text: DemoText.t("See you there"), date: now.addingTimeInterval(-1300), mine: true)]
                 + (Self.demoPhoto() ? [Message(id: "demo-photo", text: "", date: now.addingTimeInterval(-1200), mine: false, sender: "Maja",
-                                               photo: "demo-photo", senderID: "a")] : []),
+                                               photo: "demo-photo", senderID: "a")] : [])
+                + (Self.demoVoice() ? [Message(id: "demo-voice-g", text: "", date: now.addingTimeInterval(-1100), mine: false, sender: "Erik",
+                                               photo: "demo-voice", senderID: "b", voice: true)] : []),
                 members: [Member(id: deviceID, name: nickname), Member(id: "a", name: "Maja"), Member(id: "b", name: "Erik")]),
         ]
         // Near the simulator's default position (Apple Park), so the SOS tab shows a distance and direction.
@@ -1390,11 +1394,11 @@ final class ChatStore: ObservableObject {
         }
         #endif
         posts = [
-            Post(id: "demo-p1", from: "e", name: "Sofia", text: "Free water refills at the info tent until 18:00", exp: now.addingTimeInterval(5 * 3600), mine: false, hops: 2,
+            Post(id: "demo-p1", from: "e", name: "Sofia", text: DemoText.t("Free water refills at the info tent until 18:00"), exp: now.addingTimeInterval(5 * 3600), mine: false, hops: 2,
                  signed: true),
-            Post(id: "demo-p2", from: "d", name: "Luca", text: "Found: blue backpack near stage B. Ask at the info tent.", exp: now.addingTimeInterval(40 * 60), mine: false, hops: 3),
+            Post(id: "demo-p2", from: "d", name: "Luca", text: DemoText.t("Found: blue backpack near stage B. Ask at the info tent."), exp: now.addingTimeInterval(40 * 60), mine: false, hops: 3),
         ]
-        var noor = SosAlert(alarm: "demo-sos", from: "c", name: "Noor", note: "Twisted ankle by the lake path",
+        var noor = SosAlert(alarm: "demo-sos", from: "c", name: "Noor", note: DemoText.t("Twisted ankle by the lake path"),
                             lat: 37.3372, lon: -122.0071, accuracy: 9, hops: 2, date: now.addingTimeInterval(-120))
         noor.signed = !UserDefaults.standard.bool(forKey: "signPreview")   // signed in demo data; unsigned only for the label preview
         alerts = [noor]
@@ -1523,5 +1527,71 @@ extension ChatStore {
         ensurePublicChannel()
         NLog.i("app", "transfer restored (\(t.photos.count) photos)")
         startIfNeeded()
+    }
+}
+
+// MARK: - Demo text (debug)
+
+/// Debug builds only: the simulator's demo chats in the chosen app language, so the store pictures for each country show
+/// messages in that language. The App Store build has no demo data and returns the English text unchanged.
+enum DemoText {
+    // Columns: sv, es, fr, de, pt, it, ar, tr, ru, zh-Hans, ja
+    private static let codes = ["sv", "es", "fr", "de", "pt", "it", "ar", "tr", "ru", "zh-Hans", "ja"]
+    private static let table: [String: [String]] = [
+        "Anyone near the main stage?": ["Någon nära stora scenen?", "¿Alguien cerca del escenario principal?", "Quelqu'un près de la grande scène ?",
+            "Jemand an der Hauptbühne?", "Alguém perto do palco principal?", "Qualcuno vicino al palco principale?", "هل أحد قرب المسرح الرئيسي؟",
+            "Ana sahneye yakın olan var mı?", "Кто-нибудь у главной сцены?", "有人在主舞台附近吗？", "メインステージの近くに誰かいる？"],
+        "Yes, by the left speaker": ["Ja, vid vänstra högtalaren", "Sí, junto al altavoz izquierdo", "Oui, près de l'enceinte de gauche",
+            "Ja, am linken Lautsprecher", "Sim, junto à coluna da esquerda", "Sì, vicino alla cassa di sinistra", "نعم، عند السماعة اليسرى",
+            "Evet, soldaki hoparlörün yanında", "Да, у левой колонки", "在，左边音箱旁边", "うん、左のスピーカーのそば"],
+        "Are you at the north gate?": ["Är du vid norra ingången?", "¿Estás en la puerta norte?", "Tu es à l'entrée nord ?",
+            "Bist du am Nordeingang?", "Estás na entrada norte?", "Sei all'ingresso nord?", "هل أنت عند البوابة الشمالية؟",
+            "Kuzey kapısında mısın?", "Ты у северного входа?", "你在北门吗？", "北ゲートにいる？"],
+        "Yes, by the water stand": ["Ja, vid vattenståndet", "Sí, junto al puesto de agua", "Oui, au stand d'eau",
+            "Ja, am Wasserstand", "Sim, junto à banca da água", "Sì, al punto acqua", "نعم، عند كشك الماء",
+            "Evet, su standının yanında", "Да, у стойки с водой", "在，饮水点旁边", "うん、給水所のところ"],
+        "Coming now 👋": ["Kommer nu 👋", "Ya voy 👋", "J'arrive 👋", "Komme gleich 👋", "Vou já 👋", "Arrivo 👋", "قادم الآن 👋",
+            "Geliyorum 👋", "Иду 👋", "马上到 👋", "今行くね 👋"],
+        "Relayed through Erik, nice range": ["Skickat via Erik, bra räckvidd", "Llegó a través de Erik, buen alcance",
+            "Relayé par Erik, belle portée", "Über Erik weitergeleitet, gute Reichweite", "Passou pelo Erik, bom alcance",
+            "Passato tramite Erik, ottima portata", "وصل عبر إريك، مدى رائع", "Erik üzerinden geldi, menzil iyi",
+            "Дошло через Эрика, отличная дальность", "经 Erik 转发，距离不错", "Erik経由で届いた、いい距離"],
+        "Festival crew": ["Festivalgänget", "Grupo del festival", "La bande du festival", "Festival-Crew", "Malta do festival",
+            "Gruppo festival", "رفاق المهرجان", "Festival ekibi", "Фестивальная компания", "音乐节小队", "フェス仲間"],
+        "Meet at the food trucks at 8?": ["Ses vid matbilarna kl. 8?", "¿Nos vemos en los food trucks a las 8?",
+            "On se retrouve aux food trucks à 20 h ?", "Treffen um 8 an den Foodtrucks?", "Encontramo-nos nas roulottes às 8?",
+            "Ci vediamo ai food truck alle 8?", "نلتقي عند عربات الطعام الساعة 8؟", "8'de yemek kamyonlarında buluşalım mı?",
+            "Встречаемся у фудтраков в 8?", "8 点在餐车那儿见？", "8時にキッチンカーの前で集合？"],
+        "Works for me": ["Funkar för mig", "Me va bien", "Ça me va", "Passt mir", "Por mim, ótimo", "Per me va bene", "مناسب لي",
+            "Bana uyar", "Мне подходит", "我可以", "大丈夫"],
+        "See you there": ["Vi ses där", "Nos vemos allí", "À tout à l'heure", "Bis dann", "Até já", "Ci vediamo lì", "أراكم هناك",
+            "Orada görüşürüz", "До встречи", "到时见", "じゃあ、そこで"],
+        "Free water refills at the info tent until 18:00": ["Gratis vattenpåfyllning vid infotältet till 18.00",
+            "Agua gratis en la carpa de información hasta las 18:00", "Eau gratuite à la tente d'info jusqu'à 18 h",
+            "Kostenlos Wasser nachfüllen am Infozelt bis 18 Uhr", "Água grátis na tenda de informações até às 18h00",
+            "Acqua gratis alla tenda info fino alle 18:00", "ماء مجاني عند خيمة الاستعلامات حتى 18:00",
+            "Bilgi çadırında 18.00'e kadar ücretsiz su", "Бесплатная вода у инфопалатки до 18:00", "信息帐篷免费加水，至 18:00",
+            "インフォメーションテントで18時まで給水無料"],
+        "Found: blue backpack near stage B. Ask at the info tent.": [
+            "Hittad: blå ryggsäck vid scen B. Fråga i infotältet.", "Encontrada: mochila azul cerca del escenario B. Pregunta en información.",
+            "Trouvé : sac à dos bleu près de la scène B. Demandez à l'info.", "Gefunden: blauer Rucksack bei Bühne B. Frag am Infozelt.",
+            "Encontrada: mochila azul perto do palco B. Pergunte nas informações.", "Trovato: zaino blu vicino al palco B. Chiedi alla tenda info.",
+            "عُثر على حقيبة ظهر زرقاء قرب المسرح B. اسأل في خيمة الاستعلامات.", "Bulundu: B sahnesi yakınında mavi sırt çantası. Bilgi çadırına sorun.",
+            "Найден синий рюкзак у сцены B. Спросите в инфопалатке.", "捡到：B 舞台附近的蓝色背包，请到信息帐篷认领。",
+            "落とし物：Bステージ近くで青いリュック。インフォテントへ。"],
+        "Twisted ankle by the lake path": ["Stukad fot vid sjöstigen", "Torcedura de tobillo junto al camino del lago",
+            "Cheville tordue près du chemin du lac", "Knöchel umgeknickt am Seeweg", "Torci o tornozelo junto ao caminho do lago",
+            "Caviglia slogata sul sentiero del lago", "التواء في الكاحل قرب طريق البحيرة", "Göl yolunda bileğimi burktum",
+            "Подвернул ногу у тропы к озеру", "在湖边小路扭伤了脚踝", "湖の小道で足首をひねった"],
+    ]
+
+    static func t(_ en: String) -> String {
+        #if DEBUG
+        let lang = UserDefaults.standard.string(forKey: "language") ?? "system"
+        guard let i = codes.firstIndex(of: lang), let row = table[en], i < row.count else { return en }
+        return row[i]
+        #else
+        return en
+        #endif
     }
 }

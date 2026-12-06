@@ -33,6 +33,7 @@ struct NearbyView: View {
         NavigationStack {
             ZStack {
                 SkyBackground()
+                ScrollViewReader { proxy in
                 ScrollView {
                     if sizeClass == .regular {
                         // iPad: the radar on the left, the people and announcements beside it.
@@ -53,6 +54,12 @@ struct NearbyView: View {
                             if store.showAnnouncements { announcements }
                         }.padding(.horizontal, 20).padding(.bottom, 24).readableWidth()
                     }
+                }
+                .onAppear {   // debug: `-scrollAnnouncements YES` shows the announcements, for the store pictures
+                    if UserDefaults.standard.bool(forKey: "scrollAnnouncements") {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { proxy.scrollTo("announcements", anchor: .bottom) }
+                    }
+                }
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
@@ -151,6 +158,10 @@ struct NearbyView: View {
     }
 
     private var announcements: some View {
+        announcementsBody.id("announcements")
+    }
+
+    private var announcementsBody: some View {
         VStack(spacing: 12) {
             HStack {
                 Text("Announcements").textCase(.uppercase).font(Theme.display(24)).dynamicTypeSize(...DynamicTypeSize.accessibility1).foregroundStyle(.white)
