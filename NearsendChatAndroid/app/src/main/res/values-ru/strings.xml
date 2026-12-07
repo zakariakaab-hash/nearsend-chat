@@ -355,6 +355,7 @@
     <string name="send_code_hint">Друг может отправить свой код через «Показать мой код» › «Поделиться моим кодом».</string>
     <string name="its_your_code">Это ваш собственный код.</string>
     <string name="not_a_code">Это не код контакта Nearsend.</string>
+    <string name="code_key_changed">Этот код не совпадает с уже сохранённым контактом. Возможно, это не тот человек, поэтому он не добавлен.</string>
     <string name="share_my_code">Поделиться моим кодом</string>
     <string name="code_scan_note">Друг сканирует его через «Добавить контакт», чтобы общаться с вами даже издалека. Отсканируйте и его код, чтобы писать могли оба.</string>
     <string name="double_tap">Дважды коснитесь</string>

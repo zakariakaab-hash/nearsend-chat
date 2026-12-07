@@ -9,6 +9,9 @@ struct Peer: Identifiable, Hashable, Codable {
     var fingerprint: String = ""
     var via: String? = nil      // relayed peers: the neighbour their announcement came through (network view)
     var avatar: String? = nil   // the emoji and colour they chose, see Avatars
+    /// Their name and picture came in an announcement signed with the signing key we already had for them. Unsigned
+    /// ones (older apps, or someone copying their public key) never rename a saved contact.
+    var nameConfirmed: Bool? = nil
 
     /// What to draw: their own picture, else a stable one made from their id. Groups and the Nearby channel keep their letter.
     var shownAvatar: String? {

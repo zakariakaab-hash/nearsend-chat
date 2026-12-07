@@ -355,6 +355,7 @@
     <string name="send_code_hint">Bir arkadaşınız kodunu Kodumu göster › Kodumu paylaş bölümünden gönderebilir.</string>
     <string name="its_your_code">Bu sizin kendi kodunuz.</string>
     <string name="not_a_code">Bu bir Nearsend kişi kodu değil.</string>
+    <string name="code_key_changed">Bu kod zaten kayıtlı olan kişiyle eşleşmiyor. O kişi olmayabilir, bu yüzden eklenmedi.</string>
     <string name="share_my_code">Kodumu paylaş</string>
     <string name="code_scan_note">Bir arkadaşınız bunu Kişi ekle ile tarayarak uzaktan bile sizinle sohbet edebilir. İkinizin de yazabilmesi için siz de onunkini tarayın.</string>
     <string name="double_tap">Çift dokun</string>

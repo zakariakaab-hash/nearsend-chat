@@ -179,8 +179,8 @@
 "Privacy" = "Конфиденциальность";
 "Pass on messages for others" = "Передавать чужие сообщения";
 "Helps messages travel further and reach people who are away. Uses some battery." = "Помогает сообщениям доходить дальше и до тех, кого нет рядом. Расходует немного батареи.";
-"Read receipts" = "Отчёты о прочтении";
-"Let senders see when you have read their message." = "Отправители видят, что вы прочитали их сообщение.";
+"Delivery receipts" = "Отчёты о доставке";
+"Let senders see when their message reached you." = "Отправители видят, что сообщение до вас дошло.";
 "Hide text in notifications" = "Скрывать текст в уведомлениях";
 "Notifications show who wrote, not what." = "Уведомления показывают, кто написал, но не что.";
 "New message" = "Новое сообщение";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "«Доставлено» значит, что телефон каждого участника его получил.";
 "Delivered means their phone received it. Read receipts are not available yet." = "«Доставлено» значит, что телефон получил сообщение. Отчётов о прочтении пока нет.";
 "Waiting" = "Ожидание";
-"Read appears when they open the chat, if both of you have Read receipts on." = "«Прочитано» появится, когда собеседник откроет чат, если у вас обоих включены отчёты о прочтении.";
+"Read appears when they open the chat, if both of you have Delivery receipts on." = "«Прочитано» появится, когда собеседник откроет чат, если у вас обоих включены отчёты о доставке.";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "Службы геолокации на этом iPhone выключены. Включите их: Настройки › Конфиденциальность и безопасность › Службы геолокации.";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "Экранное время блокирует геолокацию. Разрешите: Настройки › Экранное время › Контент и конфиденциальность › Службы геолокации.";
 "Also dims the screen, and looks for phones less often while you are connected." = "Также приглушает экран и реже ищет телефоны, пока вы подключены.";
@@ -353,6 +353,7 @@
 "A friend can send their code from Show my code › Share my code." = "Друг может отправить свой код через «Показать мой код» › «Поделиться моим кодом».";
 "That is your own code." = "Это ваш собственный код.";
 "That is not a Nearsend contact code." = "Это не код контакта Nearsend.";
+"This code does not match the contact you already have. It may not be them, so it was not added." = "Этот код не совпадает с уже сохранённым контактом. Возможно, это не тот человек, поэтому он не добавлен.";
 "Share my code" = "Поделиться моим кодом";
 "A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write." = "Друг сканирует его через «Добавить контакт», чтобы общаться с вами даже издалека. Отсканируйте и его код, чтобы писать могли оба.";
 "Double-tap" = "Дважды коснитесь";
@@ -542,4 +543,3 @@
 "Share mine back for 30 minutes" = "Поделиться своей на 30 минут";
 "Shared their live location with you" = "Делится с вами геопозицией";
 "Choose a chat to read it here" = "Выберите чат, чтобы читать его здесь";
-"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "Смахните вниз от правого верхнего угла экрана, чтобы открыть Пункт управления, и коснитесь значка Bluetooth. Nearsend Chat найдёт людей поблизости, как только он включится.";

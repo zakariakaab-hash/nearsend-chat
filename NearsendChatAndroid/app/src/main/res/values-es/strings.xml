@@ -355,6 +355,7 @@
     <string name="send_code_hint">Un amigo puede enviar su código desde Mostrar mi código › Compartir mi código.</string>
     <string name="its_your_code">Ese es tu propio código.</string>
     <string name="not_a_code">Eso no es un código de contacto de Nearsend.</string>
+    <string name="code_key_changed">Este código no coincide con el contacto que ya tienes. Puede que no sea esa persona, así que no se añadió.</string>
     <string name="share_my_code">Compartir mi código</string>
     <string name="code_scan_note">Un amigo lo escanea con Añadir contacto para chatear contigo, incluso de lejos. Escanea también el suyo, para que los dos puedan escribir.</string>
     <string name="double_tap">Toca dos veces</string>

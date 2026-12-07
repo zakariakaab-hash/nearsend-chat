@@ -355,6 +355,7 @@
     <string name="send_code_hint">En vän kan skicka sin kod via Visa min kod › Dela min kod.</string>
     <string name="its_your_code">Det är din egen kod.</string>
     <string name="not_a_code">Det är ingen kontaktkod för Nearsend.</string>
+    <string name="code_key_changed">Koden stämmer inte med kontakten du redan har. Det kanske inte är hen, så den lades inte till.</string>
     <string name="share_my_code">Dela min kod</string>
     <string name="code_scan_note">En vän skannar den med Lägg till kontakt för att chatta med dig, även på långt avstånd. Skanna deras också, så att ni båda kan skriva.</string>
     <string name="double_tap">Dubbeltryck</string>

@@ -355,6 +355,7 @@
     <string name="send_code_hint">友だちは「自分のコードを表示」›「自分のコードを共有」からコードを送れます。</string>
     <string name="its_your_code">それはあなた自身のコードです。</string>
     <string name="not_a_code">Nearsend の連絡先コードではありません。</string>
+    <string name="code_key_changed">このコードは登録済みの連絡先と一致しません。本人ではない可能性があるため、追加しませんでした。</string>
     <string name="share_my_code">自分のコードを共有</string>
     <string name="code_scan_note">友だちが「連絡先を追加」で読み取ると、離れていてもチャットできます。相手のコードも読み取ると、どちらからも送れます。</string>
     <string name="double_tap">ダブルタップ</string>

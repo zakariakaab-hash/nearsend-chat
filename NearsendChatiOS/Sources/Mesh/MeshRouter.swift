@@ -67,7 +67,8 @@ final class MeshRouter {
     static let maxPostsPerSender = 5                    // of the 50 kept announcements, at most 5 from one sender
 
     /// `via`: the neighbour a relayed peer's announcement came through (network view).
-    private struct PeerInfo { var name: String; var pk: Data; var hops: Int; var lastSeen: Date; var direct: Bool; var via: String? = nil; var avatar: String? = nil }
+    private struct PeerInfo { var name: String; var pk: Data; var hops: Int; var lastSeen: Date; var direct: Bool; var via: String? = nil; var avatar: String? = nil
+        var confirmed = false }   // name and picture came in an announcement signed with their known signing key
 
     private final class Incoming {
         let src: String; let cnt: Int; var parts: [Data?]; var last: Date; var group: String?
@@ -125,6 +126,7 @@ final class MeshRouter {
     private var heldOrder: [String] = []                              // oldest first
     private var posts: [String: Packet] = [:]                         // post id -> announcement
     private var signingKeys: [String: Data] = [:]                     // peer id -> Ed25519 public key (first one seen is kept)
+    private var pinnedSigners = Set<String>()                         // ids whose signing key came from a code scanned in person
     private var incoming: [String: Incoming] = [:]                    // photo id -> chunks received so far
     private var donePhotos: [String] = []
     private var ticks = 0
@@ -212,6 +214,7 @@ final class MeshRouter {
     private func sendHello(to link: String) {
         var p = Packet(t: "hi", id: UUID().uuidString, src: myID, ttl: 1, ts: ms())
         p.n = myName; p.pk = crypto.publicKey.base64EncodedString(); p.sk = crypto.signingPublicKey.base64EncodedString()
+        p = signedAnnounce(p)
         remember(p.id)
         write(p, on: link)
     }
@@ -222,6 +225,48 @@ final class MeshRouter {
     static func signedBytes(_ p: Packet) -> Data {
         let parts = ["nearsend-sig-v1", p.t, p.src, String(p.ts), p.n ?? "", p.tx ?? "", p.ref ?? "", p.loc ?? "", p.exp.map(String.init) ?? ""]
         return Data(parts.joined(separator: "\u{1F}").utf8)
+    }
+    /// What an announcement's signature covers ("hi" and "ann", section 12): name, keys and picture, so a stranger who
+    /// copies a contact's public key cannot rename them or change their picture. Older apps send it unsigned.
+    static func announceBytes(_ p: Packet) -> Data {
+        let parts = ["nearsend-ann-v1", p.t, p.src, String(p.ts), p.n ?? "", p.pk ?? "", p.sk ?? "", p.av ?? ""]
+        return Data(parts.joined(separator: "\u{1F}").utf8)
+    }
+    private func signedAnnounce(_ p: Packet) -> Packet {
+        var q = p; q.sg = crypto.sign(Self.announceBytes(p))?.base64EncodedString(); return q
+    }
+    /// Only a key pinned in person decides anything: `true` signed with it; `false` unsigned or a wrong signature
+    /// (dropped: the real phone always signs). A key learned over the air could have been planted by someone else, so
+    /// for those the answer is `nil` (shown, never confirmed) and a wrong signature cannot cut the real phone off.
+    private func checkAnnounce(_ p: Packet) -> Bool? {
+        guard pinnedSigners.contains(p.src), let key = signingKeys[p.src] else { return nil }
+        guard let s = p.sg, let sig = Data(base64Encoded: s) else { return false }
+        return MeshCrypto.verify(sig, of: Self.announceBytes(p), key: key)
+    }
+    /// A signing key checked in person (from a scanned contact code): replaces whatever was learned over the air.
+    func pinSigningKey(_ id: String, _ key: Data) {
+        guard key.count == 32 else { return }
+        signingKeys[id] = key
+        pinnedSigners.insert(id)
+    }
+    var signingPublicKey: Data { crypto.signingPublicKey }
+    /// The public key we currently hear for an id (a live neighbour or announcement), if any.
+    func currentKey(_ id: String) -> Data? { peers[id]?.pk }
+
+    /// Ids from other phones that become file names (photo and document ids): letters, digits, "-", "_" and "." only,
+    /// no "..". Up to 128 characters: a group copy is "<message id>.<member id>", 73 characters with two UUIDs.
+    static func isSafeID(_ id: String) -> Bool {
+        guard (1...128).contains(id.count), !id.contains("..") else { return false }
+        return id.unicodeScalars.allSatisfy { CharacterSet.alphanumerics.contains($0) && $0.isASCII || $0 == "-" || $0 == "." || $0 == "_" }
+    }
+    /// An SOS position "lat,lon,accuracy": three finite numbers in range, or nil (a bad one must never crash a phone).
+    static func validLoc(_ loc: String?) -> (lat: Double, lon: Double, accuracy: Int)? {
+        guard let loc, loc.utf8.count <= 80 else { return nil }
+        let raw = loc.split(separator: ",", omittingEmptySubsequences: false)
+        let parts = raw.compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+        guard raw.count == 3, parts.count == 3, parts.allSatisfy({ $0.isFinite }),
+              (-90...90).contains(parts[0]), (-180...180).contains(parts[1]), (0...100_000).contains(parts[2]) else { return nil }
+        return (parts[0], parts[1], Int(parts[2].rounded()))
     }
     private func signed(_ p: Packet) -> Packet {
         var q = p; q.sg = crypto.sign(Self.signedBytes(p))?.base64EncodedString(); return q
@@ -391,6 +436,7 @@ final class MeshRouter {
     private func sendAnnounce(to targets: [String]) {
         var p = Packet(t: "ann", id: UUID().uuidString, src: myID, ttl: Self.startTTL, ts: ms())
         p.n = myName; p.pk = crypto.publicKey.base64EncodedString(); p.av = myAvatar; p.sk = crypto.signingPublicKey.base64EncodedString()
+        p = signedAnnounce(p)
         remember(p.id)
         guard let data = try? encoder.encode(p) else { return }
         for l in targets { transmit?(l, data) { _ in } }
@@ -601,7 +647,7 @@ final class MeshRouter {
     }
 
     private func receiveImg(_ p: Packet) {
-        guard let ref = p.ref, let ix = p.ix, let cnt = p.cnt,
+        guard let ref = p.ref, Self.isSafeID(ref), let ix = p.ix, let cnt = p.cnt,
               (1...Self.maxPhotoChunks).contains(cnt), (0..<cnt).contains(ix) else { return }
         if donePhotos.contains(ref) {
             // Sent again: our receipt was lost. Confirm once more (on its last chunk, so a repeat gets one receipt).
@@ -656,15 +702,20 @@ final class MeshRouter {
         switch p.t {
         case "hi":                       // a phone that connected to us introduces itself; we can now reply over that connection
             guard let link, let s = p.pk, let pk = Data(base64Encoded: s), pk.count == 32 else { return }
+            let verdict = checkAnnounce(p)
+            if verdict == false { NLog.i("mesh", "hi from \(NLog.s(p.src)) dropped: bad signature"); return }
             if !keyConflicts(p.src, pk) { learnSigningKey(p.src, p.sk) }
             neighborConnected(link: link, id: p.src, name: p.n ?? "?", pk: pk, sayHello: false)
+            if verdict == true { peers[p.src]?.confirmed = true; emitPeers() }
         case "ann":
             guard let s = p.pk, let pk = Data(base64Encoded: s), pk.count == 32, !keyConflicts(p.src, pk) else { return }
+            let verdict = checkAnnounce(p)
+            if verdict == false { NLog.i("mesh", "ann from \(NLog.s(p.src)) dropped: bad signature"); return }
             learnSigningKey(p.src, p.sk)
             let direct = peers[p.src]?.direct ?? false
             let wasKnown = peers[p.src] != nil
-            peers[p.src] = PeerInfo(name: p.n ?? "?", pk: pk, hops: direct ? 1 : hops, lastSeen: now(), direct: direct,
-                                    via: direct ? nil : link.flatMap { links[$0] }, avatar: Avatars.valid(p.av))
+            peers[p.src] = PeerInfo(name: String((p.n ?? "?").prefix(40)), pk: pk, hops: direct ? 1 : hops, lastSeen: now(), direct: direct,
+                                    via: direct ? nil : link.flatMap { links[$0] }, avatar: Avatars.valid(p.av), confirmed: verdict == true)
             onKey?(p.src, pk)
             emitPeers()
             if !wasKnown { NLog.i("mesh", "new peer \(NLog.s(p.src)) via announcement, \(hops) hop(s)"); deliverHeld(to: p.src) }
@@ -721,9 +772,13 @@ final class MeshRouter {
             } else { passOn(p, from: link) }
         case "pub", "sos", "sosx":
             // Forged (we know the sender's signing key and the signature fails) or stale: not shown, not passed on.
-            let verdict = check(p)
-            if verdict == false { NLog.i("mesh", "\(p.t) \(NLog.s(p.id)) from \(NLog.s(p.src)) dropped: bad signature"); return }
+            var verdict = check(p)
+            // A channel message with a wrong signature is dropped. An SOS never is: the signing key we hold may have been
+            // planted by someone else before we first heard the real phone, so it is shown as unconfirmed instead.
+            if verdict == false && p.t == "pub" { NLog.i("mesh", "pub \(NLog.s(p.id)) from \(NLog.s(p.src)) dropped: bad signature"); return }
+            if verdict == false { NLog.i("mesh", "\(p.t) \(NLog.s(p.id)) from \(NLog.s(p.src)): signature does not match, shown unconfirmed"); verdict = nil }
             guard isFresh(p) else { NLog.i("mesh", "\(p.t) \(NLog.s(p.id)) dropped: too old or from the future"); return }
+            if p.t == "sos", p.loc != nil, Self.validLoc(p.loc) == nil { NLog.i("mesh", "sos \(NLog.s(p.id)) dropped: bad position"); return }
             switch p.t {
             case "pub": if let tx = p.tx { onPublic?(p.src, p.n ?? "?", tx, p.id, verdict == true) }
             case "sos": if let alarm = p.ref { onSos?(p.src, p.n ?? "?", alarm, p.tx, p.loc, hops, verdict == true) }
@@ -831,7 +886,8 @@ final class MeshRouter {
     private func emitPeers() {
         onPeers?(peers.map { id, i in
             let r = i.direct ? (rssi[id] ?? -80) : -70 - 8 * i.hops
-            return Peer(id: id, name: i.name, hops: i.hops, rssi: min(-40, max(-95, r)), fingerprint: MeshCrypto.fingerprint(i.pk), via: i.via, avatar: i.avatar)
+            return Peer(id: id, name: i.name, hops: i.hops, rssi: min(-40, max(-95, r)), fingerprint: MeshCrypto.fingerprint(i.pk), via: i.via, avatar: i.avatar,
+                        nameConfirmed: i.confirmed ? true : nil)
         }.sorted { $0.id < $1.id })
     }
 

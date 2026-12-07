@@ -374,11 +374,11 @@ do {
     check(pubs.count == 2 && !pubs[1].1, "a message without a signature is shown, but not marked signed")
     n[2].router.receive(packet("sosx", ref: "sa-1", signer: mallory), from: "out:B")
     n[2].router.receive(packet("sosx", ref: "sa-1", signer: nil), from: "out:B")
-    check(ended.count == 1 && !ended[0].1, "a forged SOS end is dropped; an unsigned one arrives marked unsigned (the app then keeps a signed alarm on)")
+    check(ended.count == 2 && !ended[0].1 && !ended[1].1, "a forged or unsigned SOS end arrives marked unsigned, never signed (the app then keeps a signed alarm on)")
     n[2].router.receive(packet("sos", ref: "old", ts: Int64(Date().timeIntervalSince1970 * 1000) - 20 * 60 * 1000, signer: n[0].crypto), from: "out:B")
     check(sos.count == 1, "an SOS older than 15 minutes is refused, even when signed")
     n[0].router.sendSos(alarm: "sa-1", note: nil, loc: nil, end: true)
-    check(ended.count == 2 && ended[1].1, "the sender's own signed SOS end works")
+    check(ended.count == 3 && ended[2].1, "the sender's own signed SOS end works")
 
     // A post shared later by a phone that kept it still checks out (copies get new ids, the signature covers the rest).
     n[0].router.sendPost("lost keys at gate 2", postID: "pp-1", exp: Int64(Date().timeIntervalSince1970 * 1000) + 3_600_000)
@@ -648,6 +648,72 @@ do {
     // Saved chats store message states by name: renaming one would break chats saved by older versions.
     check(["sending", "sent", "relayed", "delivered", "read", "failed"].allSatisfy { DeliveryState(rawValue: $0) != nil },
           "saved message states still load")
+}
+
+// Security fixes (7 Dec 2026, AI security test).
+do {
+    // Ids from other phones that become file names.
+    check(MeshRouter.isSafeID("3F2A9C1E-11AB-4C7D-9E21-ABCDEF012345"), "a normal photo id is a safe file name")
+    check(!MeshRouter.isSafeID("../../Library/x") && !MeshRouter.isSafeID("a/b") && !MeshRouter.isSafeID("") && !MeshRouter.isSafeID("..x"),
+          "photo ids with folders or '..' are refused")
+    // SOS positions: a bad one must never crash a phone.
+    check(MeshRouter.validLoc("59.33,18.07,12")?.accuracy == 12, "a normal SOS position is read")
+    for bad in ["0,0,inf", "0,0,nan", "nan,0,1", "0,0,1e30", "95,0,1", "0,200,1", "1,2", "0,0,-5", "0,0,1,4"] {
+        check(MeshRouter.validLoc(bad) == nil, "a bad SOS position is refused: \(bad)")
+    }
+    // The router drops an SOS with a bad position and does not pass it on.
+    let me = MeshRouter(id: "me", name: "me", crypto: MeshCrypto())
+    var sos = 0, sent = 0
+    me.onSos = { _, _, _, _, _, _, _ in sos += 1 }
+    me.transmit = { _, _, done in sent += 1; done(true) }
+    me.neighborConnected(link: "out:x", id: "x", name: "x", pk: MeshCrypto().publicKey)
+    me.neighborConnected(link: "out:y", id: "y", name: "y", pk: MeshCrypto().publicKey)
+    sent = 0
+    func sosPacket(_ loc: String?) -> Data {
+        var p = Packet(t: "sos", id: UUID().uuidString, src: "stranger", ttl: 5, ts: Int64(Date().timeIntervalSince1970 * 1000))
+        p.ref = "alarm-1"; p.loc = loc
+        return try! JSONEncoder().encode(p)
+    }
+    me.receive(sosPacket("0,0,inf"), from: "out:x")
+    check(sos == 0 && sent == 0, "an SOS with an impossible position is dropped, not passed on")
+    me.receive(sosPacket("59.3,18.0,20"), from: "out:x")
+    check(sos == 1 && sent > 0, "a normal SOS from a stranger is shown and passed on")
+}
+do { // Announcements and planted signing keys (PROTOCOL.md section 12).
+    func ann(_ src: String, name: String, pk: Data, signer: MeshCrypto?, sk: MeshCrypto) -> Data {
+        var p = Packet(t: "ann", id: UUID().uuidString, src: src, ttl: 4, ts: Int64(Date().timeIntervalSince1970 * 1000))
+        p.n = name; p.pk = pk.base64EncodedString(); p.sk = sk.signingPublicKey.base64EncodedString()
+        if let signer { p.sg = signer.sign(MeshRouter.announceBytes(p))?.base64EncodedString() }
+        return try! JSONEncoder().encode(p)
+    }
+    let a = MeshCrypto(), evil = MeshCrypto()
+    // Not pinned: someone plants A's id with their own signing key before we hear A.
+    let me = MeshRouter(id: "me", name: "me", crypto: MeshCrypto())
+    var seen: [Peer] = []
+    me.onPeers = { seen = $0 }
+    me.transmit = { _, _, done in done(true) }
+    me.neighborConnected(link: "out:r", id: "r", name: "r", pk: MeshCrypto().publicKey)
+    me.receive(ann("A", name: "Mum", pk: a.publicKey, signer: evil, sk: evil), from: "out:r")
+    check(seen.first { $0.id == "A" }?.nameConfirmed != true, "a planted signing key never confirms a name")
+    me.receive(ann("A", name: "A", pk: a.publicKey, signer: a, sk: a), from: "out:r")
+    check(seen.first { $0.id == "A" }?.name == "A", "after a planted key, the real phone's announcement still gets through")
+    check(seen.first { $0.id == "A" }?.nameConfirmed != true, "a key heard over the air does not confirm a name")
+    // Pinned from a code scanned in person: only A's own signature counts.
+    let pinned = MeshRouter(id: "me2", name: "me2", crypto: MeshCrypto())
+    var seen2: [Peer] = []
+    pinned.onPeers = { seen2 = $0 }
+    pinned.transmit = { _, _, done in done(true) }
+    pinned.neighborConnected(link: "out:r", id: "r", name: "r", pk: MeshCrypto().publicKey)
+    pinned.pinSigningKey("A", a.signingPublicKey)
+    pinned.receive(ann("A", name: "Mum", pk: a.publicKey, signer: evil, sk: evil), from: "out:r")
+    check(seen2.first { $0.id == "A" } == nil, "with a pinned key, an announcement signed by someone else is dropped")
+    pinned.receive(ann("A", name: "Mum", pk: a.publicKey, signer: nil, sk: a), from: "out:r")
+    check(seen2.first { $0.id == "A" } == nil, "with a pinned key, an unsigned announcement is dropped")
+    pinned.receive(ann("A", name: "A", pk: a.publicKey, signer: a, sk: a), from: "out:r")
+    check(seen2.first { $0.id == "A" }?.nameConfirmed == true, "with a pinned key, the real signed announcement confirms the name")
+    // A group copy id ("<message id>.<member id>", 73 characters) is a valid photo id.
+    check(MeshRouter.isSafeID(UUID().uuidString + "." + UUID().uuidString), "a group copy id is a safe file name")
+    check(MeshRouter.validLoc("59,foo,18,12") == nil && MeshRouter.validLoc("59,,18") == nil, "SOS positions with junk parts are refused")
 }
 
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")

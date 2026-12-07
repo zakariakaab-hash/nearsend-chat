@@ -179,8 +179,8 @@
 "Privacy" = "Privacy";
 "Pass on messages for others" = "Pass on messages for others";
 "Helps messages travel further and reach people who are away. Uses some battery." = "Helps messages travel further and reach people who are away. Uses some battery.";
-"Read receipts" = "Read receipts";
-"Let senders see when you have read their message." = "Let senders see when you have read their message.";
+"Delivery receipts" = "Delivery receipts";
+"Let senders see when their message reached you." = "Let senders see when their message reached you.";
 "Hide text in notifications" = "Hide text in notifications";
 "Notifications show who wrote, not what." = "Notifications show who wrote, not what.";
 "New message" = "New message";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "Delivered means every member's phone received it.";
 "Delivered means their phone received it. Read receipts are not available yet." = "Delivered means their phone received it. Read receipts are not available yet.";
 "Waiting" = "Waiting";
-"Read appears when they open the chat, if both of you have Read receipts on." = "Read appears when they open the chat, if both of you have Read receipts on.";
+"Read appears when they open the chat, if both of you have Delivery receipts on." = "Read appears when they open the chat, if both of you have Delivery receipts on.";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services.";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services.";
 "Also dims the screen, and looks for phones less often while you are connected." = "Also dims the screen, and looks for phones less often while you are connected.";
@@ -353,6 +353,7 @@
 "A friend can send their code from Show my code › Share my code." = "A friend can send their code from Show my code › Share my code.";
 "That is your own code." = "That is your own code.";
 "That is not a Nearsend contact code." = "That is not a Nearsend contact code.";
+"This code does not match the contact you already have. It may not be them, so it was not added." = "This code does not match the contact you already have. It may not be them, so it was not added.";
 "Share my code" = "Share my code";
 "A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write." = "A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write.";
 "Double-tap" = "Double-tap";
@@ -542,5 +543,3 @@
 "Share mine back for 30 minutes" = "Share mine back for 30 minutes";
 "Shared their live location with you" = "Shared their live location with you";
 "Choose a chat to read it here" = "Choose a chat to read it here";
-
-"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on.";

@@ -179,8 +179,8 @@
 "Privacy" = "Confidentialité";
 "Pass on messages for others" = "Relayer les messages des autres";
 "Helps messages travel further and reach people who are away. Uses some battery." = "Aide les messages à aller plus loin et à joindre les absents. Consomme un peu de batterie.";
-"Read receipts" = "Confirmations de lecture";
-"Let senders see when you have read their message." = "Les expéditeurs voient quand vous avez lu leur message.";
+"Delivery receipts" = "Accusés de réception";
+"Let senders see when their message reached you." = "Les expéditeurs voient quand leur message vous est parvenu.";
 "Hide text in notifications" = "Masquer le texte des notifications";
 "Notifications show who wrote, not what." = "Les notifications montrent qui a écrit, pas quoi.";
 "New message" = "Nouveau message";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "Distribué signifie que le téléphone de chaque membre l'a reçu.";
 "Delivered means their phone received it. Read receipts are not available yet." = "Distribué signifie que son téléphone l'a reçu. Les confirmations de lecture ne sont pas encore disponibles.";
 "Waiting" = "En attente";
-"Read appears when they open the chat, if both of you have Read receipts on." = "Lu s'affiche quand la personne ouvre la discussion, si vous avez tous deux activé les confirmations de lecture.";
+"Read appears when they open the chat, if both of you have Delivery receipts on." = "Lu s'affiche quand la personne ouvre la discussion, si vous avez tous deux activé les accusés de réception.";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "Le service de localisation est désactivé sur cet iPhone. Activez-le dans Réglages › Confidentialité et sécurité › Service de localisation.";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "Temps d'écran bloque la localisation. Autorisez-la dans Réglages › Temps d'écran › Restrictions relatives au contenu et à la confidentialité › Service de localisation.";
 "Also dims the screen, and looks for phones less often while you are connected." = "Baisse aussi la luminosité et cherche les téléphones moins souvent quand vous êtes connecté.";
@@ -353,6 +353,7 @@
 "A friend can send their code from Show my code › Share my code." = "Un ami peut envoyer son code via Afficher mon code › Partager mon code.";
 "That is your own code." = "C'est votre propre code.";
 "That is not a Nearsend contact code." = "Ce n'est pas un code de contact Nearsend.";
+"This code does not match the contact you already have. It may not be them, so it was not added." = "Ce code ne correspond pas au contact que vous avez déjà. Ce n'est peut-être pas cette personne, il n'a donc pas été ajouté.";
 "Share my code" = "Partager mon code";
 "A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write." = "Un ami le scanne avec Ajouter un contact pour discuter avec vous, même de loin. Scannez aussi le sien, pour pouvoir écrire tous les deux.";
 "Double-tap" = "Toucher deux fois";
@@ -542,4 +543,3 @@
 "Share mine back for 30 minutes" = "Partager la mienne 30 minutes";
 "Shared their live location with you" = "Partage sa position en direct avec vous";
 "Choose a chat to read it here" = "Choisissez une discussion pour la lire ici";
-"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "Balayez vers le bas depuis le coin supérieur droit de l'écran pour ouvrir le Centre de contrôle, puis touchez l'icône Bluetooth. Nearsend Chat trouve les personnes à proximité dès qu'il est activé.";

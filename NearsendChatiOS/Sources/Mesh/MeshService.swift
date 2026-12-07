@@ -16,6 +16,7 @@ private struct SavedState: Codable {
     var keys: [String: String]?     // contacts' public keys (base64), to message them while they are away
     var skeys: [String: String]?    // contacts' signing keys (base64), to check their SOS and public messages
     var blocked: [String]?          // phones whose messages are ignored
+    var pinned: [String]?           // contacts whose signing key came from a code scanned in person
 }
 
 /// UI-facing state. On a real iPhone it is driven by `BLETransport` + `MeshRouter`; the iOS Simulator has no
@@ -49,6 +50,8 @@ final class ChatStore: ObservableObject {
     }
     @Published private(set) var myFingerprint = "A3F1 9C02 7BD4 E58A\n11C0 4F6E 92AB 3D77"
     @Published private(set) var verified: Set<String> = []
+    /// Contacts whose signing key came from their code scanned in person: only their signed SOS and messages get a check.
+    private var pinnedSigners: Set<String> = []
     @Published private(set) var blocked: Set<String> = []      // peer ids: everything new from them is dropped
 
     /// Demo data instead of Bluetooth, in the simulator only (it has no Bluetooth). Real iPhones always use Bluetooth.
@@ -107,6 +110,9 @@ final class ChatStore: ObservableObject {
     /// "couldn't confirm" for an unsigned one (shown on SOS alarms only, where it matters most).
     func senderCheck(_ id: String?, signed: Bool) -> SenderCheck? {
         guard signed else { return .unconfirmed }
+        // The check needs the signing key itself to come from a code scanned in person: a key heard over the air could
+        // have been planted by someone else (PROTOCOL.md section 12).
+        guard let id, pinnedSigners.contains(id) else { return nil }
         return peers.first { $0.id == id }?.verified == true ? .verified : nil
     }
     /// True when this text from someone else should stay hidden until tapped.
@@ -248,6 +254,7 @@ final class ChatStore: ObservableObject {
         started = true
         myFingerprint = crypto.fingerprint
         myPublicKey = crypto.publicKey
+        mySigningKey = crypto.signingPublicKey
         let r = MeshRouter(id: deviceID, name: announcedName, crypto: crypto)
         let t = BLETransport(id: deviceID, name: announcedName, publicKey: crypto.publicKey)
         r.transmit = { [weak t] link, data, done in if let t { t.write(link: link, data: data, done: done) } else { done(false) } }
@@ -270,6 +277,7 @@ final class ChatStore: ObservableObject {
         }
         let signs = signBook
         r.savedSigningKey = { signs.key($0) }
+        for id in pinnedSigners { if let k = signs.key(id) { r.pinSigningKey(id, k) } }
         r.onSigningKey = { [weak self] id, key in Task { @MainActor in self?.learnSigningKey(id, key) } }
         r.onPhoto = { [weak self] from, name, photo, bytes, group in
             Task { @MainActor in self?.receivePhoto(from: from, name: name, photo: photo, bytes: bytes, group: group) }
@@ -321,6 +329,9 @@ final class ChatStore: ObservableObject {
         keyBook.replace([:]); signBook.replace([:]); handed = []; posts = []; photoSentAt = [:]; photoTries = [:]; photoProgress = [:]
         try? FileManager.default.removeItem(at: Self.photosDir); photoCache.removeAllObjects()
         Self.removeLooseFiles()
+        let center = UNUserNotificationCenter.current()
+        center.removeAllDeliveredNotifications(); center.removeAllPendingNotificationRequests(); center.setBadgeCount(0)
+        pinnedSigners = []
         transport?.stop(); timer?.invalidate()
         router = nil; transport = nil; started = false; inflight = []
         KeyStore.wipe()
@@ -436,6 +447,8 @@ final class ChatStore: ObservableObject {
     /// What "Show my code" puts in the QR code: our fingerprint, so a friend can verify us by scanning instead of reading digits.
     /// Our public key, once Bluetooth has started (it is made then); part of the contact card.
     @Published private(set) var myPublicKey: Data?
+    /// Our Ed25519 signing key, made with the public key; part of the contact card ("s").
+    private(set) var mySigningKey: Data?
 
     /// What "Show my code" shows: our contact card (id, public key, name), so a friend can add us from anywhere and
     /// verify us at the same time. Before the key exists, just the fingerprint.
@@ -444,12 +457,14 @@ final class ChatStore: ObservableObject {
     /// "nearsend:c:" + base64url JSON {i: id, k: public key, n: name}. Also shared as text for pasting.
     var myContactCode: String? {
         guard let pk = myPublicKey,
-              let json = try? JSONSerialization.data(withJSONObject: ["i": deviceID, "k": pk.base64EncodedString(), "n": nickname], options: [.sortedKeys])
+              let json = try? JSONSerialization.data(withJSONObject: ["i": deviceID, "k": pk.base64EncodedString(), "n": nickname,
+                                                                      "s": (mySigningKey ?? router?.signingPublicKey)?.base64EncodedString() ?? ""].filter { !$0.value.isEmpty },
+                                                     options: [.sortedKeys])
         else { return nil }
         return "nearsend:c:" + json.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
     }
 
-    private static func parseContact(_ code: String) -> (id: String, key: Data, name: String)? {
+    private static func parseContact(_ code: String) -> (id: String, key: Data, name: String, signingKey: Data?)? {
         let t = code.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let r = t.range(of: "nearsend:c:") else { return nil }
         var b = String(t[r.upperBound...]).replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
@@ -459,10 +474,11 @@ final class ChatStore: ObservableObject {
               let o = try? JSONSerialization.jsonObject(with: data) as? [String: String],
               let id = o["i"], !id.isEmpty, id.count <= 64, let ks = o["k"], let key = Data(base64Encoded: ks), key.count == 32
         else { return nil }
-        return (id, key, String((o["n"] ?? "?").prefix(24)))
+        let sk = o["s"].flatMap { Data(base64Encoded: $0) }.flatMap { $0.count == 32 ? $0 : nil }
+        return (id, key, String((o["n"] ?? "?").prefix(24)), sk)
     }
 
-    enum AddContactResult: Equatable { case added(id: String, name: String), itsYou, invalid }
+    enum AddContactResult: Equatable { case added(id: String, name: String), itsYou, invalid, keyChanged(name: String) }
 
     /// A contact card scanned or pasted: saves their key and opens a chat with them, even when they are far away
     /// (phones in between carry the messages). Scanning in person also verifies them.
@@ -470,8 +486,15 @@ final class ChatStore: ObservableObject {
         guard let c = Self.parseContact(code) else { return .invalid }
         guard c.id != deviceID else { return .itsYou }
         let fp = MeshCrypto.fingerprint(c.key)
+        // A code with a different key for someone we already know is not them (an id never changes its key): refuse it,
+        // so a pasted code can never take over a chat.
+        // A key only heard over the air could be planted: an in-person scan wins over it, a pasted code does not.
+        if let known = keyBook.key(c.id) ?? (inPerson ? nil : router?.currentKey(c.id)), known != c.key { return .keyChanged(name: c.name) }
         var all = keyBook.all(); all[c.id] = c.key; keyBook.replace(all)
-        if inPerson { verified.insert(fp) }
+        if inPerson {
+            verified.insert(fp)
+            if let sk = c.signingKey { signBook.set(c.id, sk); router?.pinSigningKey(c.id, sk); pinnedSigners.insert(c.id) }
+        }
         let peer = Peer(id: c.id, name: c.name, hops: 2, rssi: -100, verified: verified.contains(fp), fingerprint: fp)
         if let i = index(c.id) { conversations[i].peer.fingerprint = fp; conversations[i].peer.verified = peer.verified }
         else { ensureConversation(peer) }
@@ -486,7 +509,7 @@ final class ChatStore: ObservableObject {
     func verifyScanned(_ payload: String) -> String? {
         if let c = Self.parseContact(payload) {    // a contact card verifies too: its key gives the fingerprint
             if case .added(_, let name) = addContact(code: payload, inPerson: true) { return name }
-            return c.id == deviceID ? nil : c.name
+            return nil   // our own code, or a key that does not match the contact we have: not verified
         }
         guard payload.hasPrefix("nearsend:fp:") else { return nil }
         let fp = Self.compact(String(payload.dropFirst("nearsend:fp:".count)))
@@ -615,6 +638,10 @@ final class ChatStore: ObservableObject {
             // Someone who hides from strangers: we have a chat with them, so keep the name and picture we know.
             if q.name == Self.hiddenName, let c = conversations.first(where: { $0.id == q.id }), c.peer.name != Self.hiddenName {
                 q.name = c.peer.name; q.avatar = q.avatar ?? c.peer.avatar
+            } else if q.nameConfirmed != true, let c = conversations.first(where: { $0.id == q.id && !$0.isGroup && $0.request != true }) {
+                // A saved contact: an unsigned announcement (an older app, or someone copying their public key) does not
+                // rename them or change their picture.
+                q.name = c.peer.name; q.avatar = c.peer.avatar ?? q.avatar
             }
             return q
         }
@@ -768,12 +795,17 @@ final class ChatStore: ObservableObject {
     private static var photosDir: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("photos", isDirectory: true)
     }
+    /// An id as a file name: kept when it is safe, otherwise replaced by its hash, so "../" from another phone or a
+    /// transfer file never leaves our folder.
+    static func fileSafe(_ id: String) -> String {
+        MeshRouter.isSafeID(id) ? id : SHA256.hash(data: Data(id.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
     private static func photoURL(_ id: String) -> URL {
         if !FileManager.default.fileExists(atPath: photosDir.path) {
             try? FileManager.default.createDirectory(at: photosDir, withIntermediateDirectories: true)
             excludeFromBackup(photosDir)
         }
-        return photosDir.appendingPathComponent(id + ".img")
+        return photosDir.appendingPathComponent(fileSafe(id) + ".img")
     }
 
     /// Chats, photos and contacts' keys stay on this phone: not in iCloud or computer backups (Move to another phone is the
@@ -843,7 +875,7 @@ final class ChatStore: ObservableObject {
     /// A received or sent document as a file with its own name, for the preview (kept in Caches, rebuilt when needed).
     func documentURL(_ id: String) -> URL? {
         guard let d = mediaData(id), let doc = DocumentFile.unwrap(d) else { return nil }
-        let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs/" + id, isDirectory: true)
+        let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs/" + Self.fileSafe(id), isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent(doc.name)
         guard (try? doc.bytes.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil else { return nil }
@@ -1144,7 +1176,11 @@ final class ChatStore: ObservableObject {
                                               request: request ? true : nil))
         }
         guard let i = index(gid), !conversations[i].messages.contains(where: { $0.id == id }) else { return }
-        conversations[i].peer.name = groupName
+        // Someone outside the group cannot write to it, rename it or add themselves (they would then get every message).
+        guard conversations[i].members?.contains(where: { $0.id == from }) ?? true else {
+            NLog.i("group", "message for \(NLog.s(gid)) from a non-member \(NLog.s(from)) dropped"); return
+        }
+        conversations[i].peer.name = String(groupName.prefix(40))
         conversations[i].members = members
         conversations[i].messages.append(Message(id: id, text: text, date: .now, mine: false, hops: hops, sender: name, senderID: from))
         if activeConversation != gid { conversations[i].unread += 1 }
@@ -1270,18 +1306,26 @@ final class ChatStore: ObservableObject {
     private func receiveSos(from: String, name sent: String, alarm: String, note: String?, loc: String?, hops: Int, signed: Bool) {
         guard !simulated else { return }   // simulator demo data: no Bluetooth input
         guard !blocked.contains(from) else { return }
-        let parts = loc?.split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
-        let p = parts?.count == 3 ? parts : nil
+        let p = MeshRouter.validLoc(loc)      // a bad position never crashes us (the router already drops those)
         let name = peers.first { $0.id == from }?.name ?? sent
-        var a = SosAlert(alarm: alarm, from: from, name: name, note: note, lat: p?[0], lon: p?[1], accuracy: p.map { Int($0[2].rounded()) },
-                         hops: hops, date: .now)
+        var a = SosAlert(alarm: alarm, from: from, name: name, note: note.map { String($0.prefix(200)) }, lat: p?.lat, lon: p?.lon,
+                         accuracy: p?.accuracy, hops: hops, date: .now)
         a.signed = signed
         if let i = alerts.firstIndex(where: { $0.alarm == alarm && $0.from == from }) {
-            let wasActive = alerts[i].active
+            // An unsigned copy never replaces a signed alarm (someone could move its position or let anyone end it), and an
+            // ended alarm stays ended: a repeat or a replay does not ring again.
+            guard alerts[i].active, signed || !alerts[i].signed else { return }
             alerts[i] = a
-            if !wasActive { Notifier.alarm(title: "SOS · \(name)", body: note ?? "") }
         } else {
+            // At most 3 alarms per phone and 30 in all, so nobody can flood the list (oldest ended ones go first).
+            guard alerts.filter({ $0.from == from && $0.active }).count < 3 else { return }
             alerts.insert(a, at: 0)
+            if alerts.count > 30 {
+                // Make room with an ended alarm, else the oldest unconfirmed one; a confirmed active alarm is never pushed out.
+                if let old = alerts.lastIndex(where: { !$0.active }) ?? alerts.lastIndex(where: { !$0.signed }), old != 0 {
+                    alerts.remove(at: old)
+                } else { alerts.removeFirst(); return }
+            }
             Notifier.alarm(title: "SOS · \(name)", body: note ?? "")
         }
     }
@@ -1324,7 +1368,7 @@ final class ChatStore: ObservableObject {
         let keys = keyBook.all().filter { keep.contains($0.key) }.mapValues { $0.base64EncodedString() }
         let skeys = signBook.all().filter { keep.contains($0.key) }.mapValues { $0.base64EncodedString() }
         let state = SavedState(nickname: nickname, conversations: conversations, verified: Array(verified), leftGroups: Array(leftGroups), keys: keys,
-                               skeys: skeys, blocked: Array(blocked))
+                               skeys: skeys, blocked: Array(blocked), pinned: Array(pinnedSigners))
         if let data = try? JSONEncoder().encode(state) {
             try? data.write(to: Self.fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
             Self.excludeFromBackup(Self.fileURL)   // an atomic write makes a new file, so mark it each time
@@ -1338,6 +1382,7 @@ final class ChatStore: ObservableObject {
         verified = Set(s.verified)
         leftGroups = Set(s.leftGroups ?? [])
         blocked = Set(s.blocked ?? [])
+        pinnedSigners = Set(s.pinned ?? [])
         keyBook.replace((s.keys ?? [:]).compactMapValues { Data(base64Encoded: $0) })
         signBook.replace((s.skeys ?? [:]).compactMapValues { Data(base64Encoded: $0) })
         prune()

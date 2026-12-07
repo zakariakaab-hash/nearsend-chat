@@ -35,6 +35,9 @@ struct NearsendChatApp: App {
             .onAppear { if onboarded { store.startIfNeeded() } }
             .onChange(of: onboarded) { _, v in if v { store.startIfNeeded() } }
             .overlay { if locked && appLock { AppLockView { locked = false } } }
+            // App lock: iOS takes the app-switcher picture while the app is only inactive, before it reaches the
+            // background, so cover the chats as soon as the app stops being active.
+            .overlay { if appLock && !locked && scenePhase != .active { Color("LaunchBackground").ignoresSafeArea() } }
             .onChange(of: scenePhase, initial: true) { _, p in
                 power.applyBrightness(active: p == .active)
                 if p == .background && appLock { locked = true }

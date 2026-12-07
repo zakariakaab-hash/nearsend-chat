@@ -179,8 +179,8 @@
 "Privacy" = "Gizlilik";
 "Pass on messages for others" = "Başkalarının mesajlarını ilet";
 "Helps messages travel further and reach people who are away. Uses some battery." = "Mesajların daha uzağa ve uzaktaki kişilere ulaşmasına yardım eder. Biraz pil kullanır.";
-"Read receipts" = "Okundu bilgisi";
-"Let senders see when you have read their message." = "Gönderenler mesajlarını ne zaman okuduğunu görür.";
+"Delivery receipts" = "Teslim bildirimleri";
+"Let senders see when their message reached you." = "Gönderenler mesajlarının sana ulaştığını görür.";
 "Hide text in notifications" = "Bildirimlerde metni gizle";
 "Notifications show who wrote, not what." = "Bildirimler kimin yazdığını gösterir, ne yazdığını değil.";
 "New message" = "Yeni mesaj";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "Teslim edildi, her üyenin telefonunun aldığı anlamına gelir.";
 "Delivered means their phone received it. Read receipts are not available yet." = "Teslim edildi, telefonunun aldığı anlamına gelir. Okundu bilgisi henüz yok.";
 "Waiting" = "Bekleniyor";
-"Read appears when they open the chat, if both of you have Read receipts on." = "Sohbeti açtıklarında, ikinizde de okundu bilgisi açıksa Okundu görünür.";
+"Read appears when they open the chat, if both of you have Delivery receipts on." = "Sohbeti açtıklarında, ikinizde de teslim bilgisi açıksa Okundu görünür.";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "Bu iPhone'da Konum Servisleri kapalı. Ayarlar › Gizlilik ve Güvenlik › Konum Servisleri'nden açın.";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "Ekran Süresi konumu engelliyor. Ayarlar › Ekran Süresi › İçerik ve Gizlilik Sınırlamaları › Konum Servisleri'nden izin verin.";
 "Also dims the screen, and looks for phones less often while you are connected." = "Ayrıca ekranı karartır ve bağlıyken telefonları daha seyrek arar.";
@@ -353,6 +353,7 @@
 "A friend can send their code from Show my code › Share my code." = "Bir arkadaşınız kodunu Kodumu göster › Kodumu paylaş bölümünden gönderebilir.";
 "That is your own code." = "Bu sizin kendi kodunuz.";
 "That is not a Nearsend contact code." = "Bu bir Nearsend kişi kodu değil.";
+"This code does not match the contact you already have. It may not be them, so it was not added." = "Bu kod zaten kayıtlı olan kişiyle eşleşmiyor. O kişi olmayabilir, bu yüzden eklenmedi.";
 "Share my code" = "Kodumu paylaş";
 "A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write." = "Bir arkadaşınız bunu Kişi ekle ile tarayarak uzaktan bile sizinle sohbet edebilir. İkinizin de yazabilmesi için siz de onunkini tarayın.";
 "Double-tap" = "Çift dokun";
@@ -542,4 +543,3 @@
 "Share mine back for 30 minutes" = "Benimkini de 30 dakika paylaş";
 "Shared their live location with you" = "Canlı konumunu seninle paylaşıyor";
 "Choose a chat to read it here" = "Burada okumak için bir sohbet seç";
-"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "Denetim Merkezi'ni açmak için ekranın sağ üst köşesinden aşağı kaydır, sonra Bluetooth simgesine dokun. Nearsend Chat, Bluetooth açılır açılmaz yakındaki kişileri bulur.";

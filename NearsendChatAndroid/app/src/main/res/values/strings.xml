@@ -356,6 +356,7 @@
     <string name="send_code_hint">A friend can send their code from Show my code › Share my code.</string>
     <string name="its_your_code">That is your own code.</string>
     <string name="not_a_code">That is not a Nearsend contact code.</string>
+    <string name="code_key_changed">This code does not match the contact you already have. It may not be them, so it was not added.</string>
     <string name="share_my_code">Share my code</string>
     <string name="code_scan_note">A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write.</string>
     <string name="double_tap">Double-tap</string>

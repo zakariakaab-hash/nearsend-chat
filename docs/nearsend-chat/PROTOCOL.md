@@ -201,12 +201,18 @@ phones that are not contacts.
 - `sosx`: same `ref`, sent once when the sender taps "I'm safe". Receivers mark that alarm as ended.
 - Receivers group repeats by (`src`, `ref`), notify only on the first packet of an alarm, and show distance and compass
   direction from their own position when both phones have one.
+- `loc` must be exactly three finite numbers, latitude -90…90, longitude -180…180, accuracy 0…100000 m, at most 80 bytes.
+  An `sos` with any other `loc` is dropped: not shown, not passed on (iPhone 1.0.4). A missing `loc` is fine.
+- Receivers keep at most 3 active alarms per sender and 30 in all (ended ones are removed first, then unconfirmed ones; a
+  confirmed active alarm is never pushed out). An ended alarm stays ended: a repeat or replay of it does not ring again.
 
 ## 7. What this does **not** protect against (read before relying on it)
 
 - **Not audited.** Custom protocol built from standard primitives; no third-party review.
-- **Announcements are unauthenticated.** Anyone can claim any id/name/key. A person in the middle could substitute a key
-  until the two people compare fingerprints in person. Unverified chats are encrypted but not authenticated.
+- **Announcements are mostly unauthenticated.** Anyone can claim any id/name/key. A person in the middle could substitute a key
+  until the two people compare fingerprints in person. Unverified chats are encrypted but not authenticated. Since iPhone
+  1.0.4 `hi`/`ann` are signed (section 12), but the signature only counts for a contact whose code was scanned in person;
+  other announcements cannot rename a saved contact.
 - **No forward secrecy:** keys are long-lived; stealing a phone's key exposes recorded traffic to/from it.
 - **Metadata is visible** to anyone in range and to relays: sender id/nickname, destination id, packet sizes and timing.
 - **Public channel** messages are plain text. Since section 12 they are signed; unsigned ones (strangers, older apps) can still be spoofed.
@@ -218,8 +224,10 @@ phones that are not contacts.
   characteristic, `ann`, and `src` and `n` on packets), so a scanner can recognise the same phone over days even though
   iOS rotates the Bluetooth hardware address. Planned fix: `PRIVACY_PLAN_1.1.md`.
 - **SOS alarms are public.** Anyone nearby can read the note and position. Since section 12 a fake alarm under a known
-  person's name is dropped and only the sender can end their alarm, but a stranger can still send an unconfirmed one. The alarm only reaches phones within 5 hops; it does not contact emergency services.
-- **Group membership is not authenticated.** Any member can send a member list; there is no admin. Members learn each
+  person's name is shown as unconfirmed (never with a check), and an unconfirmed "SOS ended" cannot end a confirmed alarm.
+  Anyone can still send unconfirmed alarms; the caps in section 6 limit how many. The alarm only reaches phones within 5 hops; it does not contact emergency services.
+- **Group membership is not authenticated.** Any member can send a member list; there is no admin. Messages from someone
+  who is not in the member list of a group we already have are dropped (iPhone 1.0.4). Members learn each
   other's device ids and names. Each copy is end-to-end encrypted, but a group of N people costs N packets per message.
 - **Carried messages stay readable as metadata.** Phones that carry a message see who it is from and to and when, for up to
   24 h. They cannot read the text. Anyone can fill the 200-slot store with junk and push real messages out.
@@ -292,6 +300,9 @@ over the internet relays.
 - **Chunks.** The sealed bytes are cut into pieces of 700 bytes. Each piece is an `img` packet with `ttl` 1, `dst` = the receiver,
   `ref` = photo id (the message id), `ix` = piece number, `cnt` = number of pieces (at most 90) and `ct` = base64 of the piece.
   The sender writes them one after another to the neighbour.
+- **Photo ids.** A `ref` becomes a file name, so receivers accept only 1–128 ASCII letters, digits, `-`, `_` and `.`,
+  without `..` (iPhone 1.0.4; Android must add the same check). A group copy's `ref` is `<message id>.<member id>`,
+  73 characters with two UUIDs, so the limit must allow at least that.
 - **Receiving.** A phone collects pieces by `ref` (at most 4 photos at once, dropped after 2 minutes without news) and accepts
   them only from someone whose key it has. When all pieces are there it opens the photo; if opening fails it throws everything away.
   `img` packets for someone else are ignored, never forwarded.
@@ -340,7 +351,14 @@ length 32)`, Ed25519 private key = `seed` (RFC 8032). Vector: identity `0x01 02 
 implementation).
 
 **Announcing it.** `ann` and `hi` carry `sk` = base64 of the 32-byte public key. Like the X25519 key, the first `sk` seen
-for an id (or saved for a contact) is kept; a different one later is refused.
+for an id (or saved for a contact) is kept; a different one later is refused. The iPhone contact code (`nearsend:c:`,
+base64url JSON `{i, k, n, s}`) also carries it as `s`; scanning that code **in person pins** the key, replacing one learned
+over the air.
+
+**Signed announcements** (iPhone 1.0.4). `hi` and `ann` carry `sg` over
+`"nearsend-ann-v1" US t US src US ts US n US pk US sk US av` (same encoding as below). For a **pinned** key: valid → the
+name and picture are confirmed and may update a saved contact; missing or wrong → dropped. For any other id the signature
+is ignored (the key may have been planted), the announcement is used for routing, and it cannot rename a saved contact.
 
 **Signing.** `pub`, `post`, `sos` and `sosx` carry `sg` = base64 of the 64-byte Ed25519 signature over the UTF-8 bytes of
 `"nearsend-sig-v1" US t US src US ts US n US tx US ref US loc US exp`, where `US` is U+001F, missing fields are empty and
@@ -348,16 +366,18 @@ for an id (or saved for a contact) is kept; a different one later is refused.
 with new ids). Relays must pass `sk` and `sg` on unchanged.
 
 **Checking** (receiver):
-- Signing key known and `sg` valid → **signed**. A verified contact gets a check next to the name.
-- Signing key known and `sg` wrong → **forged**: not shown, not passed on.
+- Signing key known and `sg` valid → **signed**. A verified contact whose signing key was pinned in person gets a check.
+- Signing key known and `sg` wrong → **forged**: `pub` and `post` are not shown, not passed on. `sos` and `sosx` are
+  shown and passed on as **unconfirmed** (the key may have been planted before we heard the real phone; an SOS is never lost).
 - No signing key known, or no `sg` (a stranger, an older app, or relayed by one that drops the field) → **unconfirmed**:
   shown (an SOS is never lost); SOS cards say "Couldn't confirm who sent this".
 - A **signed** SOS can only be ended by a **signed** `sosx` from the same phone.
 - `pub`, `sos` and `sosx` older than 15 minutes or more than 5 minutes in the future are dropped. Posts claiming to last
   longer than a day (plus 5 minutes) are dropped.
 
-**Limits.** Trust in a signing key is the same as in the encryption key: first seen, pinned, and only proven by comparing
-fingerprints in person. Signatures link a phone's public messages to one key; the 1.1 privacy plan sends `sk` only inside
+**Limits.** A signing key learned over the air is only "first seen". Comparing fingerprints proves the encryption key, not
+the signing key: only scanning a contact code that contains `s` in person proves it. Contacts verified before 1.0.4 must
+scan a new code to get the check on their SOS. Signatures link a phone's public messages to one key; the 1.1 privacy plan sends `sk` only inside
 the encrypted handshake (`PRIVACY_PLAN_1.1.md`).
 
 ## 12a. Local rules that change nothing on the wire (iPhone)

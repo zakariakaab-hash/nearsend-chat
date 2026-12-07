@@ -355,6 +355,7 @@
     <string name="send_code_hint">يمكن لصديقك إرسال رمزه من عرض رمزي › مشاركة رمزي.</string>
     <string name="its_your_code">هذا رمزك أنت.</string>
     <string name="not_a_code">هذا ليس رمز جهة اتصال من Nearsend.</string>
+    <string name="code_key_changed">هذا الرمز لا يطابق جهة الاتصال الموجودة لديك. قد لا يكون الشخص نفسه، لذلك لم تتم إضافته.</string>
     <string name="share_my_code">مشاركة رمزي</string>
     <string name="code_scan_note">يمسحه صديقك عبر إضافة جهة اتصال ليتحدث معك حتى من بعيد. امسح رمزه أيضًا لتتمكنا كلاكما من الكتابة.</string>
     <string name="double_tap">انقر مرتين</string>

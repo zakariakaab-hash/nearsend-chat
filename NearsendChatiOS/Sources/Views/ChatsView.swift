@@ -437,6 +437,7 @@ struct AddContactSheet: View {
         case .added(let id, _): opened(id)
         case .itsYou: problem = "That is your own code."
         case .invalid: problem = "That is not a Nearsend contact code."
+        case .keyChanged: problem = "This code does not match the contact you already have. It may not be them, so it was not added."
         }
     }
 }

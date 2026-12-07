@@ -179,8 +179,8 @@
 "Privacy" = "Integritet";
 "Pass on messages for others" = "Skicka vidare andras meddelanden";
 "Helps messages travel further and reach people who are away. Uses some battery." = "Hjälper meddelanden att nå längre och fram till folk som är borta. Drar lite batteri.";
-"Read receipts" = "Läskvitton";
-"Let senders see when you have read their message." = "Låt avsändare se när du har läst deras meddelande.";
+"Delivery receipts" = "Leveranskvitton";
+"Let senders see when their message reached you." = "Låt avsändare se när deras meddelande kommit fram.";
 "Hide text in notifications" = "Dölj text i aviseringar";
 "Notifications show who wrote, not what." = "Aviseringar visar vem som skrev, inte vad.";
 "New message" = "Nytt meddelande";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "Levererat betyder att alla medlemmars telefoner har tagit emot det.";
 "Delivered means their phone received it. Read receipts are not available yet." = "Levererat betyder att deras telefon har tagit emot det. Läskvitton finns inte än.";
 "Waiting" = "Väntar";
-"Read appears when they open the chat, if both of you have Read receipts on." = "Läst visas när de öppnar chatten, om ni båda har läskvitton på.";
+"Read appears when they open the chat, if both of you have Delivery receipts on." = "Läst visas när de öppnar chatten, om ni båda har leveranskvitton på.";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "Platstjänster är avstängda på den här iPhonen. Slå på dem i Inställningar › Integritet och säkerhet › Platstjänster.";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "Plats blockeras av Skärmtid. Tillåt det i Inställningar › Skärmtid › Innehålls- och integritetsbegränsningar › Platstjänster.";
 "Also dims the screen, and looks for phones less often while you are connected." = "Dämpar även skärmen och letar efter telefoner mer sällan medan du är ansluten.";
@@ -353,6 +353,7 @@
 "A friend can send their code from Show my code › Share my code." = "En vän kan skicka sin kod via Visa min kod › Dela min kod.";
 "That is your own code." = "Det är din egen kod.";
 "That is not a Nearsend contact code." = "Det är ingen kontaktkod för Nearsend.";
+"This code does not match the contact you already have. It may not be them, so it was not added." = "Koden stämmer inte med kontakten du redan har. Det kanske inte är hen, så den lades inte till.";
 "Share my code" = "Dela min kod";
 "A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write." = "En vän skannar den med Lägg till kontakt för att chatta med dig, även på långt avstånd. Skanna deras också, så att ni båda kan skriva.";
 "Double-tap" = "Dubbeltryck";
@@ -542,4 +543,3 @@
 "Share mine back for 30 minutes" = "Dela min tillbaka i 30 minuter";
 "Shared their live location with you" = "Delar sin liveplats med dig";
 "Choose a chat to read it here" = "Välj en chatt för att läsa den här";
-"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "Svep nedåt från skärmens övre högra hörn för att öppna Kontrollcenter och tryck sedan på Bluetooth-symbolen. Nearsend Chat hittar personer i närheten så fort det är på.";

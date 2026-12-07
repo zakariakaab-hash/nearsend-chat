@@ -355,6 +355,7 @@
     <string name="send_code_hint">朋友可以在“显示我的二维码”›“分享我的二维码”中发送代码。</string>
     <string name="its_your_code">这是你自己的二维码。</string>
     <string name="not_a_code">这不是 Nearsend 联系人代码。</string>
+    <string name="code_key_changed">此代码与你已有的联系人不一致。可能不是本人，因此未添加。</string>
     <string name="share_my_code">分享我的二维码</string>
     <string name="code_scan_note">朋友用“添加联系人”扫描它，即使相隔很远也能和你聊天。也扫描对方的二维码，这样双方都能发消息。</string>
     <string name="double_tap">轻点两下</string>

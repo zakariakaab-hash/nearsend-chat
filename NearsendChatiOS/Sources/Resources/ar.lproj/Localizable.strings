@@ -179,8 +179,8 @@
 "Privacy" = "الخصوصية";
 "Pass on messages for others" = "تمرير رسائل الآخرين";
 "Helps messages travel further and reach people who are away. Uses some battery." = "يساعد الرسائل على الوصول أبعد وإلى الغائبين. يستهلك بعض البطارية.";
-"Read receipts" = "إشعارات القراءة";
-"Let senders see when you have read their message." = "يرى المرسلون متى قرأت رسالتهم.";
+"Delivery receipts" = "إشعارات التسليم";
+"Let senders see when their message reached you." = "يرى المرسلون متى وصلتك رسالتهم.";
 "Hide text in notifications" = "إخفاء النص في الإشعارات";
 "Notifications show who wrote, not what." = "تُظهر الإشعارات من كتب، لا ما كتب.";
 "New message" = "رسالة جديدة";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "تم التسليم يعني أن هاتف كل عضو استلمها.";
 "Delivered means their phone received it. Read receipts are not available yet." = "تم التسليم يعني أن هاتفه استلمها. إشعارات القراءة غير متاحة بعد.";
 "Waiting" = "قيد الانتظار";
-"Read appears when they open the chat, if both of you have Read receipts on." = "تظهر «مقروءة» عند فتحهم الدردشة إذا كانت إشعارات القراءة مفعّلة لديكما.";
+"Read appears when they open the chat, if both of you have Delivery receipts on." = "تظهر «مقروءة» عند فتحهم الدردشة إذا كان إشعار التسليم مفعّلًا لديكما.";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "خدمات الموقع متوقفة على هذا الـ iPhone. شغّلها من الإعدادات › الخصوصية والأمان › خدمات الموقع.";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "مدة استخدام الجهاز تمنع الموقع. اسمح به من الإعدادات › مدة استخدام الجهاز › قيود المحتوى والخصوصية › خدمات الموقع.";
 "Also dims the screen, and looks for phones less often while you are connected." = "يخفّض سطوع الشاشة أيضًا ويبحث عن الهواتف بوتيرة أقل أثناء اتصالك.";
@@ -353,6 +353,7 @@
 "A friend can send their code from Show my code › Share my code." = "يمكن لصديقك إرسال رمزه من عرض رمزي › مشاركة رمزي.";
 "That is your own code." = "هذا رمزك أنت.";
 "That is not a Nearsend contact code." = "هذا ليس رمز جهة اتصال من Nearsend.";
+"This code does not match the contact you already have. It may not be them, so it was not added." = "هذا الرمز لا يطابق جهة الاتصال الموجودة لديك. قد لا يكون الشخص نفسه، لذلك لم تتم إضافته.";
 "Share my code" = "مشاركة رمزي";
 "A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write." = "يمسحه صديقك عبر إضافة جهة اتصال ليتحدث معك حتى من بعيد. امسح رمزه أيضًا لتتمكنا كلاكما من الكتابة.";
 "Double-tap" = "انقر مرتين";
@@ -542,4 +543,3 @@
 "Share mine back for 30 minutes" = "شارك موقعي أيضًا لمدة 30 دقيقة";
 "Shared their live location with you" = "يشارك موقعه المباشر معك";
 "Choose a chat to read it here" = "اختر محادثة لقراءتها هنا";
-"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "اسحب لأسفل من الزاوية العلوية اليمنى للشاشة لفتح مركز التحكم، ثم اضغط على رمز البلوتوث. يجد Nearsend Chat الأشخاص القريبين بمجرد تشغيله.";

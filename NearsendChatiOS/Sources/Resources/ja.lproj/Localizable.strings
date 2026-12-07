@@ -179,8 +179,8 @@
 "Privacy" = "プライバシー";
 "Pass on messages for others" = "他の人のメッセージを中継";
 "Helps messages travel further and reach people who are away. Uses some battery." = "メッセージをより遠くへ、圏外の人にも届けます。少し電池を使います。";
-"Read receipts" = "既読通知";
-"Let senders see when you have read their message." = "メッセージを読んだことを送信者に知らせます。";
+"Delivery receipts" = "配信確認";
+"Let senders see when their message reached you." = "送信者にメッセージが届いたことを知らせます。";
 "Hide text in notifications" = "通知の本文を隠す";
 "Notifications show who wrote, not what." = "通知には送信者だけを表示し、内容は表示しません。";
 "New message" = "新しいメッセージ";
@@ -292,7 +292,7 @@
 "Delivered means every member's phone received it." = "配信済みは、すべてのメンバーの端末が受信したことを意味します。";
 "Delivered means their phone received it. Read receipts are not available yet." = "配信済みは相手の端末が受信したことを意味します。既読機能はまだありません。";
 "Waiting" = "待機中";
-"Read appears when they open the chat, if both of you have Read receipts on." = "相手がチャットを開くと既読が表示されます（双方で既読通知がオンの場合）。";
+"Read appears when they open the chat, if both of you have Delivery receipts on." = "相手がチャットを開くと既読が表示されます（双方で配信通知がオンの場合）。";
 "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services." = "このiPhoneでは位置情報サービスがオフです。設定 › プライバシーとセキュリティ › 位置情報サービスでオンにしてください。";
 "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services." = "スクリーンタイムが位置情報をブロックしています。設定 › スクリーンタイム › コンテンツとプライバシーの制限 › 位置情報サービスで許可してください。";
 "Also dims the screen, and looks for phones less often while you are connected." = "画面を暗くし、接続中はスマホを探す頻度も下げます。";
@@ -353,6 +353,7 @@
 "A friend can send their code from Show my code › Share my code." = "友だちは「自分のコードを表示」›「自分のコードを共有」からコードを送れます。";
 "That is your own code." = "それはあなた自身のコードです。";
 "That is not a Nearsend contact code." = "Nearsend の連絡先コードではありません。";
+"This code does not match the contact you already have. It may not be them, so it was not added." = "このコードは登録済みの連絡先と一致しません。本人ではない可能性があるため、追加しませんでした。";
 "Share my code" = "自分のコードを共有";
 "A friend scans this with Add contact to chat with you, even from far away. Scan theirs too, so you can both write." = "友だちが「連絡先を追加」で読み取ると、離れていてもチャットできます。相手のコードも読み取ると、どちらからも送れます。";
 "Double-tap" = "ダブルタップ";
@@ -542,4 +543,3 @@
 "Share mine back for 30 minutes" = "自分の位置も30分間共有";
 "Shared their live location with you" = "あなたとリアルタイムの位置を共有しています";
 "Choose a chat to read it here" = "ここで読むチャットを選んでください";
-"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "画面の右上隅から下にスワイプしてコントロールセンターを開き、Bluetoothアイコンをタップしてください。オンになるとすぐに Nearsend Chat が近くの人を見つけます。";
