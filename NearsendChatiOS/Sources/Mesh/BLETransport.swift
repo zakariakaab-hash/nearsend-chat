@@ -83,9 +83,8 @@ final class BLETransport: NSObject {
     func start() {
         guard central == nil else { return }
         NLog.i("ble", "start: advertising + scanning, my id \(NLog.s(identity.id))")
-        // No iOS "would like to use Bluetooth for new connections" alert when Bluetooth is off: its Settings / Close buttons
-        // confused people, who looked for an Allow button. The Nearby card says Bluetooth is off, and its button shows how to
-        // switch it on in Control Center.
+        // No iOS Bluetooth alert by itself when Bluetooth is off: the Nearby card says it is off, and its Turn on Bluetooth
+        // button shows iOS's alert on purpose (`BluetoothPowerAlert`), whose Settings button goes straight to Bluetooth.
         central = CBCentralManager(delegate: self, queue: .main, options: [CBCentralManagerOptionRestoreIdentifierKey: Self.centralRestoreID,
                                                                          CBCentralManagerOptionShowPowerAlertKey: false])
         peripheralManager = CBPeripheralManager(delegate: self, queue: .main, options: [CBPeripheralManagerOptionRestoreIdentifierKey: Self.peripheralRestoreID,
@@ -450,5 +449,16 @@ extension BLETransport: CBPeripheralManagerDelegate {
             }
         }
         if let first = requests.first { pm.respond(to: first, withResult: .success) }
+    }
+}
+
+/// "Turn on Bluetooth" buttons: shows iOS's own Bluetooth alert, whose Settings button opens Settings › Bluetooth (apps
+/// cannot open that page or switch Bluetooth on themselves). A short-lived manager asks for it each time, so it shows
+/// again on every tap. On a Mac the buttons show our own tip instead (menu bar Control Center).
+enum BluetoothPowerAlert {
+    private static var manager: CBCentralManager?
+    static func show() {
+        manager = CBCentralManager(delegate: nil, queue: .main, options: [CBCentralManagerOptionShowPowerAlertKey: true])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 30) { manager = nil }
     }
 }

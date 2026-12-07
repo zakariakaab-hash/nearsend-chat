@@ -142,7 +142,7 @@ struct NearbyView: View {
                     if needsSettings && store.bluetoothState == "unauthorized" {
                         Button("Open Settings") { SystemSettings.open() }.font(.footnote.weight(.semibold)).foregroundStyle(Theme.link)
                     } else if needsSettings {
-                        Button { bluetoothTip = true } label: {
+                        Button { if runsOnMac { bluetoothTip = true } else { BluetoothPowerAlert.show() } } label: {
                             Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right").font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 14).frame(minHeight: 40)
                                 .foregroundStyle(.white).background(Theme.actionBlue, in: Capsule())
@@ -455,7 +455,7 @@ struct ConnectionCheckSheet: View {
 }
 
 
-/// How to switch Bluetooth on, shown in the app. Apps cannot switch it on themselves; Control Center is the quickest way.
+/// How to switch Bluetooth on, on a Mac (iPhone and iPad get iOS's own alert, see `BluetoothPowerAlert`).
 extension View {
     func bluetoothTip(_ shown: Binding<Bool>) -> some View {
         alert("Turn on Bluetooth", isPresented: shown) {

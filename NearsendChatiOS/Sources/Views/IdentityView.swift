@@ -416,7 +416,7 @@ struct ConnectionView: View {
             if !store.simulated && ["off", "unauthorized"].contains(store.bluetoothState) {
                 Section {
                     if store.bluetoothState == "off" {
-                        Button { bluetoothTip = true } label: { Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right") }
+                        Button { if runsOnMac { bluetoothTip = true } else { BluetoothPowerAlert.show() } } label: { Label("Turn on Bluetooth", systemImage: "antenna.radiowaves.left.and.right") }
                             .bluetoothTip($bluetoothTip)
                     } else {
                         Button { SystemSettings.open() } label: { Label("Open Settings", systemImage: "gear") }
