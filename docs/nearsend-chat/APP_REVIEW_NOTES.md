@@ -5,17 +5,17 @@ Everything here is a draft for you to check; questions marked **YOU DECIDE** are
 
 ## 1. App Review notes (paste into "Notes" under App Review Information)
 
-Updated 29 Nov 2026 for 1.0.1 build 20 (about 2,900 characters; the field allows 4,000). Version 1.0 was submitted with
-the 26 Nov text (build 12).
+Updated 7 Dec 2026 for 1.0.3 build 28 and saved on the 1.0.3 draft (3,958 characters; the field allows 4,000). It
+replaced the 1.0 text that was still on the draft. Version 1.0 was submitted with the 26 Nov text (build 12).
 
 ```
 Nearsend Chat is an offline messenger. Phones talk directly to each other over Bluetooth Low Energy: no internet, no account, no server. Messages hop from phone to phone (up to 5 hops), and private chats are end-to-end encrypted.
 
 ONE DEVICE
-The app has no demo data: people and chats appear only when a second iPhone running Nearsend Chat is nearby. The attached video shows two iPhones finding each other, chatting and sending an SOS over Bluetooth. On one phone you can still review onboarding, the Nearby radar, SOS, and the You tab (Privacy, Notifications, Bluetooth, Account, Help).
+The app has no demo data: people and chats appear only when a second iPhone running Nearsend Chat is nearby. The attached video shows two iPhones finding each other, chatting, sending an SOS and sharing live location with the compass. On one phone you can still review onboarding, the Nearby radar, SOS, and the You tab (Privacy, Notifications, Bluetooth, Account, Help).
 
 FULL TEST WITH TWO DEVICES (recommended)
-1. Install on two iPhones and turn Bluetooth on. Airplane Mode can stay on: the app needs no Wi-Fi or cellular.
+1. Install on two iPhones and turn Bluetooth on. Airplane Mode can stay on.
 2. Open the app on both and allow Bluetooth. Each phone appears on the other's Nearby tab within seconds.
 3. Tap the other person to chat. The first message from someone you have never chatted with arrives as a "Message request" (You > Privacy > Messages from strangers is "Ask me" by default). Tap Accept to reply.
 
@@ -24,11 +24,12 @@ OTHER FEATURES
 - Move to another phone (You tab): makes a password-encrypted file that the user shares themselves (AirDrop or Files). Nothing is uploaded.
 - Invite a friend (You tab): shows a QR code of this app's App Store page.
 - Attachments (+ in a chat): photo, camera, document (up to 60 KB) and location. They go only to the people in that chat.
-- Live location (+ in a private chat, version 1.0.3 and later): the user picks 15 minutes, 30 minutes or 1 hour. The friend sees "Find" and a compass arrow with the distance. Encrypted for that one friend, sent only while the friend's phone is in Bluetooth reach, and it stops by itself.
+- Live location (+ in a private chat, new in 1.0.3): the user picks 15 minutes, 30 minutes or 1 hour. The friend sees "Find" and a compass arrow with the distance. Encrypted for that one friend, sent only while the friend's phone is in Bluetooth reach, and it stops by itself.
+- Also new in 1.0.3: messages up to 2,000 characters, faster photos and voice messages, and on iPad the chat list stays beside the chat.
 
 BACKGROUND MODES
 bluetooth-central and bluetooth-peripheral keep messages arriving, and being passed on to others, while the screen is locked (Core Bluetooth state restoration).
-location (version 1.0.3 and later): used only while the user is sharing their live location with a friend, which the user starts by hand for 15, 30 or 60 minutes. The blue location indicator shows the whole time, the chat shows a "Stop" button, and background updates are switched off when the time ends or the user stops. Location permission stays "While Using the App"; the app never asks for "Always".
+location (new in 1.0.3): used only while the user is sharing their live location with a friend, which the user starts by hand for 15, 30 or 60 minutes. The blue location indicator shows the whole time, the chat shows a "Stop" button, and background updates are switched off when the time ends or the user stops. Location permission stays "While Using the App"; the app never asks for "Always".
 
 USER SAFETY (Guideline 1.2)
 - Message requests: a stranger cannot start a chat until the user accepts. Strangers can also be blocked entirely in You > Privacy.

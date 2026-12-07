@@ -20,7 +20,8 @@ all 12 languages. The new store pictures (12 languages, iPhone 6.9", iPhone 6.3"
 
 ## App Review notes to add for 1.0.3
 
-Paste after the existing notes (`APP_REVIEW_NOTES.md`, section 1):
+Done 7 Dec 2026: these points are folded into the notes in `APP_REVIEW_NOTES.md` section 1 (the full block below would
+have gone over 4,000 characters), and that text is saved on the 1.0.3 draft. Original block:
 
 ```
 NEW IN 1.0.3
