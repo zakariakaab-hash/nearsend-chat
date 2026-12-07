@@ -33,5 +33,5 @@ iPad: the chat list stays beside the open chat in full screen.
 
 ## Before submitting
 
-- Record a short screen video on two phones showing Live location and the compass, for App Review (background location is checked closely).
+- Review video: skipped for 1.0.3 (decided 7 Dec 2026). The review notes no longer mention a video. Build 28 is attached to the draft.
 - Optional: new iPad screenshots showing the list beside the chat.

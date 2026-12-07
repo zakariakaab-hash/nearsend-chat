@@ -5,14 +5,14 @@ Everything here is a draft for you to check; questions marked **YOU DECIDE** are
 
 ## 1. App Review notes (paste into "Notes" under App Review Information)
 
-Updated 7 Dec 2026 for 1.0.3 build 28 and saved on the 1.0.3 draft (3,958 characters; the field allows 4,000). It
-replaced the 1.0 text that was still on the draft. Version 1.0 was submitted with the 26 Nov text (build 12).
+Updated 7 Dec 2026 for 1.0.3 build 28 and saved on the 1.0.3 draft (3,925 characters; the field allows 4,000). No review video for 1.0.3 (your choice), so the
+notes no longer mention one. It replaced the 1.0 text that was still on the draft. Version 1.0 was submitted with the 26 Nov text (build 12).
 
 ```
 Nearsend Chat is an offline messenger. Phones talk directly to each other over Bluetooth Low Energy: no internet, no account, no server. Messages hop from phone to phone (up to 5 hops), and private chats are end-to-end encrypted.
 
 ONE DEVICE
-The app has no demo data: people and chats appear only when a second iPhone running Nearsend Chat is nearby. The attached video shows two iPhones finding each other, chatting, sending an SOS and sharing live location with the compass. On one phone you can still review onboarding, the Nearby radar, SOS, and the You tab (Privacy, Notifications, Bluetooth, Account, Help).
+The app has no demo data: people and chats appear only when a second iPhone running Nearsend Chat is nearby. Chats, SOS alerts and live location with the compass need two iPhones (see the steps below). On one phone you can still review onboarding, the Nearby radar, SOS, and the You tab (Privacy, Notifications, Bluetooth, Account, Help).
 
 FULL TEST WITH TWO DEVICES (recommended)
 1. Install on two iPhones and turn Bluetooth on. Airplane Mode can stay on.
