@@ -81,6 +81,24 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
             }
             return sb.toString()
         }
+
+        /** Ids from other phones that become file names (photo ids): 1-128 ASCII letters, digits, "-", "_" and ".",
+         *  no "..". A group copy is "<message id>.<member id>", 73 characters with two UUIDs. */
+        fun isSafeId(id: String): Boolean = id.length in 1..128 && !id.contains("..") &&
+            id.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it == '-' || it == '_' || it == '.' }
+
+        class Loc(val lat: Double, val lon: Double, val accuracy: Int)
+        /** An SOS position "lat,lon,accuracy": three finite numbers in range, or null. A bad one must never crash a phone
+         *  ("NaN" parses as a Double, and NaN.roundToInt() throws). */
+        fun validLoc(loc: String?): Loc? {
+            if (loc == null || loc.toByteArray().size > 80) return null
+            val raw = loc.split(",")
+            if (raw.size != 3) return null
+            val n = raw.map { it.trim().toDoubleOrNull() ?: return null }
+            if (n.any { !it.isFinite() }) return null
+            if (n[0] !in -90.0..90.0 || n[1] !in -180.0..180.0 || n[2] !in 0.0..100_000.0) return null
+            return Loc(n[0], n[1], Math.round(n[2]).toInt())
+        }
     }
 
     /** [via]: the neighbour a relayed peer's announcement came through (for the network view). */
@@ -213,7 +231,7 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
     }
 
     private fun receiveImg(p: Packet) {
-        val ref = p.ref ?: return; val ix = p.ix ?: return; val cnt = p.cnt ?: return
+        val ref = p.ref?.takeIf { isSafeId(it) } ?: return; val ix = p.ix ?: return; val cnt = p.cnt ?: return
         if (cnt !in 1..MAX_PHOTO_CHUNKS || ix !in 0 until cnt || ref in donePhotos) return
         val pk = keyOf(p.src) ?: return NLog.i("photo", "chunk from ${NLog.s(p.src)} ignored: no key")                      // only from people whose key we have
         val part = runCatching { unb64.decode(p.ct ?: return) }.getOrNull() ?: return
@@ -413,7 +431,11 @@ class MeshRouter(val myId: String, var myName: String, private val crypto: MeshC
                 onGroup?.invoke(p.src, p.n ?: peers[p.src]?.name ?: "?", group, o.optString("gn").ifEmpty { "?" }, members, text, hops, p.id.substringBefore('.'))
                 ack(p)
             } else passOn(p, from)
-            "sos" -> { p.ref?.let { onSos?.invoke(p.src, p.n ?: "?", it, p.tx, p.loc, hops) }; forward(p, from) }
+            "sos" -> {
+                // An impossible position is dropped, not passed on (PROTOCOL.md section 6); a missing one is fine.
+                if (p.loc != null && validLoc(p.loc) == null) return NLog.i("mesh", "sos ${NLog.s(p.id)} from ${NLog.s(p.src)} dropped: bad position")
+                p.ref?.let { onSos?.invoke(p.src, p.n ?: "?", it, p.tx, p.loc, hops) }; forward(p, from)
+            }
             "sosx" -> { p.ref?.let { onSosEnd?.invoke(p.src, it) }; forward(p, from) }
             "ack" -> {
                 p.ref?.let { held.remove(it) }            // delivered: carriers drop their copy as the ack passes

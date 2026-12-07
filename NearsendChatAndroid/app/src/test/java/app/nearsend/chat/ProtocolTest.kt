@@ -2,6 +2,7 @@ package app.nearsend.chat
 
 import org.junit.Assert.*
 import org.junit.Test
+import java.util.UUID
 
 /** Mirrors NearsendChatiOS/Tests/main.swift: same vectors, same relay scenarios. */
 class ProtocolTest {
@@ -183,6 +184,26 @@ class ProtocolTest {
         assertEquals(listOf("A|al-1"), ended)
         val p = Packet.parse(Packet("sos", "x", "A", null, 5, 1, n = "A", ref = "al-1", loc = "1,2,3").toBytes())!!
         assertEquals("1,2,3", p.loc); assertEquals("al-1", p.ref)
+    }
+
+    @Test fun photoIdsMustBeSafeFileNames() {
+        assertTrue(MeshRouter.isSafeId("3F2A9C1E-11AB-4C7D-9E21-ABCDEF012345"))
+        assertTrue("a group copy id", MeshRouter.isSafeId(UUID.randomUUID().toString() + "." + UUID.randomUUID().toString()))
+        for (bad in listOf("../../files/chat", "a/b", "", "..x", "a\\b", "x".repeat(129))) assertFalse(bad, MeshRouter.isSafeId(bad))
+    }
+
+    @Test fun badSosPositionsAreRefusedAndNotPassedOn() {
+        assertEquals(12, MeshRouter.validLoc("59.33,18.07,12")?.accuracy)
+        for (bad in listOf("0,0,NaN", "0,0,Infinity", "NaN,0,1", "0,0,1e30", "95,0,1", "0,200,1", "1,2", "0,0,-5", "0,0,1,4", "59,foo,18,12", "59,,18"))
+            assertNull(bad, MeshRouter.validLoc(bad))
+        val net = Net(); val n = listOf("A", "B", "C").map { net.add(it) }
+        val got = mutableListOf<String>()
+        n[2].router.onSos = { f, _, _, _, _, _ -> got += f }
+        net.connect("A", "B"); net.connect("B", "C"); net.settle()
+        n[0].router.sendSos("al-1", "help", "0,0,NaN")
+        assertTrue("an SOS with an impossible position is dropped by the first relay", got.isEmpty())
+        n[0].router.sendSos("al-2", "help", "59.3,18.0,20")
+        assertEquals(listOf("A"), got)
     }
 
     @Test fun groupMessageReachesEachMemberSealedAndAcked() {

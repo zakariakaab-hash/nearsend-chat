@@ -93,7 +93,12 @@ class ChatStore private constructor(private val app: Application) {
     private val photoTries = HashMap<String, Int>()
     var photoProgress by mutableStateOf(mapOf<String, Float>()); private set   // photo message id -> 0..1 while sending
     private val photoDir get() = java.io.File(app.filesDir, "photos")
-    private fun photoFile(id: String) = java.io.File(photoDir, "$id.webp")
+    /** Photo ids come from other phones: an unsafe one is hashed, so a file can never land outside the photos folder. */
+    private fun photoFile(id: String): java.io.File {
+        val name = if (MeshRouter.isSafeId(id)) id
+            else java.security.MessageDigest.getInstance("SHA-256").digest(id.toByteArray()).joinToString("") { "%02x".format(it) }
+        return java.io.File(photoDir, "$name.webp")
+    }
     private val tick = object : Runnable { override fun run() { router?.tick(); prune(); noteInternet(); main.postDelayed(this, 8000) } }
 
     // SOS (declared before init: the emulator demo data fills [alerts])
@@ -709,12 +714,21 @@ class ChatStore private constructor(private val app: Application) {
 
     private fun receiveSos(from: String, sentName: String, alarm: String, note: String?, loc: String?, hops: Int) {
         if (from in blocked) return
-        val parts = loc?.split(",")?.mapNotNull { it.trim().toDoubleOrNull() }?.takeIf { it.size == 3 }
+        val p = MeshRouter.validLoc(loc)      // a bad position never crashes us (the router already drops those)
         val name = peers.firstOrNull { it.id == from }?.name ?: sentName
         val old = alerts.firstOrNull { it.alarm == alarm && it.from == from }
-        val a = SosAlert(alarm, from, name, note, parts?.get(0), parts?.get(1), parts?.get(2)?.roundToInt(), hops, System.currentTimeMillis())
-        alerts = if (old == null) listOf(a) + alerts else alerts.map { if (it === old) a else it }
-        if (old == null || !old.active) Notifier.alarm(app, "SOS · $name", note ?: "")
+        if (old != null && !old.active) return   // an ended alarm stays ended: a late repeat or a replay does not ring again
+        val a = SosAlert(alarm, from, name, note?.take(200), p?.lat, p?.lon, p?.accuracy, hops, System.currentTimeMillis())
+        if (old != null) { alerts = alerts.map { if (it === old) a else it }; return }
+        // At most 3 alarms per phone and 30 in all, so nobody can flood the list (ended ones go first).
+        if (alerts.count { it.from == from && it.active } >= 3) return
+        var list = listOf(a) + alerts
+        if (list.size > 30) {
+            val i = list.indexOfLast { !it.active }
+            list = if (i > 0) list.filterIndexed { j, _ -> j != i } else return
+        }
+        alerts = list
+        Notifier.alarm(app, "SOS · $name", note ?: "")
     }
 
     private fun markDelivered(id: String) {
