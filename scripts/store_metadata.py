@@ -14,7 +14,7 @@ M = {}
 M["en-US"] = dict(
     name="Nearsend Offline Messenger SOS",
     subtitle="Bluetooth chat, no internet",
-    keywords="mesh,nearby,signal,airplane mode,festival,hiking,camping,walkie talkie,blackout,encrypted",
+    keywords="mesh,nearby,signal,airplane mode,festival,hiking,camping,walkie talkie,blackout,encrypted,emergency",
     promo="No signal? No problem. Message your friends nearby over Bluetooth, and other phones with the app pass it along. No internet, no account.",
     desc="""No signal? Your friends can still get your message.
 
