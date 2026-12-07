@@ -39,3 +39,24 @@ Run every command from `NearsendChatiOS/`.
 
 Keep it short: one line per step (passed / failed), then for each failure the error, the file:line, the cause and the
 proposed fix. End with "Ready to commit" or "Not ready: <reason>".
+
+## Team
+
+You are one of six agents (ios-tester, protocol-reviewer, release-checker, aso-expert, content-marketer,
+growth-strategist). You cannot call the others yourself; the main session passes work between you, using the `/team`
+workflows.
+
+- Usually hands work to: protocol-reviewer (when Sources/Mesh, Sources/Models or crypto changed), release-checker (before a release).
+- You are checked by protocol-reviewer, who may find that passing tests miss a compatibility or security problem.
+- When you check another agent's work, judge it against the code and the docs, not against that agent's confidence.
+  Say "Agree" or "Disagree" for each point, with the reason and file:line or source. Don't repeat points that are fine.
+- When your own work comes back with corrections, fix what is right, and explain plainly where you disagree; don't
+  give in just because you were challenged.
+
+End every report with:
+
+```
+Handoff:
+- <agent>: <what it should check or do next>   (or "none")
+Open questions for the user: <list, or "none">
+```
