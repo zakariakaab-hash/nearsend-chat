@@ -12,9 +12,9 @@ import os, re, sys
 M = {}
 
 M["en-US"] = dict(
-    name="Nearsend: Offline Messenger",
+    name="Nearsend Offline Messenger SOS",
     subtitle="Bluetooth chat, no internet",
-    keywords="mesh,nearby,signal,airplane mode,festival,hiking,camping,sos,walkie talkie,blackout,encrypted",
+    keywords="mesh,nearby,signal,airplane mode,festival,hiking,camping,walkie talkie,blackout,encrypted",
     promo="No signal? No problem. Message your friends nearby over Bluetooth, and other phones with the app pass it along. No internet, no account.",
     desc="""No signal? Your friends can still get your message.
 
@@ -27,10 +27,13 @@ MESSAGES TRAVEL FURTHER
 If your friend is out of range, other phones with Nearsend pass the message along, up to 5 phones away. If nobody can reach them yet, phones nearby keep it for up to 24 hours and deliver it when they come close.
 
 PRIVATE CHATS
-Private messages are end-to-end encrypted, so the phones that pass them along can't read them. You see when a message has been delivered.
+Private messages are end-to-end encrypted, so the phones that pass them along can't read them. You see when a message has been delivered, and each message can be up to 2,000 characters.
 
 GROUP CHATS
 Make a group for your crew. Every message is encrypted separately for each member.
+
+LIVE LOCATION
+Lost each other in the crowd? Share where you are with one friend for 15 minutes to 1 hour, and they follow a compass arrow straight to you. It is encrypted for that friend only, and it stops by itself.
 
 MORE YOU CAN DO
 • Send photos, voice messages and small files such as a ticket
@@ -42,6 +45,7 @@ MORE YOU CAN DO
 
 MADE FOR
 Festivals and concerts, hiking and camping, cruises and flights, remote places, power and network outages.
+In a crisis, when phone networks are cut or overloaded, Nearsend still works between phones nearby.
 
 GOOD TO KNOW
 • Both phones need Bluetooth on and Nearsend open or running in the background. If you swipe the app away, messages wait until you open it again.

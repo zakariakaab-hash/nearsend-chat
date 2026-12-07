@@ -7,7 +7,7 @@ Written 4 Dec 2026. Full first audit (scores, design review, marketing plan): ht
 
 | Item | Now | Finding |
 |---|---|---|
-| Name | Nearsend: Offline Messenger | Keep the brand first (decided 4 Dec 2026) |
+| Name | Nearsend Offline Messenger SOS | Brand first, plus "SOS" for the Sonar title keyword check (changed 7 Dec 2026 for 1.0.3; "sos" left the keywords) |
 | Subtitle | Chat with no internet, signal | Reads a little stiff; to choose a new one for 1.0.2 (`app-store-metadata.md`) |
 | iPhone screenshots | **Old 1.0 set**: plain app screens with a "Demo data" label | The designed 1.0.1 set did not reach the shown size. Fix in App Store Connect (parked by you on 4 Dec, to do with the screenshot work) |
 | iPad screenshots | New 1.0.1 set (8) | OK |
