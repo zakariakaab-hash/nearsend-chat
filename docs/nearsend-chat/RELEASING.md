@@ -12,7 +12,7 @@ What is still needed before real people can install the apps. Items marked **(yo
 1. Apple Developer Program (team `HW9XRXBJZA`): done. Xcode must be signed in (Xcode → Settings → Accounts); an upload that
    fails with "No Accounts with App Store Connect Access" means the sign-in expired. **(you)**
 2. Raise the build number in **both** `NearsendChatiOS/project.yml` (`CURRENT_PROJECT_VERSION`) and
-   `NearsendChat.xcodeproj/project.pbxproj` (two lines), because the project file is also edited by hand. The last upload was **build 28** (version 1.0.3, TestFlight, 6 Dec 2026).
+   `NearsendChat.xcodeproj/project.pbxproj` (two lines), because the project file is also edited by hand. The last upload was **build 29** (version 1.0.3, security fixes, 7 Dec 2026).
 3. Run the tests (they must print `ALL PASSED`, 106 checks):
    `swiftc -o /tmp/proto Sources/Models/Models.swift Sources/Mesh/MeshCrypto.swift Sources/Mesh/Framing.swift Sources/Mesh/NLog.swift Sources/Mesh/MeshRouter.swift Tests/main.swift && /tmp/proto`
 4. Archive and upload from `NearsendChatiOS/` (or Product → Archive → Distribute App in Xcode):
