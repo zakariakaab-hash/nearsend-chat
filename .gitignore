@@ -8,7 +8,8 @@ plans/
 ## AI
 CLAUDE.md
 AGENTS.md
-.claude/
+.claude/*
+!.claude/agents/
 
 ## compatibility with Xcode 8 and earlier (ignoring not required starting Xcode 9)
 *.xcscmblueprint
