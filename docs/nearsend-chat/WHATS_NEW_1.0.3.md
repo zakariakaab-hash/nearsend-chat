@@ -41,3 +41,10 @@ iPad: the chat list stays beside the open chat in full screen.
 - 7 Dec 2026, 03:52: 1.0.3 (build 28) sent to App Review. Status: Waiting for Review.
 - Header picture (radar, headline 01) on the product page in all 12 languages, made by `screenshots/header.py`.
 - Release is set to automatic (changed 7 Dec 2026): it goes live on the App Store as soon as Apple approves it.
+- 7 Dec 2026, evening: build 29 replaced build 28 in the submission (Waiting for Review). Built from commit 3e4fb99, so
+  besides the security hardening it also contains:
+  - Mac wording (545b80f): on an Apple silicon Mac, system texts point to System Settings, Touch ID and the menu bar.
+  - Turn on Bluetooth (7bb4082): on iPhone and iPad the button shows iOS's own alert again, whose Settings button opens
+    Bluetooth settings; only a Mac still shows the in-app tip. This replaces the in-app tip from build 28.
+  - Not yet checked on a real iPhone: the Bluetooth alert (the simulator has no Bluetooth). Not yet checked on screen:
+    the Mac texts (simulator launch argument `-forceMac YES`).
