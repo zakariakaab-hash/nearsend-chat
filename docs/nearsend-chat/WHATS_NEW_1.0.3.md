@@ -35,3 +35,9 @@ iPad: the chat list stays beside the open chat in full screen.
 
 - Review video: skipped for 1.0.3 (decided 7 Dec 2026). The review notes no longer mention a video. Build 28 is attached to the draft.
 - Optional: new iPad screenshots showing the list beside the chat.
+
+## Submitted
+
+- 7 Dec 2026, 03:52: 1.0.3 (build 28) sent to App Review. Status: Waiting for Review.
+- Header picture (radar, headline 01) on the product page in all 12 languages, made by `screenshots/header.py`.
+- Release is set to manual: once Apple approves it, it waits for you to press Release in App Store Connect.
