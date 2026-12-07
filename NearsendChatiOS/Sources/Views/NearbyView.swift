@@ -461,7 +461,7 @@ extension View {
         alert("Turn on Bluetooth", isPresented: shown) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on.")
+            Text(verbatim: onDevice("Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on."))
         }
     }
 }

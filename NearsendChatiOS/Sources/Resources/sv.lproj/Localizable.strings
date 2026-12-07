@@ -543,3 +543,17 @@
 "Share mine back for 30 minutes" = "Dela min tillbaka i 30 minuter";
 "Shared their live location with you" = "Delar sin liveplats med dig";
 "Choose a chat to read it here" = "Välj en chatt för att läsa den här";
+"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "Svep nedåt från skärmens övre högra hörn för att öppna Kontrollcenter och tryck sedan på Bluetooth-symbolen. Nearsend Chat hittar personer i närheten så snart det är på.";
+"Click Control Center in the menu bar, then click Bluetooth and switch it on. Nearsend Chat finds people nearby as soon as it is on." = "Klicka på Kontrollcenter i menyraden, klicka sedan på Bluetooth och slå på det. Nearsend Chat hittar personer i närheten så snart det är på.";
+"Location Services is off on this Mac. Turn it on in System Settings › Privacy & Security › Location Services." = "Platstjänster är av på den här Macen. Slå på det i Systeminställningar › Integritet och säkerhet › Platstjänster.";
+"Location is blocked by Screen Time. Allow it in System Settings › Screen Time › Content & Privacy." = "Platsen blockeras av Skärmtid. Tillåt den i Systeminställningar › Skärmtid › Innehåll och integritet.";
+"App lock uses Touch ID or your Mac password. Set up Touch ID in System Settings › Touch ID & Password." = "Applås använder Touch ID eller lösenordet till din Mac. Ställ in Touch ID i Systeminställningar › Touch ID och lösenord.";
+"Moves your identity, chats and contacts to a new Mac with a password-protected file." = "Flyttar din identitet, dina chattar och kontakter till en ny Mac med en lösenordsskyddad fil.";
+"On a Mac, Nearsend only works while its window is open. Keep it open to get messages." = "På en Mac fungerar Nearsend bara medan fönstret är öppet. Håll det öppet för att få meddelanden.";
+"Nearsend Chat needs Bluetooth to find people nearby. Turn it on in System Settings › Privacy & Security › Bluetooth." = "Nearsend Chat behöver Bluetooth för att hitta personer i närheten. Slå på det i Systeminställningar › Integritet och säkerhet › Bluetooth.";
+"To share your position, allow location in System Settings › Privacy & Security › Location Services." = "För att dela din position, tillåt plats i Systeminställningar › Integritet och säkerhet › Platstjänster.";
+"Attaching your position needs Location Services. Turn it on in System Settings › Privacy & Security › Location Services." = "För att bifoga din position behövs Platstjänster. Slå på det i Systeminställningar › Integritet och säkerhet › Platstjänster.";
+"To take photos and scan QR codes, allow the camera in System Settings › Privacy & Security › Camera." = "För att ta bilder och skanna QR-koder, tillåt kameran i Systeminställningar › Integritet och säkerhet › Kamera.";
+"To record voice notes, allow the microphone in System Settings › Privacy & Security › Microphone." = "För att spela in röstmeddelanden, tillåt mikrofonen i Systeminställningar › Integritet och säkerhet › Mikrofon.";
+"Blocked on this Mac" = "Blockerat på den här Macen";
+"This is turned off by Screen Time or a profile on this Mac, so Nearsend Chat's own settings can't change it. Ask whoever manages the Mac, or check System Settings › Screen Time." = "Det här är avstängt av Skärmtid eller en profil på den här Macen, så Nearsend Chats egna inställningar kan inte ändra det. Fråga den som hanterar Macen, eller titta i Systeminställningar › Skärmtid.";

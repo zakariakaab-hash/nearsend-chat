@@ -543,3 +543,17 @@
 "Share mine back for 30 minutes" = "自分の位置も30分間共有";
 "Shared their live location with you" = "あなたとリアルタイムの位置を共有しています";
 "Choose a chat to read it here" = "ここで読むチャットを選んでください";
+"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "画面の右上隅から下にスワイプしてコントロールセンターを開き、Bluetoothアイコンをタップしてください。オンになるとすぐにNearsend Chatが近くの人を見つけます。";
+"Click Control Center in the menu bar, then click Bluetooth and switch it on. Nearsend Chat finds people nearby as soon as it is on." = "メニューバーのコントロールセンターをクリックし、Bluetoothをクリックしてオンにしてください。オンになるとすぐにNearsend Chatが近くの人を見つけます。";
+"Location Services is off on this Mac. Turn it on in System Settings › Privacy & Security › Location Services." = "このMacでは位置情報サービスがオフです。システム設定 › プライバシーとセキュリティ › 位置情報サービスでオンにしてください。";
+"Location is blocked by Screen Time. Allow it in System Settings › Screen Time › Content & Privacy." = "位置情報はスクリーンタイムでブロックされています。システム設定 › スクリーンタイム › コンテンツとプライバシーで許可してください。";
+"App lock uses Touch ID or your Mac password. Set up Touch ID in System Settings › Touch ID & Password." = "アプリロックはTouch IDまたはMacのパスワードを使います。システム設定 › Touch IDとパスワードでTouch IDを設定してください。";
+"Moves your identity, chats and contacts to a new Mac with a password-protected file." = "パスワードで保護されたファイルで、ID、チャット、連絡先を新しいMacに移します。";
+"On a Mac, Nearsend only works while its window is open. Keep it open to get messages." = "Macでは、Nearsendはウインドウが開いている間だけ動作します。メッセージを受け取るには開いたままにしてください。";
+"Nearsend Chat needs Bluetooth to find people nearby. Turn it on in System Settings › Privacy & Security › Bluetooth." = "近くの人を見つけるにはBluetoothが必要です。システム設定 › プライバシーとセキュリティ › Bluetoothでオンにしてください。";
+"To share your position, allow location in System Settings › Privacy & Security › Location Services." = "位置を共有するには、システム設定 › プライバシーとセキュリティ › 位置情報サービスで許可してください。";
+"Attaching your position needs Location Services. Turn it on in System Settings › Privacy & Security › Location Services." = "位置を添付するには位置情報サービスが必要です。システム設定 › プライバシーとセキュリティ › 位置情報サービスでオンにしてください。";
+"To take photos and scan QR codes, allow the camera in System Settings › Privacy & Security › Camera." = "写真を撮ったりQRコードを読み取ったりするには、システム設定 › プライバシーとセキュリティ › カメラで許可してください。";
+"To record voice notes, allow the microphone in System Settings › Privacy & Security › Microphone." = "ボイスメモを録音するには、システム設定 › プライバシーとセキュリティ › マイクで許可してください。";
+"Blocked on this Mac" = "このMacでブロックされています";
+"This is turned off by Screen Time or a profile on this Mac, so Nearsend Chat's own settings can't change it. Ask whoever manages the Mac, or check System Settings › Screen Time." = "これはこのMacのスクリーンタイムまたはプロファイルによってオフになっているため、Nearsend Chatの設定では変更できません。Macの管理者に確認するか、システム設定 › スクリーンタイムを確認してください。";

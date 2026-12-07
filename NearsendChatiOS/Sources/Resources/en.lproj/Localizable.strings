@@ -543,3 +543,17 @@
 "Share mine back for 30 minutes" = "Share mine back for 30 minutes";
 "Shared their live location with you" = "Shared their live location with you";
 "Choose a chat to read it here" = "Choose a chat to read it here";
+"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on.";
+"Click Control Center in the menu bar, then click Bluetooth and switch it on. Nearsend Chat finds people nearby as soon as it is on." = "Click Control Center in the menu bar, then click Bluetooth and switch it on. Nearsend Chat finds people nearby as soon as it is on.";
+"Location Services is off on this Mac. Turn it on in System Settings › Privacy & Security › Location Services." = "Location Services is off on this Mac. Turn it on in System Settings › Privacy & Security › Location Services.";
+"Location is blocked by Screen Time. Allow it in System Settings › Screen Time › Content & Privacy." = "Location is blocked by Screen Time. Allow it in System Settings › Screen Time › Content & Privacy.";
+"App lock uses Touch ID or your Mac password. Set up Touch ID in System Settings › Touch ID & Password." = "App lock uses Touch ID or your Mac password. Set up Touch ID in System Settings › Touch ID & Password.";
+"Moves your identity, chats and contacts to a new Mac with a password-protected file." = "Moves your identity, chats and contacts to a new Mac with a password-protected file.";
+"On a Mac, Nearsend only works while its window is open. Keep it open to get messages." = "On a Mac, Nearsend only works while its window is open. Keep it open to get messages.";
+"Nearsend Chat needs Bluetooth to find people nearby. Turn it on in System Settings › Privacy & Security › Bluetooth." = "Nearsend Chat needs Bluetooth to find people nearby. Turn it on in System Settings › Privacy & Security › Bluetooth.";
+"To share your position, allow location in System Settings › Privacy & Security › Location Services." = "To share your position, allow location in System Settings › Privacy & Security › Location Services.";
+"Attaching your position needs Location Services. Turn it on in System Settings › Privacy & Security › Location Services." = "Attaching your position needs Location Services. Turn it on in System Settings › Privacy & Security › Location Services.";
+"To take photos and scan QR codes, allow the camera in System Settings › Privacy & Security › Camera." = "To take photos and scan QR codes, allow the camera in System Settings › Privacy & Security › Camera.";
+"To record voice notes, allow the microphone in System Settings › Privacy & Security › Microphone." = "To record voice notes, allow the microphone in System Settings › Privacy & Security › Microphone.";
+"Blocked on this Mac" = "Blocked on this Mac";
+"This is turned off by Screen Time or a profile on this Mac, so Nearsend Chat's own settings can't change it. Ask whoever manages the Mac, or check System Settings › Screen Time." = "This is turned off by Screen Time or a profile on this Mac, so Nearsend Chat's own settings can't change it. Ask whoever manages the Mac, or check System Settings › Screen Time.";

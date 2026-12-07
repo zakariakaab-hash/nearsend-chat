@@ -543,3 +543,17 @@
 "Share mine back for 30 minutes" = "也共享我的位置 30 分钟";
 "Shared their live location with you" = "正在与你共享实时位置";
 "Choose a chat to read it here" = "选择一个聊天在此阅读";
+"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "从屏幕右上角向下轻扫打开“控制中心”，然后轻点蓝牙图标。打开后，Nearsend Chat 会立即发现附近的人。";
+"Click Control Center in the menu bar, then click Bluetooth and switch it on. Nearsend Chat finds people nearby as soon as it is on." = "点按菜单栏中的“控制中心”，然后点按“蓝牙”并将其打开。打开后，Nearsend Chat 会立即发现附近的人。";
+"Location Services is off on this Mac. Turn it on in System Settings › Privacy & Security › Location Services." = "此 Mac 上的定位服务已关闭。请在“系统设置 › 隐私与安全性 › 定位服务”中打开。";
+"Location is blocked by Screen Time. Allow it in System Settings › Screen Time › Content & Privacy." = "位置被“屏幕使用时间”阻止。请在“系统设置 › 屏幕使用时间 › 内容与隐私”中允许。";
+"App lock uses Touch ID or your Mac password. Set up Touch ID in System Settings › Touch ID & Password." = "应用锁使用触控 ID 或 Mac 密码。请在“系统设置 › 触控 ID 与密码”中设置触控 ID。";
+"Moves your identity, chats and contacts to a new Mac with a password-protected file." = "通过受密码保护的文件，将你的身份、聊天和联系人迁移到新的 Mac。";
+"On a Mac, Nearsend only works while its window is open. Keep it open to get messages." = "在 Mac 上，Nearsend 仅在其窗口打开时运行。请保持窗口打开以接收消息。";
+"Nearsend Chat needs Bluetooth to find people nearby. Turn it on in System Settings › Privacy & Security › Bluetooth." = "Nearsend Chat 需要蓝牙来发现附近的人。请在“系统设置 › 隐私与安全性 › 蓝牙”中打开。";
+"To share your position, allow location in System Settings › Privacy & Security › Location Services." = "要分享你的位置，请在“系统设置 › 隐私与安全性 › 定位服务”中允许定位。";
+"Attaching your position needs Location Services. Turn it on in System Settings › Privacy & Security › Location Services." = "附加你的位置需要定位服务。请在“系统设置 › 隐私与安全性 › 定位服务”中打开。";
+"To take photos and scan QR codes, allow the camera in System Settings › Privacy & Security › Camera." = "要拍照和扫描二维码，请在“系统设置 › 隐私与安全性 › 摄像头”中允许使用摄像头。";
+"To record voice notes, allow the microphone in System Settings › Privacy & Security › Microphone." = "要录制语音消息，请在“系统设置 › 隐私与安全性 › 麦克风”中允许使用麦克风。";
+"Blocked on this Mac" = "已在此 Mac 上被阻止";
+"This is turned off by Screen Time or a profile on this Mac, so Nearsend Chat's own settings can't change it. Ask whoever manages the Mac, or check System Settings › Screen Time." = "此功能已被此 Mac 上的“屏幕使用时间”或描述文件关闭，Nearsend Chat 自身的设置无法更改。请询问管理此 Mac 的人，或查看“系统设置 › 屏幕使用时间”。";

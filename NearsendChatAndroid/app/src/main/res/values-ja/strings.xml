@@ -545,4 +545,18 @@
     <string name="live_share_back">自分の位置も30分間共有</string>
     <string name="live_notif">あなたとリアルタイムの位置を共有しています</string>
     <string name="choose_chat">ここで読むチャットを選んでください</string>
+    <string name="bt_tip_body">画面の右上隅から下にスワイプしてコントロールセンターを開き、Bluetoothアイコンをタップしてください。オンになるとすぐにNearsend Chatが近くの人を見つけます。</string>
+    <string name="mac_bt_tip">メニューバーのコントロールセンターをクリックし、Bluetoothをクリックしてオンにしてください。オンになるとすぐにNearsend Chatが近くの人を見つけます。</string>
+    <string name="mac_loc_off">このMacでは位置情報サービスがオフです。システム設定 › プライバシーとセキュリティ › 位置情報サービスでオンにしてください。</string>
+    <string name="mac_loc_screentime">位置情報はスクリーンタイムでブロックされています。システム設定 › スクリーンタイム › コンテンツとプライバシーで許可してください。</string>
+    <string name="mac_lock">アプリロックはTouch IDまたはMacのパスワードを使います。システム設定 › Touch IDとパスワードでTouch IDを設定してください。</string>
+    <string name="mac_move_foot">パスワードで保護されたファイルで、ID、チャット、連絡先を新しいMacに移します。</string>
+    <string name="mac_background">Macでは、Nearsendはウインドウが開いている間だけ動作します。メッセージを受け取るには開いたままにしてください。</string>
+    <string name="mac_perm_bt">近くの人を見つけるにはBluetoothが必要です。システム設定 › プライバシーとセキュリティ › Bluetoothでオンにしてください。</string>
+    <string name="mac_perm_loc">位置を共有するには、システム設定 › プライバシーとセキュリティ › 位置情報サービスで許可してください。</string>
+    <string name="mac_perm_ls">位置を添付するには位置情報サービスが必要です。システム設定 › プライバシーとセキュリティ › 位置情報サービスでオンにしてください。</string>
+    <string name="mac_perm_cam">写真を撮ったりQRコードを読み取ったりするには、システム設定 › プライバシーとセキュリティ › カメラで許可してください。</string>
+    <string name="mac_perm_mic">ボイスメモを録音するには、システム設定 › プライバシーとセキュリティ › マイクで許可してください。</string>
+    <string name="mac_blocked_title">このMacでブロックされています</string>
+    <string name="mac_blocked_body">これはこのMacのスクリーンタイムまたはプロファイルによってオフになっているため、Nearsend Chatの設定では変更できません。Macの管理者に確認するか、システム設定 › スクリーンタイムを確認してください。</string>
 </resources>

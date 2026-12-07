@@ -12,8 +12,48 @@ func localized(_ key: String) -> String {
     return bundle.localizedString(forKey: key, value: key, table: nil)
 }
 
-/// Like `localized`, for texts that name the device: every language keeps the brand "iPhone", so on an iPad it says "iPad".
+/// True when this iPhone/iPad app runs on an Apple silicon Mac. In the simulator, `-forceMac YES` shows the Mac texts.
+let runsOnMac: Bool = {
+    #if targetEnvironment(simulator)
+    if UserDefaults.standard.bool(forKey: "forceMac") { return true }
+    #endif
+    return ProcessInfo.processInfo.isiOSAppOnMac
+}()
+
+/// On a Mac the iPhone texts point to the wrong place (Settings › Face ID, swiping, Control Center), so these get their
+/// own Mac text (rows mac_* in i18n/translations.txt).
+private let macTexts: [String: String] = [
+    "Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on.":
+        "Click Control Center in the menu bar, then click Bluetooth and switch it on. Nearsend Chat finds people nearby as soon as it is on.",
+    "Location Services is off on this iPhone. Turn it on in Settings › Privacy & Security › Location Services.":
+        "Location Services is off on this Mac. Turn it on in System Settings › Privacy & Security › Location Services.",
+    "Location is blocked by Screen Time. Allow it in Settings › Screen Time › Content & Privacy Restrictions › Location Services.":
+        "Location is blocked by Screen Time. Allow it in System Settings › Screen Time › Content & Privacy.",
+    "App lock uses Face ID, Touch ID or your iPhone passcode. Turn on a passcode in Settings › Face ID & Passcode.":
+        "App lock uses Touch ID or your Mac password. Set up Touch ID in System Settings › Touch ID & Password.",
+    "Moves your identity, chats and contacts to a new iPhone with a password-protected file.":
+        "Moves your identity, chats and contacts to a new Mac with a password-protected file.",
+    "In the background iPhone slows Bluetooth down, and nothing works after you swipe the app away. Leave it open in the background.":
+        "On a Mac, Nearsend only works while its window is open. Keep it open to get messages.",
+    "Nearsend Chat needs Bluetooth to find people nearby. Turn it on in Settings › Nearsend Chat › Bluetooth.":
+        "Nearsend Chat needs Bluetooth to find people nearby. Turn it on in System Settings › Privacy & Security › Bluetooth.",
+    "To share your position, allow location in Settings › Nearsend Chat › Location.":
+        "To share your position, allow location in System Settings › Privacy & Security › Location Services.",
+    "Attaching your position needs Location Services. Tap Turn on Location Services, then Settings, and switch it on.":
+        "Attaching your position needs Location Services. Turn it on in System Settings › Privacy & Security › Location Services.",
+    "To take photos and scan QR codes, allow the camera in Settings › Nearsend Chat › Camera.":
+        "To take photos and scan QR codes, allow the camera in System Settings › Privacy & Security › Camera.",
+    "To record voice notes, allow the microphone in Settings › Nearsend Chat › Microphone.":
+        "To record voice notes, allow the microphone in System Settings › Privacy & Security › Microphone.",
+    "Blocked on this iPhone": "Blocked on this Mac",
+    "This is turned off by Screen Time or a profile on this iPhone, so Nearsend Chat's own settings can't change it. Ask whoever manages the phone, or check Settings › Screen Time › Content & Privacy Restrictions.":
+        "This is turned off by Screen Time or a profile on this Mac, so Nearsend Chat's own settings can't change it. Ask whoever manages the Mac, or check System Settings › Screen Time.",
+]
+
+/// Like `localized`, for texts that name the device: every language keeps the brand "iPhone", so on an iPad it says
+/// "iPad", and on a Mac the Mac text (or "Mac") is used.
 func onDevice(_ key: String) -> String {
+    if runsOnMac { return localized(macTexts[key] ?? key).replacingOccurrences(of: "iPhone", with: "Mac") }
     let text = localized(key)
     return UIDevice.current.userInterfaceIdiom == .pad ? text.replacingOccurrences(of: "iPhone", with: "iPad") : text
 }

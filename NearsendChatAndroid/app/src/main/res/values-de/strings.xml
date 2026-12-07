@@ -545,4 +545,18 @@
     <string name="live_share_back">Meinen 30 Minuten zurückteilen</string>
     <string name="live_notif">Teilt den Live-Standort mit dir</string>
     <string name="choose_chat">Wähle einen Chat, um ihn hier zu lesen</string>
+    <string name="bt_tip_body">Wische von der oberen rechten Ecke des Bildschirms nach unten, um das Kontrollzentrum zu öffnen, und tippe auf das Bluetooth-Symbol. Nearsend Chat findet Leute in der Nähe, sobald es an ist.</string>
+    <string name="mac_bt_tip">Klicke in der Menüleiste auf das Kontrollzentrum, dann auf Bluetooth, und schalte es ein. Nearsend Chat findet Leute in der Nähe, sobald es an ist.</string>
+    <string name="mac_loc_off">Ortungsdienste sind auf diesem Mac aus. Aktiviere sie in Systemeinstellungen › Datenschutz &amp; Sicherheit › Ortungsdienste.</string>
+    <string name="mac_loc_screentime">Der Standort ist durch Bildschirmzeit gesperrt. Erlaube ihn in Systemeinstellungen › Bildschirmzeit › Inhalt &amp; Datenschutz.</string>
+    <string name="mac_lock">Die App-Sperre nutzt Touch ID oder dein Mac-Passwort. Richte Touch ID in Systemeinstellungen › Touch ID &amp; Passwort ein.</string>
+    <string name="mac_move_foot">Bringt deine Identität, Chats und Kontakte mit einer passwortgeschützten Datei auf einen neuen Mac.</string>
+    <string name="mac_background">Auf einem Mac funktioniert Nearsend nur, solange sein Fenster offen ist. Lass es offen, um Nachrichten zu erhalten.</string>
+    <string name="mac_perm_bt">Nearsend Chat braucht Bluetooth, um Leute in der Nähe zu finden. Aktiviere es in Systemeinstellungen › Datenschutz &amp; Sicherheit › Bluetooth.</string>
+    <string name="mac_perm_loc">Um deinen Standort zu teilen, erlaube den Standort in Systemeinstellungen › Datenschutz &amp; Sicherheit › Ortungsdienste.</string>
+    <string name="mac_perm_ls">Zum Anhängen deines Standorts braucht es Ortungsdienste. Aktiviere sie in Systemeinstellungen › Datenschutz &amp; Sicherheit › Ortungsdienste.</string>
+    <string name="mac_perm_cam">Um Fotos aufzunehmen und QR-Codes zu scannen, erlaube die Kamera in Systemeinstellungen › Datenschutz &amp; Sicherheit › Kamera.</string>
+    <string name="mac_perm_mic">Um Sprachnachrichten aufzunehmen, erlaube das Mikrofon in Systemeinstellungen › Datenschutz &amp; Sicherheit › Mikrofon.</string>
+    <string name="mac_blocked_title">Auf diesem Mac gesperrt</string>
+    <string name="mac_blocked_body">Das ist durch Bildschirmzeit oder ein Profil auf diesem Mac ausgeschaltet, daher können die Einstellungen von Nearsend Chat es nicht ändern. Frag, wer den Mac verwaltet, oder sieh in Systemeinstellungen › Bildschirmzeit nach.</string>
 </resources>

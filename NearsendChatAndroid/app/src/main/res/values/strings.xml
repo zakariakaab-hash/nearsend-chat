@@ -546,4 +546,18 @@
     <string name="live_share_back">Share mine back for 30 minutes</string>
     <string name="live_notif">Shared their live location with you</string>
     <string name="choose_chat">Choose a chat to read it here</string>
+    <string name="bt_tip_body">Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on.</string>
+    <string name="mac_bt_tip">Click Control Center in the menu bar, then click Bluetooth and switch it on. Nearsend Chat finds people nearby as soon as it is on.</string>
+    <string name="mac_loc_off">Location Services is off on this Mac. Turn it on in System Settings › Privacy &amp; Security › Location Services.</string>
+    <string name="mac_loc_screentime">Location is blocked by Screen Time. Allow it in System Settings › Screen Time › Content &amp; Privacy.</string>
+    <string name="mac_lock">App lock uses Touch ID or your Mac password. Set up Touch ID in System Settings › Touch ID &amp; Password.</string>
+    <string name="mac_move_foot">Moves your identity, chats and contacts to a new Mac with a password-protected file.</string>
+    <string name="mac_background">On a Mac, Nearsend only works while its window is open. Keep it open to get messages.</string>
+    <string name="mac_perm_bt">Nearsend Chat needs Bluetooth to find people nearby. Turn it on in System Settings › Privacy &amp; Security › Bluetooth.</string>
+    <string name="mac_perm_loc">To share your position, allow location in System Settings › Privacy &amp; Security › Location Services.</string>
+    <string name="mac_perm_ls">Attaching your position needs Location Services. Turn it on in System Settings › Privacy &amp; Security › Location Services.</string>
+    <string name="mac_perm_cam">To take photos and scan QR codes, allow the camera in System Settings › Privacy &amp; Security › Camera.</string>
+    <string name="mac_perm_mic">To record voice notes, allow the microphone in System Settings › Privacy &amp; Security › Microphone.</string>
+    <string name="mac_blocked_title">Blocked on this Mac</string>
+    <string name="mac_blocked_body">This is turned off by Screen Time or a profile on this Mac, so Nearsend Chat\'s own settings can\'t change it. Ask whoever manages the Mac, or check System Settings › Screen Time.</string>
 </resources>

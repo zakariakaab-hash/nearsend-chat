@@ -545,4 +545,18 @@
     <string name="live_share_back">Dela min tillbaka i 30 minuter</string>
     <string name="live_notif">Delar sin liveplats med dig</string>
     <string name="choose_chat">Välj en chatt för att läsa den här</string>
+    <string name="bt_tip_body">Svep nedåt från skärmens övre högra hörn för att öppna Kontrollcenter och tryck sedan på Bluetooth-symbolen. Nearsend Chat hittar personer i närheten så snart det är på.</string>
+    <string name="mac_bt_tip">Klicka på Kontrollcenter i menyraden, klicka sedan på Bluetooth och slå på det. Nearsend Chat hittar personer i närheten så snart det är på.</string>
+    <string name="mac_loc_off">Platstjänster är av på den här Macen. Slå på det i Systeminställningar › Integritet och säkerhet › Platstjänster.</string>
+    <string name="mac_loc_screentime">Platsen blockeras av Skärmtid. Tillåt den i Systeminställningar › Skärmtid › Innehåll och integritet.</string>
+    <string name="mac_lock">Applås använder Touch ID eller lösenordet till din Mac. Ställ in Touch ID i Systeminställningar › Touch ID och lösenord.</string>
+    <string name="mac_move_foot">Flyttar din identitet, dina chattar och kontakter till en ny Mac med en lösenordsskyddad fil.</string>
+    <string name="mac_background">På en Mac fungerar Nearsend bara medan fönstret är öppet. Håll det öppet för att få meddelanden.</string>
+    <string name="mac_perm_bt">Nearsend Chat behöver Bluetooth för att hitta personer i närheten. Slå på det i Systeminställningar › Integritet och säkerhet › Bluetooth.</string>
+    <string name="mac_perm_loc">För att dela din position, tillåt plats i Systeminställningar › Integritet och säkerhet › Platstjänster.</string>
+    <string name="mac_perm_ls">För att bifoga din position behövs Platstjänster. Slå på det i Systeminställningar › Integritet och säkerhet › Platstjänster.</string>
+    <string name="mac_perm_cam">För att ta bilder och skanna QR-koder, tillåt kameran i Systeminställningar › Integritet och säkerhet › Kamera.</string>
+    <string name="mac_perm_mic">För att spela in röstmeddelanden, tillåt mikrofonen i Systeminställningar › Integritet och säkerhet › Mikrofon.</string>
+    <string name="mac_blocked_title">Blockerat på den här Macen</string>
+    <string name="mac_blocked_body">Det här är avstängt av Skärmtid eller en profil på den här Macen, så Nearsend Chats egna inställningar kan inte ändra det. Fråga den som hanterar Macen, eller titta i Systeminställningar › Skärmtid.</string>
 </resources>

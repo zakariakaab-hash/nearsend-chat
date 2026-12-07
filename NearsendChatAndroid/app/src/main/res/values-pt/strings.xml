@@ -545,4 +545,18 @@
     <string name="live_share_back">Partilhar a minha durante 30 minutos</string>
     <string name="live_notif">Está a partilhar a localização em direto consigo</string>
     <string name="choose_chat">Escolha uma conversa para a ler aqui</string>
+    <string name="bt_tip_body">Desliza para baixo a partir do canto superior direito do ecrã para abrir a Central de controlo e toca no ícone do Bluetooth. O Nearsend Chat encontra pessoas por perto assim que estiver ligado.</string>
+    <string name="mac_bt_tip">Clica em Central de controlo na barra de menus, depois em Bluetooth, e ativa-o. O Nearsend Chat encontra pessoas por perto assim que estiver ligado.</string>
+    <string name="mac_loc_off">Os serviços de localização estão desligados neste Mac. Ativa-os em Definições do Sistema › Privacidade e segurança › Serviços de localização.</string>
+    <string name="mac_loc_screentime">A localização está bloqueada pelo Tempo de ecrã. Permite-a em Definições do Sistema › Tempo de ecrã › Conteúdo e privacidade.</string>
+    <string name="mac_lock">O bloqueio usa Touch ID ou a palavra-passe do Mac. Configura o Touch ID em Definições do Sistema › Touch ID e palavra-passe.</string>
+    <string name="mac_move_foot">Passa a tua identidade, conversas e contactos para um Mac novo com um ficheiro protegido por palavra-passe.</string>
+    <string name="mac_background">Num Mac, o Nearsend só funciona enquanto a janela estiver aberta. Deixa-a aberta para receber mensagens.</string>
+    <string name="mac_perm_bt">O Nearsend Chat precisa do Bluetooth para encontrar pessoas por perto. Ativa-o em Definições do Sistema › Privacidade e segurança › Bluetooth.</string>
+    <string name="mac_perm_loc">Para partilhar a tua posição, permite a localização em Definições do Sistema › Privacidade e segurança › Serviços de localização.</string>
+    <string name="mac_perm_ls">Para anexar a tua posição são precisos os serviços de localização. Ativa-os em Definições do Sistema › Privacidade e segurança › Serviços de localização.</string>
+    <string name="mac_perm_cam">Para tirar fotos e ler códigos QR, permite a câmara em Definições do Sistema › Privacidade e segurança › Câmara.</string>
+    <string name="mac_perm_mic">Para gravar notas de voz, permite o microfone em Definições do Sistema › Privacidade e segurança › Microfone.</string>
+    <string name="mac_blocked_title">Bloqueado neste Mac</string>
+    <string name="mac_blocked_body">Isto está desligado pelo Tempo de ecrã ou por um perfil neste Mac, por isso as definições do Nearsend Chat não o podem mudar. Pergunta a quem gere o Mac ou vê em Definições do Sistema › Tempo de ecrã.</string>
 </resources>

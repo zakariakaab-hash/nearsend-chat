@@ -543,3 +543,17 @@
 "Share mine back for 30 minutes" = "Benimkini de 30 dakika paylaş";
 "Shared their live location with you" = "Canlı konumunu seninle paylaşıyor";
 "Choose a chat to read it here" = "Burada okumak için bir sohbet seç";
+"Swipe down from the top right corner of the screen to open Control Center, then tap the Bluetooth icon. Nearsend Chat finds people nearby as soon as it is on." = "Denetim Merkezi'ni açmak için ekranın sağ üst köşesinden aşağı kaydırın, ardından Bluetooth simgesine dokunun. Bluetooth açılır açılmaz Nearsend Chat yakındaki kişileri bulur.";
+"Click Control Center in the menu bar, then click Bluetooth and switch it on. Nearsend Chat finds people nearby as soon as it is on." = "Menü çubuğunda Denetim Merkezi'ne, ardından Bluetooth'a tıklayıp açın. Bluetooth açılır açılmaz Nearsend Chat yakındaki kişileri bulur.";
+"Location Services is off on this Mac. Turn it on in System Settings › Privacy & Security › Location Services." = "Bu Mac'te Konum Servisleri kapalı. Sistem Ayarları › Gizlilik ve Güvenlik › Konum Servisleri'nden açın.";
+"Location is blocked by Screen Time. Allow it in System Settings › Screen Time › Content & Privacy." = "Konum, Ekran Süresi tarafından engellendi. Sistem Ayarları › Ekran Süresi › İçerik ve Gizlilik'ten izin verin.";
+"App lock uses Touch ID or your Mac password. Set up Touch ID in System Settings › Touch ID & Password." = "Uygulama kilidi Touch ID veya Mac parolanızı kullanır. Touch ID'yi Sistem Ayarları › Touch ID ve Parola'dan ayarlayın.";
+"Moves your identity, chats and contacts to a new Mac with a password-protected file." = "Kimliğini, sohbetlerini ve kişilerini parola korumalı bir dosyayla yeni bir Mac'e taşır.";
+"On a Mac, Nearsend only works while its window is open. Keep it open to get messages." = "Mac'te Nearsend yalnızca penceresi açıkken çalışır. Mesaj almak için açık bırakın.";
+"Nearsend Chat needs Bluetooth to find people nearby. Turn it on in System Settings › Privacy & Security › Bluetooth." = "Nearsend Chat'in yakındaki kişileri bulması için Bluetooth gerekir. Sistem Ayarları › Gizlilik ve Güvenlik › Bluetooth'tan açın.";
+"To share your position, allow location in System Settings › Privacy & Security › Location Services." = "Konumunu paylaşmak için Sistem Ayarları › Gizlilik ve Güvenlik › Konum Servisleri'nden konuma izin verin.";
+"Attaching your position needs Location Services. Turn it on in System Settings › Privacy & Security › Location Services." = "Konumunu eklemek için Konum Servisleri gerekir. Sistem Ayarları › Gizlilik ve Güvenlik › Konum Servisleri'nden açın.";
+"To take photos and scan QR codes, allow the camera in System Settings › Privacy & Security › Camera." = "Fotoğraf çekmek ve QR kodu taramak için Sistem Ayarları › Gizlilik ve Güvenlik › Kamera'dan kameraya izin verin.";
+"To record voice notes, allow the microphone in System Settings › Privacy & Security › Microphone." = "Sesli not kaydetmek için Sistem Ayarları › Gizlilik ve Güvenlik › Mikrofon'dan mikrofona izin verin.";
+"Blocked on this Mac" = "Bu Mac'te engellendi";
+"This is turned off by Screen Time or a profile on this Mac, so Nearsend Chat's own settings can't change it. Ask whoever manages the Mac, or check System Settings › Screen Time." = "Bu, bu Mac'te Ekran Süresi veya bir profil tarafından kapatılmış; Nearsend Chat'in kendi ayarları bunu değiştiremez. Mac'i yöneten kişiye sor veya Sistem Ayarları › Ekran Süresi'ne bak.";

@@ -545,4 +545,18 @@
     <string name="live_share_back">Benimkini de 30 dakika paylaş</string>
     <string name="live_notif">Canlı konumunu seninle paylaşıyor</string>
     <string name="choose_chat">Burada okumak için bir sohbet seç</string>
+    <string name="bt_tip_body">Denetim Merkezi\'ni açmak için ekranın sağ üst köşesinden aşağı kaydırın, ardından Bluetooth simgesine dokunun. Bluetooth açılır açılmaz Nearsend Chat yakındaki kişileri bulur.</string>
+    <string name="mac_bt_tip">Menü çubuğunda Denetim Merkezi\'ne, ardından Bluetooth\'a tıklayıp açın. Bluetooth açılır açılmaz Nearsend Chat yakındaki kişileri bulur.</string>
+    <string name="mac_loc_off">Bu Mac\'te Konum Servisleri kapalı. Sistem Ayarları › Gizlilik ve Güvenlik › Konum Servisleri\'nden açın.</string>
+    <string name="mac_loc_screentime">Konum, Ekran Süresi tarafından engellendi. Sistem Ayarları › Ekran Süresi › İçerik ve Gizlilik\'ten izin verin.</string>
+    <string name="mac_lock">Uygulama kilidi Touch ID veya Mac parolanızı kullanır. Touch ID\'yi Sistem Ayarları › Touch ID ve Parola\'dan ayarlayın.</string>
+    <string name="mac_move_foot">Kimliğini, sohbetlerini ve kişilerini parola korumalı bir dosyayla yeni bir Mac\'e taşır.</string>
+    <string name="mac_background">Mac\'te Nearsend yalnızca penceresi açıkken çalışır. Mesaj almak için açık bırakın.</string>
+    <string name="mac_perm_bt">Nearsend Chat\'in yakındaki kişileri bulması için Bluetooth gerekir. Sistem Ayarları › Gizlilik ve Güvenlik › Bluetooth\'tan açın.</string>
+    <string name="mac_perm_loc">Konumunu paylaşmak için Sistem Ayarları › Gizlilik ve Güvenlik › Konum Servisleri\'nden konuma izin verin.</string>
+    <string name="mac_perm_ls">Konumunu eklemek için Konum Servisleri gerekir. Sistem Ayarları › Gizlilik ve Güvenlik › Konum Servisleri\'nden açın.</string>
+    <string name="mac_perm_cam">Fotoğraf çekmek ve QR kodu taramak için Sistem Ayarları › Gizlilik ve Güvenlik › Kamera\'dan kameraya izin verin.</string>
+    <string name="mac_perm_mic">Sesli not kaydetmek için Sistem Ayarları › Gizlilik ve Güvenlik › Mikrofon\'dan mikrofona izin verin.</string>
+    <string name="mac_blocked_title">Bu Mac\'te engellendi</string>
+    <string name="mac_blocked_body">Bu, bu Mac\'te Ekran Süresi veya bir profil tarafından kapatılmış; Nearsend Chat\'in kendi ayarları bunu değiştiremez. Mac\'i yöneten kişiye sor veya Sistem Ayarları › Ekran Süresi\'ne bak.</string>
 </resources>
