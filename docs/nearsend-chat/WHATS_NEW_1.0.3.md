@@ -6,6 +6,10 @@ receipts always sent, so a message no longer stays on "Waiting for a phone nearb
 the contact is in range. Not submitted. 1.0.2 (build 25) must
 be released first. All 12 languages: `metadata/<locale>.md` (from `scripts/store_metadata.py`, `WN103`).
 
+**On App Store Connect (7 Dec 2026):** 1.0.2 was never released (its draft was renamed to 1.0.3, 1.0.1 is live), so the
+What's New on the 1.0.3 draft is the 1.0.3 points followed by the 1.0.2 points, with one "Small fixes" line at the end, in
+all 12 languages. The new store pictures (12 languages, iPhone 6.9", iPhone 6.3", iPad 13") are uploaded to the same draft.
+
 ```
 • Live location: share where you are with one friend for 15 minutes to 1 hour, and they follow a compass arrow to you. Encrypted, and it stops by itself
 • Longer messages: up to 2,000 characters in private chats and groups
