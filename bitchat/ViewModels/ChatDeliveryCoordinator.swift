@@ -211,6 +211,8 @@ final class ChatDeliveryCoordinator {
         // the acking peer; only then release the media reconnect retry, whose
         // stable message ID is not peer-scoped.
         context.confirmPrivateMediaDelivery(messageID)
+        // An authenticated ack from a nearby peer: the offline path just worked.
+        ReviewMilestone.offlineMessageDelivered.post()
         context.notifyUIChanged()
         return true
     }

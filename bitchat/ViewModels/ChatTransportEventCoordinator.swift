@@ -270,6 +270,7 @@ final class ChatTransportEventCoordinator {
     func didConnectToPeerSynchronously(_ peerID: PeerID) {
         SecureLogger.debug("🤝 Peer connected: \(peerID)", category: .session)
 
+        ReviewMilestone.peerDiscovered.post()
         context.isConnected = true
         context.registerEphemeralSession(peerID: peerID)
         context.notifyUIChanged()

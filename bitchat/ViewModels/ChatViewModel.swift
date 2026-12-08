@@ -1640,6 +1640,7 @@ final class ChatViewModel: ObservableObject, BitchatDelegate, SynchronousMessage
         GeohashChatActivityTracker.shared.clear()
         MeshSightingsTracker.shared.clear()
         MeshEchoSettings.reset()
+        ReviewPromptService.shared.resetActivity()
         NotificationPrivacySettings.reset()
         ComposerDraftStore.reset()
         // A hand-added relay names an operator someone chose to route through,
